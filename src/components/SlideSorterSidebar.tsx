@@ -39,6 +39,8 @@ const LAYOUT_SHORT_LABELS: Record<SlideLayout, string> = {
   quote: 'Trích dẫn',
   'bento-gallery': 'Bento Ảnh',
   'photo-showcase': '4 Ảnh',
+  'diagram-showcase': 'Sơ đồ gốc',
+  'ishikawa-fishbone': 'Xương cá',
   'closing-qa': 'Tổng kết',
   blank: 'Slide trắng',
 };

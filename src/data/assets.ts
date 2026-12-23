@@ -103,7 +103,14 @@ export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
     if (tabImgs.length > 0) return tabImgs;
   }
 
-  if (slide.layout === 'audience-quiz' || slide.layout === 'blank') return [];
+  if (
+    slide.layout === 'audience-quiz' ||
+    slide.layout === 'blank' ||
+    slide.layout === 'diagram-showcase' ||
+    slide.layout === 'ishikawa-fishbone'
+  ) {
+    return [];
+  }
 
   const textHint = `${slide.title} ${slide.kicker} ${slide.subtitle ?? ''}`.toLowerCase();
 
@@ -112,7 +119,8 @@ export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
       {
         id: `cover-bg-${slide.id}`,
         imageKey: 'aiFactory',
-        caption: DEFAULT_IMAGE_ASSETS.aiFactory.title,
+        customUrl: './images/kido_pdf/kido_cover_products.jpg',
+        caption: "Bộ sản phẩm bánh tươi KIDO's Bakery (Trang bìa PDF)",
         fit: 'cover',
       },
     ];

@@ -1,6 +1,6 @@
 import type { SlideData, SlideLayout } from '../types/presentation';
 
-export const SLIDES_STORAGE_KEY = 'kido_bakery_qc_slides_v1';
+export const SLIDES_STORAGE_KEY = 'kido_bakery_qc_slides_v2';
 
 export const CORE_LAYOUTS: readonly SlideLayout[] = [
   'cover',

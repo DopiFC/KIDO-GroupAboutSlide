@@ -24,6 +24,7 @@ import {
   InteractiveTabsLayout,
 } from './layouts/InteractiveLayouts';
 import { BentoGalleryLayout, PhotoShowcaseLayout } from './layouts/VisualGalleryLayouts';
+import { DiagramShowcaseLayout, IshikawaFishboneLayout } from './layouts/DiagramAndFishboneLayouts';
 
 interface SlideRendererProps {
   slide: SlideData;
@@ -269,6 +270,10 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
             onResetImage={onResetImage}
           />
         );
+      case 'diagram-showcase':
+        return <DiagramShowcaseLayout slide={slide} />;
+      case 'ishikawa-fishbone':
+        return <IshikawaFishboneLayout slide={slide} />;
       case 'closing-qa':
         return (
           <ClosingQaLayout
@@ -341,7 +346,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
         {/* Persistent Corporate Clean KIDO Brand Header on all inner slides */}
         {!isCover && (
           <header
-            className={`relative z-10 flex items-center justify-between gap-4 px-8 lg:px-10 pt-3.5 pb-3 shrink-0 ${
+            className={`relative z-10 flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-8 lg:px-10 pt-3 pb-2.5 shrink-0 ${
               isDark ? 'bg-[#2A1810]/85 backdrop-blur-xs' : 'bg-[#FFFDF9]/95 backdrop-blur-xs'
             }`}
           >
@@ -357,7 +362,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                         : 'bg-[#C8102E]/10 text-[#C8102E] border border-[#C8102E]/20'
                     }`}
                   >
-                    Phần {slide.chapterNumber}
+                    Chương {slide.chapterNumber}
                   </span>
                   <span
                     className={`text-xs font-semibold truncate ${
@@ -411,10 +416,10 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
         {/* Main Slide Content Canvas + User Freeform Draggable/Resizable Blocks */}
         <div
           className={`relative flex-1 min-h-0 overflow-y-auto ${
-            isCover ? '' : 'px-8 lg:px-10 py-3.5 lg:py-4'
+            isCover ? '' : 'px-4 sm:px-8 lg:px-10 py-3 lg:py-4'
           }`}
         >
-          <div className="relative h-full max-w-[1340px] mx-auto">
+          <div className="relative min-h-full lg:h-full max-w-[1340px] mx-auto">
             {renderBody()}
             <FreeformBlocksLayer
               slide={slide}

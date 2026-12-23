@@ -49,7 +49,7 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
 
   return (
     <div
-      className={`relative h-full w-full flex flex-col justify-between p-9 lg:p-14 overflow-hidden ${
+      className={`relative min-h-full lg:h-full w-full flex flex-col justify-between gap-3 p-5 sm:p-7 lg:px-10 lg:py-7 xl:px-12 xl:py-9 overflow-x-hidden lg:overflow-hidden ${
         isDark ? 'bg-[#2A1810] text-white' : 'bg-[#FFFDF9] text-[#1E293B]'
       }`}
     >
@@ -94,10 +94,10 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
       )}
 
       {/* Top Row: Editable KIDO Logo & Institutional Context */}
-      <div className="relative z-10 flex items-start justify-between gap-6 stagger-1">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-6 stagger-1 shrink-0">
         <FptLogo customLogoUrl={customLogoUrl} size="lg" onDark={isDark} />
         <div
-          className={`text-right text-sm leading-relaxed ${
+          className={`text-left sm:text-right text-xs sm:text-sm leading-snug ${
             isDark ? 'text-white/80' : 'text-[#475569]'
           }`}
         >
@@ -115,7 +115,7 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
                 styleKey="cover-ticker"
                 value={meta.ticker}
                 onCommit={(ticker) => updateMeta({ ticker })}
-                className={`font-mono text-xs tabular-nums mt-0.5 ${
+                className={`font-mono text-[11px] sm:text-xs tabular-nums mt-0.5 ${
                   isDark ? 'text-[#FDE68A]' : 'text-[#5C3A21]'
                 }`}
               />
@@ -128,14 +128,14 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
       <DraggableResizableBox
         blockId="cover-hero"
         label="Tiêu đề trang bìa"
-        className="relative z-10 max-w-5xl my-auto py-4 stagger-2"
+        className="relative z-10 max-w-5xl my-auto py-1.5 lg:py-2 stagger-2"
       >
         <EditableText
           as="p"
           styleKey="kicker"
           value={slide.kicker}
           onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className={`text-xs lg:text-sm font-bold tracking-[0.08em] uppercase mb-4 ${
+          className={`text-[11px] sm:text-xs lg:text-[13px] font-bold tracking-[0.07em] uppercase mb-2.5 lg:mb-3 ${
             isDark ? 'text-[#FCD34D]' : 'text-[#C8102E]'
           }`}
         />
@@ -144,7 +144,7 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className={`font-display font-extrabold text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] leading-[1.26] tracking-[-0.015em] ${
+          className={`font-display font-extrabold text-2xl sm:text-3xl lg:text-[34px] xl:text-[40px] leading-[1.2] tracking-[-0.015em] ${
             isDark ? 'text-white' : 'text-[#1E293B]'
           }`}
         />
@@ -154,14 +154,14 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className={`mt-5 text-base lg:text-lg font-normal leading-relaxed max-w-3xl ${
+            className={`mt-3 lg:mt-3.5 text-sm sm:text-[15px] lg:text-base font-normal leading-relaxed max-w-4xl ${
               isDark ? 'text-white/85' : 'text-[#475569]'
             }`}
           />
         )}
 
         {/* KIDO Brand Divider Ribbon */}
-        <div className="mt-7 flex items-center gap-2 max-w-sm" aria-hidden="true">
+        <div className="mt-4 lg:mt-5 flex items-center gap-2 max-w-sm" aria-hidden="true">
           <span className="h-1.5 flex-[2] rounded-full bg-[#C8102E]" />
           <span className="h-1.5 flex-1 rounded-full bg-[#D99B26]" />
           <span className="h-1.5 w-10 rounded-full bg-[#5C3A21]" />
@@ -171,12 +171,12 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
       {/* Bottom Presenter & Academic Metadata Strip */}
       {meta && (
         <div
-          className={`relative z-10 pt-5 border-t grid grid-cols-2 lg:grid-cols-12 gap-5 text-sm stagger-3 ${
+          className={`relative z-10 pt-3.5 border-t grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 lg:gap-5 text-sm stagger-3 shrink-0 ${
             isDark ? 'border-white/15' : 'border-[#E8E1D9]'
           }`}
         >
           <div className="lg:col-span-4">
-            <p className={`text-xs font-medium mb-1 ${isDark ? 'text-white/60' : 'text-[#64748B]'}`}>
+            <p className={`text-[11px] font-medium mb-0.5 ${isDark ? 'text-white/60' : 'text-[#64748B]'}`}>
               Học phần / Chuyên đề
             </p>
             <EditableText
@@ -184,7 +184,7 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
               styleKey="cover-course"
               value={meta.course}
               onCommit={(course) => updateMeta({ course })}
-              className={`font-semibold text-sm lg:text-[15px] leading-snug ${
+              className={`font-semibold text-sm leading-snug ${
                 isDark ? 'text-white' : 'text-[#1E293B]'
               }`}
             />
@@ -193,11 +193,11 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
               styleKey="cover-course-code"
               value={meta.courseCode}
               onCommit={(courseCode) => updateMeta({ courseCode })}
-              className={`font-mono text-xs mt-0.5 ${isDark ? 'text-white/65' : 'text-[#5C3A21]'}`}
+              className={`font-mono text-[11px] mt-0.5 ${isDark ? 'text-white/65' : 'text-[#5C3A21]'}`}
             />
           </div>
           <div className="lg:col-span-3">
-            <p className={`text-xs font-medium mb-1 ${isDark ? 'text-white/60' : 'text-[#64748B]'}`}>
+            <p className={`text-[11px] font-medium mb-0.5 ${isDark ? 'text-white/60' : 'text-[#64748B]'}`}>
               Giảng viên hướng dẫn
             </p>
             <EditableText
@@ -205,13 +205,13 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
               styleKey="cover-instructor"
               value={meta.instructor}
               onCommit={(instructor) => updateMeta({ instructor })}
-              className={`font-semibold text-sm lg:text-[15px] ${
+              className={`font-semibold text-sm ${
                 isDark ? 'text-white' : 'text-[#1E293B]'
               }`}
             />
           </div>
           <div className="lg:col-span-2">
-            <p className={`text-xs font-medium mb-1 ${isDark ? 'text-white/60' : 'text-[#64748B]'}`}>
+            <p className={`text-[11px] font-medium mb-0.5 ${isDark ? 'text-white/60' : 'text-[#64748B]'}`}>
               Nhóm thực hiện
             </p>
             <EditableText
@@ -219,13 +219,13 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
               styleKey="cover-group"
               value={meta.group}
               onCommit={(group) => updateMeta({ group })}
-              className={`font-semibold text-sm lg:text-[15px] ${
+              className={`font-semibold text-sm ${
                 isDark ? 'text-white' : 'text-[#1E293B]'
               }`}
             />
           </div>
           <div className="lg:col-span-3">
-            <p className={`text-xs font-medium mb-1 ${isDark ? 'text-white/60' : 'text-[#64748B]'}`}>
+            <p className={`text-[11px] font-medium mb-0.5 ${isDark ? 'text-white/60' : 'text-[#64748B]'}`}>
               Địa điểm &amp; Thời gian
             </p>
             <EditableText
@@ -233,7 +233,7 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
               styleKey="cover-date"
               value={meta.date}
               onCommit={(date) => updateMeta({ date })}
-              className={`font-semibold text-sm lg:text-[15px] tabular-nums ${
+              className={`font-semibold text-sm tabular-nums ${
                 isDark ? 'text-white' : 'text-[#1E293B]'
               }`}
             />

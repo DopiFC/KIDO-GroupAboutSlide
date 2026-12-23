@@ -21,32 +21,68 @@ import {
 } from './smartSlideEngine';
 import { slidesData } from '../data/slidesData';
 
-test('slidesData provides a clean-slate 2-slide KIDO Bakery QC starter deck in Light Mode with zero FPT leakage', () => {
+test('slidesData provides the complete 42-slide KIDO Nhóm 6 presentation matching the 37-page PDF with zero FPT leakage', () => {
   const report = validateDeckIntegrity(slidesData);
-  assert.equal(report.totalSlides, 2, 'Starter deck should contain exactly 2 clean-slate slides (Cover + Sample Content)');
-  assert.equal(report.darkSlideCount, 0, 'Both KIDO starter slides should use Light Mode');
-  assert.equal(report.lightRatio, 1, 'Expected 100% light slides for KIDO starter deck');
+  assert.equal(report.totalSlides, 42, 'Full KIDO Nhóm 6 deck should contain 42 well-paced slides');
+  assert.equal(report.darkSlideCount, 5, 'Expected 5 dark slides (4 chapter dividers + closing)');
+  assert.ok(report.lightRatio >= 0.85, 'Expected >= 85% light slides for KIDO Corporate Clean design');
+  assert.deepEqual(report.chaptersPresent, [1, 2, 3, 4], 'All 4 chapters from PDF must be present');
   assert.equal(report.isValid, true, `Validation errors: ${report.errors.join('; ')}`);
 
-  // Slide 1 Cover + Slide 2 Sample Content
+  // Cover slide metadata (Page 1 PDF)
   assert.equal(slidesData[0].id, 1);
   assert.equal(slidesData[0].layout, 'cover');
   assert.equal(slidesData[0].theme, 'light');
-  assert.ok(slidesData[0].title.includes('QUẢN TRỊ CHẤT LƯỢNG'));
+  assert.ok(slidesData[0].title.includes('Quản trị Chất lượng'));
   assert.ok(slidesData[0].title.includes('KIDO'));
+  assert.ok(slidesData[0].coverMeta?.university.includes('VĂN LANG'));
+  assert.equal(slidesData[0].coverMeta?.instructor, 'TS Nguyễn Lan Hương');
 
-  assert.equal(slidesData[1].id, 2);
-  assert.equal(slidesData[1].theme, 'light');
+  // Verify Ishikawa Fishbone diagram slide (Hình 3.1, Page 21 PDF)
+  const ishikawaSlide = slidesData.find((s) => s.layout === 'ishikawa-fishbone');
+  assert.ok(ishikawaSlide?.ishikawa, 'Must include dedicated Ishikawa Fishbone slide (Hình 3.1)');
+  assert.equal(ishikawaSlide.ishikawa.topBranches.length, 3);
+  assert.equal(ishikawaSlide.ishikawa.bottomBranches.length, 3);
+  assert.equal(ishikawaSlide.ishikawa.effectTitle, 'Sai lệch khối lượng bánh');
 
-  // Strict zero FPT / Nhóm 5 / Văn Lang / old duration copy leakage
+  // Verify all key PDF diagrams are included via diagram-showcase slides
+  const diagramUrls = slidesData.flatMap((s) => s.diagram?.items.map((i) => i.imageUrl) ?? []);
+  for (const requiredImg of [
+    './images/kido_pdf/hinh_1_1_pdca.png',
+    './images/kido_pdf/hinh_2_2_qcms.png',
+    './images/kido_pdf/hinh_2_3_qa_qc.png',
+    './images/kido_pdf/hinh_2_4_co_cau_qa.png',
+    './images/kido_pdf/hinh_2_5_so_do_van_hanh.png',
+    './images/kido_pdf/hinh_2_6_5s_sap_xep.jpg',
+    './images/kido_pdf/hinh_2_7_fpd_su_co.png',
+    './images/kido_pdf/hinh_2_8_khieu_nai_tra_hang.png',
+    './images/kido_pdf/hinh_3_2_coq.png',
+    './images/kido_pdf/hinh_b1_thap_attp.png',
+    './images/kido_pdf/hinh_b2_phan_loai_tai_lieu.png',
+    './images/kido_pdf/hinh_b3_5s_sach_se.jpg',
+    './images/kido_pdf/hinh_b4_5s_san_soc.jpg',
+    './images/kido_pdf/hinh_b5_5s_san_sang.jpg',
+  ]) {
+    assert.ok(diagramUrls.includes(requiredImg), `Missing required PDF figure: ${requiredImg}`);
+  }
+
+  // Verify Closing slide has all 15 references (Page 34 PDF) and all 6 Nhóm 6 members
+  const closingSlide = slidesData[slidesData.length - 1];
+  assert.equal(closingSlide.layout, 'closing-qa');
+  assert.equal(closingSlide.closing?.references.length, 15);
+  assert.equal(closingSlide.closing?.teamMembers.length, 6);
+
+  // Verify exact PDF figures and strict zero FPT / Nhóm 5 / presentation-timer leakage
   const serialized = JSON.stringify(slidesData);
-  assert.equal(/\bFPT\b|Nhóm 5|Nhom 5|Văn Lang|Van Lang/i.test(serialized), false, 'Starter deck must not contain FPT/Nhóm 5/Văn Lang');
+  for (const keyFact of ['19.044', '9.054', '101%', '14/16', '0/2', '90 ngày', '84 vụ', '1,77 tỷ USD']) {
+    assert.ok(serialized.includes(keyFact), `Missing verified PDF figure: ${keyFact}`);
+  }
+  assert.equal(/\bFPT\b|Nhóm 5|Nhom 5/i.test(serialized), false, 'Deck must not contain FPT or Nhóm 5');
   assert.equal(/durationMinutes|estimatedMinutes|90:00|phút\/slide|90 phút|1\.5 phút/i.test(serialized), false);
 
-  // Zero section-number prefixes (e.g., "3.1.", "4.1.1.") in kickers
-  const sectionNumberPrefixRe = /(?:^|·\s*|&\s*)[1-5]\.\d+(?:\.\d+)?\.?|\bMục\s+[1-5]\.\d+/;
+  // Every slide must have non-empty speakerNotes for SpeakerNotesDrawer
   for (const s of slidesData) {
-    assert.equal(sectionNumberPrefixRe.test(s.kicker), false);
+    assert.ok(s.speakerNotes.length >= 2, `Slide ${s.id} should include detailed speakerNotes`);
   }
 });
 
@@ -661,6 +697,7 @@ test('Live collaboration helpers assign stable colors, describe editing fields, 
 
 test('Undo/Redo history, blank slide, table/chart insertion, element hiding, and independent per-slot images work cleanly', async () => {
   const {
+    convertSlideToLayout,
     createBlankSlideAfter,
     createChartFreeformBlock,
     createInitialHistory,
@@ -750,13 +787,14 @@ test('Undo/Redo history, blank slide, table/chart insertion, element hiding, and
   assert.deepEqual(restored.hiddenElements, []);
 
   // 4. Independent per-slot images (mutating slot A customUrl never leaks to slot B)
+  const splitBase = convertSlideToLayout(slidesData[1], 'split-image');
   const slideA = {
-    ...slidesData[1],
-    splitMedia: slidesData[1].splitMedia
-      ? { ...slidesData[1].splitMedia, customImageUrl: 'https://example.com/only-slide-a.jpg' }
+    ...splitBase,
+    splitMedia: splitBase.splitMedia
+      ? { ...splitBase.splitMedia, customImageUrl: 'https://example.com/only-slide-a.jpg' }
       : undefined,
   };
-  const slideB = { ...slidesData[1] };
+  const slideB = { ...splitBase };
   assert.equal(slideA.splitMedia?.customImageUrl, 'https://example.com/only-slide-a.jpg');
   assert.equal(slideB.splitMedia?.customImageUrl, undefined);
 

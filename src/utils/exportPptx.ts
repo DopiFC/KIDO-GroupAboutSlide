@@ -39,6 +39,8 @@ export interface PptxExportOptions {
   customLogoUrl?: string | null;
   customImages?: Partial<Record<ImageAssetKey, string>>;
   resolvedImages?: Partial<Record<ImageAssetKey, string>>;
+  /** Optional preloaded data URLs keyed by relative asset URL (diagrams, Ishikawa, official logo) */
+  resolvedUrlImages?: Record<string, string>;
   /** Optional pre-captured 2x PNG of each slide's chart for Mode 2 Editable PPTX */
   capturedChartImages?: Record<number, string>;
   /** Optional pre-captured 2x PNG of each slide's freeform Icon/GIF/Chart blocks for Mode 2 Editable PPTX */
@@ -262,6 +264,31 @@ export async function preloadSlideImages(
       if (!sourceUrl) return;
       const dataUrl = await fetchImageAsDataUrl(sourceUrl);
       if (dataUrl) resolved[key] = dataUrl;
+    })
+  );
+  return resolved;
+}
+
+const DEFAULT_KIDO_LOGO_URL = './images/kido_group_logo.png';
+
+export async function preloadAssetUrls(slides: SlideData[]): Promise<Record<string, string>> {
+  const urls = new Set<string>([DEFAULT_KIDO_LOGO_URL]);
+  for (const slide of slides) {
+    if (slide.diagram?.items) {
+      for (const item of slide.diagram.items) {
+        if (item.imageUrl) urls.add(item.imageUrl);
+      }
+    }
+    if (slide.ishikawa?.originalImageUrl) {
+      urls.add(slide.ishikawa.originalImageUrl);
+    }
+  }
+
+  const resolved: Record<string, string> = {};
+  await Promise.all(
+    Array.from(urls).map(async (url) => {
+      const dataUrl = await fetchImageAsDataUrl(url);
+      if (dataUrl) resolved[url] = dataUrl;
     })
   );
   return resolved;
@@ -2130,6 +2157,9 @@ export function buildPptxDeck(
   pptx.subject = `Quản trị Chất lượng Chuỗi Cung ứng Ngành hàng Bánh tại Tập đoàn KIDO (${slides.length} slides)`;
 
   const resolvedImages = options.resolvedImages ?? {};
+  const resolvedUrlImages = options.resolvedUrlImages ?? {};
+  const effectiveLogoUrl =
+    options.customLogoUrl ?? resolvedUrlImages[DEFAULT_KIDO_LOGO_URL] ?? null;
   const totalSlides = slides.length;
 
   slides.forEach((slide, index) => {
@@ -2137,16 +2167,16 @@ export function buildPptxDeck(
     const pptxSlide = createScaled16x9Slide(rawSlide);
 
     if (slide.layout === 'cover') {
-      renderCoverSlide(pptxSlide, slide, options.customLogoUrl);
+      renderCoverSlide(pptxSlide, slide, effectiveLogoUrl);
     } else if (slide.layout === 'section-divider') {
-      renderSectionDividerSlide(pptxSlide, slide, totalSlides, options.customLogoUrl);
+      renderSectionDividerSlide(pptxSlide, slide, totalSlides, effectiveLogoUrl);
     } else if (slide.layout === 'closing-qa') {
-      renderClosingSlide(pptxSlide, slide, totalSlides, options.customLogoUrl);
+      renderClosingSlide(pptxSlide, slide, totalSlides, effectiveLogoUrl);
     } else if (slide.layout === 'blank') {
       rawSlide.background = {
         color: slide.theme === 'muted' ? FPT_SURFACE : WHITE,
       };
-      addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, options.customLogoUrl);
+      addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, effectiveLogoUrl);
       if (
         !slide.hiddenElements?.includes('blank-header') &&
         slide.title &&
@@ -2164,7 +2194,7 @@ export function buildPptxDeck(
       rawSlide.background = {
         color: slide.theme === 'muted' ? FPT_SURFACE : WHITE,
       };
-      addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, options.customLogoUrl);
+      addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, effectiveLogoUrl);
       const contentY = addSlideHeadingBlock(pptxSlide, slide);
 
       switch (slide.layout) {
@@ -2373,6 +2403,221 @@ export function buildPptxDeck(
           });
           break;
         }
+        case 'diagram-showcase': {
+          const diag = slide.diagram;
+          if (!diag) break;
+          const availH = 7.12 - contentY;
+          const hasHighlights = diag.highlights.length > 0;
+          const imgAreaH = hasHighlights ? availH * 0.68 : availH - 0.08;
+          const gap = 0.18;
+          const items = diag.items.slice(0, 3);
+          const iw = (12.23 - gap * (items.length - 1)) / Math.max(1, items.length);
+
+          items.forEach((item, idx) => {
+            const ix = 0.55 + idx * (iw + gap);
+            const imgData = resolvedUrlImages[item.imageUrl];
+            pptxSlide.addShape('roundRect', {
+              x: ix,
+              y: contentY,
+              w: iw,
+              h: imgAreaH,
+              rectRadius: 0.1,
+              fill: { color: WHITE },
+              line: { color: SLATE_200, width: 1 },
+            });
+            if (imgData) {
+              pptxSlide.addImage({
+                data: imgData,
+                x: ix + 0.08,
+                y: contentY + 0.08,
+                w: iw - 0.16,
+                h: imgAreaH - 0.5,
+                sizing: { type: 'contain', w: iw - 0.16, h: imgAreaH - 0.5 },
+              });
+            }
+            pptxSlide.addText(`${item.caption} (${item.sourcePage})`, {
+              x: ix + 0.12,
+              y: contentY + imgAreaH - 0.38,
+              w: iw - 0.24,
+              h: 0.34,
+              fontFace: FONT_FACE,
+              fontSize: 8.2,
+              bold: true,
+              color: FPT_NAVY,
+              valign: 'middle',
+            });
+          });
+
+          if (hasHighlights) {
+            const hy = contentY + imgAreaH + 0.16;
+            const hh = Math.max(0.95, 7.12 - hy);
+            const hCount = diag.highlights.length;
+            const hw = (12.23 - gap * (hCount - 1)) / hCount;
+            diag.highlights.forEach((h, idx) => {
+              const hx = 0.55 + idx * (hw + gap);
+              const accent = accentToHex(h.accent);
+              pptxSlide.addShape('roundRect', {
+                x: hx,
+                y: hy,
+                w: hw,
+                h: hh,
+                rectRadius: 0.1,
+                fill: { color: WHITE },
+                line: { color: SLATE_200, width: 1 },
+              });
+              pptxSlide.addShape('rect', {
+                x: hx,
+                y: hy,
+                w: hw,
+                h: 0.07,
+                fill: { color: accent },
+                line: { width: 0 },
+              });
+              pptxSlide.addText(h.label, {
+                x: hx + 0.14,
+                y: hy + 0.12,
+                w: hw - 0.28,
+                h: 0.28,
+                fontFace: FONT_FACE,
+                fontSize: 9.8,
+                bold: true,
+                color: FPT_NAVY,
+              });
+              pptxSlide.addText(h.text, {
+                x: hx + 0.14,
+                y: hy + 0.4,
+                w: hw - 0.28,
+                h: Math.max(0.42, hh - 0.48),
+                fontFace: FONT_FACE,
+                fontSize: 8.6,
+                color: SLATE_700,
+                valign: 'top',
+              });
+            });
+          }
+          break;
+        }
+        case 'ishikawa-fishbone': {
+          const ish = slide.ishikawa;
+          if (!ish) break;
+          const origImg = ish.originalImageUrl ? resolvedUrlImages[ish.originalImageUrl] : undefined;
+          const stageH = 7.12 - contentY - 0.84;
+
+          if (origImg) {
+            pptxSlide.addShape('roundRect', {
+              x: 0.55,
+              y: contentY,
+              w: 12.23,
+              h: stageH,
+              rectRadius: 0.1,
+              fill: { color: WHITE },
+              line: { color: SLATE_200, width: 1 },
+            });
+            pptxSlide.addImage({
+              data: origImg,
+              x: 0.7,
+              y: contentY + 0.1,
+              w: 11.93,
+              h: stageH - 0.52,
+              sizing: { type: 'contain', w: 11.93, h: stageH - 0.52 },
+            });
+            pptxSlide.addText(`${ish.caption} · ${ish.sourcePage}`, {
+              x: 0.75,
+              y: contentY + stageH - 0.38,
+              w: 11.83,
+              h: 0.32,
+              fontFace: FONT_FACE,
+              fontSize: 8.5,
+              bold: true,
+              color: FPT_NAVY,
+              valign: 'middle',
+            });
+          } else {
+            const branches = [...ish.topBranches, ...ish.bottomBranches];
+            const gap = 0.18;
+            const colW = (9.4 - gap * 2) / 3;
+            const rowH = (stageH - gap) / 2;
+            branches.slice(0, 6).forEach((b, idx) => {
+              const col = idx % 3;
+              const row = Math.floor(idx / 3);
+              const bx = 0.55 + col * (colW + gap);
+              const by = contentY + row * (rowH + gap);
+              const accent = accentToHex(b.accent);
+              pptxSlide.addShape('roundRect', {
+                x: bx,
+                y: by,
+                w: colW,
+                h: rowH,
+                rectRadius: 0.1,
+                fill: { color: WHITE },
+                line: { color: accent, width: 1.2 },
+              });
+              pptxSlide.addText(b.category, {
+                x: bx + 0.14,
+                y: by + 0.12,
+                w: colW - 0.28,
+                h: 0.3,
+                fontFace: FONT_FACE,
+                fontSize: 10.5,
+                bold: true,
+                color: accent,
+              });
+              pptxSlide.addText(b.causes.map((c) => `• ${c}`).join('\n'), {
+                x: bx + 0.14,
+                y: by + 0.44,
+                w: colW - 0.28,
+                h: Math.max(0.5, rowH - 0.54),
+                fontFace: FONT_FACE,
+                fontSize: 9.2,
+                color: SLATE_700,
+                valign: 'top',
+              });
+            });
+            pptxSlide.addShape('roundRect', {
+              x: 10.15,
+              y: contentY + stageH * 0.22,
+              w: 2.63,
+              h: stageH * 0.56,
+              rectRadius: 0.12,
+              fill: { color: FPT_NAVY },
+              line: { color: FPT_BLUE, width: 2 },
+            });
+            pptxSlide.addText(ish.effectTitle, {
+              x: 10.28,
+              y: contentY + stageH * 0.28,
+              w: 2.37,
+              h: stageH * 0.44,
+              fontFace: FONT_FACE,
+              fontSize: 13.5,
+              bold: true,
+              color: WHITE,
+              align: 'center',
+              valign: 'middle',
+            });
+          }
+
+          const ty = contentY + stageH + 0.14;
+          pptxSlide.addShape('roundRect', {
+            x: 0.55,
+            y: ty,
+            w: 12.23,
+            h: 0.68,
+            rectRadius: 0.1,
+            fill: { color: FPT_NAVY },
+            line: { width: 0 },
+          });
+          pptxSlide.addText(`Nguyên tắc kiểm chứng: ${ish.takeaway}`, {
+            x: 0.72,
+            y: ty + 0.08,
+            w: 11.9,
+            h: 0.52,
+            fontFace: FONT_FACE,
+            fontSize: 9.2,
+            color: WHITE,
+            valign: 'middle',
+          });
+          break;
+        }
       }
 
       // Render freeform text, image, icon, GIF, and chart overlays
@@ -2474,8 +2719,14 @@ export async function exportSlidesToPptx(
     if (options.shouldCancel?.()) return null;
     pptx = buildVisualFidelityPptxDeck(slides, capturedImages);
   } else {
-    const resolvedImages =
-      options.resolvedImages ?? (await preloadSlideImages(slides, options.customImages));
+    const [resolvedImages, resolvedUrlImages] = await Promise.all([
+      options.resolvedImages
+        ? Promise.resolve(options.resolvedImages)
+        : preloadSlideImages(slides, options.customImages),
+      options.resolvedUrlImages
+        ? Promise.resolve(options.resolvedUrlImages)
+        : preloadAssetUrls(slides),
+    ]);
 
     const capturedChartImages: Record<number, string> = {
       ...(options.capturedChartImages ?? {}),
@@ -2559,6 +2810,7 @@ export async function exportSlidesToPptx(
     pptx = buildPptxDeck(slides, {
       ...options,
       resolvedImages,
+      resolvedUrlImages,
       capturedChartImages,
       capturedFreeBlockImages,
       onProgress: options.prepareSlideNode ? undefined : options.onProgress,

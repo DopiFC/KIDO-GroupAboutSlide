@@ -458,21 +458,21 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
   if (!tl) return null;
 
   return (
-    <div className="h-full flex flex-col justify-between gap-4">
-      <div className="stagger-1">
+    <div className="min-h-full lg:h-full flex flex-col justify-between gap-2.5 lg:gap-3">
+      <div className="stagger-1 shrink-0">
         <EditableText
           as="p"
           styleKey="kicker"
           value={slide.kicker}
           onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className="text-sm font-semibold text-[#C8102E] mb-1"
+          className="text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
         />
         <EditableText
           as="h2"
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-extrabold text-3xl lg:text-[36px] leading-[1.16] text-[#1E293B]"
+          className="font-display font-extrabold text-2xl lg:text-[30px] leading-[1.15] text-[#1E293B]"
         />
         {slide.subtitle && (
           <EditableText
@@ -480,14 +480,14 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className="mt-1.5 text-base lg:text-lg text-[#475569] max-w-4xl leading-relaxed"
+            className="mt-1 text-sm lg:text-[15px] text-[#475569] max-w-4xl leading-snug"
           />
         )}
       </div>
 
       {/* Horizontal Process Steps */}
       <div
-        className={`grid grid-cols-1 gap-4 stagger-2 ${
+        className={`grid grid-cols-1 gap-3 stagger-2 ${
           tl.steps.length === 5 ? 'md:grid-cols-5' : 'md:grid-cols-4'
         }`}
       >
@@ -509,9 +509,9 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                     style={{ animationDelay: `${idx * 85}ms` }}
                   />
                 )}
-                <div className={`px-4 pt-3 pb-2 flex items-center justify-between gap-2 ${chrome.headerBgClass}`}>
+                <div className={`px-3.5 pt-2.5 pb-1.5 flex items-center justify-between gap-2 ${chrome.headerBgClass}`}>
                   <span
-                    className={`font-mono font-bold text-sm tabular-nums ${ACCENT_TEXT[step.accent]}`}
+                    className={`font-mono font-bold text-xs lg:text-sm tabular-nums ${ACCENT_TEXT[step.accent]}`}
                   >
                     {step.marker}
                   </span>
@@ -531,7 +531,7 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                     />
                   )}
                 </div>
-                <div className="p-4 pt-2 flex flex-col flex-1 justify-between">
+                <div className="p-3.5 pt-1.5 flex flex-col flex-1 justify-between">
                   <div>
                     <EditableText
                       as="h3"
@@ -541,7 +541,7 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                         const steps = tl.steps.map((s, i) => (i === idx ? { ...s, title } : s));
                         ctx?.onUpdateSlide({ ...slide, timeline: { ...tl, steps } });
                       }}
-                      className="font-display font-bold text-base lg:text-[17px] text-[#1E293B] leading-snug"
+                      className="font-display font-bold text-[15px] lg:text-base text-[#1E293B] leading-snug"
                     />
                     <EditableText
                       as="p"
@@ -553,7 +553,7 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                         );
                         ctx?.onUpdateSlide({ ...slide, timeline: { ...tl, steps } });
                       }}
-                      className="mt-2 text-[14.5px] text-[#475569] leading-relaxed tabular-nums"
+                      className="mt-1.5 text-[13px] lg:text-[13.5px] text-[#475569] leading-snug tabular-nums"
                     />
                   </div>
                 </div>
@@ -565,26 +565,32 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
 
       {/* Team Roster OR Compact KIDO Visual Strip + Insight Callout Footer */}
       {tl.teamList ? (
-        <div className="rounded-2xl bg-white border border-[#E8E1D9] shadow-xs px-5 py-3.5 stagger-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div className="rounded-2xl bg-white border border-[#E8E1D9] shadow-xs px-4 py-2.5 stagger-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <p className="text-xs font-bold text-[#C8102E]">
-              Danh sách {tl.teamList.length} thành viên nhóm thực hiện
+              Danh sách {tl.teamList.length} thành viên Nhóm 6 thực hiện
             </p>
             <p className="text-[11px] text-[#475569]">
-              Nhấp để chỉnh sửa hoặc chèn bảng danh sách nhóm trực tiếp
+              {ctx?.isEditMode
+                ? 'Nhấp để chỉnh sửa hoặc chèn bảng danh sách nhóm trực tiếp'
+                : 'Khoa Quản trị Kinh doanh · Trường Đại học Văn Lang'}
             </p>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-2 text-sm">
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 ${
+              tl.teamList.length === 6 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+            } gap-x-3.5 gap-y-1.5 text-sm`}
+          >
             {tl.teamList.map((member, i) => (
               <div
-                key={member.mssv}
-                className="flex items-center justify-between gap-2 rounded-lg bg-[#FAF6F0] px-2.5 py-1.5"
+                key={`${member.name}-${i}`}
+                className="flex items-center justify-between gap-2 rounded-lg bg-[#FAF6F0] border border-[#E8E1D9]/70 px-2.5 py-1.5"
               >
-                <span className="font-medium text-[#1E293B] truncate text-[13px]">
+                <span className="font-semibold text-[#1E293B] truncate text-[12.5px]">
                   {i + 1}. {member.name}
                 </span>
-                <span className="font-mono text-[11px] text-[#475569] tabular-nums shrink-0">
-                  {member.mssv}
+                <span className="font-mono text-[11px] text-[#5C3A21] tabular-nums shrink-0">
+                  {member.role || member.mssv}
                 </span>
               </div>
             ))}

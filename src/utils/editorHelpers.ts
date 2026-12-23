@@ -12,7 +12,7 @@ import type {
 import { formatViNumber, parseDeckOverridesJson, mergeSlidesWithOverrides } from './presentation';
 import { analyzeMatrixTable } from './smartSlideEngine';
 
-export const PROJECT_STORAGE_KEY = 'kido_bakery_qc_project_v1';
+export const PROJECT_STORAGE_KEY = 'kido_bakery_qc_project_v2';
 export const GRID_SNAP_PX = 12;
 
 export interface LayoutPresetOption {

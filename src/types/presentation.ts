@@ -13,6 +13,8 @@ export type SlideLayout =
   | 'closing-qa'
   | 'bento-gallery'
   | 'photo-showcase'
+  | 'diagram-showcase'
+  | 'ishikawa-fishbone'
   | 'blank';
 
 export type SlideTheme = 'light' | 'muted' | 'dark';
@@ -263,6 +265,36 @@ export interface SlideData {
   photoShowcase?: {
     images: SlideImageSlot[];
     highlights: { label: string; text: string; accent: 'blue' | 'orange' | 'green' }[];
+  };
+  diagram?: {
+    layoutMode?: 'wide' | 'split' | 'dual' | 'triple';
+    items: {
+      id: string;
+      imageUrl: string;
+      caption: string;
+      sourcePage: string;
+      badge?: string;
+    }[];
+    highlights: { label: string; text: string; accent: 'blue' | 'orange' | 'green' }[];
+    footerNote?: string;
+  };
+  ishikawa?: {
+    effectTitle: string;
+    effectSubtitle?: string;
+    caption: string;
+    sourcePage: string;
+    originalImageUrl?: string;
+    topBranches: {
+      category: string;
+      accent: 'blue' | 'orange' | 'green';
+      causes: string[];
+    }[];
+    bottomBranches: {
+      category: string;
+      accent: 'blue' | 'orange' | 'green';
+      causes: string[];
+    }[];
+    takeaway: string;
   };
   closing?: {
     actionPillars: { title: string; detail: string; accent: 'blue' | 'orange' | 'green' }[];

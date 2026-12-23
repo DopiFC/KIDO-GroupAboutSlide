@@ -7,6 +7,8 @@ interface FptLogoProps {
   className?: string;
 }
 
+const OFFICIAL_KIDO_LOGO_SRC = './images/kido_group_logo.png';
+
 export const FptLogo: React.FC<FptLogoProps> = ({
   customLogoUrl,
   size = 'md',
@@ -14,7 +16,7 @@ export const FptLogo: React.FC<FptLogoProps> = ({
   className = '',
 }) => {
   const heightClass =
-    size === 'lg' ? 'h-16' : size === 'sm' ? 'h-7' : 'h-9';
+    size === 'lg' ? 'h-16' : size === 'sm' ? 'h-8' : 'h-10';
 
   if (customLogoUrl) {
     return (
@@ -29,63 +31,58 @@ export const FptLogo: React.FC<FptLogoProps> = ({
     );
   }
 
-  const svgWidth = size === 'lg' ? 186 : size === 'sm' ? 92 : 124;
-  const svgHeight = size === 'lg' ? 60 : size === 'sm' ? 30 : 40;
-  const subTextColor = onDark ? '#FDE68A' : '#5C3A21';
-  const wordmarkColor = onDark ? '#FFFFFF' : '#C8102E';
+  const badgeSizeClass =
+    size === 'lg'
+      ? 'w-16 h-16 lg:w-[74px] lg:h-[74px] p-1'
+      : size === 'sm'
+        ? 'w-8 h-8 p-0.5'
+        : 'w-11 h-11 p-0.5';
+
+  const brandTitleClass =
+    size === 'lg'
+      ? 'text-lg lg:text-xl font-extrabold tracking-tight'
+      : size === 'sm'
+        ? 'text-[13px] font-extrabold tracking-tight'
+        : 'text-sm font-extrabold tracking-tight';
+
+  const subLabelClass =
+    size === 'lg'
+      ? 'text-[11px] lg:text-xs font-semibold tracking-wide'
+      : 'text-[10px] font-semibold tracking-wide';
 
   return (
-    <div className={`inline-flex items-center gap-2.5 shrink-0 ${className}`}>
-      <svg
-        width={svgWidth}
-        height={svgHeight}
-        viewBox="0 0 186 60"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Logo Tập đoàn KIDO"
+    <div className={`inline-flex items-center gap-2.5 shrink-0 select-none ${className}`}>
+      <div
+        className={`${badgeSizeClass} rounded-full bg-white flex items-center justify-center shrink-0 ${
+          onDark
+            ? 'ring-2 ring-white/25 shadow-[0_4px_14px_rgba(0,0,0,0.28)]'
+            : 'ring-1 ring-[#E8E1D9] shadow-xs'
+        }`}
       >
-        {/* KIDO Crimson Emblem Crest */}
-        <rect x="2" y="6" width="46" height="46" rx="12" fill="#C8102E" />
-        {/* Warm Golden Bakery Crust Arc */}
-        <path
-          d="M11 42.5C19 46.5 31 46.5 39 42.5"
-          stroke="#D99B26"
-          strokeWidth="3"
-          strokeLinecap="round"
+        <img
+          src={OFFICIAL_KIDO_LOGO_SRC}
+          alt="Logo chính thức KIDO GROUP"
+          draggable={false}
+          className="w-full h-full object-contain rounded-full"
         />
-        {/* Crisp Geometric K Monogram */}
-        <path
-          d="M16 17H21.8V26.4L31.4 17H38.8L27.9 27.6L39.6 38.5H31.8L23.5 30.6L21.8 32.2V38.5H16V17Z"
-          fill="#FFFFFF"
-        />
+      </div>
 
-        {/* KIDO Corporate Wordmark */}
-        <text
-          x="58"
-          y="33"
-          fill={wordmarkColor}
-          fontFamily="Plus Jakarta Sans, Be Vietnam Pro, sans-serif"
-          fontWeight="800"
-          fontSize="26"
-          letterSpacing="1.5"
+      <div className="flex flex-col leading-none">
+        <span
+          className={`font-display ${brandTitleClass} ${
+            onDark ? 'text-white' : 'text-[#C8102E]'
+          }`}
         >
-          KIDO
-        </text>
-        {/* Golden Accent Rule & Group Subtitle */}
-        <rect x="58" y="38" width="26" height="2.6" rx="1.3" fill="#D99B26" />
-        <text
-          x="89"
-          y="43"
-          fill={subTextColor}
-          fontFamily="Plus Jakarta Sans, Be Vietnam Pro, sans-serif"
-          fontWeight="700"
-          fontSize="10.5"
-          letterSpacing="2.2"
+          KIDO GROUP
+        </span>
+        <span
+          className={`mt-0.5 ${subLabelClass} ${
+            onDark ? 'text-[#FCD34D]' : 'text-[#5C3A21]'
+          }`}
         >
-          GROUP
-        </text>
-      </svg>
+          {size === 'lg' ? "KIDO's Bakery · Nhà máy Tân Thới Hiệp" : "KIDO's Bakery"}
+        </span>
+      </div>
     </div>
   );
 };

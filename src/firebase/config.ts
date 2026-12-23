@@ -24,9 +24,9 @@ import {
 import rawFirebaseConfig from '../../firebase-applet-config.json';
 
 export const ADMIN_EMAIL = 'nhgb2605@gmail.com';
-export const DECK_ID = 'kido-bakery-qc-v1';
+export const DECK_ID = 'kido-bakery-qc-nhom6-v2';
 export const DEFAULT_DECK_TITLE =
-  'Quản trị Chất lượng trong Chuỗi Cung ứng Ngành hàng Bánh — Tập đoàn KIDO';
+  'Quản trị Chất lượng Chuỗi Cung ứng Ngành hàng Bánh — KIDO GROUP (Nhà máy Tân Thới Hiệp · Nhóm 6)';
 
 interface FirebaseAppletConfig {
   projectId?: string;

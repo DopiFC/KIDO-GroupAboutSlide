@@ -347,7 +347,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
             </span>
             <span className="truncate font-medium">
               {slide.chapterNumber > 0
-                ? `Phần ${slide.chapterNumber}: ${slide.chapterTitle}`
+                ? `Chương ${slide.chapterNumber}: ${slide.chapterTitle}`
                 : slide.chapterTitle}
             </span>
           </div>

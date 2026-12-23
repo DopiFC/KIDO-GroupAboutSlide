@@ -27,6 +27,8 @@ const LAYOUT_LABELS: Record<SlideData['layout'], string> = {
   quote: 'Thông điệp',
   'bento-gallery': 'Bento đa ảnh',
   'photo-showcase': 'Bộ sưu tập ảnh',
+  'diagram-showcase': 'Sơ đồ & Hình gốc',
+  'ishikawa-fishbone': 'Biểu đồ xương cá',
   'closing-qa': 'Kết thúc Q&A',
   blank: 'Slide trắng',
 };
