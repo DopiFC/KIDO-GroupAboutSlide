@@ -24,9 +24,9 @@ import {
 import rawFirebaseConfig from '../../firebase-applet-config.json';
 
 export const ADMIN_EMAIL = 'nhgb2605@gmail.com';
-export const DECK_ID = 'fpt-deck-nhom5-v2';
+export const DECK_ID = 'kido-bakery-qc-v1';
 export const DEFAULT_DECK_TITLE =
-  'Phân tích Báo cáo Tài chính Công ty Cổ phần FPT (2021–2025)';
+  'Quản trị Chất lượng trong Chuỗi Cung ứng Ngành hàng Bánh — Tập đoàn KIDO';
 
 interface FirebaseAppletConfig {
   projectId?: string;
@@ -79,8 +79,8 @@ export function getProvisionerAuth(): Auth | null {
   if (!isFirebaseConfigured) return null;
   if (provisionerAuthInstance) return provisionerAuthInstance;
   const secondaryApp =
-    getApps().find((a) => a.name === 'fpt-provisioner') ??
-    initializeApp(firebaseConfig, 'fpt-provisioner');
+    getApps().find((a) => a.name === 'kido-provisioner') ??
+    initializeApp(firebaseConfig, 'kido-provisioner');
   try {
     provisionerAuthInstance = initializeAuth(secondaryApp, {
       persistence: inMemoryPersistence,

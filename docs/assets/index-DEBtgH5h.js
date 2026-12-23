@@ -11448,3899 +11448,85 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	checkDCE();
 	module.exports = require_react_dom_client_production();
 }));
-// src/data/slidesPart1.ts
+// src/data/slidesData.ts
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var import_client = require_client();
-var slidesPart1 = [
-	{
-		id: 1,
-		chapterNumber: 0,
-		chapterTitle: "Mở đầu",
-		layout: "cover",
-		theme: "dark",
-		kicker: "TRƯỜNG ĐẠI HỌC VĂN LANG · BÀI TẬP NHÓM · HỌC PHẦN 261_81FINA7053_01",
-		title: "Phân tích Báo cáo Tài chính Công ty Cổ phần FPT",
-		subtitle: "Giai đoạn 2021–2025 & Cập nhật Kết quả 10 tháng năm 2026 (HOSE: FPT)",
-		coverMeta: {
-			university: "Trường Đại học Văn Lang",
-			course: "Kế toán và tài chính cho nhà quản lý",
-			courseCode: "261_81FINA7053_01",
-			instructor: "TS. Lê Phan Thanh Hòa",
-			group: "Nhóm 5 (8 thành viên)",
-			date: "TP. Hồ Chí Minh, 14/12/2026",
-			ticker: "HOSE: FPT"
-		},
-		speakerNotes: [
-			"Kính chào TS. Lê Phan Thanh Hòa và các anh chị học viên đến với bài trình bày Phân tích Báo cáo Tài chính Công ty Cổ phần FPT (HOSE: FPT) của Nhóm 5.",
-			"Báo cáo sử dụng BCTC hợp nhất giai đoạn 2021–2025 làm nền tảng, chuẩn hóa thống nhất theo đơn vị triệu đồng và cập nhật thay đổi kế toán quan trọng năm 2026.",
-			"Bố cục gồm 5 câu phân tích cốt lõi, đi từ tổng hợp số liệu, tỷ trọng và xu hướng, năng lực tài chính, vị thế cạnh tranh đến quản trị rủi ro và kết luận."
-		]
+var CHAPTERS = [{
+	number: 0,
+	title: "Trang bìa",
+	shortTitle: "Bìa",
+	firstSlideId: 1
+}, {
+	number: 1,
+	title: "Khung nội dung mẫu",
+	shortTitle: "Slide mẫu",
+	firstSlideId: 2
+}];
+/**
+* Clean Slate Starter Deck for Tập đoàn KIDO — Ngành hàng Bánh.
+* Zero fabricated business facts or metrics: users edit directly or add new slides
+* using the built-in real-time visual editor, layout switcher, tables, and charts.
+*/
+var slidesData = [{
+	id: 1,
+	chapterNumber: 0,
+	chapterTitle: "Trang bìa",
+	layout: "cover",
+	theme: "light",
+	kicker: "BÀI THUYẾT TRÌNH · QUẢN TRỊ CHẤT LƯỢNG CHUỖI CUNG ỨNG",
+	title: "QUẢN TRỊ CHẤT LƯỢNG TRONG CHUỖI CUNG ỨNG NGÀNH HÀNG BÁNH TẠI CÔNG TY CỔ PHẦN TẬP ĐOÀN KIDO",
+	subtitle: "Khung trình chiếu chuẩn nhận diện Tập đoàn KIDO — Bật chế độ Chỉnh sửa để cập nhật trực tiếp thông tin nhóm, đề cương và dữ liệu nghiên cứu.",
+	coverMeta: {
+		university: "[Tên Trường / Khoa / Đơn vị]",
+		course: "Quản trị Chất lượng Chuỗi cung ứng",
+		courseCode: "[Mã học phần / Mã lớp]",
+		instructor: "[Họ tên Giảng viên hướng dẫn]",
+		group: "[Nhóm / Người thuyết trình]",
+		date: "[Địa điểm, Tháng / Năm]",
+		ticker: "TẬP ĐOÀN KIDO · NGÀNH HÀNG BÁNH"
 	},
-	{
-		id: 2,
-		chapterNumber: 0,
-		chapterTitle: "Mở đầu",
-		layout: "process-timeline",
-		theme: "light",
-		kicker: "Danh sách Nhóm 5 & Mục lục Báo cáo",
-		title: "Cấu trúc 5 Câu Phân tích Tài chính & Thành viên Thực hiện",
-		subtitle: "Trình tự phân tích toàn diện sức khỏe tài chính, lợi thế cạnh tranh và quản trị rủi ro của Tập đoàn FPT giai đoạn 2021–2025.",
-		timeline: {
-			steps: [
-				{
-					marker: "Câu 1",
-					title: "Tổng hợp thông tin BCTC",
-					subtitle: "Giới thiệu doanh nghiệp, quy ước số liệu & Bảng 1.1 các chỉ tiêu chủ yếu 2021–2025",
-					metric: "Nền tảng & Quy mô",
-					accent: "blue"
-				},
-				{
-					marker: "Câu 2",
-					title: "Tỷ trọng & Xu hướng",
-					subtitle: "Phân tích dọc, phân tích ngang, chỉ số định gốc (2021=100) & tự tài trợ",
-					metric: "Cơ cấu & Xu hướng",
-					accent: "orange"
-				},
-				{
-					marker: "Câu 3",
-					title: "Năng lực Tài chính",
-					subtitle: "Thanh khoản, cơ cấu vốn, vòng quay, sinh lời, chất lượng dòng tiền & DuPont",
-					metric: "6 Nhóm Chỉ tiêu",
-					accent: "green"
-				},
-				{
-					marker: "Câu 4",
-					title: "Ngành, Cạnh tranh & 2026",
-					subtitle: "Lợi thế 3 khối, đối thủ, Porter 5 Forces, cầu nối LNTT & cập nhật 10T/2026",
-					metric: "Ngành & Cập nhật 2026",
-					accent: "blue"
-				},
-				{
-					marker: "Câu 5",
-					title: "Rủi ro, Giải pháp & Kết luận",
-					subtitle: "5 nhóm rủi ro, kiểm tra độ nhạy 2025, mục tiêu đo lường & 3 tuyến phòng thủ",
-					metric: "Rủi ro & Hành động",
-					accent: "orange"
-				}
-			],
-			teamList: [
-				{
-					name: "Đặng Anh Thư (C)",
-					mssv: "2683401010082",
-					role: "Lên kế hoạch, triển khai nhiệm vụ nhóm"
-				},
-				{
-					name: "Nguyễn Cát Triều Giang",
-					mssv: "2683401010050"
-				},
-				{
-					name: "Mai Thanh Hoàng",
-					mssv: "2683401010057"
-				},
-				{
-					name: "Nguyễn Ngọc Khánh Linh",
-					mssv: "2683401010064"
-				},
-				{
-					name: "Nguyễn Hồ Gia Bảo",
-					mssv: "2683401010047"
-				},
-				{
-					name: "Phạm Thị Thắm",
-					mssv: "2683401010085"
-				},
-				{
-					name: "Huỳnh Quang Thành",
-					mssv: "2683401010078"
-				},
-				{
-					name: "Huỳnh Công Thành",
-					mssv: "2683401010080"
-				}
-			]
-		},
-		speakerNotes: ["Giới thiệu 8 thành viên Nhóm 5 dưới sự điều phối của nhóm trưởng Đặng Anh Thư (MSSV: 2683401010082).", "Toàn bộ bài trình bày tuân thủ đúng cấu trúc 5 Câu, Kết luận và 17 Tài liệu tham khảo trong báo cáo gốc."]
-	},
-	{
-		id: 3,
-		chapterNumber: 1,
-		chapterTitle: "Tổng hợp thông tin Báo cáo Tài chính",
-		layout: "section-divider",
-		theme: "dark",
-		kicker: "Câu 1 · Nền tảng Dữ liệu & Quy mô Tập đoàn",
-		title: "Tổng hợp Thông tin Báo cáo Tài chính FPT",
-		subtitle: "Khái quát mô hình kinh doanh 3 khối, nguồn số liệu chuẩn hóa và bức tranh tài chính hợp nhất giai đoạn 2021–2025.",
-		sectionMeta: {
-			chapterIndex: "01",
-			sectionBadge: "3 phần nội dung · Bảng 1.1 & Biểu đồ 1.1",
-			topics: [
-				"Giới thiệu Công ty Cổ phần FPT và mô hình hệ sinh thái 3 khối kinh doanh",
-				"Nguồn dữ liệu BCTC hợp nhất 2021–2025 và quy ước tính toán thống nhất",
-				"Tổng hợp quy mô tài sản, kết quả kinh doanh và dòng tiền chủ yếu (Bảng 1.1)",
-				"Nhận diện 4 điểm nhấn tài chính trọng tâm cần đào sâu ở các chương tiếp theo"
-			]
-		},
-		speakerNotes: ["Câu 1 đặt nền tảng dữ liệu cho toàn bài phân tích từ BCTC hợp nhất 2021–2025 của FPT.", "Nhấn mạnh sự thống nhất đơn vị tính triệu đồng và tốc độ tăng trưởng kép CAGR 4 năm."]
-	},
-	{
-		id: 4,
-		chapterNumber: 1,
-		chapterTitle: "Tổng hợp thông tin Báo cáo Tài chính",
-		layout: "split-image",
-		theme: "light",
-		kicker: "Giới thiệu doanh nghiệp · HOSE: FPT",
-		title: "Công ty Cổ phần FPT: Quy mô Hợp nhất & Dấu ấn Toàn cầu",
-		subtitle: "Thành lập ngày 13/09/1988, niêm yết trên HOSE ngày 13/12/2006 với mã FPT; doanh thu hợp nhất năm 2025 đạt 70.112.825 triệu đồng.",
-		splitMedia: {
-			imageKey: "campus",
-			imageCaption: "Tổ hợp văn phòng công nghệ Tập đoàn FPT — Động lực tăng trưởng toàn cầu",
-			imagePosition: "right",
-			bullets: [
-				{
-					heading: "Lịch sử hình thành & niêm yết",
-					text: "Công ty Cổ phần FPT thành lập ngày 13/9/1988 và niêm yết cổ phiếu trên Sở Giao dịch Chứng khoán TP. Hồ Chí Minh (HOSE) từ ngày 13/12/2006 với mã FPT."
-				},
-				{
-					heading: "Cơ cấu doanh thu năm 2025",
-					text: "Doanh thu hợp nhất đạt 70.112.825 triệu đồng: Khối Công nghệ chiếm 63,4%, Khối Viễn thông 27,8%, Khối Giáo dục, Đầu tư và Khác 8,8% (FPT, 2026)."
-				},
-				{
-					heading: "Động lực dịch vụ CNTT nước ngoài",
-					text: "Riêng doanh thu dịch vụ CNTT cho thị trường nước ngoài đạt 35.382.000 triệu đồng năm 2025, tương đương khoảng một nửa (50,5%) doanh thu hợp nhất."
-				}
-			],
-			callout: {
-				label: "Doanh thu hợp nhất 2025 (HOSE: FPT)",
-				value: "70.112.825 triệu đồng",
-				accent: "orange"
-			}
-		},
-		speakerNotes: ["FPT là tập đoàn công nghệ niêm yết lâu năm tại HOSE với hơn nửa doanh thu đến từ xuất khẩu dịch vụ CNTT nước ngoài.", "Ba khối kinh doanh bổ trợ nhau giữa tăng trưởng toàn cầu (Công nghệ), dòng tiền định kỳ (Viễn thông) và cung ứng nhân lực (Giáo dục)."]
-	},
-	{
-		id: 5,
-		chapterNumber: 1,
-		chapterTitle: "Tổng hợp thông tin Báo cáo Tài chính",
-		layout: "interactive-tabs",
-		theme: "muted",
-		kicker: "Mô hình tổ chức hoạt động của Tập đoàn FPT",
-		title: "Ba Khối Kinh doanh Trụ cột Tạo nên Hệ sinh thái FPT",
-		subtitle: "Bấm chuyển từng khối để xem đơn vị thành viên trực thuộc, lĩnh vực hoạt động và đóng góp doanh thu năm 2025.",
-		tabs: [
+	speakerNotes: [
+		"Giới thiệu đề tài: Quản trị chất lượng trong chuỗi cung ứng ngành hàng bánh tại Công ty Cổ phần Tập đoàn KIDO.",
+		"Bật chế độ Chỉnh sửa ở thanh trên cùng để cập nhật trực tiếp tên nhóm, giảng viên, ngày trình bày hoặc thay logo tùy chỉnh.",
+		"Sử dụng nút + Slide mới hoặc + Slide trắng để xây dựng các chương nội dung từ tài liệu nghiên cứu của nhóm."
+	]
+}, {
+	id: 2,
+	chapterNumber: 1,
+	chapterTitle: "Khung nội dung mẫu",
+	layout: "split-image",
+	theme: "light",
+	kicker: "SLIDE MẪU · KHUNG NỘI DUNG CHUẨN KIDO",
+	title: "Khung nội dung mẫu — Nhấp trực tiếp để soạn thảo",
+	subtitle: "Thiết kế nền sáng tương phản cao chuẩn FMCG, hỗ trợ đổi 11 mẫu bố cục, 5 kiểu Box, chèn bảng, ảnh, biểu đồ động và đồng bộ thời gian thực.",
+	splitMedia: {
+		imageKey: "campus",
+		imagePosition: "right",
+		imageCaption: "Ảnh minh họa kiểm soát chất lượng ngành hàng bánh — Nhấp ảnh để thay ảnh thực tế của nhóm",
+		bullets: [
 			{
-				id: "tech",
-				label: "Khối Công nghệ (63,4%)",
-				metricLabel: "Tỷ trọng Doanh thu 2025",
-				metricValue: "63,4% · 44.475.000 triệu đồng",
-				summary: "Động lực quy mô lớn nhất toàn tập đoàn, dẫn dắt bởi xuất khẩu phần mềm, chuyển đổi số, điện toán đám mây và AI.",
-				bullets: [
-					"FPT Software: Cung cấp dịch vụ CNTT cho thị trường nước ngoài, đạt 35.382.000 triệu đồng doanh thu năm 2025 (~50,5% tổng doanh thu tập đoàn).",
-					"FPT IS: Tích hợp hệ thống và triển khai giải pháp chuyển đổi số cho doanh nghiệp và khu vực công trong nước.",
-					"FPT Smart Cloud: Phát triển hạ tầng điện toán đám mây và trí tuệ nhân tạo (AI), nền tảng cho chiến lược AI Factory."
-				],
-				accent: "blue",
-				imageKey: "digitalTransform"
+				heading: "Khung ý chính 01 — Kiểm soát đầu vào & Tiêu chuẩn",
+				text: "Nhấp trực tiếp vào đoạn văn bản này ở chế độ Chỉnh sửa để nhập nội dung nghiên cứu thực tế về nguyên liệu, nhà cung cấp hoặc tiêu chuẩn chất lượng."
 			},
 			{
-				id: "telecom",
-				label: "Khối Viễn thông (27,8%)",
-				metricLabel: "Tỷ trọng Doanh thu 2025",
-				metricValue: "27,8% · 19.507.000 triệu đồng",
-				summary: "Nguồn tạo dòng tiền thuê bao định kỳ và biên lợi nhuận cao ổn định cho toàn tập đoàn.",
-				bullets: [
-					"FPT Telecom: Cung cấp dịch vụ Internet băng rộng cố định, truyền hình trả tiền và vận hành trung tâm dữ liệu (IDC).",
-					"FPT Online: Hoạt động trong lĩnh vực nội dung số và quảng cáo trực tuyến.",
-					"Đóng góp 33,5% tổng lợi nhuận trước thuế hợp nhất năm 2025 (4.364.000 triệu đồng) với biên LNTT 22,4%."
-				],
-				accent: "orange",
-				imageKey: "telecomDataCenter"
+				heading: "Khung ý chính 02 — Vận hành & Trực quan hóa dữ liệu",
+				text: "Dùng thanh công cụ phía trên để thêm bảng danh sách nhóm, dán bảng số liệu từ Word/Excel, tạo biểu đồ động hoặc chuyển đổi bố cục chỉ với 1 chạm."
 			},
 			{
-				id: "edu",
-				label: "Giáo dục, Đầu tư & Khác (8,8%)",
-				metricLabel: "Tỷ trọng Doanh thu 2025",
-				metricValue: "8,8% · 6.132.000 triệu đồng",
-				summary: "Cung ứng nguồn nhân lực công nghệ dài hạn kết hợp hoạt động đầu tư tài chính và công ty liên kết.",
-				bullets: [
-					"Hệ thống Giáo dục FPT: Đào tạo liên cấp từ phổ thông, cao đẳng, đại học đến sau đại học gắn chặt với nhu cầu doanh nghiệp.",
-					"Các khoản đầu tư tài chính và phần lãi từ công ty liên doanh, liên kết (như FPT Retail).",
-					"Ghi nhận 2.773.000 triệu đồng LNTT năm 2025 (bao gồm kết quả đầu tư và hoạt động khác)."
-				],
-				accent: "green",
-				imageKey: "education"
+				heading: "Khung ý chính 03 — Cộng tác & Xuất file trình chiếu",
+				text: "Mọi chỉnh sửa được đồng bộ trực tiếp theo thời gian thực giữa Admin, Cộng tác viên và Khách xem; hỗ trợ hoàn tác Ctrl + Z và xuất PowerPoint / PDF."
 			}
 		],
-		speakerNotes: ["Khối Công nghệ là đầu tàu tăng trưởng doanh thu với 3 trụ cột FPT Software, FPT IS và FPT Smart Cloud.", "Khối Viễn thông đem lại biên lợi nhuận và dòng tiền đều, còn Khối Giáo dục cung ứng nhân lực kỹ thuật và quản trị danh mục đầu tư."]
+		callout: {
+			label: "Gợi ý biên tập nhanh",
+			value: "Bật Chỉnh sửa để nhập nội dung thực tế",
+			accent: "orange"
+		}
 	},
-	{
-		id: 6,
-		chapterNumber: 1,
-		chapterTitle: "Tổng hợp thông tin Báo cáo Tài chính",
-		layout: "comparison-grid",
-		theme: "light",
-		kicker: "Nguồn số liệu và quy ước tính toán",
-		title: "Chuẩn hóa Dữ liệu Hợp nhất & Quy ước Phân tích Toàn bài",
-		subtitle: "Đảm bảo tính nhất quán tuyệt đối giữa BCTC hợp nhất 2021–2025, số liệu theo khối, đối thủ và cập nhật 10 tháng 2026.",
-		comparison: {
-			columns: [{
-				heading: "Nguồn dữ liệu thu thập",
-				subheading: "Dữ liệu kiểm toán & công bố chính thức",
-				accent: "blue",
-				rows: [
-					{
-						label: "BCTC hợp nhất 2021–2025",
-						value: "3 báo cáo chuẩn",
-						note: "Bảng cân đối kế toán, Báo cáo KQKD và Báo cáo Lưu chuyển tiền tệ."
-					},
-					{
-						label: "Báo cáo bổ trợ của FPT",
-						value: "BCTN & ESG",
-						note: "Báo cáo thường niên, Báo cáo phát triển bền vững 2025 và các CBTT định kỳ."
-					},
-					{
-						label: "Đơn vị tính thống nhất",
-						value: "triệu đồng",
-						note: "Số liệu ngoài BCTC (theo khối, đối thủ, 10T/2026) công bố bằng tỷ đồng được quy đổi sang triệu đồng."
-					}
-				]
-			}, {
-				heading: "Quy ước tính toán tài chính",
-				subheading: "Thống nhất phương pháp cho Câu 1–5",
-				accent: "orange",
-				rows: [
-					{
-						label: "Số dư bình quân & Số ngày",
-						value: "BQ đầu–cuối · 365 ngày",
-						note: "Tính trung bình số đầu kỳ và cuối kỳ (năm 2021 dùng số cuối năm 2020); quy ước 365 ngày/năm."
-					},
-					{
-						label: "Phạm vi Lợi nhuận sau thuế",
-						value: "LNST hợp nhất",
-						note: "Bao gồm lợi ích cổ đông không kiểm soát, trừ khi ghi rõ “cổ đông công ty mẹ”."
-					},
-					{
-						label: "Tăng trưởng kép CAGR",
-						value: "2021–2025 (4 kỳ)",
-						note: "Chỉ tính cho chuỗi dương liên tục; không tính CAGR cho các dòng tiền đổi dấu (CFI, CFF)."
-					}
-				]
-			}],
-			keyTakeaway: "Toàn bộ bảng biểu và biểu đồ trong bài thuyết trình đã đối chiếu khớp tuyệt đối đơn vị triệu đồng theo BCTC hợp nhất gốc, loại bỏ hoàn toàn sai lệch đơn vị và phép trừ."
-		},
-		speakerNotes: ["Làm rõ 3 quy ước cốt lõi: đơn vị thống nhất triệu đồng, số dư bình quân lấy trung bình đầu-cuối kỳ (365 ngày/năm), và LNST hợp nhất gồm cổ đông không kiểm soát.", "Giải thích lý do không tính CAGR cho dòng tiền đầu tư và dòng tiền tài chính do hai dòng tiền này đổi dấu âm/dương qua các năm."]
-	},
-	{
-		id: 7,
-		chapterNumber: 1,
-		chapterTitle: "Tổng hợp thông tin Báo cáo Tài chính",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Tổng hợp các chỉ tiêu tài chính chủ yếu · Bảng 1.1 (Phần 1/2)",
-		title: "Quy mô Tài sản & Nguồn vốn FPT Mở rộng Bền vững 2021–2025",
-		subtitle: "Tổng tài sản tăng bình quân 13,2%/năm lên 88.141.992 triệu đồng; Vốn chủ sở hữu tăng 19,5%/năm, gấp 2,3 lần tốc độ tăng nợ.",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu (triệu đồng)",
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025",
-					"CAGR"
-				],
-				rows: [
-					[
-						"Tổng tài sản",
-						"53.697.941",
-						"51.650.404",
-						"60.282.828",
-						"71.999.996",
-						"88.141.992",
-						"13,2%"
-					],
-					[
-						"Tài sản ngắn hạn",
-						"35.118.373",
-						"30.937.711",
-						"36.705.752",
-						"45.535.943",
-						"58.137.438",
-						"13,4%"
-					],
-					[
-						"Tài sản dài hạn",
-						"18.579.568",
-						"20.712.693",
-						"23.577.076",
-						"26.464.053",
-						"30.004.553",
-						"12,7%"
-					],
-					[
-						"Nợ phải trả",
-						"32.279.956",
-						"26.294.279",
-						"30.349.816",
-						"36.272.456",
-						"44.393.951",
-						"8,3%"
-					],
-					[
-						"Trong đó: Vay và nợ thuê TC",
-						"20.095.749",
-						"12.382.175",
-						"14.045.969",
-						"14.947.354",
-						"21.073.488",
-						"1,2%"
-					],
-					[
-						"Vốn chủ sở hữu",
-						"21.417.985",
-						"25.356.125",
-						"29.933.011",
-						"35.727.540",
-						"43.748.041",
-						"19,5%"
-					]
-				],
-				highlightCol: 5,
-				highlightRows: [0, 5],
-				footnote: "Nguồn: Tổng hợp từ BCTC hợp nhất FPT giai đoạn 2021–2025 (Bảng 1.1). Đơn vị: triệu đồng."
-			},
-			summaryPoints: [
-				"Năm 2022 là năm duy nhất tổng tài sản giảm (−3,8%), chủ yếu do tất toán một phần tiền gửi có kỳ hạn và chủ động giảm dư nợ vay.",
-				"Vốn chủ sở hữu tăng từ 21.417.985 lên 43.748.041 triệu đồng (CAGR 19,5%), cao hơn nhiều tốc độ tăng nợ phải trả (8,3%/năm).",
-				"Vay và nợ thuê tài chính tăng rất thấp theo bình quân 4 năm (CAGR 1,2%), giúp cơ cấu tài trợ dịch chuyển theo hướng an toàn hơn."
-			]
-		},
-		speakerNotes: ["Tổng tài sản mở rộng từ 53.697.941 triệu đồng (2021) lên 88.141.992 triệu đồng (2025).", "Điểm sáng của bảng cân đối là tốc độ tích lũy VCSH (19,5%/năm) vượt trội hoàn toàn so với tốc độ tăng nợ (8,3%/năm)."]
-	},
-	{
-		id: 8,
-		chapterNumber: 1,
-		chapterTitle: "Tổng hợp thông tin Báo cáo Tài chính",
-		layout: "data-chart",
-		theme: "muted",
-		kicker: "Biểu đồ 1.1 & Kết quả Kinh doanh · Bảng 1.1 (Phần 2/2)",
-		title: "Doanh thu Thuần Gần Gấp đôi, LNST & EPS Tăng trên 20%/năm",
-		subtitle: "Doanh thu tăng từ 35.657.263 lên 70.112.825 triệu đồng (CAGR 18,4%); LNST tăng 20,4%/năm nhưng LN gộp chỉ tăng 17,4%/năm.",
-		chart: {
-			config: {
-				kind: "grouped-bar",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "triệu đồng",
-				decimals: 0,
-				series: [{
-					name: "Doanh thu thuần",
-					color: "#0066B3",
-					values: [
-						35657263,
-						44009528,
-						52617901,
-						62848794,
-						70112825
-					],
-					unit: "triệu đồng"
-				}, {
-					name: "Lợi nhuận sau thuế",
-					color: "#F37021",
-					values: [
-						5349301,
-						6491343,
-						7788050,
-						9427423,
-						0xab6453
-					],
-					unit: "triệu đồng"
-				}],
-				footnote: "Biểu đồ 1.1 (Bảng 1.1): LN gộp 13.631.964 → 25.888.530 (CAGR 17,4%); LNTT 6.337.206 → 13.043.633 (CAGR 19,8%); LNST CĐ mẹ 4.337.412 → 9.376.128 triệu đồng."
-			},
-			insights: [
-				{
-					label: "Doanh thu thuần 2025",
-					value: "70.112.825 triệu đồng",
-					text: "Gần gấp đôi sau 4 năm (2021: 35.657.263 triệu đồng), duy trì CAGR 18,4%/năm.",
-					accent: "blue"
-				},
-				{
-					label: "LNST cổ đông mẹ & EPS",
-					value: "5.216 đồng/cp",
-					text: "LNST hợp nhất CAGR 20,4%; LNST CĐ mẹ đạt 9.376.128 triệu đồng (CAGR 21,3%); EPS từ 2.367 lên 5.216 đ (CAGR 21,8%).",
-					accent: "green"
-				},
-				{
-					label: "Cảnh báo biên lợi nhuận gộp",
-					value: "CAGR LN gộp 17,4%",
-					text: "Lợi nhuận gộp (13.631.964 → 25.888.530 triệu đồng) tăng chậm hơn doanh thu (18,4%), cho thấy biên gộp thu hẹp.",
-					accent: "orange"
-				}
-			]
-		},
-		speakerNotes: ["Tái hiện chuẩn Biểu đồ 1.1 trong báo cáo gốc với đơn vị triệu đồng chính xác đến từng chữ số.", "Nhấn mạnh điểm đáng chú ý: LNTT (CAGR 19,8%) và LNST (CAGR 20,4%) tăng nhanh hơn doanh thu, nhưng LN gộp (17,4%) lại tăng chậm hơn doanh thu."]
-	},
-	{
-		id: 9,
-		chapterNumber: 1,
-		chapterTitle: "Tổng hợp thông tin Báo cáo Tài chính",
-		layout: "data-chart",
-		theme: "light",
-		kicker: "Lưu chuyển tiền tệ (Bảng 1.1) & 4 Vấn đề Trọng tâm",
-		title: "Dòng tiền Kinh doanh Dương cả 5 năm, Đạt Tổng 42.250.443 triệu đồng",
-		subtitle: "Tổng CFO 5 năm vượt tổng LNST (40.288.456 triệu đồng); Tiền cuối kỳ tăng đều từ 5.417.845 lên 10.522.106 triệu đồng (CAGR 18,1%).",
-		chart: {
-			config: {
-				kind: "grouped-bar",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "triệu đồng",
-				decimals: 0,
-				series: [
-					{
-						name: "LCTT thuần HĐKD (CFO)",
-						color: "#0DB14B",
-						values: [
-							5839694,
-							5053832,
-							9517096,
-							0xb295e1,
-							0x9aa9ec
-						],
-						unit: "triệu đồng"
-					},
-					{
-						name: "LCTT thuần Đầu tư (CFI)",
-						color: "#F37021",
-						values: [
-							-0x9ee35a,
-							5757232,
-							-6548374,
-							-8461812,
-							-0xb16128
-						],
-						unit: "triệu đồng"
-					},
-					{
-						name: "LCTT thuần Tài chính (CFF)",
-						color: "#0066B3",
-						values: [
-							5364662,
-							-9773308,
-							-1168384,
-							-2197766,
-							2801323
-						],
-						unit: "triệu đồng"
-					}
-				],
-				footnote: "Nguồn: Bảng 1.1 (BCTC hợp nhất FPT 2021–2025). Tiền & TĐT cuối kỳ: 5.417.845 → 6.440.177 → 8.279.157 → 9.315.440 → 10.522.106 triệu đồng (CAGR 18,1%)."
-			},
-			insights: [
-				{
-					label: "Tổng CFO 5 năm (CAGR 14,8%)",
-					value: "42.250.443 triệu đồng",
-					text: "Dương liên tục cả 5 năm và vượt tổng LNST 5 năm (40.288.456 triệu đồng), khẳng định nền tảng tạo tiền thực.",
-					accent: "green"
-				},
-				{
-					label: "Dòng tiền Đầu tư & Tài chính",
-					value: "CFI âm 4/5 năm",
-					text: "CFI chỉ dương năm 2022 (+5.757.232) do thu hồi tiền gửi; CFF dương 2021 & 2025 (vay ròng tăng) và âm 2022–2024 (trả nợ & cổ tức).",
-					accent: "blue"
-				},
-				{
-					label: "4 Vấn đề cần làm rõ tiếp theo",
-					value: "Biên · Vay · Nợ · Capex",
-					text: "(1) Biên gộp giảm; (2) Tiền gửi lớn song song vay NH; (3) Khả năng thu hồi công nợ; (4) Hiệu quả đầu tư dài hạn mới.",
-					accent: "orange"
-				}
-			]
-		},
-		speakerNotes: ["Tổng hợp bức tranh dòng tiền 3 hoạt động từ Bảng 1.1: CFO luôn dương, tổng 5 năm 42.250.443 triệu đồng lớn hơn tổng LNST 40.288.456 triệu đồng.", "Chốt lại 4 vấn đề trọng tâm sẽ được bóc tách sâu ở các Câu 2, 3, 4 và 5."]
-	},
-	{
-		id: 10,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "section-divider",
-		theme: "dark",
-		kicker: "Câu 2 · Phân tích Dọc, Phân tích Ngang & Định gốc",
-		title: "Phân tích BCTC theo Phương pháp Tỷ trọng và Xu hướng",
-		subtitle: "Bóc tách cơ cấu tài sản, nguồn vốn, chi phí trên 100 đồng doanh thu và tốc độ biến động giai đoạn 2021–2025.",
-		sectionMeta: {
-			chapterIndex: "02",
-			sectionBadge: "Bảng 2.1 – 2.13 & Biểu đồ 2.1",
-			topics: [
-				"Phân tích dọc: Cơ cấu tài sản – nguồn vốn, chi phí và dòng tiền trên 100 đồng doanh thu",
-				"Phân tích ngang: Chênh lệch tuyệt đối và tốc độ tăng trưởng liên hoàn 2021–2025",
-				"Xu hướng định gốc (2021 = 100) và năng lực tự tài trợ sau đầu tư, cổ tức",
-				"Tổng kết hai bước chuyển cơ cấu tài chính & dấu hiệu phân kỳ lợi nhuận – dòng tiền 2025"
-			]
-		},
-		speakerNotes: ["Bước sang Câu 2: áp dụng đồng thời phân tích dọc (tỷ trọng) và phân tích ngang (chênh lệch tuyệt đối, liên hoàn %, định gốc 2021=100).", "Mục tiêu là tìm hiểu sâu nguyên nhân thay đổi cơ cấu bảng cân đối và sự phân kỳ giữa lợi nhuận với dòng tiền năm 2025."]
-	},
-	{
-		id: 11,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "comparison-grid",
-		theme: "light",
-		kicker: "Câu 2 · Cơ sở Phương pháp luận",
-		title: "Phương pháp Phân tích Dọc – Ngang & Dấu hiệu Mở đầu năm 2025",
-		subtitle: "Sau 4 khoảng so sánh 2021–2025, doanh thu gần gấp đôi còn LNST hơn gấp đôi; năm 2025 cứ 100 đồng DT tạo 16,02 đồng LNST nhưng chỉ thu 14,46 đồng CFO.",
-		comparison: {
-			columns: [{
-				heading: "Phân tích Dọc (Tỷ trọng %)",
-				subheading: "Chuẩn hóa cấu trúc trên cùng quy mô 100%",
-				accent: "blue",
-				rows: [
-					{
-						label: "Bảng Cân đối Kế toán",
-						value: "Khoản mục / Tổng TS",
-						note: "Đánh giá phân bổ tài sản ngắn/dài hạn và cơ cấu nợ – vốn chủ sở hữu."
-					},
-					{
-						label: "Báo cáo KQKD",
-						value: "Khoản mục / DT thuần",
-						note: "Đo lường chi phí và lợi nhuận tạo ra trên mỗi 100 đồng doanh thu thuần."
-					},
-					{
-						label: "Lưu chuyển tiền tệ",
-						value: "Dòng tiền có dấu / DT",
-						note: "Thể hiện số tiền tạo ra (+) hoặc sử dụng (−) trên mỗi 100 đồng doanh thu."
-					}
-				]
-			}, {
-				heading: "Phân tích Ngang & Xu hướng",
-				subheading: "Theo dõi tốc độ & biên độ biến động",
-				accent: "orange",
-				rows: [
-					{
-						label: "Chênh lệch tuyệt đối & Liên hoàn",
-						value: "Δ tiền & % YoY",
-						note: "Năm sau trừ năm trước và tỷ lệ tăng/giảm so với năm liền trước (22/21 → 25/24)."
-					},
-					{
-						label: "Chỉ số định gốc (2021 = 100)",
-						value: "Năm t / 2021 × 100",
-						note: "So sánh tốc độ tăng trưởng tích lũy giữa doanh thu, lợi nhuận, công nợ và dòng tiền."
-					},
-					{
-						label: "Quy ước dòng tiền & tỷ trọng",
-						value: "Điểm % & Δ tiền",
-						note: "Ưu tiên chênh lệch bằng tiền cho dòng tiền đổi dấu; chênh tỷ trọng dùng điểm phần trăm."
-					}
-				]
-			}],
-			keyTakeaway: "Kết hợp tỷ trọng dọc với biến động ngang giúp phát hiện ngay điểm lệch chất lượng năm 2025: 16,02 đồng LNST trên 100 đồng doanh thu nhưng chỉ chuyển hóa được 14,46 đồng CFO."
-		},
-		speakerNotes: ["Trình bày gọn rõ khung phương pháp phân tích của Câu 2 theo đúng báo cáo.", "Nêu ngay con số định vị cho cả chương: 100 đồng doanh thu năm 2025 tạo 16,02 đồng LNST nhưng chỉ thu về 14,46 đồng dòng tiền kinh doanh."]
-	},
-	{
-		id: 12,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Phân tích dọc Bảng Cân đối Kế toán · Bảng 2.1",
-		title: "Tỷ trọng Tài sản & Nguồn vốn (% Tổng Tài sản): TSNH Đạt 65,96%",
-		subtitle: "Tiền và đầu tư tài chính ngắn hạn chiếm 45,56% tổng tài sản năm 2025 (~96,7% nợ ngắn hạn); nợ phải trả ổn định quanh 50%.",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu (% Tổng TS / Tổng NV)",
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				rows: [
-					[
-						"Tài sản ngắn hạn",
-						"65,40",
-						"59,90",
-						"60,89",
-						"63,24",
-						"65,96"
-					],
-					[
-						"  Tiền và tương đương tiền",
-						"10,09",
-						"12,47",
-						"13,73",
-						"12,94",
-						"11,94"
-					],
-					[
-						"  Đầu tư tài chính ngắn hạn",
-						"38,61",
-						"25,26",
-						"26,71",
-						"30,26",
-						"33,62"
-					],
-					[
-						"  Phải thu ngắn hạn",
-						"12,82",
-						"16,46",
-						"16,05",
-						"15,81",
-						"16,34"
-					],
-					[
-						"  Hàng tồn kho / TSNH khác",
-						"2,81 / 1,08",
-						"3,81 / 1,90",
-						"2,64 / 1,75",
-						"2,58 / 1,66",
-						"2,49 / 1,58"
-					],
-					[
-						"Tài sản dài hạn",
-						"34,60",
-						"40,10",
-						"39,11",
-						"36,76",
-						"34,04"
-					],
-					[
-						"  Tài sản cố định",
-						"19,37",
-						"23,30",
-						"22,63",
-						"20,58",
-						"19,61"
-					],
-					[
-						"  TS dở dang DH / Phải thu DH",
-						"2,40 / 0,31",
-						"2,06 / 0,44",
-						"2,18 / 0,41",
-						"3,56 / 0,46",
-						"1,82 / 0,64"
-					],
-					[
-						"  ĐTTC dài hạn / TSDH khác",
-						"5,78 / 6,74",
-						"6,27 / 8,04",
-						"5,53 / 8,35",
-						"4,61 / 7,55",
-						"5,38 / 6,59"
-					],
-					[
-						"Nợ phải trả (NH / DH)",
-						"60,11 (55,42 / 4,69)",
-						"50,91 (47,48 / 3,43)",
-						"50,35 (49,19 / 1,16)",
-						"50,38 (48,38 / 1,99)",
-						"50,37 (47,11 / 3,26)"
-					],
-					[
-						"Vốn chủ sở hữu",
-						"39,89",
-						"49,09",
-						"49,65",
-						"49,62",
-						"49,63"
-					]
-				],
-				highlightCol: 5,
-				highlightRows: [
-					0,
-					5,
-					9,
-					10
-				],
-				compact: true,
-				footnote: "Nguồn: Tính toán từ BCTC hợp nhất FPT giai đoạn 2021–2025 (Bảng 2.1). Tổng tài sản = Tổng nguồn vốn = 100,00%."
-			},
-			summaryPoints: [
-				"Năm 2022 chuyển dịch mạnh nhất: ĐTTC NH giảm 13,35 đ.%, trong khi tiền tăng 2,38 đ.% và phải thu NH tăng 3,64 đ.%.",
-				"Năm 2025: Tiền (11,94%) + ĐTTC NH (33,62%) = 45,56% tổng tài sản (~96,7% nợ ngắn hạn), nhưng phụ thuộc kỳ hạn đáo hạn.",
-				"Nợ ngắn hạn (47,11%) thấp hơn TSNH (65,96%) tới 18,85 đ.% → vốn lưu động ròng dương lớn dù một phần nằm ở phải thu và tồn kho."
-			]
-		},
-		speakerNotes: ["Đầy đủ toàn bộ các khoản mục của Bảng 2.1, nhấn mạnh tỷ trọng TSNH giảm mạnh năm 2022 rồi tăng lại 65,96% năm 2025.", "Chú ý cấu trúc nguồn vốn chuyển từ 60,11% nợ (2021) về vùng cân bằng an toàn ~50% nợ / ~50% VCSH suốt 2022–2025."]
-	},
-	{
-		id: 13,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "data-chart",
-		theme: "muted",
-		kicker: "Trực quan hóa Cơ cấu Nguồn vốn (Bảng 2.1)",
-		title: "Cơ cấu Nguồn vốn: Tỷ trọng Vốn Chủ Sở hữu Tăng từ 39,89% lên 49,63%",
-		subtitle: "Tỷ trọng nợ giảm mạnh 9,20 đ.% trong năm 2022 và duy trì ổn định quanh mốc 50% ba năm liên tiếp.",
-		chart: {
-			config: {
-				kind: "stacked-100",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "%",
-				decimals: 2,
-				series: [
-					{
-						name: "Vốn chủ sở hữu",
-						color: "#0DB14B",
-						values: [
-							39.89,
-							49.09,
-							49.65,
-							49.62,
-							49.63
-						],
-						unit: "%"
-					},
-					{
-						name: "Nợ ngắn hạn",
-						color: "#0066B3",
-						values: [
-							55.42,
-							47.48,
-							49.19,
-							48.38,
-							47.11
-						],
-						unit: "%"
-					},
-					{
-						name: "Nợ dài hạn",
-						color: "#F37021",
-						values: [
-							4.69,
-							3.43,
-							1.16,
-							1.99,
-							3.26
-						],
-						unit: "%"
-					}
-				],
-				footnote: "Nguồn: Bảng 2.1 — Tính toán từ BCTC hợp nhất FPT 2021–2025 (% Tổng nguồn vốn)."
-			},
-			insights: [
-				{
-					label: "Tỷ trọng Vốn chủ sở hữu",
-					value: "49,63%",
-					text: "Tăng +9,74 đ.% so với năm 2021 (39,89%) nhờ lợi nhuận giữ lại tích lũy bền bỉ qua các năm.",
-					accent: "green"
-				},
-				{
-					label: "Chênh lệch TSNH − Nợ NH",
-					value: "+18,85 đ.%",
-					text: "Cuối năm 2025, TSNH (65,96%) vượt Nợ ngắn hạn (47,11%), khẳng định biên an toàn vốn lưu động ròng.",
-					accent: "blue"
-				},
-				{
-					label: "Nợ dài hạn phục hồi nhẹ",
-					value: "1,16% → 3,26%",
-					text: "Tỷ trọng nợ dài hạn tăng trở lại trong 2024–2025 để đồng hành tài trợ hạ tầng AI và trung tâm dữ liệu.",
-					accent: "orange"
-				}
-			]
-		},
-		speakerNotes: ["Biểu đồ cột chồng 100% minh họa trực quan bước ngoặt giảm đòn bẩy năm 2022 và trạng thái cân bằng 50/50 suốt 2022–2025.", "Nhấn mạnh rằng dù nợ ngắn hạn vẫn chiếm phần lớn tổng nợ, độ đệm TSNH và VCSH đã cải thiện rõ rệt so với 2021."]
-	},
-	{
-		id: 14,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Phân tích dọc Báo cáo KQKD · Bảng 2.2",
-		title: "Chi phí và Lợi nhuận trên 100 đồng Doanh thu Thuần (%)",
-		subtitle: "Giá vốn tăng từ 60,99% (2022) lên 63,08% (2025), nhưng CP quản lý giảm 2,81 đ.% và tài chính ròng dương 1,87 đ.% đã kéo biên LNST lên 16,02%.",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu (% Doanh thu thuần)",
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				rows: [
-					[
-						"Doanh thu thuần",
-						"100,00",
-						"100,00",
-						"100,00",
-						"100,00",
-						"100,00"
-					],
-					[
-						"Giá vốn hàng bán",
-						"61,77",
-						"60,99",
-						"61,38",
-						"62,29",
-						"63,08"
-					],
-					[
-						"Lợi nhuận gộp",
-						"38,23",
-						"39,01",
-						"38,62",
-						"37,71",
-						"36,92"
-					],
-					[
-						"Doanh thu hoạt động tài chính",
-						"3,56",
-						"4,54",
-						"4,44",
-						"3,08",
-						"4,25"
-					],
-					[
-						"Chi phí tài chính (trong đó: lãi vay)",
-						"3,21 (1,36)",
-						"3,83 (1,47)",
-						"3,27 (1,58)",
-						"2,88 (0,88)",
-						"2,38 (1,15)"
-					],
-					[
-						"Lãi/lỗ từ liên doanh, liên kết",
-						"1,93",
-						"1,10",
-						"0,08",
-						"0,62",
-						"0,94"
-					],
-					[
-						"Chi phí bán hàng",
-						"10,11",
-						"10,29",
-						"9,96",
-						"9,73",
-						"10,79"
-					],
-					[
-						"Chi phí quản lý doanh nghiệp",
-						"12,94",
-						"13,28",
-						"12,59",
-						"11,26",
-						"10,47"
-					],
-					[
-						"Lợi nhuận thuần từ HĐKD",
-						"17,47",
-						"17,24",
-						"17,32",
-						"17,54",
-						"18,47"
-					],
-					[
-						"Lợi nhuận trước thuế",
-						"17,77",
-						"17,41",
-						"17,49",
-						"17,61",
-						"18,60"
-					],
-					[
-						"Lợi nhuận sau thuế",
-						"15,00",
-						"14,75",
-						"14,80",
-						"15,00",
-						"16,02"
-					]
-				],
-				highlightCol: 5,
-				highlightRows: [
-					2,
-					8,
-					10
-				],
-				compact: true,
-				footnote: "Nguồn: Tính toán từ BCTC hợp nhất FPT giai đoạn 2021–2025 (Bảng 2.2)."
-			},
-			summaryPoints: [
-				"CP quản lý giảm từ 13,28% (2022) xuống 10,47% (2025), nhưng CP bán hàng lại tăng từ 9,73% (2024) lên 10,79% (2025) — không nên cộng chung hai khoản chi.",
-				"Chênh lệch thu − chi tài chính năm 2025 mở rộng lên +1,87 đ.% (4,25% − 2,38%) so với chỉ +0,20 đ.% năm 2024, kết hợp lãi CTLK tăng lên 0,94%.",
-				"Cải thiện biên LN thuần HĐKD (17,54% → 18,47%) và biên LNST (16,02%) cần đọc cùng hiệu quả quản lý và thu nhập tài chính, không chỉ từ bán hàng."
-			]
-		},
-		speakerNotes: ["Đầy đủ 12 chỉ tiêu của Bảng 2.2: nổi bật hai xu hướng trái chiều giữa giá vốn/CP bán hàng tăng và CP quản lý giảm + thu nhập tài chính tăng.", "Nhấn mạnh hàm ý phân tích: cộng gộp SG&A sẽ che khuất áp lực chi phí bán hàng bật tăng mạnh năm 2025."]
-	},
-	{
-		id: 15,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "data-chart",
-		theme: "muted",
-		kicker: "Biểu đồ 2.1 · Diễn biến Biên Lợi nhuận 2021–2025",
-		title: "Nghịch lý Biên Lợi nhuận: Biên Gộp Giảm 3 năm, Biên LNST Đạt Đỉnh 16,02%",
-		subtitle: "Trên cùng quy mô 100 đồng doanh thu, giá vốn năm 2025 tiêu tốn thêm 2,09 đồng so với đỉnh biên gộp 2022.",
-		chart: {
-			config: {
-				kind: "line",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "%",
-				decimals: 2,
-				series: [{
-					name: "Biên lợi nhuận gộp",
-					color: "#0066B3",
-					values: [
-						38.23,
-						39.01,
-						38.62,
-						37.71,
-						36.92
-					],
-					unit: "%"
-				}, {
-					name: "Biên lợi nhuận sau thuế",
-					color: "#F37021",
-					values: [
-						15,
-						14.75,
-						14.8,
-						15,
-						16.02
-					],
-					unit: "%"
-				}],
-				footnote: "Biểu đồ 2.1 — Nguồn: Bảng 2.2, tính toán từ BCTC hợp nhất FPT giai đoạn 2021–2025."
-			},
-			insights: [
-				{
-					label: "Biên gộp giảm liên tiếp",
-					value: "39,01% → 36,92%",
-					text: "Giảm −2,09 đ.% từ đỉnh 2022 xuống 2025 (dù lợi nhuận gộp tuyệt đối vẫn tăng nhờ mở rộng doanh thu).",
-					accent: "orange"
-				},
-				{
-					label: "Biên LNST phục hồi lập đỉnh",
-					value: "14,75% → 16,02%",
-					text: "Tăng liên tục từ 2022 (14,75%) qua 2023 (14,80%), 2024 (15,00%) lên 16,02% năm 2025 (+1,02 đ.% YoY).",
-					accent: "green"
-				},
-				{
-					label: "Bộ đệm tài chính & quản lý",
-					value: "+1,87 đ.% TC ròng",
-					text: "CPQL giảm 0,79 đ.% cùng lãi tài chính ròng tăng vọt (+1,87 đ.% vs +0,20 đ.% năm 2024) bù đắp áp lực giá vốn.",
-					accent: "blue"
-				}
-			]
-		},
-		speakerNotes: ["Tái hiện chính xác Biểu đồ 2.1 trong tài liệu gốc: hai đường biên lợi nhuận diễn biến phân kỳ rõ rệt từ sau năm 2022.", "Để đánh giá tính bền vững sinh lời, nhà quản trị cần tách riêng biên gộp, chi phí bán hàng và thu nhập tài chính."]
-	},
-	{
-		id: 16,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Phân tích dọc Báo cáo Lưu chuyển Tiền tệ · Bảng 2.3 & Bảng 2.4",
-		title: "Dòng tiền trên 100 đồng Doanh thu & Mức chuyển Lợi nhuận thành Tiền",
-		subtitle: "Tỷ lệ Tiền kinh doanh / LNST giảm mạnh từ 124,15% (2024) xuống 90,24% (2025) do phải thu hút tiền và thuế TNDN thực nộp tăng.",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu (%)",
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				rows: [
-					[
-						"Tiền thuần từ kinh doanh / DT thuần",
-						"16,38",
-						"11,48",
-						"18,09",
-						"18,62",
-						"14,46"
-					],
-					[
-						"Tiền thuần từ đầu tư / DT thuần",
-						"−29,20",
-						"+13,08",
-						"−12,45",
-						"−13,46",
-						"−16,58"
-					],
-					[
-						"Tiền thuần từ tài chính / DT thuần",
-						"+15,05",
-						"−22,21",
-						"−2,22",
-						"−3,50",
-						"+4,00"
-					],
-					[
-						"Tiền thuần trong kỳ / DT thuần",
-						"2,22",
-						"2,36",
-						"3,42",
-						"1,66",
-						"1,87"
-					],
-					[
-						"Biến động phải thu / DT thuần",
-						"−1,94",
-						"−4,43",
-						"−2,21",
-						"−3,04",
-						"−4,10"
-					],
-					[
-						"Thuế TNDN đã nộp / DT thuần",
-						"−2,93",
-						"−2,78",
-						"−1,85",
-						"−1,93",
-						"−3,19"
-					],
-					[
-						"Chi đầu tư tài sản dài hạn / DT thuần",
-						"−8,16",
-						"−7,31",
-						"−7,56",
-						"−5,21",
-						"−7,27"
-					],
-					[
-						"Tiền kinh doanh / LNST (Bảng 2.4)",
-						"109,17",
-						"77,85",
-						"122,20",
-						"124,15",
-						"90,24"
-					],
-					[
-						"LNST / Doanh thu thuần (Bảng 2.4)",
-						"15,00",
-						"14,75",
-						"14,80",
-						"15,00",
-						"16,02"
-					]
-				],
-				highlightCol: 5,
-				highlightRows: [
-					0,
-					3,
-					7
-				],
-				compact: true,
-				footnote: "Nguồn: Tính toán từ BCTC hợp nhất FPT giai đoạn 2021–2025 (Tổng hợp đầy đủ Bảng 2.3 và Bảng 2.4)."
-			},
-			summaryPoints: [
-				"Năm 2022: CFO/DT thấp nhất (11,48%), nhưng thu hồi công cụ nợ vượt chi 7.674.080 triệu đồng (CFI +13,08%) bù cho trả gốc vay (CFF −22,21%).",
-				"Năm 2025: 100 đồng DT tạo 14,46đ CFO nhưng đầu tư dùng 16,58đ; phần thiếu 2,12đ được bù bằng CFF +4,00đ → tiền thuần +1,87đ.",
-				"Chất lượng tiền suy giảm 2025: 100 đồng LNST tạo 124 đồng CFO năm 2024 giảm còn 90 đồng năm 2025 do phải thu (−4,10%) và thuế thực nộp (−3,19%)."
-			]
-		},
-		speakerNotes: ["Tổng hợp đầy đủ cả Bảng 2.3 và Bảng 2.4 trên một khung hình thoáng, dễ đối chiếu ngay tỷ lệ chuyển hóa lợi nhuận thành tiền.", "Giải thích rõ cơ chế cân đối tiền năm 2022 (+7.674.080 triệu đồng thu hồi công cụ nợ ròng) và năm 2025 (vay tài chính bù phần thiếu 2,12 đồng/100đ DT)."]
-	},
-	{
-		id: 17,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "ecosystem-matrix",
-		theme: "muted",
-		kicker: "Phân tích ngang Bảng Cân đối · Bảng 2.5 & Bảng 2.6",
-		title: "Biến động Tài sản & Nguồn vốn So với Năm Liền trước (triệu đồng & %)",
-		subtitle: "Sau nhịp thu hẹp −3,81% năm 2022, tổng tài sản tăng tốc liên tục 3 năm: +16,71% (2023), +19,44% (2024) và +22,42% (2025).",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu (Δ triệu đồng | % YoY)",
-					"22/21",
-					"23/22",
-					"24/23",
-					"25/24"
-				],
-				rows: [
-					[
-						"Tổng tài sản",
-						"−2.047.537 (−3,81%)",
-						"+8.632.424 (+16,71%)",
-						"+11.717.168 (+19,44%)",
-						"+16.141.996 (+22,42%)"
-					],
-					[
-						"Tài sản ngắn hạn",
-						"−4.180.662 (−11,90%)",
-						"+5.768.041 (+18,64%)",
-						"+8.830.191 (+24,06%)",
-						"+12.601.495 (+27,67%)"
-					],
-					[
-						"  Tiền và tương đương tiền",
-						"+1.022.332 (+18,87%)",
-						"+1.838.980 (+28,55%)",
-						"+1.036.283 (+12,52%)",
-						"+1.206.666 (+12,95%)"
-					],
-					[
-						"  Đầu tư tài chính ngắn hạn",
-						"−7.683.487 (−37,06%)",
-						"+3.056.971 (+23,43%)",
-						"+5.681.009 (+35,28%)",
-						"+7.845.773 (+36,01%)"
-					],
-					[
-						"  Phải thu ngắn hạn",
-						"+1.620.712 (+23,55%)",
-						"+1.171.448 (+13,78%)",
-						"+1.707.181 (+17,65%)",
-						"+3.020.493 (+26,54%)"
-					],
-					[
-						"  Hàng tồn kho",
-						"+458.445 (+30,41%)",
-						"−372.377 (−18,94%)",
-						"+263.346 (+16,53%)",
-						"+337.013 (+18,15%)"
-					],
-					[
-						"Tài sản dài hạn",
-						"+2.133.125 (+11,48%)",
-						"+2.864.383 (+13,83%)",
-						"+2.886.977 (+12,24%)",
-						"+3.540.500 (+13,38%)"
-					],
-					[
-						"  Tài sản cố định",
-						"+1.634.077 (+15,71%)",
-						"+1.610.318 (+13,38%)",
-						"+1.172.898 (+8,60%)",
-						"+2.472.411 (+16,69%)"
-					],
-					[
-						"Nợ phải trả",
-						"−5.985.677 (−18,54%)",
-						"+4.055.537 (+15,42%)",
-						"+5.922.640 (+19,51%)",
-						"+8.121.495 (+22,39%)"
-					],
-					[
-						"  Nợ ngắn hạn",
-						"−5.239.944 (−17,61%)",
-						"+5.130.512 (+20,92%)",
-						"+5.184.510 (+17,48%)",
-						"+6.688.745 (+19,20%)"
-					],
-					[
-						"  Nợ dài hạn",
-						"−745.733 (−29,61%)",
-						"−1.074.974 (−60,63%)",
-						"+738.129 (+105,73%)",
-						"+1.432.750 (+99,75%)"
-					],
-					[
-						"Vốn chủ sở hữu",
-						"+3.938.140 (+18,39%)",
-						"+4.576.886 (+18,05%)",
-						"+5.794.529 (+19,36%)",
-						"+8.020.501 (+22,45%)"
-					]
-				],
-				highlightCol: 4,
-				highlightRows: [
-					0,
-					8,
-					11
-				],
-				numericCols: [
-					1,
-					2,
-					3,
-					4
-				],
-				compact: true,
-				footnote: "Nguồn: Tính toán từ BCTC hợp nhất FPT 2021–2025 (Hợp nhất đầy đủ Bảng 2.5 và Bảng 2.6). Đơn vị: triệu đồng và %."
-			},
-			summaryPoints: [
-				"Năm 2022: TSNH giảm −4.180.662 trong khi TSDH tăng +2.133.125; nợ phải trả giảm −5.985.677 còn VCSH tăng +3.938.140 triệu đồng.",
-				"Năm 2025: Nợ phải trả (+8.121.495) và VCSH (+8.020.501 triệu đồng) tăng gần ngang nhau (~22,4%), giữ hệ số nợ gần như không đổi.",
-				"Nợ dài hạn bật tăng mạnh 2 năm cuối (+105,73% năm 2024; +99,75% năm 2025), cải thiện kỳ hạn nguồn vốn dài hạn."
-			]
-		},
-		speakerNotes: ["Kết hợp trực quan Bảng 2.5 (chênh lệch tuyệt đối) và Bảng 2.6 (tốc độ tăng giảm liên hoàn %) để người xem nắm ngay cả quy mô lẫn nhịp tăng.", "Chú ý tốc độ tăng Phải thu ngắn hạn năm 2025 (+26,54%) cao gấp hơn 2 lần tốc độ tăng doanh thu (+11,56%)."]
-	},
-	{
-		id: 18,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Giải mã Động lực Tăng Tài sản & Nguồn vốn · Bảng 2.7",
-		title: "Quy mô 8 Khoản mục Giải thích Biến động BCĐKT (triệu đồng)",
-		subtitle: "Năm 2025, ĐTTC ngắn hạn (+7.845.773) và Phải thu ngắn hạn (+3.020.493) đóng góp tới 67,3% tổng mức tăng tài sản (+16.141.996 triệu đồng).",
-		matrix: {
-			table: {
-				headers: [
-					"Khoản mục (triệu đồng)",
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				rows: [
-					[
-						"Đầu tư tài chính ngắn hạn",
-						"20.730.721",
-						"13.047.234",
-						"16.104.205",
-						"21.785.214",
-						"29.630.987"
-					],
-					[
-						"Phải thu ngắn hạn",
-						"6.882.183",
-						"8.502.895",
-						"9.674.343",
-						"11.381.524",
-						"14.402.017"
-					],
-					[
-						"Tài sản cố định",
-						"10.398.838",
-						"12.032.915",
-						"13.643.233",
-						"14.816.131",
-						"17.288.542"
-					],
-					[
-						"Tài sản dở dang dài hạn",
-						"1.290.599",
-						"1.062.185",
-						"1.315.270",
-						"2.559.767",
-						"1.605.078"
-					],
-					[
-						"Vay và nợ thuê ngắn hạn",
-						"17.799.441",
-						"10.904.345",
-						"13.837.894",
-						"14.446.238",
-						"19.169.698"
-					],
-					[
-						"Vay và nợ thuê dài hạn",
-						"2.296.308",
-						"1.477.830",
-						"208.075",
-						"501.116",
-						"1.903.790"
-					],
-					[
-						"LNST chưa phân phối",
-						"7.000.481",
-						"7.711.681",
-						"8.674.127",
-						"11.030.529",
-						"14.302.417"
-					],
-					[
-						"Lợi ích cổ đông không kiểm soát",
-						"3.477.041",
-						"4.309.656",
-						"4.958.855",
-						"5.933.310",
-						"7.265.097"
-					]
-				],
-				highlightCol: 5,
-				highlightRows: [
-					0,
-					1,
-					4,
-					6
-				],
-				compact: true,
-				footnote: "Nguồn: Bảng 2.7 — Tính toán từ BCTC hợp nhất FPT 2021–2025. Toàn bộ số liệu đã đối chiếu đồng nhất theo đơn vị triệu đồng."
-			},
-			summaryPoints: [
-				"Tài sản cố định tăng đều từ 12.032.915 (2022) lên 13.643.233 (2023) và 17.288.542 triệu đồng (2025); TS dở dang DH tăng từ 1.315.270 (2023) lên 2.559.767 (2024) rồi giảm về 1.605.078 triệu đồng (2025).",
-				"Phải thu ngắn hạn tăng +26,54% lên 14.402.017 triệu đồng năm 2025 (cao hơn tăng trưởng doanh thu +11,56%), đòi hỏi tách biệt phải thu khách hàng với phải thu khác.",
-				"Vay ngắn hạn tăng thêm +4.723.460 triệu đồng (lên 19.169.698) song song với LNST chưa phân phối tăng +3.271.888 triệu đồng (lên 14.302.417 triệu đồng)."
-			]
-		},
-		speakerNotes: ["Đối chiếu chặt chẽ số gốc từ Bảng 2.7: TSCĐ năm 2022 là 12.032.915 triệu đồng và TS dở dang DH năm 2023 là 1.315.270 triệu đồng.", "Giải thích cơ cấu tăng tài sản 2025 chủ yếu đến từ tài sản tài chính ngắn hạn và công nợ phải thu (67,3% tổng mức tăng tài sản)."]
-	},
-	{
-		id: 19,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "ecosystem-matrix",
-		theme: "muted",
-		kicker: "Biến động Kết quả Hoạt động Kinh doanh · Bảng 2.8 & Bảng 2.9",
-		title: "Chênh lệch & Tốc độ Tăng KQKD qua 4 Kỳ So sánh (22/21 → 25/24)",
-		subtitle: "Năm 2024 đạt mức tăng doanh thu tuyệt đối lớn nhất (+10.230.893 triệu đồng); năm 2025 doanh thu chậm lại (+11,56%) nhưng LNST vẫn tăng +19,15%.",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu (Δ triệu đồng | % YoY)",
-					"22/21",
-					"23/22",
-					"24/23",
-					"25/24"
-				],
-				rows: [
-					[
-						"Doanh thu thuần",
-						"+8.352.265 (+23,42%)",
-						"+8.608.373 (+19,56%)",
-						"+10.230.893 (+19,44%)",
-						"+7.264.031 (+11,56%)"
-					],
-					[
-						"Giá vốn hàng bán",
-						"+4.816.951 (+21,87%)",
-						"+5.456.098 (+20,33%)",
-						"+6.852.099 (+21,22%)",
-						"+5.073.850 (+12,96%)"
-					],
-					[
-						"Lợi nhuận gộp",
-						"+3.535.315 (+25,93%)",
-						"+3.152.274 (+18,36%)",
-						"+3.378.795 (+16,63%)",
-						"+2.190.182 (+9,24%)"
-					],
-					[
-						"Doanh thu hoạt động TC",
-						"+727.715 (+57,26%)",
-						"+337.565 (+16,89%)",
-						"−400.320 (−17,14%)",
-						"+1.041.407 (+53,80%)"
-					],
-					[
-						"Chi phí tài chính",
-						"+543.183 (+47,47%)",
-						"+30.928 (+1,83%)",
-						"+93.249 (+5,43%)",
-						"−139.498 (−7,70%)"
-					],
-					[
-						"Chi phí bán hàng",
-						"+921.830 (+25,57%)",
-						"+716.111 (+15,82%)",
-						"+873.410 (+16,66%)",
-						"+1.446.699 (+23,65%)"
-					],
-					[
-						"Chi phí quản lý DN",
-						"+1.233.955 (+26,75%)",
-						"+779.093 (+13,33%)",
-						"+448.665 (+6,77%)",
-						"+263.286 (+3,72%)"
-					],
-					[
-						"Lợi nhuận thuần từ HĐKD",
-						"+1.360.796 (+21,85%)",
-						"+1.522.456 (+20,06%)",
-						"+1.913.335 (+21,00%)",
-						"+1.926.595 (+17,47%)"
-					],
-					[
-						"Lợi nhuận trước thuế",
-						"+1.325.077 (+20,91%)",
-						"+1.540.723 (+20,11%)",
-						"+1.866.660 (+20,28%)",
-						"+1.973.967 (+17,83%)"
-					],
-					[
-						"Lợi nhuận sau thuế",
-						"+1.142.042 (+21,35%)",
-						"+1.296.707 (+19,98%)",
-						"+1.639.373 (+21,05%)",
-						"+1.804.916 (+19,15%)"
-					]
-				],
-				highlightCol: 4,
-				highlightRows: [
-					0,
-					2,
-					8,
-					9
-				],
-				numericCols: [
-					1,
-					2,
-					3,
-					4
-				],
-				compact: true,
-				footnote: "Nguồn: Tính toán từ BCTC hợp nhất FPT 2021–2025 (Hợp nhất đầy đủ Bảng 2.8 và Bảng 2.9). Đơn vị: triệu đồng và %."
-			},
-			summaryPoints: [
-				"Năm 2022: Doanh thu tăng +23,42% nhanh hơn giá vốn (+21,87%) nên biên gộp mở rộng, nhưng CPBH & CPQL tăng >25% và lãi CTLK giảm kéo chậm tốc độ LNST.",
-				"Năm 2025: Doanh thu chậm lại (+11,56%) và giá vốn (+12,96%), CPBH (+23,65%) tăng nhanh hơn doanh thu khiến LN gộp chỉ tăng +9,24%.",
-				"Động lực giữ tăng trưởng LNST +19,15% năm 2025: DT tài chính bật tăng +1.041.407 (+53,80%), CP tài chính giảm −139.498 (−7,70%) và CPQL tiết chế chỉ +3,72%."
-			]
-		},
-		speakerNotes: ["Tổng hợp trọn vẹn Bảng 2.8 và Bảng 2.9 cho thấy tốc độ tăng trưởng doanh thu đang hạ nhiệt dần từ 23,42% xuống 11,56%.", "Đặt trọng tâm vào con số CPQL tăng +263.286 triệu đồng (+3,72%) năm 2025 — con số này cũng giúp đối chiếu chính xác Bảng 4.7 ở Câu 4."]
-	},
-	{
-		id: 20,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Biến động Lưu chuyển Tiền tệ · Bảng 2.10 & Bảng 2.11",
-		title: "Quy mô Dòng tiền Có dấu (2021–2025) & Chênh lệch 25/24 (triệu đồng)",
-		subtitle: "CFO đạt đỉnh 11.703.777 triệu đồng năm 2024 rồi giảm −1.567.733 triệu đồng năm 2025 do thuế thực nộp và biến động phải thu tăng chi mạnh.",
-		matrix: {
-			table: {
-				headers: [
-					"Khoản mục dòng tiền (triệu đồng)",
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025",
-					"Δ 25/24"
-				],
-				rows: [
-					[
-						"Tiền thuần từ kinh doanh",
-						"5.839.694",
-						"5.053.832",
-						"9.517.096",
-						"11.703.777",
-						"10.136.044",
-						"−1.567.733"
-					],
-					[
-						"Tiền thuần từ đầu tư",
-						"−10.412.890",
-						"+5.757.232",
-						"−6.548.374",
-						"−8.461.812",
-						"−11.624.744",
-						"−3.162.932"
-					],
-					[
-						"Tiền thuần từ tài chính",
-						"+5.364.662",
-						"−9.773.308",
-						"−1.168.384",
-						"−2.197.766",
-						"+2.801.323",
-						"+4.999.089"
-					],
-					[
-						"Tiền thuần trong kỳ",
-						"791.466",
-						"1.037.755",
-						"1.800.338",
-						"1.044.199",
-						"1.312.623",
-						"+268.424"
-					],
-					[
-						"Biến động phải thu",
-						"−693.503",
-						"−1.949.023",
-						"−1.163.209",
-						"−1.913.663",
-						"−2.874.822",
-						"−961.159"
-					],
-					[
-						"Thuế TNDN đã nộp",
-						"−1.045.035",
-						"−1.221.847",
-						"−971.345",
-						"−1.209.922",
-						"−2.238.070",
-						"−1.028.148"
-					],
-					[
-						"Chi đầu tư tài sản dài hạn",
-						"−2.911.001",
-						"−3.215.243",
-						"−3.978.252",
-						"−3.275.312",
-						"−5.097.919",
-						"−1.822.607"
-					]
-				],
-				highlightCol: 6,
-				highlightRows: [0, 3],
-				compact: true,
-				footnote: "Nguồn: Bảng 2.10 & Bảng 2.11 — BCTC hợp nhất FPT 2021–2025. Các kỳ Δ trước: CFO 22/21 −785.862; 23/22 +4.463.264; 24/23 +2.186.681 triệu đồng."
-			},
-			summaryPoints: [
-				"Năm 2022: CFO giảm −785.862 triệu đồng dù LNTT tăng +1.325.077 do phải thu hút −1.949.023 triệu đồng (so với −693.503 năm 2021).",
-				"Năm 2023: CFO bật tăng +4.463.264 triệu đồng nhờ lợi nhuận mở rộng, phải thu giảm hút tiền và hàng tồn kho giải phóng tiền.",
-				"Năm 2025: CFO giảm −1.567.733 triệu đồng vì thuế TNDN thực nộp tăng chi −1.028.148 và phải thu hút thêm −961.159 triệu đồng; đồng thời chi đầu tư TSDH tăng thêm −1.822.607 triệu đồng."
-			]
-		},
-		speakerNotes: ["Bảng 2.10 và Bảng 2.11 chỉ rõ hai khoản hút tiền trực tiếp làm suy giảm CFO năm 2025: thuế thực nộp (−2.238.070) và biến động phải thu (−2.874.822 triệu đồng).", "Chi đầu tư tài sản dài hạn vọt lên −5.097.919 triệu đồng phản ánh chu kỳ đầu tư mạnh hạ tầng AI, trung tâm dữ liệu và giáo dục."]
-	},
-	{
-		id: 21,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "data-chart",
-		theme: "muted",
-		kicker: "Xu hướng Định gốc (Năm 2021 = 100) · Bảng 2.12",
-		title: "Chỉ số Định gốc 2025: LNST (210,0) & Phải thu (209,3) Vượt xa CFO (173,6)",
-		subtitle: "Trên cùng nền năm 2021 = 100, lợi nhuận sau thuế và phải thu ngắn hạn đều tăng hơn gấp đôi, trong khi CFO tăng chậm hơn đáng kể.",
-		chart: {
-			config: {
-				kind: "line",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "điểm",
-				decimals: 1,
-				series: [
-					{
-						name: "Lợi nhuận sau thuế",
-						color: "#0066B3",
-						values: [
-							100,
-							121.3,
-							145.6,
-							176.2,
-							210
-						],
-						unit: "điểm"
-					},
-					{
-						name: "Phải thu ngắn hạn",
-						color: "#F37021",
-						values: [
-							100,
-							123.5,
-							140.6,
-							165.4,
-							209.3
-						],
-						unit: "điểm"
-					},
-					{
-						name: "Doanh thu thuần",
-						color: "#061B3A",
-						values: [
-							100,
-							123.4,
-							147.6,
-							176.3,
-							196.6
-						],
-						unit: "điểm"
-					},
-					{
-						name: "Tiền thuần từ HĐKD (CFO)",
-						color: "#0DB14B",
-						values: [
-							100,
-							86.5,
-							163,
-							200.4,
-							173.6
-						],
-						unit: "điểm"
-					}
-				],
-				footnote: "Bảng 2.12 (2021=100) đầy đủ năm 2025: TTS 164,1 · TSNH 165,5 · Phải thu NH 209,3 · Nợ PT 137,5 · VCSH 204,3 · DT 196,6 · LN gộp 189,9 · LNST 210,0 · CFO 173,6."
-			},
-			insights: [
-				{
-					label: "LNST & VCSH tăng hơn 2 lần",
-					value: "210,0 & 204,3 điểm",
-					text: "Lợi nhuận sau thuế (210,0) và VCSH (204,3) tăng nhanh hơn Doanh thu (196,6) và bỏ xa Nợ phải trả (137,5 điểm).",
-					accent: "blue"
-				},
-				{
-					label: "Cảnh báo Phải thu ngắn hạn",
-					value: "209,3 điểm",
-					text: "Phải thu ngắn hạn tăng hơn gấp đôi so với 2021, cao hơn tốc độ tăng doanh thu thuần (196,6) và tổng tài sản (164,1).",
-					accent: "orange"
-				},
-				{
-					label: "Độ trễ chuyển hóa Dòng tiền",
-					value: "CFO 173,6 điểm",
-					text: "Sau đỉnh 200,4 điểm năm 2024, chỉ số CFO lùi về 173,6 năm 2025 — chậm hơn rõ rệt so với LNST (210,0 điểm).",
-					accent: "green"
-				}
-			]
-		},
-		speakerNotes: ["Chỉ số định gốc Bảng 2.12 giúp so sánh trực tiếp tốc độ tăng tích lũy của 9 chỉ tiêu trên cùng một thang đo.", "Đặt hai đường LNST (210,0) và CFO (173,6) cạnh đường Phải thu (209,3) làm nổi bật ngay nguyên nhân tạo độ trễ dòng tiền."]
-	},
-	{
-		id: 22,
-		chapterNumber: 2,
-		chapterTitle: "Phân tích Tỷ trọng & Xu hướng",
-		layout: "data-chart",
-		theme: "light",
-		kicker: "Khả năng Tự tài trợ (Bảng 2.13) & Kết luận Câu 2",
-		title: "Tiền còn lại Sau Đầu tư & Cổ tức Thu hẹp còn 464.371 triệu đồng năm 2025",
-		subtitle: "CFO 10.136.044 đủ trang trải Capex 5.097.919 và Cổ tức 4.573.754 triệu đồng, nhưng cộng cả đầu tư tài chính thì CFO + CFI âm 1.488.700 triệu đồng.",
-		chart: {
-			config: {
-				kind: "grouped-bar",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "triệu đồng",
-				decimals: 0,
-				series: [
-					{
-						name: "Tiền KD sau chi đầu tư TSDH",
-						color: "#0066B3",
-						values: [
-							2928693,
-							1838589,
-							5538844,
-							8428465,
-							5038125
-						],
-						unit: "triệu đồng"
-					},
-					{
-						name: "Cổ tức, lợi nhuận đã trả",
-						color: "#F37021",
-						values: [
-							2254184,
-							2222135,
-							2930628,
-							3291860,
-							4573754
-						],
-						unit: "triệu đồng"
-					},
-					{
-						name: "Tiền còn lại sau hai khoản chi",
-						color: "#0DB14B",
-						values: [
-							674509,
-							-383546,
-							2608216,
-							5136605,
-							464371
-						],
-						unit: "triệu đồng"
-					}
-				],
-				footnote: "Nguồn: Bảng 2.13 — Tính toán từ BCTC hợp nhất FPT 2021–2025. Năm 2025: CFO (10.136.044) + CFI (−11.624.744) = −1.488.700 triệu đồng."
-			},
-			insights: [
-				{
-					label: "Tiền còn lại thu hẹp mạnh",
-					value: "464.371 triệu đồng",
-					text: "Giảm sâu từ đỉnh 5.136.605 triệu đồng (2024) xuống 464.371 triệu đồng (2025) khi cổ tức tăng mạnh lên 4.573.754 triệu đồng.",
-					accent: "orange"
-				},
-				{
-					label: "Hai bước chuyển cơ cấu (Kết luận Câu 2)",
-					value: "2022 vs 2023–2025",
-					text: "2022 thu hẹp ĐTTC NH & trả nợ; từ 2023 mở rộng lại với tỷ trọng nợ ~50%, nhưng 2025 tăng tài sản dồn vào ĐTTC NH & phải thu.",
-					accent: "blue"
-				},
-				{
-					label: "3 Dấu hiệu cần giám sát kỳ tới",
-					value: "Tuổi nợ · Thuế · Kỳ hạn",
-					text: "Theo dõi bảng tuổi nợ, lịch thu tiền, kỳ hạn tiền gửi cùng biên gộp và CP bán hàng để đánh giá mức độ kéo dài của độ lệch tiền.",
-					accent: "green"
-				}
-			]
-		},
-		speakerNotes: ["Bảng 2.13 cho thấy biên tự tài trợ sau Capex và cổ tức của FPT thu hẹp rõ rệt năm 2025 (chỉ còn 464.371 triệu đồng, so với 5.136.605 triệu đồng năm 2024).", "Đúc kết Kết luận mục 2.3: cần theo dõi bảng tuổi nợ, lịch thu tiền và kỳ hạn đầu tư tài chính trong các kỳ tiếp theo."]
-	}
-];
-// src/data/slidesPart2.ts
-var slidesPart2 = [
-	{
-		id: 23,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "section-divider",
-		theme: "dark",
-		kicker: "Câu 3 · Đánh giá 6 Nhóm Chỉ tiêu Sức khỏe Tài chính",
-		title: "Phân tích Năng lực Tài chính Doanh nghiệp FPT",
-		subtitle: "Đánh giá toàn diện khả năng thanh khoản, cơ cấu vốn, hiệu quả luân chuyển vốn, khả năng sinh lời, chất lượng dòng tiền và mô hình DuPont.",
-		sectionMeta: {
-			chapterIndex: "03",
-			sectionBadge: "Bảng 3.1 – 3.7 & Biểu đồ 3.1",
-			topics: [
-				"Khả năng thanh khoản, cơ cấu nguồn vốn và mức độ bảo đảm nghĩa vụ nợ",
-				"Hiệu quả luân chuyển vốn, quản trị công nợ và chu kỳ chuyển đổi tiền (CCC)",
-				"Khả năng sinh lời (ROA, ROE, EPS), chất lượng dòng tiền và năng lực tự tài trợ",
-				"Phân rã ROE theo mô hình DuPont và đánh giá tổng hợp năng lực tài chính FPT"
-			]
-		},
-		speakerNotes: ["Câu 3 đi sâu đánh giá năng lực tài chính FPT thông qua 6 nhóm chỉ tiêu cốt lõi giai đoạn 2021–2025.", "Mục tiêu là khẳng định nền tảng tự chủ tài chính vững chắc đồng thời định lượng rõ các điểm cần lưu ý ở năm 2025."]
-	},
-	{
-		id: 24,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "data-chart",
-		theme: "light",
-		kicker: "Khả năng thanh khoản · Bảng 3.1",
-		title: "Hệ số Thanh khoản Cải thiện đều, Vốn Lưu động Ròng Tăng 3,1 lần",
-		subtitle: "Hệ số thanh toán hiện hành tăng từ 1,18 lên 1,40 lần; vốn lưu động ròng mở rộng từ 5.357.267 lên 16.612.509 triệu đồng.",
-		chart: {
-			config: {
-				kind: "line",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "lần",
-				decimals: 2,
-				series: [
-					{
-						name: "Thanh toán hiện hành",
-						color: "#0066B3",
-						values: [
-							1.18,
-							1.26,
-							1.24,
-							1.31,
-							1.4
-						],
-						unit: "lần"
-					},
-					{
-						name: "Thanh toán nhanh",
-						color: "#0DB14B",
-						values: [
-							1.13,
-							1.18,
-							1.18,
-							1.25,
-							1.35
-						],
-						unit: "lần"
-					},
-					{
-						name: "Tiền + ĐTTC NH / Nợ NH",
-						color: "#F37021",
-						values: [
-							.88,
-							.79,
-							.82,
-							.89,
-							.97
-						],
-						unit: "lần"
-					},
-					{
-						name: "Thanh toán tức thời",
-						color: "#061B3A",
-						values: [
-							.18,
-							.26,
-							.28,
-							.27,
-							.25
-						],
-						unit: "lần"
-					}
-				],
-				footnote: "Nguồn: Bảng 3.1 — Vốn lưu động ròng (triệu đồng): 5.357.267 (2021) → 6.416.549 (2022) → 7.054.078 (2023) → 10.699.759 (2024) → 16.612.509 (2025)."
-			},
-			insights: [
-				{
-					label: "Vốn lưu động ròng 2025",
-					value: "16.612.509 triệu đồng",
-					text: "Tăng gấp 3,1 lần so với 2021 (5.357.267 triệu đồng), bảo đảm một phần TSNH được tài trợ bằng nguồn vốn dài hạn.",
-					accent: "blue"
-				},
-				{
-					label: "Bộ đệm Tiền & ĐTTC NH",
-					value: "0,97 lần Nợ NH",
-					text: "Hệ số nhanh (1,35 lần) bám sát hiện hành (1,40 lần) vì tồn kho nhỏ; tiền + ĐTTC NH gần phủ kín toàn bộ nợ ngắn hạn.",
-					accent: "green"
-				},
-				{
-					label: "Lưu ý thanh toán tức thời",
-					value: "0,25 lần (2025)",
-					text: "Tiền sẵn chỉ đáp ứng một phần nợ NH; cần lập lịch dòng tiền theo từng đơn vị, đánh giá kỳ hạn tiền gửi và tiền tại công ty con.",
-					accent: "orange"
-				}
-			]
-		},
-		speakerNotes: ["Số liệu Vốn lưu động ròng năm 2021 đã được chuẩn hóa thống nhất 5.357.267 triệu đồng theo đúng Bảng 3.1.", "Tuy bộ đệm tiền và tiền gửi ngắn hạn đạt 0,97 lần nợ NH, kỳ hạn đáo hạn tiền gửi và nghĩa vụ trả nợ có thể không trùng khớp thời điểm."]
-	},
-	{
-		id: 25,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "ecosystem-matrix",
-		theme: "muted",
-		kicker: "Cơ cấu nguồn vốn và khả năng thanh toán nợ · Bảng 3.2",
-		title: "Hệ số Nợ Ổn định ~50%, Vị thế Tiền Ròng Đạt +19.079.605 triệu đồng",
-		subtitle: "Sức chịu đựng đòn bẩy vững vàng với TIE đạt 17,11 lần và nguồn vốn dài hạn vượt TSDH 1,55 lần, nhưng vay ngắn hạn chiếm 90,97% tổng vay.",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu",
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				rows: [
-					[
-						"Hệ số nợ (%)",
-						"60,11%",
-						"50,91%",
-						"50,35%",
-						"50,38%",
-						"50,37%"
-					],
-					[
-						"Hệ số tự tài trợ (%)",
-						"39,89%",
-						"49,09%",
-						"49,65%",
-						"49,62%",
-						"49,63%"
-					],
-					[
-						"Nợ phải trả / VCSH (lần)",
-						"1,51",
-						"1,04",
-						"1,01",
-						"1,02",
-						"1,01"
-					],
-					[
-						"Vay và nợ thuê tài chính (triệu đồng)",
-						"20.095.749",
-						"12.382.175",
-						"14.045.969",
-						"14.947.354",
-						"21.073.488"
-					],
-					[
-						"Vay và nợ thuê tài chính / VCSH (lần)",
-						"0,94",
-						"0,49",
-						"0,47",
-						"0,42",
-						"0,48"
-					],
-					[
-						"Tỷ trọng vay NH trong tổng vay (%)",
-						"88,57%",
-						"88,06%",
-						"98,52%",
-						"96,65%",
-						"90,97%"
-					],
-					[
-						"Tiền + ĐTTC NH − tổng vay (triệu đồng)",
-						"6.052.817",
-						"7.105.236",
-						"10.337.393",
-						"16.153.300",
-						"19.079.605"
-					],
-					[
-						"Khả năng thanh toán lãi vay TIE (lần)",
-						"14,09",
-						"12,87",
-						"12,05",
-						"21,07",
-						"17,11"
-					],
-					[
-						"Nguồn vốn dài hạn / TSDH (lần)",
-						"1,29",
-						"1,31",
-						"1,30",
-						"1,40",
-						"1,55"
-					],
-					[
-						"Chi phí lãi vay / dư nợ vay BQ (%)",
-						"2,95%",
-						"3,98%",
-						"6,30%",
-						"3,81%",
-						"4,50%"
-					]
-				],
-				highlightCol: 5,
-				highlightRows: [
-					0,
-					5,
-					6,
-					7
-				],
-				compact: true,
-				footnote: "Nguồn: Bảng 3.2 — Tính toán từ BCTC hợp nhất FPT giai đoạn 2021–2025."
-			},
-			summaryPoints: [
-				"Đòn bẩy cải thiện bền vững: Hệ số nợ giảm từ 60,11% (2021) về ~50,37% (2025); DER giảm từ 1,51 xuống 1,01 lần; Vay/VCSH chỉ 0,48 lần.",
-				"Vị thế tiền ròng dương tăng liên tục cả 5 năm từ +6.052.817 lên +19.079.605 triệu đồng; nguồn vốn dài hạn vượt TSDH 16.612.509 triệu đồng.",
-				"Rủi ro tái tài trợ cần kiểm soát: Vay ngắn hạn chiếm 90,97% tổng vay (đỉnh 98,52% năm 2023); năm 2025 dư nợ dài hạn tăng giúp giảm bớt độ tập trung."
-			]
-		},
-		speakerNotes: ["Trình bày đầy đủ toàn bộ 10 chỉ tiêu Bảng 3.2: FPT có cấu trúc tài chính cực kỳ an toàn về mặt tổng thể (tiền ròng +19.079.605 triệu đồng).", "Tuy nhiên tỷ trọng vay ngắn hạn rất cao (>90%) tạo áp lực luân chuyển trả gốc liên tục."]
-	},
-	{
-		id: 26,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "big-kpi",
-		theme: "light",
-		kicker: "Phân tích Sâu Đòn bẩy Tài chính & Nghĩa vụ Trả nợ Gốc",
-		title: "Đòn bẩy Dương Suốt 5 năm, nhưng Luân chuyển Nợ Gốc Rất Lớn",
-		subtitle: "Tỷ suất sinh lời cơ bản (BEP) vượt trội chi phí lãi vay bình quân trong cả 5 năm, song quy mô đảo nợ năm 2025 đòi hỏi dự báo dòng tiền sát sao.",
-		kpis: [
-			{
-				label: "BEP vs Chi phí vay BQ (2025)",
-				value: "17,30% vs 4,50%",
-				delta: "BEP 5 năm: 14,3% → 17,9% → 17,3%",
-				detail: "BEP vượt chi phí vay bình quân (2,95%–6,30%) cả 5 năm ⇒ tài sản tạo EBIT cao hơn hẳn chi phí vay.",
-				accent: "green"
-			},
-			{
-				label: "Chi phí lãi vay năm 2025",
-				value: "809.760 triệu đồng",
-				delta: "+46,8% so với 2024 (551.639)",
-				detail: "Đỉnh 2023 đạt 832.649 triệu đồng, giảm sâu năm 2024 rồi tăng lại 2025; TIE giảm từ 21,07 về 17,11 lần nhưng vẫn rất cao.",
-				accent: "orange"
-			},
-			{
-				label: "Luân chuyển nợ gốc năm 2025",
-				value: "43.070.813 triệu đồng",
-				delta: "Trả nợ gốc: 36.890.985 triệu đồng",
-				detail: "TIE chưa phản ánh nghĩa vụ trả gốc; quy mô vay mới & trả gốc rất lớn đòi hỏi dự báo tiền theo tuần/tháng.",
-				accent: "blue"
-			},
-			{
-				label: "Nguồn vốn DH vượt TSDH",
-				value: "16.612.509 triệu đồng",
-				delta: "Hệ số tài trợ DH: 1,55 lần",
-				detail: "Đảm bảo tài trợ ổn định cho hạ tầng viễn thông, cơ sở giáo dục và một phần TSNH mà không ép thanh toán sớm.",
-				accent: "navy"
-			}
-		],
-		speakerNotes: ["Điểm quản trị đặc biệt trong mục 3.2: TIE (17,11 lần) chỉ đo khả năng trả lãi, KHÔNG phản ánh nghĩa vụ trả gốc vay.", "Năm 2025, FPT vay mới 43.070.813 triệu đồng và trả nợ gốc 36.890.985 triệu đồng — đòi hỏi duy trì hạn mức ngân hàng dự phòng và quản lý chênh lệch kỳ hạn."]
-	},
-	{
-		id: 27,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Hiệu quả luân chuyển vốn · Bảng 3.3",
-		title: "Quản trị Hàng tồn kho, Công nợ và Chu kỳ Chuyển đổi Tiền (CCC)",
-		subtitle: "Tồn kho tinh gọn còn 16,72 ngày, nhưng kỳ thu tiền khách hàng tăng lên 60,57 ngày năm 2025 đẩy CCC lên 43,20 ngày.",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu",
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				rows: [
-					[
-						"Vòng quay hàng tồn kho (vòng)",
-						"15,75",
-						"15,46",
-						"18,15",
-						"22,69",
-						"21,84"
-					],
-					[
-						"Số ngày lưu kho DIO (ngày)",
-						"23,18",
-						"23,61",
-						"20,11",
-						"16,08",
-						"16,72"
-					],
-					[
-						"Vòng quay phải thu ngắn hạn (vòng)",
-						"5,42",
-						"5,72",
-						"5,79",
-						"5,97",
-						"5,44"
-					],
-					[
-						"Kỳ thu tiền — phải thu NH (ngày)",
-						"67,29",
-						"63,80",
-						"63,05",
-						"61,14",
-						"67,11"
-					],
-					[
-						"Vòng quay phải thu khách hàng (vòng)",
-						"6,06",
-						"6,20",
-						"6,17",
-						"6,41",
-						"6,03"
-					],
-					[
-						"Kỳ thu tiền khách hàng DSO (ngày)",
-						"60,27",
-						"58,89",
-						"59,13",
-						"56,90",
-						"60,57"
-					],
-					[
-						"Vòng quay phải trả người bán (vòng)",
-						"7,74",
-						"8,84",
-						"11,11",
-						"11,14",
-						"10,71"
-					],
-					[
-						"Kỳ trả tiền người bán DPO (ngày)",
-						"47,15",
-						"41,30",
-						"32,84",
-						"32,76",
-						"34,09"
-					],
-					[
-						"Chu kỳ hoạt động theo PTKH (ngày)",
-						"83,45",
-						"82,51",
-						"79,24",
-						"72,98",
-						"77,29"
-					],
-					[
-						"Chu kỳ chuyển đổi tiền CCC (ngày)",
-						"36,30",
-						"41,20",
-						"46,40",
-						"40,23",
-						"43,20"
-					]
-				],
-				highlightCol: 5,
-				highlightRows: [
-					1,
-					5,
-					8,
-					9
-				],
-				compact: true,
-				footnote: "Nguồn: Bảng 3.3 — Tính toán từ BCTC hợp nhất FPT 2021–2025 (quy ước 365 ngày; Chu kỳ HĐ = DIO + DSO; CCC = Chu kỳ HĐ − DPO)."
-			},
-			summaryPoints: [
-				"Tồn kho dịch vụ nhỏ (16,72 ngày năm 2025); trọng tâm quản trị nằm ở thiết bị, vật tư dự án và công việc dở dang.",
-				"DSO khách hàng bật tăng từ 56,90 (2024) lên 60,57 ngày (2025) do phải thu khách hàng tăng 20,9% trong khi doanh thu tăng 11,6%.",
-				"DPO rút ngắn từ 47,15 xuống 34,09 ngày làm giảm nguồn tài trợ tự phát từ nhà cung cấp (lưu ý giá vốn FPT chủ yếu là nhân công nên chỉ so xu hướng)."
-			]
-		},
-		speakerNotes: ["Đầy đủ 10 dòng Bảng 3.3: phân biệt rõ kỳ thu phải thu ngắn hạn (67,11 ngày) và kỳ thu phải thu khách hàng (60,57 ngày).", "Lưu ý phương pháp luận quan trọng trong báo cáo: DPO tính trên giá vốn hàng bán trong khi phần lớn giá vốn FPT là chi phí nhân sự nên chủ yếu dùng để so sánh xu hướng."]
-	},
-	{
-		id: 28,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "data-chart",
-		theme: "muted",
-		kicker: "Diễn biến Chu kỳ Tiền & Bảng 3.4 Hiệu suất Sử dụng Tài sản",
-		title: "Mỗi Ngày Chậm Thu tiền Tương ứng ~192.090 triệu đồng Vốn Lưu động",
-		subtitle: "Vòng quay tổng tài sản giảm từ 0,95 (2024) xuống 0,88 vòng (2025) do tài sản tài chính ngắn hạn và công nợ mở rộng nhanh hơn doanh thu.",
-		chart: {
-			config: {
-				kind: "line",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "ngày",
-				decimals: 2,
-				series: [
-					{
-						name: "Kỳ thu tiền khách hàng (DSO)",
-						color: "#F37021",
-						values: [
-							60.27,
-							58.89,
-							59.13,
-							56.9,
-							60.57
-						],
-						unit: "ngày"
-					},
-					{
-						name: "Chu kỳ chuyển đổi tiền (CCC)",
-						color: "#0066B3",
-						values: [
-							36.3,
-							41.2,
-							46.4,
-							40.23,
-							43.2
-						],
-						unit: "ngày"
-					},
-					{
-						name: "Kỳ trả tiền người bán (DPO)",
-						color: "#0DB14B",
-						values: [
-							47.15,
-							41.3,
-							32.84,
-							32.76,
-							34.09
-						],
-						unit: "ngày"
-					},
-					{
-						name: "Số ngày lưu kho (DIO)",
-						color: "#061B3A",
-						values: [
-							23.18,
-							23.61,
-							20.11,
-							16.08,
-							16.72
-						],
-						unit: "ngày"
-					}
-				],
-				footnote: "Bảng 3.4 — Vòng quay TSCĐ (vòng): 3,81 (2021) · 3,92 (2022) · 4,10 (2023) · 4,42 (2024) · 4,37 (2025) | Vòng quay tổng TS (vòng): 0,75 · 0,84 · 0,94 · 0,95 · 0,88."
-			},
-			insights: [
-				{
-					label: "Quy mô 1 ngày doanh thu 2025",
-					value: "192.090 triệu đồng/ngày",
-					text: "Mỗi ngày chậm thu tiền (70.112.825 / 365) tương ứng ~192.090 triệu đồng vốn lưu động bị giam (chỉ báo VLĐ, không phải nợ xấu).",
-					accent: "orange"
-				},
-				{
-					label: "Vòng quay TSCĐ (Bảng 3.4)",
-					value: "4,37 vòng (2025)",
-					text: "Tăng đều từ 3,81 (2021) lên đỉnh 4,42 vòng (2024) rồi giảm nhẹ về 4,37 vòng (2025) do mở rộng đầu tư hạ tầng mới.",
-					accent: "blue"
-				},
-				{
-					label: "Vòng quay Tổng tài sản (Bảng 3.4)",
-					value: "0,95 → 0,88 vòng",
-					text: "Tài sản bình quân tăng nhanh hơn doanh thu, đặc biệt do khoản ĐTTC ngắn hạn lớn không trực tiếp sinh doanh thu bán hàng.",
-					accent: "green"
-				}
-			]
-		},
-		speakerNotes: ["Kết hợp trực quan biểu đồ các thành phần CCC (Bảng 3.3) với đầy đủ số liệu hiệu suất tài sản (Bảng 3.4).", "Hàm ý quản trị: cần tách riêng hiệu suất tài sản hoạt động và tài sản tài chính để đánh giá đúng hiệu quả từng mảng kinh doanh."]
-	},
-	{
-		id: 29,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Khả năng sinh lời · Bảng 3.5",
-		title: "ROE Duy trì Vùng Cao 26,73%–28,72%, EPS Tăng Đều Lên 5.216 đồng/cp",
-		subtitle: "Biên LNST đạt đỉnh 16,02% năm 2025, trong khi ROA (14,03%) và ROE (28,27%) lùi nhẹ từ đỉnh 2024 do tài sản bình quân mở rộng nhanh.",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu sinh lời",
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				rows: [
-					[
-						"Biên lợi nhuận gộp (%)",
-						"38,23%",
-						"39,01%",
-						"38,62%",
-						"37,71%",
-						"36,92%"
-					],
-					[
-						"Biên lợi nhuận thuần HĐKD (%)",
-						"17,47%",
-						"17,24%",
-						"17,32%",
-						"17,54%",
-						"18,47%"
-					],
-					[
-						"Biên lợi nhuận trước thuế (%)",
-						"17,77%",
-						"17,41%",
-						"17,49%",
-						"17,61%",
-						"18,60%"
-					],
-					[
-						"Biên lợi nhuận sau thuế — ROS (%)",
-						"15,00%",
-						"14,75%",
-						"14,80%",
-						"15,00%",
-						"16,02%"
-					],
-					[
-						"ROA (LNST / TS bình quân) (%)",
-						"11,21%",
-						"12,32%",
-						"13,92%",
-						"14,25%",
-						"14,03%"
-					],
-					[
-						"ROE (LNST / VCSH bình quân) (%)",
-						"26,73%",
-						"27,76%",
-						"28,17%",
-						"28,72%",
-						"28,27%"
-					],
-					[
-						"ROE cổ đông công ty mẹ (%)",
-						"25,75%",
-						"27,24%",
-						"28,10%",
-						"28,69%",
-						"28,29%"
-					],
-					[
-						"Tỷ suất sinh lời cơ bản BEP (%)",
-						"14,30%",
-						"15,77%",
-						"17,93%",
-						"17,57%",
-						"17,30%"
-					],
-					[
-						"EPS cơ bản (đồng/cp)",
-						"2.367",
-						"2.910",
-						"3.518",
-						"4.292",
-						"5.216"
-					]
-				],
-				highlightCol: 5,
-				highlightRows: [
-					0,
-					3,
-					5,
-					8
-				],
-				compact: true,
-				footnote: "Nguồn: Bảng 3.5 — Tính toán từ BCTC hợp nhất FPT giai đoạn 2021–2025."
-			},
-			summaryPoints: [
-				"ROS năm 2025 lập đỉnh 16,02% dù biên gộp giảm 3 năm (39,01% → 36,92%), nhờ tỷ trọng CP quản lý giảm cùng lãi TC ròng và lãi CTLK tăng.",
-				"ROA tăng liên tục 2021–2024 (11,21% → 14,25%) rồi giảm nhẹ còn 14,03% năm 2025; BEP giảm từ đỉnh 17,93% (2023) xuống 17,30% (2025).",
-				"ROE cổ đông công ty mẹ đạt 28,29% và EPS tăng đều cả 5 năm (2.367 → 5.216 đồng/cp), cho thấy tăng trưởng lợi nhuận trên cổ phiếu bền bỉ."
-			]
-		},
-		speakerNotes: ["Đầy đủ toàn bộ 9 tỷ suất sinh lời và EPS trong Bảng 3.5.", "Nhấn mạnh điểm quan trọng: dù ROE vẫn ở mức đẳng cấp (>28%), tốc độ mở rộng tài sản bình quân đang khiến ROA, ROE và BEP chững lại nhẹ năm 2025."]
-	},
-	{
-		id: 30,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "data-chart",
-		theme: "muted",
-		kicker: "Chất lượng dòng tiền & tự tài trợ · Biểu đồ 3.1 & Bảng 3.6",
-		title: "Biểu đồ 3.1: So sánh LNST và CFO cùng Áp lực Capex Tăng 55,65%",
-		subtitle: "CFO vượt LNST ở 3/5 năm (2021, 2023, 2024) nhưng giảm dưới LNST năm 2025 (90,24%) khi Capex vọt lên 5.097.919 triệu đồng.",
-		chart: {
-			config: {
-				kind: "grouped-bar",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "triệu đồng",
-				decimals: 0,
-				series: [{
-					name: "Lợi nhuận sau thuế (LNST)",
-					color: "#0066B3",
-					values: [
-						5349301,
-						6491343,
-						7788050,
-						9427423,
-						0xab6453
-					],
-					unit: "triệu đồng"
-				}, {
-					name: "Dòng tiền thuần từ HĐKD (CFO)",
-					color: "#F37021",
-					values: [
-						5839694,
-						5053832,
-						9517096,
-						0xb295e1,
-						0x9aa9ec
-					],
-					unit: "triệu đồng"
-				}],
-				footnote: "Bảng 3.6 — CFO/LNST: 109,17% · 77,85% · 122,20% · 124,15% · 90,24% | Capex (triệu đồng): 2.911.001 · 3.215.243 · 3.978.252 · 3.275.312 · 5.097.919 | CFO/Capex: 2,01 · 1,57 · 2,39 · 3,57 · 1,99 lần."
-			},
-			insights: [
-				{
-					label: "Chất lượng lợi nhuận CFO/LNST",
-					value: "90,24% (2025)",
-					text: "Giảm từ 124,15% (2024) về 90,24% (2025) do tăng vốn lưu động và thuế nộp; đáy 5 năm là 77,85% (2022).",
-					accent: "orange"
-				},
-				{
-					label: "Dòng tiền tự do giản lược (FCF)",
-					value: "5.038.125 triệu đồng",
-					text: "Diễn biến 5 năm: 2.928.693 → 1.838.589 → 5.538.844 → 8.428.465 (đỉnh) → 5.038.125 triệu đồng năm 2025.",
-					accent: "blue"
-				},
-				{
-					label: "Tỷ lệ FCF / Cổ tức đã trả",
-					value: "1,10 lần (2025)",
-					text: "5 năm: 1,30 · 0,83 (<1 năm 2022) · 1,89 · 2,56 · 1,10 lần. Biên an toàn 2025 hẹp hơn 2024; giải ngân AI/IDC cần gắn hợp đồng đầu ra.",
-					accent: "green"
-				}
-			]
-		},
-		speakerNotes: ["Tái hiện chuẩn Biểu đồ 3.1 từ báo cáo gốc với số liệu triệu đồng chính xác từng chữ số, kèm toàn bộ 6 dòng Bảng 3.6.", "Nhấn mạnh khuyến nghị quản trị: lịch chi đầu tư hạ tầng AI, IDC và cơ sở giáo dục cần gắn với hợp đồng đầu ra và ưu tiên dòng tiền hơn chỉ tiêu doanh thu."]
-	},
-	{
-		id: 31,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "comparison-grid",
-		theme: "light",
-		kicker: "Phân tích DuPont · Bảng 3.7",
-		title: "Phân rã ROE (DuPont): ROS Kéo Tăng +1,95 đ.%, Vòng quay TS Kéo Giảm −2,41 đ.%",
-		subtitle: "ROE 2021–2024 tăng bền vững dù đòn bẩy giảm (2,38 → 2,01 lần); năm 2025 ROE lùi nhẹ về 28,27% hoàn toàn do suy giảm vòng quay tổng tài sản.",
-		comparison: {
-			columns: [{
-				heading: "Bảng 3.7 — Chuỗi 3 Nhân tố DuPont (2021–2025)",
-				subheading: "ROE = ROS × Vòng quay tổng TS × Hệ số nhân VCSH",
-				accent: "blue",
-				rows: [
-					{
-						label: "Biên lợi nhuận sau thuế (ROS)",
-						value: "15,00% → 16,02%",
-						note: "5 năm: 15,00% · 14,75% · 14,80% · 15,00% · 16,02% (đạt đỉnh năm 2025)."
-					},
-					{
-						label: "Vòng quay tổng tài sản",
-						value: "0,75 → 0,95 → 0,88",
-						note: "5 năm: 0,75 · 0,84 · 0,94 · 0,95 (đỉnh 2024) · 0,88 vòng (giảm năm 2025)."
-					},
-					{
-						label: "Hệ số nhân VCSH bình quân",
-						value: "2,38 → 2,01 lần",
-						note: "5 năm: 2,38 · 2,25 · 2,02 · 2,01 · 2,01 lần (đòn bẩy thấp và rất ổn định)."
-					},
-					{
-						label: "ROE theo mô hình DuPont",
-						value: "26,73% → 28,27%",
-						note: "5 năm: 26,73% · 27,76% · 28,17% · 28,72% (đỉnh 2024) · 28,27%."
-					}
-				]
-			}, {
-				heading: "Thay thế Liên hoàn ROE (2025 so với 2024)",
-				subheading: "Biến động ròng ROE: 28,72% → 28,27% (−0,45 đ.%)",
-				accent: "orange",
-				rows: [
-					{
-						label: "Ảnh hưởng của Biên LNST (ROS)",
-						value: "+1,95 đ.%",
-						note: "ROS tăng từ 15,00% lên 16,02% đóng góp tích cực nhất vào ROE."
-					},
-					{
-						label: "Ảnh hưởng Vòng quay tổng tài sản",
-						value: "−2,41 đ.%",
-						note: "Vòng quay giảm từ 0,950 xuống 0,876 vòng lấn át toàn bộ mức tăng ROS."
-					},
-					{
-						label: "Ảnh hưởng Hệ số nhân VCSH",
-						value: "0,00 đ.%",
-						note: "Đòn bẩy tài chính gần như không đổi ở mức 2,01 lần."
-					},
-					{
-						label: "Giải pháp giữ vững ROE bền vững",
-						value: "Năng suất & Công suất",
-						note: "Nâng biên dự án, tăng khai thác tài sản mới, kiểm soát tiền gửi & công nợ."
-					}
-				]
-			}],
-			keyTakeaway: "Không tăng vay để cải thiện ROE khi vòng quay tài sản đang suy giảm — điều này sẽ làm tăng độ nhạy với lãi suất và rủi ro dòng tiền mà không giải quyết hiệu quả khai thác tài sản."
-		},
-		speakerNotes: ["Giai đoạn 2022–2023 là minh chứng quản trị tài chính tích cực: hệ số nhân vốn giảm từ 2,38 xuống 2,02 lần nhưng ROE vẫn tăng nhờ vòng quay tài sản tăng từ 0,75 lên 0,94 vòng.", "Phân tích thay thế liên hoàn năm 2025 chỉ rõ thủ phạm duy nhất kéo ROE giảm là vòng quay tài sản (−2,41 đ.%)."]
-	},
-	{
-		id: 32,
-		chapterNumber: 3,
-		chapterTitle: "Phân tích Năng lực Tài chính",
-		layout: "quote",
-		theme: "muted",
-		kicker: "Đánh giá chung năng lực tài chính",
-		title: "Nền tảng Tự chủ Tài chính Vững mạnh Song hành 4 Cảnh báo Năm 2025",
-		quote: {
-			statement: "FPT sở hữu nền tảng tự chủ tài chính nổi bật với ROE 26,7%–28,7%, hệ số nợ ổn định ~50%, vốn lưu động ròng dương lớn và vị thế tiền ròng +19.079.605 triệu đồng — đủ lực tài trợ hạ tầng AI và trung tâm dữ liệu.",
-			attribution: "Đánh giá tổng hợp Câu 3 · Cầu nối sang Phân tích Cạnh tranh (Câu 4) & Quản trị Rủi ro (Câu 5)",
-			pillars: [
-				{
-					title: "Biên gộp & Hiệu suất TS giảm",
-					detail: "Biên lợi nhuận gộp giảm năm thứ 3 liên tiếp (39,01% → 36,92%); vòng quay tổng tài sản lùi từ 0,95 xuống 0,88 vòng.",
-					accent: "orange"
-				},
-				{
-					title: "Công nợ & Độ trễ Dòng tiền",
-					detail: "Kỳ thu tiền khách hàng kéo dài lên 60,57 ngày; CFO/LNST giảm từ 124,15% còn 90,24% — lợi nhuận tăng nhưng chuyển thành tiền chậm lại.",
-					accent: "blue"
-				},
-				{
-					title: "Tập trung Kỳ hạn Vay ngắn",
-					detail: "Vay ngắn hạn chiếm 90,97% tổng dư nợ vay (19.169.698 / 21.073.488 triệu đồng), cần kỷ luật quản trị kỳ hạn và dòng tiền.",
-					accent: "green"
-				}
-			]
-		},
-		speakerNotes: ["Tổng kết cân bằng cả hai mặt điểm mạnh và điểm cần lưu ý của Câu 3.", "Chuyển mạch tự nhiên sang Câu 4 để lý giải nguyên nhân thị trường/cạnh tranh phía sau diễn biến biên gộp và hiệu quả từng khối."]
-	},
-	{
-		id: 33,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "section-divider",
-		theme: "dark",
-		kicker: "Câu 4 · Môi trường Ngành, Đối thủ & Động lực Lợi nhuận",
-		title: "Lợi thế Ngành, Đối thủ Cạnh tranh và Ảnh hưởng đến Lợi nhuận",
-		subtitle: "Lấy năm 2025 làm năm cơ sở kết hợp mô hình 5 áp lực Porter, cầu nối LNTT 2024–2025 và cập nhật tách hợp nhất FPT Telecom 10T/2026.",
-		sectionMeta: {
-			chapterIndex: "04",
-			sectionBadge: "Bảng 4.1 – 4.10 · Cập nhật 10T/2026",
-			topics: [
-				"Lợi thế ngành ở 3 lĩnh vực, cơ cấu sinh lời theo khối (Bảng 4.1) và năng lực cạnh tranh cốt lõi",
-				"Ma trận đối thủ 6 phân khúc, đối chiếu quy mô, thị phần và mô hình 5 áp lực Porter",
-				"Tác động cạnh tranh đến lợi nhuận: CNTT quốc tế vs nội địa & Cầu nối LNTT 2024–2025",
-				"Cập nhật tách hợp nhất FPT Telecom từ 01/01/2026, kết quả 10 tháng 2026 và kết luận"
-			]
-		},
-		speakerNotes: ["Câu 4 đánh giá riêng từng ngành FPT tham gia thay vì gộp chung, phân biệt rạch ròi lợi thế ngành (chung) và lợi thế cạnh tranh (riêng của FPT).", "Cập nhật đặc biệt diễn biến kế toán từ 01/01/2026 đối với FPT Telecom và kết quả 10 tháng 2026."]
-	},
-	{
-		id: 34,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "interactive-tabs",
-		theme: "light",
-		kicker: "Lợi thế ngành và cơ hội phát triển theo từng lĩnh vực",
-		title: "Cơ hội Tăng trưởng và Giới hạn Thị trường tại 3 Ngành FPT Tham gia",
-		subtitle: "Lợi thế ngành tạo điều kiện thuận lợi chung; chuyển hóa thành lợi nhuận bền vững phụ thuộc năng lực cạnh tranh riêng của doanh nghiệp.",
-		tabs: [
-			{
-				id: "it-ai",
-				label: "CNTT, CĐS & AI",
-				metricLabel: "Công nghiệp Công nghệ số VN 2025",
-				metricValue: "~215 tỷ USD (+36% YoY)",
-				summary: "Nhu cầu hiện đại hóa hệ thống, Cloud, dữ liệu, an ninh mạng và AI mở rộng dư địa dịch vụ CNTT trong nước và thuê ngoài quốc tế.",
-				bullets: [
-					"Theo Bộ KH&CN (CafeF, 2026), doanh thu công nghiệp công nghệ số Việt Nam 2025 đạt ~215 tỷ USD (+36%) — lưu ý chỉ báo này gồm cả phần cứng, điện tử.",
-					"Thị trường thuê ngoài CNTT quốc tế tạo cơ hội nhờ khả năng cung ứng nhân lực kỹ thuật và chi phí cạnh tranh.",
-					"Tuy nhiên, nhu cầu lớn không tự động tạo hợp đồng có lãi: ngân sách khách hàng, áp lực giá và tiến độ nghiệm thu quyết định biên thực tế."
-				],
-				accent: "blue",
-				imageKey: "aiFactory"
-			},
-			{
-				id: "telecom-idc",
-				label: "Viễn thông & Hạ tầng số",
-				metricLabel: "Tổng công suất IDC VN (12/2025)",
-				metricValue: "104 MW · Cáp quang 87,6%",
-				summary: "Internet thuê bao tạo nguồn thu định kỳ; dữ liệu và AI thúc đẩy IDC & Cloud, nhưng thị trường băng rộng hộ gia đình đã gần bão hòa.",
-				bullets: [
-					"Theo MBS (2025) dẫn số liệu CBRE, tổng công suất trung tâm dữ liệu đang vận hành tại Việt Nam đạt ~104 MW tại tháng 12/2025.",
-					"Theo FPTS (2025), tỷ lệ hộ gia đình dùng cáp quang cuối 2025 đạt ~87,6%; tăng trưởng thuê bao toàn ngành chỉ còn ~3–4%/năm.",
-					"Dư địa thuê bao mới thu hẹp buộc cạnh tranh dịch chuyển sang giữ khách hàng, chất lượng dịch vụ và doanh thu bình quân thuê bao (ARPU)."
-				],
-				accent: "orange",
-				imageKey: "telecomDataCenter"
-			},
-			{
-				id: "edu-hr",
-				label: "Giáo dục & Nguồn nhân lực",
-				metricLabel: "Động lực đào tạo công nghệ",
-				metricValue: "AI · Dữ liệu · Bán dẫn",
-				summary: "Nhu cầu kỹ sư AI, dữ liệu, bán dẫn và an ninh mạng mở rộng thị trường đào tạo gắn kết trực tiếp với doanh nghiệp.",
-				bullets: [
-					"FPT có ưu thế kết nối chương trình đào tạo thực tiễn với hệ sinh thái công nghệ nội bộ (FPT, 2026a).",
-					"Đặc thù ngành đòi hỏi vốn đầu tư cơ sở vật chất lớn, đội ngũ giảng viên chất lượng và thời gian hoàn vốn dài.",
-					"Hiệu quả sinh lời phụ thuộc trực tiếp vào quy mô tuyển sinh, chất lượng đầu ra và tỷ lệ khai thác công suất cơ sở đào tạo."
-				],
-				accent: "green",
-				imageKey: "education"
-			}
-		],
-		speakerNotes: ["Bám sát từng số liệu dẫn chứng mục 4.1: 215 tỷ USD (+36%, CafeF 2026), 104 MW IDC (MBS/CBRE 12/2025), cáp quang 87,6% và tăng trưởng thuê bao 3–4%/năm (FPTS 2025).", "Nhấn mạnh tính phản biện học thuật: không đánh đồng tổng doanh thu công nghiệp công nghệ số (gồm phần cứng) với thị trường mục tiêu của FPT."]
-	},
-	{
-		id: 35,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "data-chart",
-		theme: "muted",
-		kicker: "Cơ cấu doanh thu và khả năng sinh lời theo khối · Bảng 4.1",
-		title: "Công nghệ Dẫn đầu Doanh thu (63,4%), Viễn thông Vượt trội Biên LNTT (22,4%)",
-		subtitle: "Toàn Tập đoàn 2025 đạt 70.112.825 triệu đồng doanh thu và 13.043.633 triệu đồng LNTT (biên 18,6%).",
-		chart: {
-			config: {
-				kind: "grouped-bar",
-				labels: [
-					"Công nghệ",
-					"Viễn thông",
-					"Giáo dục, ĐT & Khác"
-				],
-				yAxisUnit: "triệu đồng",
-				decimals: 0,
-				series: [{
-					name: "Doanh thu 2025",
-					color: "#0066B3",
-					values: [
-						44475e3,
-						19507e3,
-						6132e3
-					],
-					unit: "triệu đồng"
-				}, {
-					name: "LNTT 2025",
-					color: "#F37021",
-					values: [
-						5907e3,
-						4364e3,
-						2773e3
-					],
-					unit: "triệu đồng"
-				}],
-				footnote: "Nguồn: Bảng 4.1 — FPT (2026a). Toàn Tập đoàn: DT 70.112.825 (100%), LNTT 13.043.633 (Biên 18,6%, 100%). FPT Retail là CTLK không cộng toàn bộ DT vào BCTC hợp nhất."
-			},
-			insights: [
-				{
-					label: "Khối Công nghệ (63,4% DT)",
-					value: "44.475.000 triệu đồng",
-					text: "Tạo 5.907.000 triệu đồng LNTT (45,3% tổng LNTT tập đoàn), biên LNTT đạt 13,3%.",
-					accent: "blue"
-				},
-				{
-					label: "Khối Viễn thông (27,8% DT)",
-					value: "Biên LNTT 22,4%",
-					text: "Doanh thu 19.507.000 triệu đồng nhưng đóng góp tới 33,5% tổng LNTT (4.364.000 triệu đồng) nhờ biên sinh lời cao.",
-					accent: "orange"
-				},
-				{
-					label: "Giáo dục, ĐT & Khác (8,8% DT)",
-					value: "Biên 45,2% (gồm đầu tư)",
-					text: "DT 6.132.000, LNTT 2.773.000 (21,3% LNTT); bao gồm lãi đầu tư & hoạt động khác — không được hiểu là biên riêng của giáo dục.",
-					accent: "green"
-				}
-			]
-		},
-		speakerNotes: ["Đầy đủ số liệu Bảng 4.1 theo đơn vị triệu đồng: làm rõ vai trò khác nhau của 3 khối (Công nghệ tạo quy mô, Viễn thông tạo biên ổn định).", "Lưu ý phạm vi hợp nhất kế toán: các công ty liên kết như FPT Retail không cộng doanh thu vào doanh thu hợp nhất FPT."]
-	},
-	{
-		id: 36,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "split-image",
-		theme: "light",
-		kicker: "Các lợi thế cạnh tranh chủ yếu",
-		title: "Ba Trụ cột Lợi thế Cạnh tranh: Quốc tế hóa, Dịch vụ Đồng bộ & Hệ sinh thái",
-		subtitle: "Năm 2025, dịch vụ CNTT nước ngoài ghi nhận giá trị ký mới 40.636.000 triệu đồng (+23,2%) và thắng 26 dự án quy mô trên 10 triệu USD.",
-		splitMedia: {
-			imageKey: "globalEngineers",
-			imageCaption: "Đội ngũ kỹ sư công nghệ toàn cầu FPT — Triển khai dự án quy mô lớn đa quốc gia",
-			imagePosition: "left",
-			bullets: [
-				{
-					heading: "Năng lực thực hiện dự án quốc tế quy mô lớn",
-					text: "Kinh nghiệm triển khai, vận hành và bảo mật đa quốc gia: DT CNTT nước ngoài 35.382.000 triệu đồng, ký mới 40.636.000 triệu đồng (+23,2%), thắng 26 dự án >10 triệu USD (lưu ý: giá trị ký mới chưa phải doanh thu đã ghi nhận)."
-				},
-				{
-					heading: "Danh mục dịch vụ đồng bộ & tích hợp AI",
-					text: "Cung cấp trọn gói từ tư vấn, phát triển, tích hợp đến vận hành nền tảng số; bán chéo giúp giảm chi phí tìm khách mới, chuyển sang dịch vụ quản trị trọn gói và ứng dụng AI nâng năng suất."
-				},
-				{
-					heading: "Hệ sinh thái Đào tạo – Công nghệ – Hạ tầng",
-					text: "Liên kết hỗ trợ cung ứng nhân lực và triển khai giải pháp tổng thể; tuy nhiên lợi thế quy mô chỉ thành hiện thực nếu tỷ lệ sử dụng nhân sự, công suất tài sản cao và kiểm soát tốt vốn đầu tư."
-				}
-			],
-			callout: {
-				label: "Giá trị ký mới CNTT nước ngoài 2025",
-				value: "40.636.000 triệu đồng (+23,2%)",
-				accent: "green"
-			}
-		},
-		speakerNotes: ["Nêu đủ 3 nhóm lợi thế cạnh tranh trong mục 4.2.2 cùng điều kiện đi kèm để lợi thế chuyển thành lợi nhuận thực.", "Nhấn mạnh điểm kế toán quan trọng: giá trị ký mới (backlog) 40.636.000 triệu đồng giúp ổn định nguồn việc nhưng không phải doanh thu đã ghi nhận ngay trong năm."]
-	},
-	{
-		id: 37,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "ecosystem-matrix",
-		theme: "muted",
-		kicker: "Đối thủ cạnh tranh trong nước và quốc tế · Bảng 4.2",
-		title: "Ma trận Nhận diện Đối thủ theo 6 Phân khúc & Cơ chế Tác động",
-		subtitle: "Xác định đối thủ dựa trên giao thoa sản phẩm, khách hàng và thị trường; tách bạch IDC (trung tâm dữ liệu) và Cloud (điện toán đám mây).",
-		matrix: {
-			table: {
-				headers: [
-					"Phân khúc",
-					"Đối thủ tiêu biểu",
-					"Áp lực cạnh tranh và hệ quả tài chính"
-				],
-				rows: [
-					[
-						"CNTT trong nước",
-						"CMC, Viettel Solutions, VNPT-IT, TMA, MISA",
-						"Cạnh tranh dự án, giá đấu thầu, chuyên môn và điều khoản nghiệm thu; có thể làm giảm biên hợp đồng."
-					],
-					[
-						"CNTT quốc tế",
-						"TCS, Infosys, Accenture, NTT DATA, Cognizant, Wipro",
-						"Quy mô, năng lực tư vấn và mạng khách hàng toàn cầu; sức ép trực tiếp lên đơn giá, năng suất và nhân sự."
-					],
-					[
-						"Internet cố định",
-						"Viettel Telecom, VNPT; CMC (khách hàng DN)",
-						"Cạnh tranh giá cước, vùng phủ và chất lượng; ảnh hưởng tăng trưởng thuê bao, ARPU và chi phí giữ khách."
-					],
-					[
-						"Nội dung số, Smart Home",
-						"Viettel, VNPT, Netflix, nền tảng video & camera",
-						"Cạnh tranh thời gian sử dụng, gói dịch vụ, chi phí bản quyền và giá thiết bị đầu cuối."
-					],
-					[
-						"IDC / Cloud",
-						"IDC: Viettel IDC, VNPT, CMC, VNG | Cloud: AWS, Azure, Google Cloud, CMC, VNG",
-						"Cạnh tranh công suất, tiêu chuẩn, giá và hệ sinh thái nền tảng; các hyperscaler đồng thời là đối tác tích hợp."
-					],
-					[
-						"Giáo dục",
-						"RMIT, VinUni, ĐH CMC, trường công lập CNTT; Vinschool (phổ thông)",
-						"Cạnh tranh tuyển sinh, học phí và giảng viên; tác động tỷ lệ lấp đầy và gánh nặng chi phí cố định."
-					]
-				],
-				compact: true,
-				footnote: "Nguồn: Bảng 4.2 — Nhóm 5 tổng hợp theo sự giao thoa sản phẩm, khách hàng và thị trường của FPT."
-			},
-			summaryPoints: [
-				"Không coi mọi hoạt động của một tập đoàn đối thủ là cạnh tranh trực tiếp với FPT — cần so chiếu đúng từng phân khúc dịch vụ.",
-				"Phân biệt rõ IDC và Cloud: các hyperscaler (AWS, Azure, Google Cloud) vừa cạnh tranh hạ tầng vừa là đối tác tích hợp quan trọng của FPT.",
-				"Tại xuất khẩu CNTT (>50% doanh thu), đối thủ quyết định biên lợi nhuận là các tên tuổi toàn cầu như TCS, Infosys, Accenture và NTT DATA."
-			]
-		},
-		speakerNotes: ["Đầy đủ 6 phân khúc và toàn bộ danh sách đối thủ trong Bảng 4.2.", "Giải thích quan hệ kép (vừa cạnh tranh vừa hợp tác) với các hyperscaler đám mây toàn cầu."]
-	},
-	{
-		id: 38,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "comparison-grid",
-		theme: "light",
-		kicker: "Đối chiếu quy mô đối thủ đại diện (rút gọn) · Bảng 4.3",
-		title: "So sánh Tham khảo Cấp Tập đoàn: FPT, Viettel và CMC (triệu đồng)",
-		subtitle: "Viettel vượt trội về quy mô hạ tầng viễn thông, trong khi CMC giao thoa gần với dịch vụ CNTT; FPT giữ vị thế cân bằng giữa quy mô và biên LNTT 18,6%.",
-		comparison: {
-			columns: [{
-				heading: "Bảng 4.3 — Quy mô & Biên LNTT Tập đoàn (triệu đồng)",
-				subheading: "Nguồn: FPT (2026a), VCCI (2026), Stockbiz (2026)",
-				accent: "blue",
-				rows: [
-					{
-						label: "FPT (Kỳ 01–12/2025)",
-						value: "70.112.825",
-						note: "LNTT: 13.043.633 triệu đồng · Biên LNTT: 18,6% (dẫn đầu xuất khẩu CNTT Việt Nam)."
-					},
-					{
-						label: "Viettel (Kỳ 01–12/2025)",
-						value: "220.400.000",
-						note: "LNTT ước tính: 56.800.000 triệu đồng · Biên LNTT: 25,8% (ưu thế hạ tầng viễn thông)."
-					},
-					{
-						label: "CMC / CMG (04/2025–03/2026)",
-						value: "9.561.000",
-						note: "LNTT: 611.436 triệu đồng · Biên LNTT: 6,4% (giao thoa gần ở dịch vụ CNTT & hạ tầng số)."
-					}
-				]
-			}, {
-				heading: "Lưu ý Phương pháp So sánh Cạnh tranh",
-				subheading: "Tránh xếp hạng cơ học theo quy mô toàn tập đoàn",
-				accent: "orange",
-				rows: [
-					{
-						label: "Khác biệt cơ cấu ngành",
-						value: "So theo dịch vụ",
-						note: "Viettel mang tỷ trọng viễn thông/quốc phòng lớn; nên so sánh theo giá, thị phần và biên từng mảng."
-					},
-					{
-						label: "Nhóm đối thủ xuất khẩu CNTT",
-						value: "TCS · Infosys · NTT",
-						note: "Đây là nhóm cạnh tranh trực tiếp nhất ở mảng mang về hơn 50% doanh thu hợp nhất 2025 của FPT."
-					},
-					{
-						label: "Khác biệt niên độ kế toán",
-						value: "Lưu ý kỳ báo cáo",
-						note: "CMC kết thúc niên độ tháng 03; số liệu Viettel là mức ước tính do doanh nghiệp công bố đầu 2026."
-					}
-				]
-			}],
-			keyTakeaway: "So sánh cạnh tranh hữu ích nhất cho nhà quản trị FPT là đối chiếu đơn giá, năng suất kỹ sư, thị phần băng rộng/IDC và biên lợi nhuận ở cấp độ từng dịch vụ thay vì chỉ nhìn tổng doanh thu tập đoàn."
-		},
-		speakerNotes: ["Đầy đủ số liệu Bảng 4.3 đã quy đổi nhất quán sang triệu đồng: FPT 70.112.825, Viettel 220.400.000 (LNTT ước 56.800.000), CMC 9.561.000 (LNTT 611.436).", "Nhấn mạnh biên LNTT của FPT (18,6%) cao gần gấp 3 lần CMC (6,4%) nhờ quy mô xuất khẩu phần mềm và biên viễn thông tốt."]
-	},
-	{
-		id: 39,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "data-chart",
-		theme: "muted",
-		kicker: "Thị trường cạnh tranh · Bảng 4.4 (FPTS 2025; TelecomLead 2026)",
-		title: "Thị phần Băng rộng Cố định: FPT Đi ngang 17,5%, Viettel Mở rộng lên 44,5%",
-		subtitle: "Viettel và VNPT nắm vị trí thống lĩnh thị trường (Báo ĐT Chính phủ, 2025); ở mảng IDC, FPT Telecom đứng thứ tư về tương quan thị phần (11%).",
-		chart: {
-			config: {
-				kind: "line",
-				labels: [
-					"2021",
-					"2022",
-					"2023",
-					"2024",
-					"2025"
-				],
-				yAxisUnit: "%",
-				decimals: 1,
-				series: [
-					{
-						name: "Viettel (+5,3 đ.%)",
-						color: "#F37021",
-						values: [
-							39.2,
-							39.3,
-							43,
-							43.6,
-							44.5
-						],
-						unit: "%"
-					},
-					{
-						name: "VNPT (−3,9 đ.%)",
-						color: "#0066B3",
-						values: [
-							39.7,
-							38.7,
-							37.5,
-							36.6,
-							35.8
-						],
-						unit: "%"
-					},
-					{
-						name: "FPT Telecom (+1,5 đ.%)",
-						color: "#0DB14B",
-						values: [
-							16,
-							17.9,
-							17,
-							17.5,
-							17.5
-						],
-						unit: "%"
-					}
-				],
-				footnote: "Nguồn: Bảng 4.4 — FPTS (2025); TelecomLead (2026). Tương quan IDC 12/2025 (MBS dẫn CBRE): Viettel IDC 41%, VNPT 24%, CMC Telecom 12%, FPT Telecom 11%, VNG Cloud 9%."
-			},
-			insights: [
-				{
-					label: "Thị phần FPT Telecom",
-					value: "17,5% (+1,5 đ.%)",
-					text: "Cải thiện so với 2021 (16,0%) nhưng đi ngang trong năm 2025; giảm giá để giành khách dễ bào mòn ARPU và biên lợi nhuận.",
-					accent: "green"
-				},
-				{
-					label: "Thống lĩnh thị trường",
-					value: "Viettel 44,5% · VNPT 35,8%",
-					text: "Hai nhà mạng thống lĩnh chiếm 80,3% thị phần băng rộng cố định; riêng Viettel tăng liên tục +5,3 đ.% từ 2021.",
-					accent: "orange"
-				},
-				{
-					label: "Tương quan IDC (MBS/CBRE 12/2025)",
-					value: "FPT Telecom 11%",
-					text: "Đứng sau Viettel IDC (41%), VNPT (24%), CMC (12%). Nguồn không nêu rõ mẫu số ⇒ cần thận trọng mở rộng hạ tầng trước khi có khách thuê.",
-					accent: "blue"
-				}
-			]
-		},
-		speakerNotes: ["Đầy đủ số liệu Bảng 4.4 từ 2021 đến 2025 và dẫn chứng tương quan IDC của MBS/CBRE tháng 12/2025.", "Chú ý chi tiết thận trọng học thuật: báo cáo gốc nhấn mạnh nguồn MBS/CBRE không nêu rõ mẫu số của biểu đồ IDC nên không suy diễn thành thị phần doanh thu hay công suất."]
-	},
-	{
-		id: 40,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Phân tích cấu trúc ngành theo M. Porter · Bảng 4.5",
-		title: "Đánh giá Năm Áp lực Cạnh tranh trên 3 Lĩnh vực Hoạt động của FPT",
-		subtitle: "Áp lực đối thủ hiện hữu ở mức Cao trên cả 3 ngành; riêng Công nghệ chịu thêm áp lực Cao từ khách hàng, nhân lực/GPU và sản phẩm thay thế AI.",
-		matrix: {
-			table: {
-				headers: [
-					"Áp lực cạnh tranh",
-					"Công nghệ",
-					"Viễn thông / IDC",
-					"Giáo dục"
-				],
-				rows: [
-					[
-						"Đối thủ hiện hữu",
-						"Cao: nhiều nhà cung cấp, đấu thầu quốc tế",
-						"Cao: nhà mạng lớn, cạnh tranh giá và công suất",
-						"Cao: cạnh tranh tuyển sinh và chất lượng"
-					],
-					[
-						"Quyền thương lượng khách hàng",
-						"Cao: ép giá, điều khoản hợp đồng chặt",
-						"Trung bình–cao: chuyển mạng, so sánh giá",
-						"Trung bình–cao: so học phí, chất lượng đầu ra"
-					],
-					[
-						"Quyền thương lượng nhà cung cấp",
-						"Cao ở nhân lực hiếm, nền tảng và GPU",
-						"Trung bình–cao: thiết bị, điện, hạ tầng",
-						"Trung bình: giảng viên, cơ sở vật chất"
-					],
-					[
-						"Nguy cơ đối thủ mới",
-						"Trung bình: gia nhập phần mềm dễ hơn tư vấn lớn",
-						"Thấp–trung bình: rào cản vốn, mạng, tiêu chuẩn",
-						"Trung bình: vốn, quy định pháp lý, uy tín"
-					],
-					[
-						"Sản phẩm thay thế",
-						"Cao ở tác vụ phổ thông: AI, no-code, tự làm",
-						"Trung bình: kết nối hoặc dịch vụ thay thế",
-						"Trung bình: đào tạo trực tuyến, chứng chỉ ngắn hạn"
-					]
-				],
-				compact: true,
-				footnote: "Nguồn: Bảng 4.5 — Nhóm 5 đánh giá theo mô hình Năm áp lực cạnh tranh của Michael Porter."
-			},
-			summaryPoints: [
-				"Ngành tăng trưởng nhanh chưa chắc sinh lời cao nếu quyền thương lượng của khách hàng (ép giá) và nhà cung cấp (nhân lực hiếm, GPU) cùng ở mức cao.",
-				"Rào cản gia nhập cao ở viễn thông và dự án CNTT phức tạp giúp bảo vệ doanh nghiệp hiện hữu nhưng không loại bỏ sức ép từ đối thủ lớn.",
-				"Hàm ý chiến lược: tạo khác biệt ở dịch vụ giá trị cao để bảo vệ giá bán, đồng thời kiểm soát chặt chi phí nhân sự, hạ tầng và giải ngân đầu tư."
-			]
-		},
-		speakerNotes: ["Đầy đủ 5 áp lực × 3 ngành từ Bảng 4.5 theo mô hình M. Porter.", "Nhấn mạnh điểm nóng lớn nhất là Khối Công nghệ khi có tới 4/5 áp lực ở mức Cao (đối thủ, khách hàng, nhà cung cấp nhân lực/GPU, và tác vụ phổ thông bị AI/no-code thay thế)."]
-	}
-];
-// src/data/slidesPart3.ts
-var slidesPart3 = [
-	{
-		id: 41,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "comparison-grid",
-		theme: "muted",
-		kicker: "Tăng trưởng và chuyển dịch cơ cấu dịch vụ · Bảng 4.6",
-		title: "CNTT Nước ngoài Gánh 92,6% LNTT Công nghệ, Biên Cao gấp 3,2 lần Nội địa",
-		subtitle: "Trong khi CNTT nước ngoài đạt biên LNTT 15,45% (+14,6% LNTT), CNTT trong nước giảm −4,5% LNTT do đầu tư nền tảng chiến lược và AI Factory.",
-		comparison: {
-			columns: [{
-				heading: "Dịch vụ CNTT Nước ngoài (2025)",
-				subheading: "Chiếm 50,5% DT tập đoàn · 92,6% LNTT Khối Công nghệ",
-				accent: "blue",
-				rows: [
-					{
-						label: "Doanh thu CNTT nước ngoài",
-						value: "35.382.000 triệu đồng",
-						note: "Tăng trưởng +14,3% so với cùng kỳ năm 2024 (FPT, 2026a)."
-					},
-					{
-						label: "LNTT & Biên LNTT",
-						value: "5.467.000 · 15,45%",
-						note: "LNTT tăng +14,6%; biên LNTT cao gấp ~3,2 lần mảng CNTT trong nước."
-					},
-					{
-						label: "Thị trường Nhật Bản",
-						value: "43,7% DT (+25,4%)",
-						note: "Động lực tăng trưởng mạnh nhất, đồng thời tạo rủi ro tập trung thị trường & tỷ giá JPY."
-					},
-					{
-						label: "Doanh thu Chuyển đổi số (DX)",
-						value: "16.751.000 triệu đồng",
-						note: "Tăng +16,8%, chiếm 47,3% doanh thu CNTT nước ngoài (nâng giá trị hợp đồng)."
-					}
-				]
-			}, {
-				heading: "Dịch vụ CNTT Trong nước (2025)",
-				subheading: "Giai đoạn tăng đầu tư hạ tầng chiến lược",
-				accent: "orange",
-				rows: [
-					{
-						label: "Doanh thu CNTT trong nước",
-						value: "9.093.000 triệu đồng",
-						note: "Tăng trưởng +11,5% so với năm 2024."
-					},
-					{
-						label: "LNTT & Tăng trưởng LNTT",
-						value: "440.790 (−4,5%)",
-						note: "Doanh thu tăng hai chữ số nhưng lợi nhuận trước thuế suy giảm."
-					},
-					{
-						label: "Biên lợi nhuận trước thuế",
-						value: "4,84%",
-						note: "Chênh lệch tới 10,61 đ.% so với biên lợi nhuận của dịch vụ CNTT nước ngoài."
-					},
-					{
-						label: "Nguyên nhân công bố (FPT, 2026a)",
-						value: "Đầu tư AI Factory",
-						note: "Chủ động tăng chi đầu tư nền tảng & hạ tầng chiến lược; cạnh tranh đấu thầu là rủi ro tiềm năng chưa lượng hóa."
-					}
-				]
-			}],
-			keyTakeaway: "Mở rộng quy mô doanh thu không tự động cải thiện biên lợi nhuận cốt lõi (giai đoạn 2021–2025 LN gộp CAGR 17,4% < Doanh thu 18,4%); FPT cần theo dõi chặt lợi nhuận từng hợp đồng thay vì chỉ doanh thu ký mới."
-		},
-		speakerNotes: ["Đầy đủ số liệu Bảng 4.6 và đoạn phân tích 4.4.1 theo đơn vị triệu đồng (DT nước ngoài 35.382.000, trong nước 9.093.000; LNTT nước ngoài 5.467.000, trong nước 440.790).", "Nêu rõ nguyên nhân chính thức FPT công bố về mức giảm LNTT trong nước (−4,5%) là tăng đầu tư nền tảng chiến lược và AI Factory."]
-	},
-	{
-		id: 42,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "data-chart",
-		theme: "light",
-		kicker: "Phân tích biến động lợi nhuận · Bảng 4.7 (Biểu đồ Cầu nối)",
-		title: "Cầu nối LNTT 2024 → 2025: Lãi Thuần Tài chính Đóng góp 59,8% Mức Tăng",
-		subtitle: "LNTT tăng +1.973.967 triệu đồng (từ 11.069.666 lên 13.043.633), trong đó hoạt động cốt lõi sau CPBH–CPQL chỉ tăng +480.197 triệu đồng.",
-		chart: {
-			config: {
-				kind: "waterfall",
-				labels: [
-					"LNTT 2024",
-					"Cốt lõi sau CPBH/QL",
-					"Lãi thuần TC",
-					"Lãi CTLK",
-					"LN khác",
-					"LNTT 2025"
-				],
-				yAxisUnit: "triệu đồng",
-				decimals: 0,
-				series: [{
-					name: "Lợi nhuận trước thuế",
-					color: "#0066B3",
-					values: [
-						0xa8e8e2,
-						480197,
-						1180905,
-						265161,
-						47371,
-						0xc707b1
-					],
-					unit: "triệu đồng"
-				}],
-				footnote: "Nguồn: Đối chiếu khớp từ Bảng 4.7, Bảng 2.8 và Mục 4.4.2 (BCTC hợp nhất FPT 2024–2025). Chênh lệch làm tròn hợp nhất giữa các dòng thành phần và tổng LNTT năm 2024 là 333 triệu đồng."
-			},
-			insights: [
-				{
-					label: "Lãi thuần tài chính (+59,8% Δ LNTT)",
-					value: "+1.180.905 triệu đồng",
-					text: "Tăng vọt từ 124.202 lên 1.305.107 triệu đồng (DT TC +1.041.407; CP TC giảm 139.498) — động lực kéo LNTT lớn nhất năm 2025.",
-					accent: "green"
-				},
-				{
-					label: "Lợi nhuận cốt lõi sau CPBH, CPQL",
-					value: "+480.197 triệu đồng",
-					text: "Chỉ tăng nhẹ từ 10.508.347 lên 10.988.544 triệu đồng do giá vốn (+5.073.850) và CPBH (+1.446.699; +23,7%) tăng nhanh.",
-					accent: "orange"
-				},
-				{
-					label: "Lãi CTLK & Lợi nhuận khác",
-					value: "+312.532 triệu đồng",
-					text: "Lãi công ty liên doanh, liên kết tăng +265.161 (392.864 → 658.025) và lợi nhuận khác tăng +47.371 (44.586 → 91.957 triệu đồng).",
-					accent: "blue"
-				}
-			]
-		},
-		speakerNotes: ["Số liệu Cầu nối LNTT đã được kiểm tra phép trừ cực kỳ khắt khe từ số gốc 2024 và 2025: Cốt lõi +480.197, Lãi thuần TC +1.180.905 (59,8%), Lãi CTLK +265.161, LN khác +47.371 — khớp tuyệt đối với Bảng 2.8 và đoạn phân tích Mục 4.4.2.", "Thông điệp quản trị cốt lõi: gần 60% mức tăng LNTT năm 2025 đến từ thu nhập tài chính, không phải cải thiện biên kinh doanh cốt lõi."]
-	},
-	{
-		id: 43,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "ecosystem-matrix",
-		theme: "muted",
-		kicker: "Đối chiếu Chi tiết Bảng 4.7 & Bảng 4.8 (2024 vs 2025)",
-		title: "Biên Lợi nhuận Cốt lõi Giảm −1,05 đ.% dù Biên LNTT Tăng +0,99 đ.%",
-		subtitle: "Trên BCTC Việt Nam, LN thuần từ HĐKD gồm cả lãi tài chính và lãi CTLK nên cần bóc tách riêng để đánh giá sức mạnh cạnh tranh cốt lõi.",
-		matrix: {
-			table: {
-				headers: [
-					"Khoản mục (triệu đồng)",
-					"2024",
-					"2025",
-					"Δ tác động LNTT",
-					"Tỷ trọng 24 → 25 (Δ)"
-				],
-				rows: [
-					[
-						"Doanh thu thuần",
-						"62.848.794",
-						"70.112.825",
-						"+7.264.031",
-						"100,00% → 100,00%"
-					],
-					[
-						"Giá vốn hàng bán",
-						"39.150.446",
-						"44.224.296",
-						"−5.073.850",
-						"62,29% → 63,08% (+0,79)"
-					],
-					[
-						"Lợi nhuận gộp",
-						"23.698.348",
-						"25.888.530",
-						"+2.190.182",
-						"37,71% → 36,92% (−0,79)"
-					],
-					[
-						"Chi phí bán hàng",
-						"6.115.962",
-						"7.562.661",
-						"−1.446.699",
-						"9,73% → 10,79% (+1,06)"
-					],
-					[
-						"Chi phí quản lý DN",
-						"7.074.039",
-						"7.337.325",
-						"−263.286",
-						"11,26% → 10,47% (−0,79)"
-					],
-					[
-						"LN gộp trừ CPBH, CPQL (Cốt lõi)",
-						"10.508.347",
-						"10.988.544",
-						"+480.197",
-						"16,72% → 15,67% (−1,05)"
-					],
-					[
-						"Doanh thu / Chi phí tài chính",
-						"1.935.749 / 1.811.547",
-						"2.977.156 / 1.672.049",
-						"+1.041.407 / +139.498",
-						"Chênh +0,20 → +1,87 đ.%"
-					],
-					[
-						"Lãi thuần tài chính",
-						"124.202",
-						"1.305.107",
-						"+1.180.905",
-						"+59,8% mức tăng LNTT"
-					],
-					[
-						"Lãi công ty liên doanh, liên kết",
-						"392.864",
-						"658.025",
-						"+265.161",
-						"0,62% → 0,94% (+0,32)"
-					],
-					[
-						"LN thuần HĐKD / LN khác",
-						"11.025.081 / 44.586",
-						"12.951.676 / 91.957",
-						"+1.926.595 / +47.371",
-						"17,54% → 18,47%"
-					],
-					[
-						"Lợi nhuận trước thuế (LNTT)",
-						"11.069.666",
-						"13.043.633",
-						"+1.973.967",
-						"17,61% → 18,60% (+0,99)"
-					],
-					[
-						"Lợi nhuận sau thuế (LNST)",
-						"9.427.423",
-						"11.232.339",
-						"+1.804.916",
-						"15,00% → 16,02% (+1,02)"
-					]
-				],
-				highlightCol: 3,
-				highlightRows: [
-					2,
-					5,
-					7,
-					10,
-					11
-				],
-				numericCols: [
-					1,
-					2,
-					3
-				],
-				compact: true,
-				footnote: "Nguồn: Bảng 4.7 & Bảng 4.8 (BCTC hợp nhất FPT 2024–2025). Cột Δ đã đối chiếu chuẩn hóa phép trừ khớp 100% với Bảng 2.8 và đoạn phân tích Mục 4.4.2."
-			},
-			summaryPoints: [
-				"Biên lợi nhuận cốt lõi sau CPBH & CPQL giảm −1,05 đ.% (16,72% → 15,67%) vì biên gộp giảm −0,79 đ.% và CPBH tăng +1,06 đ.% (+23,7%).",
-				"Chi phí quản lý tiết giảm −0,79 đ.% (tăng chỉ 263.286 triệu đồng) giúp hãm đà giảm biên cốt lõi nhưng không đủ bù hoàn toàn áp lực giá vốn & bán hàng.",
-				"Lưu ý chuẩn mực kế toán VN: không dùng riêng LN thuần HĐKD để khẳng định lợi thế cạnh tranh cốt lõi cải thiện mà phải đánh giá riêng tính bền vững từng nguồn thu."
-			]
-		},
-		speakerNotes: ["Trình bày đầy đủ từng dòng Bảng 4.7 và Bảng 4.8 sau khi chuẩn hóa nhất quán các phép trừ giữa cột 2024, cột 2025, Bảng 2.8 và phân tích Mục 4.4.2.", "Đây là bảng chứng minh rõ nhất sự khác biệt giữa biên lợi nhuận cốt lõi (−1,05 đ.%) và biên LNTT báo cáo (+0,99 đ.%)."]
-	},
-	{
-		id: 44,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Cơ chế tác động cạnh tranh, AI hai chiều & Dòng tiền · Bảng 4.9",
-		title: "Tổng hợp 7 Yếu tố Ảnh hưởng đến Lợi nhuận và Dòng tiền Tập đoàn",
-		subtitle: "AI giúp năng suất CNTT nước ngoài tăng +8,2% (FPT, 2026a) nhưng cũng gây áp lực đơn giá và đòi hỏi đầu tư GPU; Capex 2025 tăng +55,65%.",
-		matrix: {
-			table: {
-				headers: [
-					"Yếu tố tác động",
-					"Cơ hội tăng lợi nhuận",
-					"Rủi ro giảm lợi nhuận"
-				],
-				rows: [
-					[
-						"Nhu cầu chuyển đổi số",
-						"Tăng doanh thu, mở rộng hợp đồng dài hạn",
-						"Khách hàng cắt ngân sách, tiến độ dự án chậm"
-					],
-					[
-						"Cạnh tranh giá & nhân lực",
-						"Thúc đẩy đổi mới, nâng cao năng suất kỹ sư",
-						"Ép đơn giá, tăng lương kỹ sư và chi phí bán hàng"
-					],
-					[
-						"AI và Cloud (tác động 2 chiều)",
-						"Dịch vụ giá trị cao, tiết kiệm giờ công (+8,2% năng suất)",
-						"Chi đầu tư GPU, bản quyền, bảo mật; giảm giá dịch vụ cũ"
-					],
-					[
-						"Viễn thông / IDC",
-						"Thuê bao định kỳ, bán kèm, tăng công suất khai thác",
-						"Giảm ARPU; đòn bẩy khấu hao cao nếu thiếu khách thuê"
-					],
-					[
-						"Giáo dục / Hệ sinh thái",
-						"Chủ động đào tạo nhân lực, bán chéo trong tập đoàn",
-						"Chi phí cố định lớn nếu tỷ lệ tuyển sinh thấp"
-					],
-					[
-						"Thị trường quốc tế",
-						"Đa dạng khách hàng, tiếp cận hợp đồng >10 triệu USD",
-						"Rủi ro tỷ giá, tập trung Nhật Bản, cạnh tranh đối thủ lớn"
-					],
-					[
-						"Điều khoản hợp đồng",
-						"Ổn định nguồn việc và dòng tiền dự án",
-						"Nghiệm thu chậm, thu tiền chậm, tăng chi phí tài trợ"
-					]
-				],
-				compact: true,
-				footnote: "Nguồn: Bảng 4.9 — FPT (2026a), Nhóm 5 tổng hợp. Hợp đồng cố định sợ vượt giờ; hợp đồng T&M sợ AI giảm số giờ tính phí."
-			},
-			summaryPoints: [
-				"AI tác động 2 chiều: tăng +8,2% năng suất CNTT nước ngoài không đồng nghĩa tổng chi phí giảm 8,2% — phải đo tiết kiệm ròng sau chi phí công nghệ.",
-				"Đòn bẩy hoạt động cao ở Viễn thông/IDC/Giáo dục: mở rộng công suất trước khi có khách thuê sẽ lập tức kéo giảm lợi nhuận do khấu hao.",
-				"Kỷ luật vốn & dòng tiền: vòng quay TS giảm (0,88), DSO tăng (60,57 ngày), Capex +55,65% ⇒ bắt buộc thẩm định NPV/IRR và kiểm soát công nợ."
-			]
-		},
-		speakerNotes: ["Tổng hợp đầy đủ 7 hàng Bảng 4.9 kết hợp phân tích sâu cơ chế hợp đồng cố định vs hợp đồng theo thời gian và nguồn lực (T&M) trong kỷ nguyên AI.", "Nhắc lại mối liên hệ giữa cạnh tranh điều khoản thanh toán, tăng Capex (+55,65%) và hiệu quả sử dụng vốn ở mục 4.4.4."]
-	},
-	{
-		id: 45,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "split-image",
-		theme: "muted",
-		kicker: "Cập nhật năm 2026 · Thay đổi phạm vi hợp nhất kế toán",
-		title: "Từ 01/01/2026: Chuyển FPT Telecom sang Phương pháp Vốn Chủ Sở hữu",
-		subtitle: "CBTT ngày 18/03/2026 gắn với chuyển giao quyền đại diện vốn Nhà nước và củng cố vai trò Bộ Công an tại FPT Telecom (FPT, 2026b).",
-		splitMedia: {
-			imageKey: "telecomDataCenter",
-			imageCaption: "FPT Telecom chuyển từ công ty con sang công ty liên doanh, liên kết từ 01/01/2026",
-			imagePosition: "right",
-			bullets: [
-				{
-					heading: "Thay đổi kỹ thuật kế toán hợp nhất",
-					text: "Thay vì hợp nhất toàn bộ (công ty con — cộng gộp doanh thu & lợi nhuận), FPT ghi nhận FPT Telecom theo phương pháp vốn chủ sở hữu (công ty liên doanh, liên kết) theo tỷ lệ sở hữu thực tế."
-				},
-				{
-					heading: "Không làm thay đổi LNST cổ đông mẹ & EPS",
-					text: "FPT khẳng định điều chỉnh kế toán này không ảnh hưởng LNST thuộc cổ đông công ty mẹ và EPS; KHÔNG so sánh trực tiếp doanh thu 2026 với mức 70.112.825 triệu đồng của năm 2025."
-				},
-				{
-					heading: "Cơ cấu mới & Góc nhìn thận trọng của VCSC",
-					text: "Sau tách doanh thu FPT Telecom, Khối Công nghệ vươn lên chiếm 89% tổng doanh thu Tập đoàn. Chứng khoán Vietcap (VCSC) ghi nhận LNST sau CĐTS 10T/2026 đạt 82% dự báo năm nhưng thận trọng triển vọng sau 2027 (giá bán tại Nhật & tiến độ dự án AI)."
-				}
-			],
-			callout: {
-				label: "Tỷ trọng Khối Công nghệ (10T/2026)",
-				value: "89% Tổng doanh thu Tập đoàn",
-				accent: "blue"
-			}
-		},
-		speakerNotes: ["Giải thích chính xác bối cảnh và bản chất kế toán của sự kiện 01/01/2026 (CBTT ngày 18/03/2026).", "Khẳng định rõ: doanh thu hợp nhất giảm về mặt danh nghĩa do đổi phạm vi hợp nhất KHÔNG phản ánh sự suy giảm năng lực cạnh tranh của Tập đoàn FPT."]
-	},
-	{
-		id: 46,
-		chapterNumber: 4,
-		chapterTitle: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Kết quả 10 Tháng 2026 (Bảng 4.10) & Kết luận Câu 4",
-		title: "Kết quả 10 Tháng 2026: LNTT +16,8%, Ký mới +20,8% & AI Bứt phá +50,4%",
-		subtitle: "Tăng trưởng so với cùng kỳ 2025 đã điều chỉnh theo phương pháp VCSH cho FPT Telecom; AI/Data Analytics đạt 3.291.860 triệu đồng.",
-		matrix: {
-			table: {
-				headers: [
-					"Chỉ tiêu 10 tháng 2026 (công bố 18/11/2026)",
-					"Giá trị 10T/2026 (triệu đồng)",
-					"Tăng trưởng cùng kỳ (đã ĐC)"
-				],
-				rows: [
-					[
-						"Doanh thu hợp nhất (sau tách FPT Telecom)",
-						"44.959.000",
-						"+12,5%"
-					],
-					[
-						"Lợi nhuận trước thuế (LNTT)",
-						"9.954.000",
-						"+16,8%"
-					],
-					[
-						"Doanh thu CNTT nước ngoài",
-						"32.079.000",
-						"+12,2%"
-					],
-					[
-						"Doanh thu thị trường Nhật Bản",
-						"14.827.000",
-						"+17,7% (+23,9% theo JPY)"
-					],
-					[
-						"Giá trị ký mới CNTT nước ngoài",
-						"40.130.000",
-						"+20,8%"
-					],
-					[
-						"Doanh thu AI / Data Analytics",
-						"3.291.860",
-						"+50,4%"
-					]
-				],
-				highlightCol: 2,
-				highlightRows: [
-					0,
-					1,
-					5
-				],
-				numericCols: [1, 2],
-				footnote: "Nguồn: Bảng 4.10 — VnEconomy (2026); FPT (2026b). So sánh trên nền 10T/2025 đã điều chỉnh theo phương pháp VCSH với FPT Telecom."
-			},
-			summaryPoints: [
-				"Hiệu ứng tỷ giá Nhật Bản rõ nét: tăng +23,9% tính bằng đồng Yên (JPY) nhưng chỉ còn +17,7% khi quy đổi ra VND.",
-				"AI/Data Analytics tăng mạnh +50,4% (3.291.860 triệu đồng), nhưng doanh thu AI tăng nhanh chưa đồng nghĩa biên lợi nhuận cao ngay lập tức.",
-				"Kết luận Câu 4: Ưu tiên hàng đầu của FPT là nâng giá trị dịch vụ, bảo vệ biên dự án, kỷ luật đầu tư và chất lượng dòng tiền thay vì chỉ mở rộng doanh thu."
-			]
-		},
-		speakerNotes: ["Đầy đủ 6 dòng Bảng 4.10 công bố ngày 18/11/2026 với đơn vị triệu đồng chính xác.", "Chốt Kết luận 4.6: khả năng chuyển lợi thế ngành và năng lực quốc tế thành lợi nhuận bền vững phụ thuộc vào năng suất, kỷ luật đầu tư và dòng tiền."]
-	},
-	{
-		id: 47,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "section-divider",
-		theme: "dark",
-		kicker: "Câu 5 · Nhận diện, Lượng hóa Độ nhạy & Giải pháp Quản trị",
-		title: "Xác định, Phân tích Rủi ro và Đề xuất Giải pháp Quản trị",
-		subtitle: "Hệ thống hóa 5 nhóm rủi ro trọng yếu, kiểm tra độ nhạy tài chính trên nền 2025, mục tiêu đo lường và cơ chế giám sát ba tuyến phòng thủ.",
-		sectionMeta: {
-			chapterIndex: "05",
-			sectionBadge: "Bảng 5.1 – 5.3 · Kết luận & 17 Tài liệu",
-			topics: [
-				"Rủi ro chiến lược, thị trường, công nghệ AI, nhân lực và quản trị thực hiện dự án",
-				"Rủi ro tín dụng thương mại, thanh khoản, tỷ giá, lãi suất, đầu tư dài hạn và an ninh mạng",
-				"Lượng hóa 6 kịch bản kiểm tra độ nhạy tài chính trên cơ sở BCTC 2025 (Bảng 5.1)",
-				"Mục tiêu quản trị rủi ro đo lường được (Bảng 5.2) và cơ chế giám sát 3 tuyến phòng thủ"
-			]
-		},
-		speakerNotes: ["Câu 5 chuyển hóa toàn bộ các phát hiện từ Câu 1–4 thành bản đồ rủi ro, kiểm tra độ nhạy định lượng và kế hoạch hành động cụ thể cho ban điều hành."]
-	},
-	{
-		id: 48,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "interactive-tabs",
-		theme: "light",
-		kicker: "Rủi ro Chiến lược, Công nghệ AI và Nhân lực – Dự án",
-		title: "Quản trị Chuỗi “Thị trường – Công nghệ AI – Nhân sự – Biên Dự án”",
-		subtitle: "CNTT nước ngoài chiếm ~50% doanh thu (35.382.000 triệu đồng) và nghĩa vụ phải trả người lao động tăng gần gấp đôi lên 5.724.811 triệu đồng.",
-		tabs: [
-			{
-				id: "strat-market",
-				label: "Chiến lược & Thị trường",
-				metricLabel: "Quy mô CNTT nước ngoài 2025",
-				metricValue: "35.382.000 triệu đồng (~50% DT)",
-				summary: "Phụ thuộc chi tiêu CNTT khách hàng và biến động thương mại khiến doanh thu & mức sử dụng nhân lực nhạy cảm khi khách cắt giảm ngân sách.",
-				bullets: [
-					"Giải pháp: Đa dạng hóa ngành & thị trường, xây dựng kịch bản khách hàng giảm ngân sách 5%–10%, dịch chuyển sang tư vấn, dữ liệu, bảo mật và tích hợp giá trị cao.",
-					"Ngưỡng cảnh báo: Kích hoạt rà soát tuyển dụng & đầu tư khi giá trị ký mới giảm 2 quý liên tiếp hoặc biên gộp thấp hơn kế hoạch trước khi lan sang dòng tiền.",
-					"Hợp đồng cần quy định chặt phạm vi, quyền sở hữu trí tuệ, tiêu chí nghiệm thu và cơ chế điều chỉnh giá khi phát sinh thay đổi."
-				],
-				accent: "blue",
-				imageKey: "globalEngineers"
-			},
-			{
-				id: "tech-ai",
-				label: "Công nghệ & AI Factory",
-				metricLabel: "Rủi ro thương mại hóa AI",
-				metricValue: "Tự động hóa & Khấu hao",
-				summary: "Công cụ AI tự động hóa làm giảm tác vụ lặp lại (đe dọa hợp đồng tính giờ), còn đầu tư công nghệ lệch nhu cầu tạo gánh nặng khấu hao.",
-				bullets: [
-					"Phân loại dịch vụ có nguy cơ bị AI/no-code thay thế để chuyển dịch mô hình định giá theo giá trị tạo ra thay vì chỉ tính giờ công.",
-					"Đầu tư hạ tầng AI (FPT AI Factory) phải gắn trực tiếp với khả năng thương mại hóa và lợi ích đo được, không chạy theo số lượng dự án AI.",
-					"Theo dõi đồng thời tỷ lệ thắng thầu, tỷ lệ gia hạn, biên dự án, doanh thu/nhân sự và tỷ lệ sử dụng nguồn lực (utilization)."
-				],
-				accent: "orange",
-				imageKey: "aiFactory"
-			},
-			{
-				id: "hr-project",
-				label: "Nhân lực & Thực hiện Dự án",
-				metricLabel: "Phải trả người lao động 2021 → 2025",
-				metricValue: "2.926.229 → 5.724.811 triệu đồng",
-				summary: "Thiếu kỹ sư AI, dữ liệu, an ninh mạng, ngoại ngữ đẩy chi phí tuyển dụng/lương; sai sót ước lượng dự án giá cố định trực tiếp ăn mòn biên.",
-				bullets: [
-					"Tuyển dụng bám sát backlog có khả năng thực hiện, dự báo thiếu hụt kỹ năng theo quý, đào tạo lại qua FPT Education và giữ chân chuyên gia chủ chốt.",
-					"Kiểm soát dự án bằng ngân sách giờ công, hạn mức chi phí, tiến độ nghiệm thu và phê duyệt thay đổi phạm vi; can thiệp ngay khi biên thực tế thấp hơn kế hoạch.",
-					"Gắn chính sách thưởng với lợi nhuận, chất lượng và khả năng thu tiền — tránh ký hợp đồng giá thấp hoặc điều khoản thanh toán bất lợi để chạy doanh số."
-				],
-				accent: "green",
-				imageKey: "digitalTransform"
-			}
-		],
-		speakerNotes: ["Tổng hợp trọn vẹn hai mục 5.1 và 5.2 với đầy đủ con số định lượng (35.382.000 triệu đồng; phải trả NLĐ 2.926.229 → 5.724.811 triệu đồng; kịch bản giảm ngân sách 5–10%).", "Nhấn mạnh điểm quản trị thực tiễn: chính sách thưởng bán hàng phải gắn với thu tiền và biên lợi nhuận thay vì chỉ doanh số."]
-	},
-	{
-		id: 49,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "split-image",
-		theme: "muted",
-		kicker: "Rủi ro tín dụng thương mại và thanh khoản",
-		title: "Kiểm soát Tuổi nợ Phải thu & Dự báo Dòng tiền 13 Tuần",
-		subtitle: "Phải thu khách hàng tăng +105,0% (2021–2025) vượt doanh thu (+96,6%); dự phòng khó đòi đạt 586.167 triệu đồng và vay ngắn hạn chiếm 91,0%.",
-		splitMedia: {
-			imageKey: "boardroom",
-			imageCaption: "Quản trị công nợ theo tuổi nợ và điều phối thanh khoản tập trung tại Tập đoàn FPT",
-			imagePosition: "right",
-			bullets: [
-				{
-					heading: "Thực trạng tín dụng & kỳ hạn nợ 2025",
-					text: "DSO tăng lên 60,57 ngày; dự phòng phải thu ngắn hạn khó đòi 586.167 triệu đồng; thanh toán tức thời chỉ 0,25 lần trong khi tổng vay 21.073.488 triệu đồng (91,0% vay NH) tạo rủi ro lệch kỳ hạn tái tài trợ."
-				},
-				{
-					heading: "Giải pháp tín dụng thương mại",
-					text: "Thẩm định năng lực tài chính & phân hạng khách hàng; yêu cầu tạm ứng và thanh toán theo mốc nghiệm thu; lập báo cáo tuổi nợ (chưa đến hạn, 1–30, 31–60, 61–90, >90 ngày) với sự phối hợp giữa dự án và tài chính."
-				},
-				{
-					heading: "Giải pháp thanh khoản chủ động",
-					text: "Xây dựng dự báo dòng tiền 13 tuần, đối chiếu lịch đáo hạn vay – tiền gửi, duy trì hạn mức dự phòng đa ngân hàng và giới hạn tập trung tiền gửi; ưu tiên thu hồi công nợ trước khi tăng vay khi DSO vượt kế hoạch."
-				}
-			],
-			callout: {
-				label: "Dự phòng phải thu NH khó đòi 2025",
-				value: "586.167 triệu đồng · DSO 60,57 ngày",
-				accent: "orange"
-			}
-		},
-		speakerNotes: ["Đầy đủ tất cả con số và giải pháp chi tiết của mục 5.3: 5 nhóm tuổi nợ, dự báo tiền 13 tuần, hạn mức tín dụng đa ngân hàng và giám sát DSO/CFO hàng tháng."]
-	},
-	{
-		id: 50,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "comparison-grid",
-		theme: "light",
-		kicker: "Rủi ro tỷ giá, lãi suất và đầu tư tài chính",
-		title: "Phòng ngừa Vị thế Ngoại tệ Ròng, Lãi suất & Danh mục Dự phòng 2.667.028 triệu đồng",
-		subtitle: "Dư nợ vay 2025 tăng +41,0% đẩy chi phí lãi vay lên 809.760 triệu đồng; dự phòng tổn thất đầu tư dài hạn 2025 đạt 2.667.028 triệu đồng.",
-		comparison: {
-			columns: [{
-				heading: "Rủi ro Tỷ giá (JPY, USD, EUR) & Lãi suất",
-				subheading: "Đo theo vị thế ròng & cơ cấu kỳ hạn tái định giá",
-				accent: "blue",
-				rows: [
-					{
-						label: "Vị thế ngoại tệ ròng",
-						value: "Bù trừ tự nhiên",
-						note: "Không lấy tổng DT nước ngoài làm lỗ dự kiến; lập báo cáo trạng thái theo đồng tiền & thời điểm thanh toán."
-					},
-					{
-						label: "Công cụ phòng ngừa phái sinh",
-						value: "Kỳ hạn & Hoán đổi",
-						note: "Dùng hợp đồng kỳ hạn/hoán đổi khi có giao dịch cơ sở (FPT đã áp dụng hoán đổi tiền tệ cho một số khoản vay ngoại tệ)."
-					},
-					{
-						label: "Chi phí lãi vay 5 năm (triệu đồng)",
-						value: "483.996 → 809.760",
-						note: "Chuỗi 5 năm: 483.996 · 645.726 · 832.649 (2023) · 551.639 (2024) · 809.760 (2025)."
-					},
-					{
-						label: "Cân đối lãi suất & kỳ hạn vay",
-						value: "Vay 2025 +41,0%",
-						note: "Thiết kế tỷ lệ cố định/thả nổi phù hợp; hạn chế dùng vay ngắn hạn tài trợ tài sản dài hạn."
-					}
-				]
-			}, {
-				heading: "Rủi ro Danh mục Đầu tư Tài chính",
-				subheading: "Tiền gửi ngắn hạn lớn & khoản góp vốn dài hạn",
-				accent: "orange",
-				rows: [
-					{
-						label: "Dự phòng tổn thất ĐT dài hạn 2025",
-						value: "2.667.028 triệu đồng",
-						note: "Cho thấy cần rà soát chặt khả năng thu hồi các khoản góp vốn ngoài cốt lõi."
-					},
-					{
-						label: "Tác động hai chiều của lãi suất",
-						value: "Tiền gửi vs Vay",
-						note: "Lãi suất tăng vừa tăng chi phí vay vừa tăng thu lãi tiền gửi tái đầu tư; tác động ròng tùy kỳ hạn."
-					},
-					{
-						label: "Hạn mức đối tác & nhóm tài sản",
-						value: "Thẩm định độc lập",
-						note: "Giới hạn tỷ trọng đầu tư theo tổ chức và loại công cụ nợ, đo hiệu quả sau chi phí vốn."
-					},
-					{
-						label: "Tái cơ cấu & thoái vốn",
-						value: "Tiêu chí kinh tế rõ",
-						note: "Xây dựng kế hoạch tái cơ cấu hoặc thoái vốn dứt khoát đối với khoản đầu tư không đạt ngưỡng hiệu quả."
-					}
-				]
-			}],
-			keyTakeaway: "Kết hợp phòng ngừa tự nhiên (khớp chi phí và doanh thu cùng ngoại tệ), hoán đổi tiền tệ có kiểm soát và kỷ luật thoái vốn các khoản đầu tư kém hiệu quả là chìa khóa bảo vệ lợi nhuận tài chính."
-		},
-		speakerNotes: ["Đầy đủ chuỗi chi phí lãi vay 5 năm chính xác từng triệu đồng và con số dự phòng tổn thất đầu tư dài hạn 2.667.028 triệu đồng năm 2025.", "Nhấn mạnh nguyên tắc đo lường rủi ro tỷ giá theo vị thế ngoại tệ ròng (net exposure) chứ không dùng tổng doanh thu nước ngoài."]
-	},
-	{
-		id: 51,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "split-image",
-		theme: "muted",
-		kicker: "Rủi ro đầu tư dài hạn, an ninh mạng và tuân thủ",
-		title: "Kỷ luật Thẩm định NPV/IRR cho Hạ tầng AI–IDC & An toàn Thông tin",
-		subtitle: "Chi đầu tư tài sản dài hạn năm 2025 tăng +55,6% lên 5.097.919 triệu đồng trong khi hiệu suất tài sản giảm — đòi hỏi kiểm soát tốc độ giải ngân và bảo mật.",
-		splitMedia: {
-			imageKey: "semiconductorCloud",
-			imageCaption: "Hạ tầng AI Factory, trung tâm dữ liệu IDC và tiêu chuẩn bảo mật dữ liệu quốc tế FPT",
-			imagePosition: "left",
-			bullets: [
-				{
-					heading: "Kỷ luật thẩm định NPV / IRR chuẩn tài chính",
-					text: "Tính trên dòng tiền tăng thêm sau thuế (vốn ban đầu, VLĐ bổ sung, chi phí vận hành, lá chắn thuế khấu hao, giá trị thu hồi); KHÔNG tính chi phí chìm và KHÔNG trừ lãi vay nếu đã phản ánh trong suất chiết khấu."
-				},
-				{
-					heading: "Giải ngân theo mốc hợp đồng & 3 kịch bản",
-					text: "Đánh giá 3 kịch bản nhu cầu, giá dịch vụ và chi phí; giải ngân hạ tầng AI, IDC, cơ sở giáo dục theo mốc hợp đồng & công suất thực tế, kèm tiêu chí dừng hoặc điều chỉnh dự án."
-				},
-				{
-					heading: "An ninh mạng, dữ liệu & tuân thủ (FPT, 2026c)",
-					text: "Phân quyền tối thiểu, tách biệt môi trường dev/test/prod, kiểm thử bảo mật trước bàn giao, sao lưu & diễn tập khôi phục định kỳ; đưa chi phí bảo mật vào ngân sách dự án và rà soát luật dữ liệu, thuế, bản quyền đa quốc gia."
-				}
-			],
-			callout: {
-				label: "Chi đầu tư tài sản dài hạn 2025",
-				value: "5.097.919 triệu đồng (+55,6% YoY)",
-				accent: "blue"
-			}
-		},
-		speakerNotes: ["Nêu rõ các nguyên tắc thẩm định dự án đầu tư chuẩn mực trong tài chính doanh nghiệp (mục 5.5): dòng tiền tăng thêm sau thuế, loại trừ chi phí chìm và tránh tính trùng chi phí lãi vay.", "Nhấn mạnh an ninh mạng là rủi ro sống còn với nhà cung cấp dịch vụ CNTT toàn cầu: chi phí bảo mật phải được hạch toán sẵn trong ngân sách dự án."]
-	},
-	{
-		id: 52,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "data-chart",
-		theme: "light",
-		kicker: "Lượng hóa tình huống rủi ro tài chính · Bảng 5.1",
-		title: "Kiểm tra Độ nhạy 2025: Biên Gộp (−1 đ.%) Tác động Gấp 3,3 lần Lãi suất (+1 đ.%)",
-		subtitle: "Các cú sốc độc lập tính trước thuế trên BCTC 2025 (không cộng cơ học); nhờ vị thế tiền ròng, lãi suất tăng +1 đ.% lại tạo tác động ròng +109.949 triệu đồng.",
-		chart: {
-			config: {
-				kind: "horizontal-bar",
-				labels: [
-					"CFO giảm 10% (FCF còn 4.024.521)",
-					"Kỳ thu tiền tăng 5 ngày (VLĐ tăng)",
-					"Biên gộp giảm 1 đ.% (−5,38% LNTT)",
-					"Capex vượt kế hoạch 10% (FCF giảm)",
-					"Lãi suất tăng 1 đ.% (riêng chi phí vay)",
-					"Lãi suất tăng 1 đ.% (tác động ròng)"
-				],
-				yAxisUnit: "triệu đồng",
-				decimals: 0,
-				series: [{
-					name: "Tác động ước tính (triệu đồng)",
-					color: "#F37021",
-					values: [
-						-0xf7764,
-						-960450,
-						-701128,
-						-509792,
-						-210735,
-						109949
-					],
-					unit: "triệu đồng"
-				}],
-				footnote: "Nguồn: Bảng 5.1 — Tính toán từ BCTC hợp nhất FPT 2025 (cơ sở tính: DT 70.112.825; Vay 21.073.488; Capex 5.097.919; CFO 10.136.044 triệu đồng)."
-			},
-			insights: [
-				{
-					label: "Nhạy nhất với LNTT: Biên gộp −1 đ.%",
-					value: "−701.128 triệu đồng",
-					text: "Tương đương −5,38% LNTT (DT × 1%), lớn gấp 3,3 lần cú sốc chi phí lãi vay tăng +1 đ.% (−210.735; −1,62% LNTT).",
-					accent: "orange"
-				},
-				{
-					label: "Tác động ròng Lãi suất +1 đ.%",
-					value: "+109.949 triệu đồng",
-					text: "Thu nhập lãi tiền gửi + TĐT tăng +320.683 trừ chi phí lãi vay tăng 210.735 ⇒ LNTT tăng ròng +0,84% nhờ vị thế tiền ròng.",
-					accent: "green"
-				},
-				{
-					label: "Cú sốc Dòng tiền & Vốn lưu động",
-					value: "−1.013.604 & −960.450",
-					text: "CFO −10% giảm −1.013.604 (FCF còn 4.024.521); DSO +5 ngày hút thêm 960.450; Capex +10% giảm FCF −509.792 triệu đồng.",
-					accent: "blue"
-				}
-			]
-		},
-		speakerNotes: ["Toàn bộ 6 kịch bản Bảng 5.1 hiển thị chính xác đến từng triệu đồng với biểu đồ cột ngang âm–dương sắc nét.", "Khuyến nghị Ban tài chính kiểm tra độ nhạy kết hợp định kỳ; nếu dự báo tiền xuống dưới ngưỡng dự trữ tối thiểu thì ưu tiên giải ngân theo tiến độ, đàm phán kỳ hạn tín dụng và tăng tốc nghiệm thu."]
-	},
-	{
-		id: 53,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "ecosystem-matrix",
-		theme: "muted",
-		kicker: "Mục tiêu quản trị và hành động ưu tiên · Bảng 5.2",
-		title: "5 Mục tiêu Quản trị Rủi ro Đo lường được cho Giai đoạn Tới",
-		subtitle: "Chuyển hóa kết quả kiểm tra độ nhạy thành ngưỡng mục tiêu định lượng rõ ràng, trong đó rút DSO dưới 55 ngày giải phóng ~1.069.941 triệu đồng VLĐ.",
-		matrix: {
-			table: {
-				headers: [
-					"Nhóm rủi ro trọng yếu",
-					"Mục tiêu đề xuất (So với nền 2025)",
-					"Hành động quản trị ưu tiên"
-				],
-				rows: [
-					[
-						"Biên lợi nhuận gộp giảm",
-						"Khôi phục biên gộp về vùng 37%–38% (2025: 36,92%)",
-						"Tăng tỷ trọng AI, Cloud, CĐS & sản phẩm tự phát triển; ứng dụng AI lập trình/kiểm thử; mở rộng trung tâm phát triển tại địa phương chi phí thấp hơn."
-					],
-					[
-						"Vay ngắn hạn và lãi suất",
-						"Giảm tỷ trọng vay ngắn hạn trong tổng vay (2025: 90,97%)",
-						"Chuyển một phần sang vay trung–dài hạn lãi suất cố định; dùng tiền gửi đáo hạn giảm nợ khi lãi vay > lãi gửi; quản lý tiền tập trung toàn tập đoàn."
-					],
-					[
-						"Thu hồi công nợ chậm",
-						"Kỳ thu tiền khách hàng < 55 ngày (2025: 60,57 ngày) → giải phóng ~1.069.941 triệu đồng VLĐ",
-						"Thanh toán theo mốc nghiệm thu, tạm ứng dự án lớn; đưa chỉ tiêu thu hồi tiền vào KPI của bộ phận kinh doanh và quản lý dự án."
-					],
-					[
-						"Đầu tư lớn, dòng tiền giảm",
-						"CFO / LNST đạt tối thiểu 100% (2025: 90,24%)",
-						"Giải ngân trung tâm dữ liệu, hạ tầng AI bám sát hợp đồng khách hàng đã cam kết; cân đối hợp lý giữa cổ tức tiền mặt và cổ phiếu."
-					],
-					[
-						"Tỷ giá và đầu tư dài hạn",
-						"Hạn chế biến động LN do JPY, USD; thu hẹp khoản đầu tư kém hiệu quả (dự phòng 2025: 2.667.028 triệu đồng)",
-						"Khớp chi phí ngoại tệ với doanh thu cùng đồng tiền, dùng hợp đồng kỳ hạn; rà soát, tái cơ cấu hoặc thoái vốn khoản đầu tư có dự phòng lớn."
-					]
-				],
-				highlightCol: 1,
-				compact: true,
-				footnote: "Nguồn: Bảng 5.2 — Nhóm 5 đề xuất trên cơ sở kết quả phân tích và kiểm tra độ nhạy BCTC FPT 2025."
-			},
-			summaryPoints: [
-				"Tác động tiền mặt nhanh nhất: Đưa DSO từ 60,57 ngày về dưới 55 ngày giúp giải phóng ngay ~1.069.941 triệu đồng vốn lưu động.",
-				"Đích chất lượng lợi nhuận: Khôi phục tỷ lệ CFO/LNST ≥ 100% và kéo biên gộp trở lại vùng 37%–38% bằng dịch vụ công nghệ giá trị cao.",
-				"Kỷ luật vốn & bảng cân đối: Hạ tỷ trọng vay ngắn hạn (90,97%) và xử lý dứt điểm danh mục đầu tư dài hạn có dự phòng 2.667.028 triệu đồng."
-			]
-		},
-		speakerNotes: ["Đầy đủ 5 mục tiêu đo lường được từ Bảng 5.2, bám sát từng con số nền 2025 và giá trị giải phóng vốn lưu động 1.069.941 triệu đồng."]
-	},
-	{
-		id: 54,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "ecosystem-matrix",
-		theme: "light",
-		kicker: "Tổ chức thực hiện và giám sát rủi ro · Bảng 5.3",
-		title: "Cơ chế Giám sát Rủi ro Theo Chỉ tiêu (KRI) & Mô hình 3 Tuyến Phòng thủ",
-		subtitle: "Xác định ngưỡng cảnh báo theo mức chịu đựng rủi ro do HĐQT phê duyệt, gắn trách nhiệm rõ từng đơn vị chủ trì và thời hạn xử lý.",
-		matrix: {
-			table: {
-				headers: [
-					"Nhóm rủi ro",
-					"Chỉ tiêu giám sát và cơ chế xử lý",
-					"Đơn vị chủ trì"
-				],
-				rows: [
-					[
-						"Cạnh tranh và AI",
-						"Giá trị ký mới, tỷ lệ gia hạn, biên gộp, doanh thu/nhân viên; rà soát ngay khi thấp hơn kế hoạch.",
-						"Ban chiến lược, đơn vị kinh doanh"
-					],
-					[
-						"Nhân lực và dự án",
-						"Tỷ lệ nghỉ việc nhân sự chủ chốt, mức sử dụng nhân sự, tiến độ nghiệm thu, vượt ngân sách dự án.",
-						"Nhân sự, giám đốc dự án"
-					],
-					[
-						"Công nợ và thanh khoản",
-						"DSO, báo cáo tuổi nợ, CFO/LNST, lịch đáo hạn vay & tiền gửi; dự báo tiền 13 tuần.",
-						"Ban tài chính, đơn vị dự án"
-					],
-					[
-						"Tỷ giá, lãi suất",
-						"Vị thế ngoại tệ ròng, tỷ lệ vay thả nổi, kỳ hạn vay và tiền gửi; kiểm tra độ nhạy định kỳ.",
-						"Kho quỹ, ban tài chính"
-					],
-					[
-						"Đầu tư dài hạn",
-						"NPV, IRR, tỷ lệ giải ngân theo mốc, công suất khai thác thực tế và dòng tiền sau đầu tư.",
-						"Ban đầu tư, đơn vị sử dụng vốn"
-					],
-					[
-						"An ninh và pháp lý",
-						"Số sự cố an ninh, thời gian khôi phục, tỷ lệ khắc phục lỗ hổng, kết quả kiểm tra tuân thủ.",
-						"An toàn thông tin, pháp chế"
-					]
-				],
-				highlightCol: 2,
-				compact: true,
-				footnote: "Nguồn: Bảng 5.3 — Đề xuất của Nhóm 5 trên cơ sở kết quả phân tích và Báo cáo ESG FPT (2026c)."
-			},
-			summaryPoints: [
-				"Tuyến 1 (Đơn vị kinh doanh): Chịu trách nhiệm trực tiếp quản trị rủi ro dự án, khách hàng, nghiệm thu và công nợ phát sinh hằng ngày.",
-				"Tuyến 2 (Tài chính, Pháp chế, ATTT): Thiết lập khung phương pháp kiểm soát, ngưỡng cảnh báo và giám sát tuân thủ trên toàn tập đoàn.",
-				"Tuyến 3 (Kiểm toán nội bộ) & Ưu tiên đầu kỳ: Đánh giá độc lập; giai đoạn đầu ưu tiên công nợ, nghiệm thu và thanh khoản song song công nghệ – nhân lực."
-			]
-		},
-		speakerNotes: ["Đầy đủ 6 dòng Bảng 5.3 và cấu trúc quản trị rủi ro 3 tuyến phòng thủ theo đúng đoạn phân tích Mục 5.8.", "Nhấn mạnh thứ tự ưu tiên triển khai: giai đoạn đầu tập trung giải quyết công nợ, tiến độ nghiệm thu và cân đối thanh khoản do CFO/LNST 2025 giảm."]
-	},
-	{
-		id: 55,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "quote",
-		theme: "light",
-		kicker: "KẾT LUẬN CHUNG · TỔNG HỢP BÁO CÁO NHÓM 5",
-		title: "Từ Tăng trưởng Quy mô sang Tăng trưởng Đi kèm Chất lượng Dòng tiền",
-		quote: {
-			statement: "Giai đoạn 2021–2025, FPT tăng trưởng nhanh và ổn định: doanh thu thuần gần gấp đôi (70.112.825 triệu đồng), LNST tăng hơn hai lần (11.232.339 triệu đồng), hệ số nợ giảm về ~50% và ROE duy trì trên 26% nhờ CNTT quốc tế, hạ tầng viễn thông và hệ sinh thái đào tạo.",
-			attribution: "Kết luận Báo cáo Phân tích BCTC Công ty Cổ phần FPT (2021–2025) · Nhóm 5, Đại học Văn Lang",
-			pillars: [
-				{
-					title: "01. Bảo vệ Biên Lợi nhuận Dự án",
-					detail: "Biên gộp giảm 3 năm liên tiếp (39,01% → 36,92%) và cải thiện biên 2025 phụ thuộc lớn vào thu nhập tài chính; cần nâng giá trị dịch vụ trước áp lực giá, nhân lực và AI hai chiều.",
-					accent: "blue"
-				},
-				{
-					title: "02. Kiểm soát Công nợ & Thanh khoản",
-					detail: "Kỳ thu tiền kéo dài (60,57 ngày) và CFO (10.136.044) thấp hơn LNST (11.232.339 triệu đồng); cần quản trị tuổi nợ, tiến độ nghiệm thu và cấu trúc vay ngắn hạn (90,97%).",
-					accent: "orange"
-				},
-				{
-					title: "03. Giải ngân Đầu tư theo Nhu cầu Thực",
-					detail: "Chi đầu tư tài sản dài hạn tăng mạnh (+55,65% lên 5.097.919 triệu đồng); cần kỷ luật thẩm định NPV/IRR và gắn tiến độ giải ngân với hợp đồng đầu ra để tăng trưởng đi kèm dòng tiền.",
-					accent: "green"
-				}
-			]
-		},
-		speakerNotes: ["Truyền tải trọn vẹn thông điệp mục KẾT LUẬN trong báo cáo gốc: ghi nhận nền tảng tăng trưởng xuất sắc 2021–2025 nhưng không chủ quan trước 4 tín hiệu chất lượng năm 2025.", "Chốt 3 trọng tâm hành động ngắn gọn, dễ nhớ cho nhà quản trị FPT."]
-	},
-	{
-		id: 56,
-		chapterNumber: 5,
-		chapterTitle: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		layout: "closing-qa",
-		theme: "dark",
-		kicker: "TÀI LIỆU THAM KHẢO (17 NGUỒN) & TRÂN TRỌNG CẢM ƠN",
-		title: "Trân trọng Cảm ơn & Kính mời Trao đổi, Phản biện",
-		subtitle: "Toàn bộ số liệu, bảng biểu và lập luận được tổng hợp trung thực từ BCTC hợp nhất Tập đoàn FPT (2021–2025) và 17 nguồn tham khảo chính thức.",
-		closing: {
-			actionPillars: [
-				{
-					title: "Khôi phục Biên Gộp 37%–38%",
-					detail: "Đẩy mạnh AI, Cloud, CĐS & sản phẩm tự phát triển; đo lường tiết kiệm ròng sau chi phí công nghệ.",
-					accent: "blue"
-				},
-				{
-					title: "Đưa DSO < 55 Ngày & CFO/LNST ≥ 100%",
-					detail: "Giải phóng ~1.069.941 triệu đồng VLĐ, kiểm soát tuổi nợ và dự báo dòng tiền 13 tuần.",
-					accent: "orange"
-				},
-				{
-					title: "Kỷ luật Đầu tư & Cơ cấu Kỳ hạn Nợ",
-					detail: "Giải ngân AI/IDC theo hợp đồng cam kết (NPV/IRR) và hạ tỷ trọng vay ngắn hạn (90,97%).",
-					accent: "green"
-				}
-			],
-			references: [
-				"Báo điện tử Chính phủ. (2025, 19/6). Danh mục doanh nghiệp viễn thông có vị trí thống lĩnh thị trường.",
-				"CafeF. (2026, 10/11). Doanh thu công nghiệp công nghệ số Việt Nam đạt hơn 250 tỷ USD.",
-				"Công ty CP Chứng khoán BIDV (BSC). (n.d.). Báo cáo tài chính FPT.",
-				"Công ty CP Chứng khoán FPT (FPTS). (2025). Báo cáo ngành viễn thông Việt Nam.",
-				"Công ty Cổ phần FPT. (2022–2026). Báo cáo tài chính hợp nhất các năm 2021–2025.",
-				"Công ty Cổ phần FPT. (2023). Doanh thu và lợi nhuận trước thuế của FPT tăng trưởng trên 20%.",
-				"Công ty Cổ phần FPT. (2024). Năm 2023, doanh thu và lợi nhuận FPT tăng trưởng 19,6% và 20,1%.",
-				"Công ty Cổ phần FPT. (2025). FPT tăng trưởng lợi nhuận trên 20% năm 2024.",
-				"Công ty Cổ phần FPT. (2026a). Báo cáo thường niên 2025.",
-				"Công ty Cổ phần FPT. (2026b, 18/3). CBTT về thay đổi phương pháp hợp nhất FPT Telecom.",
-				"Công ty Cổ phần FPT. (2026c). Quản trị hướng đến phát triển bền vững (Báo cáo ESG 2025).",
-				"Lê Phan Thanh Hòa. (2024). Kế toán và tài chính cho nhà quản lý. Trường Đại học Văn Lang.",
-				"MBS Research. (2025, tháng 12). Báo cáo ngành trung tâm dữ liệu Việt Nam (dẫn số liệu CBRE).",
-				"Stockbiz. (2026). CMG: Tập đoàn Công nghệ CMC đặt mục tiêu doanh thu năm 2026 đạt 11.403 tỷ đồng.",
-				"TelecomLead. (2026). Viettel, VNPT and FPT step up fiber investments in Vietnam.",
-				"VCCI. (2026, 10/1). Tập đoàn Viettel đạt doanh thu kỷ lục hơn 220 nghìn tỷ trong năm 2025.",
-				"VnEconomy. (2026, tháng 11). 10 tháng, FPT báo lợi nhuận trước thuế tăng 16,8% (kèm đánh giá VCSC)."
-			],
-			teamMembers: [
-				"Đặng Anh Thư (C)",
-				"Nguyễn Cát Triều Giang",
-				"Mai Thanh Hoàng",
-				"Nguyễn Ngọc Khánh Linh",
-				"Nguyễn Hồ Gia Bảo",
-				"Phạm Thị Thắm",
-				"Huỳnh Quang Thành",
-				"Huỳnh Công Thành"
-			],
-			contactNote: "Trường Đại học Văn Lang · Học phần 261_81FINA7053_01 · GVHD: TS. Lê Phan Thanh Hòa"
-		},
-		speakerNotes: ["Cảm ơn TS. Lê Phan Thanh Hòa và các anh chị học viên đã lắng nghe bài trình bày của Nhóm 5.", "Toàn bộ 17 tài liệu tham khảo từ trang 38–39 của báo cáo gốc được giữ nguyên đầy đủ; sẵn sàng trao đổi và giải đáp phản biện."]
-	}
-];
-// src/data/slidesData.ts
-var CHAPTERS = [
-	{
-		number: 0,
-		title: "Mở đầu & Danh sách Nhóm 5",
-		shortTitle: "Mở đầu",
-		accent: "blue"
-	},
-	{
-		number: 1,
-		title: "Tổng hợp thông tin Báo cáo Tài chính",
-		shortTitle: "Câu 1 · Tổng hợp BCTC",
-		accent: "blue"
-	},
-	{
-		number: 2,
-		title: "Phân tích Tỷ trọng & Xu hướng",
-		shortTitle: "Câu 2 · Tỷ trọng & Xu hướng",
-		accent: "orange"
-	},
-	{
-		number: 3,
-		title: "Phân tích Năng lực Tài chính",
-		shortTitle: "Câu 3 · Năng lực TC",
-		accent: "green"
-	},
-	{
-		number: 4,
-		title: "Lợi thế Ngành, Cạnh tranh & Cập nhật 2026",
-		shortTitle: "Câu 4 · Cạnh tranh & 2026",
-		accent: "blue"
-	},
-	{
-		number: 5,
-		title: "Quản trị Rủi ro, Kết luận & Tài liệu",
-		shortTitle: "Câu 5 · Rủi ro & Kết luận",
-		accent: "orange"
-	}
-];
-var slidesData = [
-	...slidesPart1,
-	...slidesPart2,
-	...slidesPart3
-];
+	speakerNotes: ["Đây là slide mẫu chuẩn nền sáng của bộ giao diện KIDO để trình bày chữ kết hợp hình ảnh minh họa.", "Bạn có thể giữ lại slide này làm chương 1 bằng cách sửa trực tiếp chữ và ảnh, hoặc bấm Đổi bố cục để chuyển sang KPI, Bảng ma trận hay Biểu đồ."]
+}];
 // src/utils/presentation.ts
-var SLIDES_STORAGE_KEY = "fpt_presentation_custom_slides_v1";
+var SLIDES_STORAGE_KEY = "kido_bakery_qc_slides_v1";
 function clampSlideIndex(index, total) {
 	if (total <= 0) return 0;
 	return Math.max(0, Math.min(index, total - 1));
@@ -15476,59 +11662,59 @@ function computeChartScale(values, includeZero = true) {
 // src/data/assets.ts
 var DEFAULT_IMAGE_ASSETS = {
 	campus: {
-		src: "./images/fpt_tech_campus_1797262092468.jpg",
-		alt: "Khu tổ hợp văn phòng công nghệ hiện đại Tập đoàn FPT",
-		title: "Tổ hợp Văn phòng Công nghệ FPT"
+		src: "./images/kido_bakery_qc_lab.jpg",
+		alt: "Phòng kiểm soát chất lượng (QC/QA) ngành hàng bánh tại nhà máy thực phẩm hiện đại",
+		title: "Phòng Kiểm định Chất lượng (QC/QA) Ngành hàng Bánh"
 	},
 	aiFactory: {
-		src: "./images/fpt_ai_factory_1797262092783.jpg",
-		alt: "Hạ tầng siêu máy tính và nhà máy trí tuệ nhân tạo FPT AI Factory",
-		title: "Hạ tầng Trí tuệ nhân tạo FPT AI Factory"
+		src: "./images/kido_bakery_production.jpg",
+		alt: "Dây chuyền sản xuất và nướng bánh công nghiệp tự động hóa đạt chuẩn vệ sinh",
+		title: "Dây chuyền Sản xuất Bánh Công nghiệp Chuẩn GMP"
 	},
 	digitalTransform: {
-		src: "./images/fpt_digital_transform_1797262093661.jpg",
-		alt: "Đội ngũ kỹ sư và chuyên gia chuyển đổi số doanh nghiệp FPT",
-		title: "Chuyển đổi số & Dịch vụ CNTT Toàn cầu"
+		src: "./images/kido_supply_chain_logistics.jpg",
+		alt: "Trung tâm kho vận và phân phối chuỗi cung ứng thực phẩm kiểm soát nhiệt độ",
+		title: "Kho vận & Phân phối Chuỗi cung ứng Thực phẩm"
 	},
 	telecomDataCenter: {
-		src: "./images/fpt_telecom_datacenter_1797262096005.jpg",
-		alt: "Hạ tầng cáp quang viễn thông và trung tâm dữ liệu đạt chuẩn Tier 3",
-		title: "Hạ tầng Viễn thông & Trung tâm dữ liệu IDC"
+		src: "./images/kido_raw_ingredients_qc.jpg",
+		alt: "Kiểm tra nguyên liệu đầu vào ngành hàng bánh: bột mì, bơ, trứng và độ ẩm",
+		title: "Kiểm soát Chất lượng Nguyên liệu Đầu vào (IQC)"
 	},
 	education: {
-		src: "./images/fpt_education_campus_1797262093269.jpg",
-		alt: "Không gian đào tạo công nghệ, trí tuệ nhân tạo và bán dẫn FPT Education",
-		title: "Hệ sinh thái Giáo dục & Nguồn nhân lực FPT"
+		src: "./images/kido_bakery_qc_lab.jpg",
+		alt: "Đội ngũ chuyên viên kiểm định cảm quan và an toàn thực phẩm ngành hàng bánh",
+		title: "Đội ngũ Kiểm định & An toàn Thực phẩm"
 	},
 	boardroom: {
-		src: "./images/fpt_corporate_boardroom_1797344307135.jpg",
-		alt: "Phòng họp điều hành chiến lược tài chính Tập đoàn FPT",
-		title: "Quản trị Điều hành & Chiến lược Tài chính FPT"
+		src: "./images/kido_supply_chain_logistics.jpg",
+		alt: "Hệ thống điều phối kho bãi và truy xuất nguồn gốc chuỗi cung ứng bánh",
+		title: "Điều phối Chuỗi cung ứng & Truy xuất Nguồn gốc"
 	},
 	globalEngineers: {
-		src: "./images/fpt_global_engineers_1797344306836.jpg",
-		alt: "Đội ngũ kỹ sư phần mềm Việt Nam và quốc tế hợp tác dự án chuyển đổi số",
-		title: "Đội ngũ Kỹ sư Phần mềm Toàn cầu FPT"
+		src: "./images/kido_bakery_production.jpg",
+		alt: "Giám sát thông số vận hành và kiểm tra bán thành phẩm trên băng chuyền sản xuất bánh",
+		title: "Kiểm soát Chất lượng Trong Quá trình (IPQC)"
 	},
 	semiconductorCloud: {
-		src: "./images/fpt_semiconductor_cloud_1797344306525.jpg",
-		alt: "Phòng thí nghiệm bán dẫn và hạ tầng điện toán đám mây thế hệ mới FPT",
-		title: "Bán dẫn, Điện toán Đám mây & AI Thế hệ mới"
+		src: "./images/kido_raw_ingredients_qc.jpg",
+		alt: "Đo lường độ ẩm, định lượng và tiêu chuẩn hóa nguyên liệu làm bánh",
+		title: "Tiêu chuẩn hóa & Đo lường Nguyên liệu"
 	}
 };
 var ALL_IMAGE_KEYS = [
 	"campus",
-	"boardroom",
 	"aiFactory",
 	"digitalTransform",
-	"globalEngineers",
 	"telecomDataCenter",
+	"boardroom",
+	"globalEngineers",
 	"semiconductorCloud",
 	"education"
 ];
 /**
-* Deterministically assigns curated FPT editorial photography to >= 85% of slides
-* based on chapter, topic, and layout so the deck looks visually rich immediately.
+* Deterministically assigns curated KIDO bakery & supply-chain QC photography
+* based on chapter, topic, and layout while keeping every slot independently replaceable.
 */
 function getSlideVisualImages(slide) {
 	if (slide.hideMediaStrip) return [];
@@ -15551,21 +11737,21 @@ function getSlideVisualImages(slide) {
 		}));
 		if (tabImgs.length > 0) return tabImgs;
 	}
-	if (slide.layout === "audience-quiz") return [];
+	if (slide.layout === "audience-quiz" || slide.layout === "blank") return [];
 	const textHint = `${slide.title} ${slide.kicker} ${slide.subtitle ?? ""}`.toLowerCase();
 	if (slide.layout === "cover") return [{
 		id: `cover-bg-${slide.id}`,
-		imageKey: "campus",
-		caption: "Tổ hợp Văn phòng Công nghệ Tập đoàn FPT",
+		imageKey: "aiFactory",
+		caption: DEFAULT_IMAGE_ASSETS.aiFactory.title,
 		fit: "cover"
 	}];
 	if (slide.layout === "section-divider") {
 		const key = {
 			1: "campus",
-			2: "boardroom",
-			3: "telecomDataCenter",
-			4: "aiFactory",
-			5: "semiconductorCloud"
+			2: "telecomDataCenter",
+			3: "aiFactory",
+			4: "digitalTransform",
+			5: "boardroom"
 		}[slide.chapterNumber] ?? "campus";
 		return [{
 			id: `sec-bg-${slide.id}`,
@@ -15576,24 +11762,23 @@ function getSlideVisualImages(slide) {
 	}
 	if (slide.layout === "closing-qa") return [{
 		id: `close-bg-${slide.id}`,
-		imageKey: "boardroom",
-		caption: "Ban Điều hành & Hội thảo Phản biện BCTC FPT",
+		imageKey: "campus",
+		caption: DEFAULT_IMAGE_ASSETS.campus.title,
 		fit: "cover"
 	}];
 	const pickPrimaryPair = () => {
-		if (textHint.includes("ai") || textHint.includes("gpu") || textHint.includes("nvidia")) return ["aiFactory", "semiconductorCloud"];
-		if (textHint.includes("viễn thông") || textHint.includes("telecom") || textHint.includes("idc") || textHint.includes("dữ liệu")) return ["telecomDataCenter", "semiconductorCloud"];
-		if (textHint.includes("giáo dục") || textHint.includes("nhân lực") || textHint.includes("bán dẫn")) return ["education", "globalEngineers"];
-		if (textHint.includes("quốc tế") || textHint.includes("nhật") || textHint.includes("toàn cầu") || textHint.includes("phần mềm")) return ["globalEngineers", "digitalTransform"];
-		if (textHint.includes("rủi ro") || textHint.includes("kiểm soát") || textHint.includes("quản trị") || textHint.includes("tài chính")) return ["boardroom", "campus"];
+		if (textHint.includes("nguyên liệu") || textHint.includes("đầu vào") || textHint.includes("iqc")) return ["telecomDataCenter", "campus"];
+		if (textHint.includes("sản xuất") || textHint.includes("nhà máy") || textHint.includes("dây chuyền")) return ["aiFactory", "campus"];
+		if (textHint.includes("kho") || textHint.includes("vận tải") || textHint.includes("phân phối") || textHint.includes("logistics")) return ["digitalTransform", "aiFactory"];
+		if (textHint.includes("kiểm định") || textHint.includes("haccp") || textHint.includes("iso") || textHint.includes("chất lượng")) return ["campus", "telecomDataCenter"];
 		return {
-			0: ["campus", "boardroom"],
-			1: ["campus", "globalEngineers"],
-			2: ["boardroom", "digitalTransform"],
-			3: ["telecomDataCenter", "boardroom"],
-			4: ["aiFactory", "globalEngineers"],
-			5: ["semiconductorCloud", "boardroom"]
-		}[slide.chapterNumber] ?? ["campus", "digitalTransform"];
+			0: ["campus", "aiFactory"],
+			1: ["campus", "telecomDataCenter"],
+			2: ["telecomDataCenter", "aiFactory"],
+			3: ["aiFactory", "digitalTransform"],
+			4: ["digitalTransform", "campus"],
+			5: ["campus", "digitalTransform"]
+		}[slide.chapterNumber] ?? ["campus", "aiFactory"];
 	};
 	const [primary, secondary] = pickPrimaryPair();
 	if (slide.layout === "big-kpi") return [{
@@ -15630,10 +11815,10 @@ function getSlideVisualImages(slide) {
 }
 // src/utils/smartSlideEngine.ts
 var FPT_SERIES_PALETTE = [
-	"#0066B3",
-	"#F37021",
-	"#0DB14B",
-	"#061B3A",
+	"#C8102E",
+	"#D99B26",
+	"#15803D",
+	"#5C3A21",
 	"#64748B"
 ];
 /**
@@ -16221,7 +12406,7 @@ function analyzeSlideComposition(slide) {
 			},
 			{
 				id: "rec-kpi-media",
-				label: "4 Thẻ KPI + Dải 2 ảnh FPT",
+				label: "4 Thẻ KPI + Dải 2 ảnh minh họa",
 				reason: "Cân bằng giữa thông số lớn ở nửa trên và 2 ảnh minh họa ở nửa dưới.",
 				layout: "big-kpi",
 				hideMediaStrip: false,
@@ -16329,7 +12514,7 @@ function autoBalanceSlideLayout(slide) {
 	}
 	if (next.textStyles && Object.keys(next.textStyles).length > 0) {
 		next.textStyles = {};
-		adjustments.push("đồng bộ cỡ chữ chuẩn Mẫu 1");
+		adjustments.push("đồng bộ cỡ chữ chuẩn KIDO");
 	}
 	if (next.splitMedia && next.splitMedia.imageFit !== "cover") {
 		next.splitMedia.imageFit = "cover";
@@ -16379,7 +12564,7 @@ function autoBalanceSlideLayout(slide) {
 	};
 }
 // src/utils/editorHelpers.ts
-var PROJECT_STORAGE_KEY = "fpt_presentation_visual_project_v3";
+var PROJECT_STORAGE_KEY = "kido_bakery_qc_project_v1";
 /** 10 Corporate Clean 1-click Layout Switcher presets */
 var LAYOUT_PRESETS = [
 	{
@@ -16392,14 +12577,14 @@ var LAYOUT_PRESETS = [
 	{
 		id: "split-right",
 		label: "Chữ trái – Ảnh phải",
-		shortDesc: "Nội dung phân tích bên trái, ảnh FPT bên phải",
+		shortDesc: "Nội dung phân tích bên trái, ảnh minh họa bên phải",
 		layout: "split-image",
 		imagePosition: "right"
 	},
 	{
 		id: "big-kpi",
 		label: "Lưới KPI + Ảnh",
-		shortDesc: "4 thẻ số liệu nổi bật kèm dải ảnh FPT",
+		shortDesc: "4 thẻ số liệu nổi bật kèm dải ảnh minh họa",
 		layout: "big-kpi"
 	},
 	{
@@ -16435,7 +12620,7 @@ var LAYOUT_PRESETS = [
 	{
 		id: "photo-showcase",
 		label: "Bộ sưu tập 4 ảnh",
-		shortDesc: "4 khung ảnh chủ đề FPT kèm tóm tắt súc tích",
+		shortDesc: "4 khung ảnh minh họa kèm tóm tắt súc tích",
 		layout: "photo-showcase"
 	},
 	{
@@ -16569,24 +12754,24 @@ function createNewSlideAfter(slides, index) {
 		chapterTitle: refSlide?.chapterTitle ?? "Nội dung bổ sung",
 		layout: "split-image",
 		theme: "light",
-		kicker: `Slide bổ sung · Câu ${refSlide?.chapterNumber ?? 1}`,
+		kicker: `Slide bổ sung · Phần ${refSlide?.chapterNumber || 1}`,
 		title: "Tiêu đề Slide mới — Nhấp trực tiếp để chỉnh sửa",
-		subtitle: "Tóm tắt luận điểm chính từ Báo cáo Tài chính Tập đoàn FPT.",
+		subtitle: "Tóm tắt luận điểm quản trị chất lượng trong chuỗi cung ứng ngành hàng bánh KIDO.",
 		splitMedia: {
 			imageKey: "campus",
-			imageCaption: "Tổ hợp Văn phòng Công nghệ Tập đoàn FPT — Nhấp ảnh để thay ảnh thực tế",
+			imageCaption: "Phòng Kiểm định Chất lượng (QC Lab) — Nhấp ảnh để thay ảnh thực tế",
 			imagePosition: "right",
 			imageFit: "cover",
 			bullets: [{
 				heading: "Luận điểm trọng tâm 01",
-				text: "Nhấp trực tiếp vào ô này ở Chế độ Chỉnh sửa để nhập số liệu hoặc nhận định của bạn."
+				text: "Nhấp trực tiếp vào ô này ở Chế độ Chỉnh sửa để nhập nội dung hoặc tiêu chuẩn kiểm soát của bạn."
 			}, {
 				heading: "Luận điểm trọng tâm 02",
-				text: "Bạn có thể đổi sang các bố cục mẫu chuẩn FPT, cân bằng bố cục tự động hoặc dán bảng số liệu."
+				text: "Bạn có thể đổi sang các bố cục mẫu chuẩn KIDO, cân bằng bố cục tự động hoặc dán bảng số liệu."
 			}],
 			callout: {
 				label: "Thông điệp chính",
-				value: "FPT Corporate Clean",
+				value: "Chuẩn Chất lượng KIDO",
 				accent: "orange"
 			}
 		},
@@ -16669,18 +12854,18 @@ function extractGenericItems(slide) {
 	return [
 		{
 			heading: "Tổng quan nội dung",
-			value: "FPT",
+			value: "KIDO",
 			text: slide.subtitle ?? slide.speakerNotes[0] ?? slide.title
 		},
 		{
-			heading: "Phân tích chuyên sâu",
-			value: "2021–2025",
-			text: slide.speakerNotes[1] ?? "Dữ liệu trích xuất từ Báo cáo Tài chính hợp nhất Tập đoàn FPT."
+			heading: "Kiểm soát chất lượng",
+			value: "Chuỗi cung ứng",
+			text: slide.speakerNotes[1] ?? "Nhấp trực tiếp để bổ sung tiêu chuẩn, quy trình và dữ liệu thực tế cho ngành hàng bánh KIDO."
 		},
 		{
 			heading: "Hàm ý quản trị",
 			value: "Trọng tâm",
-			text: slide.speakerNotes[2] ?? "Gắn tăng trưởng quy mô với kỷ luật biên lợi nhuận và dòng tiền."
+			text: slide.speakerNotes[2] ?? "Đảm bảo đồng nhất chất lượng từ nguyên liệu đầu vào, sản xuất đến phân phối."
 		}
 	];
 }
@@ -16698,7 +12883,7 @@ function convertSlideToLayout(slide, targetLayout, imagePosition, hideMediaStrip
 		...slide,
 		layout: targetLayout,
 		...hideMediaStrip !== void 0 ? { hideMediaStrip } : {},
-		theme: targetLayout === "cover" || targetLayout === "section-divider" || targetLayout === "closing-qa" ? "dark" : slide.theme === "dark" ? "light" : slide.theme
+		theme: targetLayout === "section-divider" || targetLayout === "closing-qa" ? "dark" : "light"
 	};
 	switch (targetLayout) {
 		case "split-image":
@@ -16714,7 +12899,7 @@ function convertSlideToLayout(slide, targetLayout, imagePosition, hideMediaStrip
 				})),
 				callout: slide.splitMedia?.callout ?? {
 					label: items[0]?.heading ?? "Chỉ số trọng tâm",
-					value: items[0]?.value ?? "FPT 2021–2025",
+					value: items[0]?.value ?? "[Nhập chỉ số]",
 					accent: "orange"
 				}
 			};
@@ -16724,8 +12909,8 @@ function convertSlideToLayout(slide, targetLayout, imagePosition, hideMediaStrip
 				const padded = [...items];
 				while (padded.length < 4) padded.push({
 					heading: `Chỉ số 0${padded.length + 1}`,
-					value: "FPT",
-					text: slide.subtitle ?? "Bổ sung số liệu từ BCTC hợp nhất Tập đoàn FPT."
+					value: "[Nhập số liệu]",
+					text: slide.subtitle ?? "Nhấp trực tiếp để bổ sung thông tin và số liệu kiểm định chất lượng."
 				});
 				next.kpis = padded.slice(0, 4).map((it, idx) => ({
 					label: it.heading,
@@ -16815,7 +13000,7 @@ function convertSlideToLayout(slide, targetLayout, imagePosition, hideMediaStrip
 					next.chart = {
 						config: {
 							...extractedFromMatrix.chartConfig,
-							footnote: slide.matrix?.table.footnote ?? "Nguồn: Dữ liệu chuyển đổi trực tiếp từ bảng số liệu BCTC hợp nhất FPT."
+							footnote: slide.matrix?.table.footnote ?? "Nguồn: Dữ liệu chuyển đổi trực tiếp từ bảng số liệu của slide."
 						},
 						insights: generatedInsights.length > 0 ? generatedInsights.slice(0, 3).map((g) => ({
 							label: g.label,
@@ -16833,38 +13018,35 @@ function convertSlideToLayout(slide, targetLayout, imagePosition, hideMediaStrip
 					config: {
 						kind: "grouped-bar",
 						labels: [
-							"2021",
-							"2022",
-							"2023",
-							"2024",
-							"2025"
+							"Kỳ 1",
+							"Kỳ 2",
+							"Kỳ 3",
+							"Kỳ 4"
 						],
-						yAxisUnit: "triệu đồng",
-						decimals: 0,
+						yAxisUnit: "%",
+						decimals: 1,
 						series: [{
-							name: "Doanh thu thuần",
-							color: "#0066B3",
+							name: "Chỉ tiêu mẫu A (nhấp để sửa)",
+							color: "#C8102E",
 							values: [
-								35657263,
-								44009528,
-								52617901,
-								62848794,
-								70112825
+								80,
+								85,
+								90,
+								95
 							],
-							unit: "triệu đồng"
+							unit: "%"
 						}, {
-							name: "Lợi nhuận sau thuế",
-							color: "#F37021",
+							name: "Chỉ tiêu mẫu B (nhấp để sửa)",
+							color: "#D99B26",
 							values: [
-								5349301,
-								6491343,
-								7788050,
-								9427423,
-								0xab6453
+								75,
+								80,
+								84,
+								88
 							],
-							unit: "triệu đồng"
+							unit: "%"
 						}],
-						footnote: "Nguồn: BCTC hợp nhất Tập đoàn FPT giai đoạn 2021–2025."
+						footnote: "Dữ liệu mẫu minh họa — Nhấp Số liệu để nhập dữ liệu thực tế."
 					},
 					insights: items.slice(0, 3).map((it, idx) => ({
 						label: it.heading,
@@ -16931,7 +13113,7 @@ function convertSlideToLayout(slide, targetLayout, imagePosition, hideMediaStrip
 							note: it.text
 						}))
 					}],
-					keyTakeaway: slide.subtitle ?? items[0]?.text ?? "Tổng hợp hàm ý quản trị từ BCTC FPT."
+					keyTakeaway: slide.subtitle ?? items[0]?.text ?? "Tổng hợp hàm ý quản trị chất lượng trong chuỗi cung ứng ngành hàng bánh KIDO."
 				};
 			}
 			break;
@@ -16941,7 +13123,7 @@ function convertSlideToLayout(slide, targetLayout, imagePosition, hideMediaStrip
 				while (padded.length < 4) padded.push({
 					heading: `Bước 0${padded.length + 1}`,
 					value: `0${padded.length + 1}`,
-					text: "Chi tiết triển khai theo lộ trình tài chính FPT."
+					text: "Chi tiết triển khai theo quy trình quản trị chất lượng KIDO."
 				});
 				next.timeline = { steps: padded.slice(0, 4).map((it, idx) => ({
 					marker: `0${idx + 1}`,
@@ -16966,7 +13148,7 @@ function convertSlideToLayout(slide, targetLayout, imagePosition, hideMediaStrip
 			break;
 		case "quote": if (!next.quote) next.quote = {
 			statement: slide.subtitle || items[0]?.text || slide.title,
-			attribution: "Phân tích Báo cáo Tài chính Tập đoàn FPT · Nhóm 5, Đại học Văn Lang",
+			attribution: "Quản trị Chất lượng Chuỗi Cung ứng Ngành hàng Bánh · Tập đoàn KIDO",
 			pillars: items.slice(0, 3).map((it, idx) => ({
 				title: it.heading,
 				detail: it.text,
@@ -16985,9 +13167,9 @@ function createIconFreeformBlock(options) {
 		width: 180,
 		height: 144,
 		iconKey: options?.iconKey ?? "growth-trend",
-		iconColor: options?.iconColor ?? "#0066B3",
+		iconColor: options?.iconColor ?? "#C8102E",
 		iconAnimated: options?.iconAnimated ?? true,
-		iconLabel: options?.iconLabel ?? "Tăng trưởng FPT"
+		iconLabel: options?.iconLabel ?? "Tiêu chuẩn Chất lượng"
 	};
 }
 function createGifFreeformBlock(options) {
@@ -17011,9 +13193,9 @@ function createTableFreeformBlock(preset = "blank") {
 		x: 48,
 		y: 48,
 		width: 820,
-		height: 396,
+		height: 360,
 		tableData: {
-			title: "DANH SÁCH NHÓM 5 — PHÂN TÍCH BCTC FPT",
+			title: "DANH SÁCH NHÓM THỰC HIỆN",
 			headers: [
 				"STT",
 				"Họ và tên",
@@ -17024,59 +13206,31 @@ function createTableFreeformBlock(preset = "blank") {
 			rows: [
 				[
 					"1",
-					"Đặng Anh Thư (C)",
-					"2683401010082",
-					"Lên kế hoạch, triển khai nhiệm vụ nhóm.",
-					""
+					"[Họ và tên thành viên 1]",
+					"[MSSV]",
+					"[Phân công nhiệm vụ]",
+					"100%"
 				],
 				[
 					"2",
-					"Nguyễn Cát Triều Giang",
-					"2683401010050",
-					"",
-					""
+					"[Họ và tên thành viên 2]",
+					"[MSSV]",
+					"[Phân công nhiệm vụ]",
+					"100%"
 				],
 				[
 					"3",
-					"Mai Thanh Hoàng",
-					"2683401010057",
-					"",
-					""
+					"[Họ và tên thành viên 3]",
+					"[MSSV]",
+					"[Phân công nhiệm vụ]",
+					"100%"
 				],
 				[
 					"4",
-					"Nguyễn Ngọc Khánh Linh",
-					"2683401010064",
-					"",
-					""
-				],
-				[
-					"5",
-					"Nguyễn Hồ Gia Bảo",
-					"2683401010047",
-					"",
-					""
-				],
-				[
-					"6",
-					"Phạm Thị Thắm",
-					"2683401010085",
-					"",
-					""
-				],
-				[
-					"7",
-					"Huỳnh Quang Thành",
-					"2683401010078",
-					"",
-					""
-				],
-				[
-					"8",
-					"Huỳnh Công Thành",
-					"2683401010080",
-					"",
-					""
+					"[Họ và tên thành viên 4]",
+					"[MSSV]",
+					"[Phân công nhiệm vụ]",
+					"100%"
 				]
 			]
 		}
@@ -17131,19 +13285,19 @@ function createChartFreeformBlock(kind = "grouped-bar") {
 		chartConfig: {
 			kind: "donut",
 			labels: [
-				"Công nghệ",
-				"Viễn thông",
-				"Giáo dục & Khác"
+				"Hạng mục A",
+				"Hạng mục B",
+				"Hạng mục C"
 			],
 			yAxisUnit: "%",
 			decimals: 1,
 			series: [{
-				name: "Cơ cấu Doanh thu 2025",
-				color: "#0066B3",
+				name: "Cơ cấu tỷ trọng (mẫu)",
+				color: "#C8102E",
 				values: [
-					63.4,
-					27.8,
-					8.8
+					50,
+					30,
+					20
 				],
 				unit: "%"
 			}]
@@ -17159,34 +13313,31 @@ function createChartFreeformBlock(kind = "grouped-bar") {
 		chartConfig: {
 			kind: "line",
 			labels: [
-				"2021",
-				"2022",
-				"2023",
-				"2024",
-				"2025"
+				"Kỳ 1",
+				"Kỳ 2",
+				"Kỳ 3",
+				"Kỳ 4"
 			],
 			yAxisUnit: "%",
-			decimals: 2,
+			decimals: 1,
 			series: [{
-				name: "Biên LN gộp",
-				color: "#0066B3",
+				name: "Chỉ tiêu mẫu A",
+				color: "#C8102E",
 				values: [
-					38.23,
-					39.01,
-					38.62,
-					37.71,
-					36.92
+					82,
+					86,
+					91,
+					95
 				],
 				unit: "%"
 			}, {
-				name: "Biên LNST (ROS)",
-				color: "#F37021",
+				name: "Chỉ tiêu mẫu B",
+				color: "#D99B26",
 				values: [
-					15,
-					14.75,
-					14.8,
-					15,
-					16.02
+					74,
+					78,
+					83,
+					88
 				],
 				unit: "%"
 			}]
@@ -17202,21 +13353,21 @@ function createChartFreeformBlock(kind = "grouped-bar") {
 		chartConfig: {
 			kind: "horizontal-bar",
 			labels: [
-				"Công nghệ",
-				"Viễn thông",
-				"Giáo dục & Khác"
+				"Hạng mục A",
+				"Hạng mục B",
+				"Hạng mục C"
 			],
-			yAxisUnit: "tỷ đồng",
+			yAxisUnit: "điểm",
 			decimals: 0,
 			series: [{
-				name: "Doanh thu 2025",
-				color: "#0066B3",
+				name: "So sánh mẫu",
+				color: "#C8102E",
 				values: [
-					44475,
-					19507,
-					6132
+					90,
+					75,
+					60
 				],
-				unit: "tỷ đồng"
+				unit: "điểm"
 			}]
 		}
 	};
@@ -17230,25 +13381,25 @@ function createChartFreeformBlock(kind = "grouped-bar") {
 		chartConfig: {
 			kind: "waterfall",
 			labels: [
-				"LNTT 2024",
-				"LN cốt lõi",
-				"Tài chính",
-				"CTLK & Khác",
-				"LNTT 2025"
+				"Đầu kỳ",
+				"Yếu tố +1",
+				"Yếu tố +2",
+				"Giảm trừ",
+				"Cuối kỳ"
 			],
-			yAxisUnit: "tỷ đồng",
+			yAxisUnit: "đơn vị",
 			decimals: 0,
 			series: [{
-				name: "Cầu nối LNTT",
-				color: "#0066B3",
+				name: "Biểu đồ cầu nối (mẫu)",
+				color: "#C8102E",
 				values: [
-					11070,
-					480,
-					1181,
-					313,
-					13044
+					100,
+					25,
+					15,
+					-10,
+					130
 				],
-				unit: "tỷ đồng"
+				unit: "đơn vị"
 			}]
 		}
 	};
@@ -17262,36 +13413,33 @@ function createChartFreeformBlock(kind = "grouped-bar") {
 		chartConfig: {
 			kind: "grouped-bar",
 			labels: [
-				"2021",
-				"2022",
-				"2023",
-				"2024",
-				"2025"
+				"Kỳ 1",
+				"Kỳ 2",
+				"Kỳ 3",
+				"Kỳ 4"
 			],
-			yAxisUnit: "tỷ đồng",
+			yAxisUnit: "đơn vị",
 			decimals: 0,
 			series: [{
-				name: "Doanh thu thuần",
-				color: "#0066B3",
+				name: "Chỉ tiêu mẫu A",
+				color: "#C8102E",
 				values: [
-					35657,
-					44010,
-					52618,
-					62849,
-					70113
+					80,
+					92,
+					105,
+					120
 				],
-				unit: "tỷ đồng"
+				unit: "đơn vị"
 			}, {
-				name: "Lợi nhuận sau thuế",
-				color: "#F37021",
+				name: "Chỉ tiêu mẫu B",
+				color: "#D99B26",
 				values: [
-					5349,
-					6491,
-					7788,
-					9427,
-					11232
+					65,
+					74,
+					86,
+					98
 				],
-				unit: "tỷ đồng"
+				unit: "đơn vị"
 			}]
 		}
 	};
@@ -17313,7 +13461,7 @@ function createFreeformBlock(kind) {
 		textStyle: {
 			fontSize: "md",
 			bold: true,
-			color: "#061B3A",
+			color: "#1E293B",
 			align: "left"
 		}
 	};
@@ -17325,7 +13473,7 @@ function createFreeformBlock(kind) {
 		width: 360,
 		height: 240,
 		imageKey: "boardroom",
-		imageCaption: "Khung ảnh FPT mới — Nhấp để tải ảnh hoặc dán link",
+		imageCaption: "Khung ảnh mới — Nhấp để tải ảnh hoặc dán link",
 		imageFit: "cover"
 	};
 }
@@ -24447,8 +20595,8 @@ function encodeSlideMediaRels(layout) {
 	let fs;
 	let https;
 	const loadNodeDeps = isNode ? () => __awaiter(this, void 0, void 0, function* () {
-		({default: fs} = yield __vitePreload(() => import("./__vite-browser-external-DhwJyW70.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
-		({default: https} = yield __vitePreload(() => import("./__vite-browser-external-DhwJyW70.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
+		({default: fs} = yield __vitePreload(() => import("./__vite-browser-external-BnwEOOio.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
+		({default: https} = yield __vitePreload(() => import("./__vite-browser-external-BnwEOOio.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url));
 	}) : () => __awaiter(this, void 0, void 0, function* () {});
 	if (isNode) loadNodeDeps();
 	const imageProms = [];
@@ -26191,7 +22339,7 @@ var PptxGenJS = class {
 				outputType
 			});
 			if (isNode) {
-				const { promises: fs } = yield __vitePreload(() => import("./__vite-browser-external-DhwJyW70.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url);
+				const { promises: fs } = yield __vitePreload(() => import("./__vite-browser-external-BnwEOOio.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url);
 				const { writeFile } = fs;
 				yield writeFile(fileName, data);
 				return fileName;
@@ -26955,20 +23103,20 @@ var EXPORT_STAGE_WIDTH = 1280;
 var FALLBACK_PLACEHOLDER_SVG = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
     <defs>
       <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#061B3A"/>
-        <stop offset="55%" stop-color="#0066B3"/>
-        <stop offset="100%" stop-color="#0DB14B"/>
+        <stop offset="0%" stop-color="#2A1810"/>
+        <stop offset="55%" stop-color="#C8102E"/>
+        <stop offset="100%" stop-color="#D99B26"/>
       </linearGradient>
     </defs>
     <rect width="800" height="500" fill="url(#g)"/>
-    <rect x="330" y="210" width="40" height="40" rx="8" fill="#0066B3"/>
-    <rect x="380" y="210" width="40" height="40" rx="8" fill="#F37021"/>
-    <rect x="430" y="210" width="40" height="40" rx="8" fill="#0DB14B"/>
-    <text x="400" y="290" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">FPT CORPORATION</text>
+    <rect x="330" y="198" width="140" height="54" rx="12" fill="#C8102E"/>
+    <rect x="330" y="258" width="140" height="6" rx="3" fill="#D99B26"/>
+    <text x="400" y="233" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="3" text-anchor="middle">KIDO</text>
+    <text x="400" y="295" fill="#FFFDF9" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">TẬP ĐOÀN KIDO · NGÀNH HÀNG BÁNH</text>
   </svg>`)}`;
 function getSlideExportBackground(theme) {
-	if (theme === "dark") return "#061B3A";
-	if (theme === "muted") return "#F4F6F9";
+	if (theme === "dark") return "#2A1810";
+	if (theme === "muted") return "#FAF6F0";
 	return "#FFFFFF";
 }
 /**
@@ -27092,16 +23240,18 @@ async function captureElementToDataUrl(node, options = {}) {
 	}
 }
 // src/utils/exportPptx.ts
-var FPT_BLUE = "0066B3";
-var FPT_ORANGE = "F37021";
-var FPT_GREEN = "0DB14B";
-var FPT_NAVY = "061B3A";
-var FPT_SURFACE = "F4F6F9";
-var SLATE_900 = "0F172A";
+var FPT_BLUE = "C8102E";
+var FPT_ORANGE = "D99B26";
+var FPT_GREEN = "15803D";
+var FPT_NAVY = "5C3A21";
+var KIDO_DARK = "2A1810";
+var KIDO_IVORY = "FFFDF9";
+var FPT_SURFACE = "FAF6F0";
+var SLATE_900 = "1E293B";
 var SLATE_700 = "334155";
 var SLATE_600 = "475569";
 var SLATE_500 = "64748B";
-var SLATE_200 = "E2E8F0";
+var SLATE_200 = "E8E1D9";
 var WHITE = "FFFFFF";
 /** Cross-platform Unicode Vietnamese-safe font available on all Windows & macOS systems */
 var FONT_FACE = "Arial";
@@ -27280,67 +23430,57 @@ function drawFptLogoMark(pptxSlide, x, y, scale, onDark, customLogoUrl) {
 		});
 		return;
 	}
-	const bw = .28 * scale;
-	const bh = .28 * scale;
-	const gap = .04 * scale;
-	[
-		{
-			letter: "F",
-			fill: FPT_BLUE
-		},
-		{
-			letter: "P",
-			fill: FPT_ORANGE
-		},
-		{
-			letter: "T",
-			fill: FPT_GREEN
+	const badgeW = .86 * scale;
+	const badgeH = .3 * scale;
+	pptxSlide.addShape("roundRect", {
+		x,
+		y,
+		w: badgeW,
+		h: badgeH,
+		rectRadius: .08,
+		fill: { color: FPT_BLUE },
+		line: {
+			color: FPT_BLUE,
+			width: 0
 		}
-	].forEach((b, i) => {
-		const bx = x + i * (bw + gap);
-		pptxSlide.addShape("roundRect", {
-			x: bx,
-			y,
-			w: bw,
-			h: bh,
-			rectRadius: .08,
-			fill: { color: b.fill },
-			line: {
-				color: b.fill,
-				width: 0
-			}
-		});
-		pptxSlide.addText(b.letter, {
-			x: bx,
-			y,
-			w: bw,
-			h: bh,
-			align: "center",
-			valign: "middle",
-			bold: true,
-			italic: true,
-			color: WHITE,
-			fontFace: FONT_FACE,
-			fontSize: Math.max(8, Math.round(12 * scale)),
-			margin: 0
-		});
 	});
-	pptxSlide.addText("CORPORATION", {
-		x: x + 3 * (bw + gap) + .05 * scale,
+	pptxSlide.addShape("rect", {
+		x: x + .06 * scale,
+		y: y + badgeH - .04 * scale,
+		w: badgeW - .12 * scale,
+		h: .035 * scale,
+		fill: { color: FPT_ORANGE },
+		line: { width: 0 }
+	});
+	pptxSlide.addText("KIDO", {
+		x,
+		y: y - .01 * scale,
+		w: badgeW,
+		h: badgeH - .02 * scale,
+		align: "center",
+		valign: "middle",
+		bold: true,
+		color: WHITE,
+		fontFace: FONT_FACE,
+		fontSize: Math.max(8, Math.round(11.5 * scale)),
+		margin: 0
+	});
+	pptxSlide.addText("TẬP ĐOÀN KIDO", {
+		x: x + badgeW + .08 * scale,
 		y: y + .04 * scale,
-		w: 1.2 * scale,
-		h: .2 * scale,
+		w: 1.5 * scale,
+		h: .22 * scale,
 		fontFace: FONT_FACE,
 		fontSize: Math.max(7, Math.round(7.5 * scale)),
 		bold: true,
-		color: onDark ? "CBD5E1" : SLATE_600,
+		color: onDark ? "F3E6D3" : FPT_NAVY,
 		margin: 0
 	});
 }
 function addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, customLogoUrl) {
 	const isDark = slide.theme === "dark";
 	drawFptLogoMark(pptxSlide, .55, .24, .9, isDark, customLogoUrl);
-	const chapterText = slide.chapterNumber > 0 ? `Câu ${slide.chapterNumber} · ${slide.chapterTitle}` : slide.chapterTitle;
+	const chapterText = slide.chapterNumber > 0 ? `Phần ${slide.chapterNumber} · ${slide.chapterTitle}` : slide.chapterTitle;
 	pptxSlide.addText(chapterText, {
 		x: 3.1,
 		y: .24,
@@ -27349,7 +23489,7 @@ function addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, customLogoUrl) {
 		align: "center",
 		fontFace: FONT_FACE,
 		fontSize: 9.5,
-		color: isDark ? "94A3B8" : SLATE_500,
+		color: isDark ? "D6C3B3" : SLATE_500,
 		margin: 0
 	});
 	pptxSlide.addText(`${String(slide.id).padStart(2, "0")} / ${totalSlides}`, {
@@ -27361,7 +23501,7 @@ function addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, customLogoUrl) {
 		fontFace: FONT_FACE,
 		fontSize: 10,
 		bold: true,
-		color: isDark ? "CBD5E1" : SLATE_600,
+		color: isDark ? "F3E6D3" : SLATE_600,
 		margin: 0
 	});
 	pptxSlide.addShape("rect", {
@@ -27369,31 +23509,31 @@ function addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, customLogoUrl) {
 		y: .62,
 		w: 12.23,
 		h: .015,
-		fill: { color: isDark ? "1E3A5F" : SLATE_200 },
+		fill: { color: isDark ? "4A2D1E" : SLATE_200 },
 		line: { width: 0 }
 	});
 	pptxSlide.addShape("rect", {
 		x: 0,
 		y: 7.42,
-		w: 4.5,
+		w: 7.8,
 		h: .08,
 		fill: { color: FPT_BLUE },
 		line: { width: 0 }
 	});
 	pptxSlide.addShape("rect", {
-		x: 4.5,
+		x: 7.8,
 		y: 7.42,
-		w: 4.4,
+		w: 3.3,
 		h: .08,
 		fill: { color: FPT_ORANGE },
 		line: { width: 0 }
 	});
 	pptxSlide.addShape("rect", {
-		x: 8.9,
+		x: 11.1,
 		y: 7.42,
-		w: 4.433,
+		w: 2.233,
 		h: .08,
-		fill: { color: FPT_GREEN },
+		fill: { color: FPT_NAVY },
 		line: { width: 0 }
 	});
 }
@@ -27438,142 +23578,143 @@ function addSlideHeadingBlock(pptxSlide, slide) {
 	return 1.72;
 }
 function renderCoverSlide(pptxSlide, slide, customLogoUrl) {
-	pptxSlide.background = { color: FPT_NAVY };
+	const isDark = slide.theme === "dark";
+	pptxSlide.background = { color: isDark ? KIDO_DARK : KIDO_IVORY };
 	pptxSlide.addShape("rect", {
 		x: 12.95,
 		y: 0,
 		w: .38,
-		h: 2.5,
+		h: 4.2,
 		fill: { color: FPT_BLUE },
 		line: { width: 0 }
 	});
 	pptxSlide.addShape("rect", {
 		x: 12.95,
-		y: 2.5,
+		y: 4.2,
 		w: .38,
-		h: 2.5,
+		h: 2,
 		fill: { color: FPT_ORANGE },
 		line: { width: 0 }
 	});
 	pptxSlide.addShape("rect", {
 		x: 12.95,
-		y: 5,
+		y: 6.2,
 		w: .38,
-		h: 2.5,
-		fill: { color: FPT_GREEN },
+		h: 1.3,
+		fill: { color: FPT_NAVY },
 		line: { width: 0 }
 	});
-	drawFptLogoMark(pptxSlide, .75, .6, 1.55, true, customLogoUrl);
+	drawFptLogoMark(pptxSlide, .75, .6, 1.45, isDark, customLogoUrl);
 	if (slide.coverMeta?.ticker) pptxSlide.addText(slide.coverMeta.ticker, {
-		x: 8.5,
+		x: 8.2,
 		y: .68,
-		w: 4.1,
+		w: 4.4,
 		h: .35,
 		align: "right",
 		fontFace: FONT_FACE,
-		fontSize: 11,
+		fontSize: 10.5,
 		bold: true,
-		color: "94A3B8"
+		color: isDark ? "F3C669" : FPT_NAVY
 	});
 	pptxSlide.addText(slide.kicker.toUpperCase(), {
 		x: .75,
-		y: 1.75,
+		y: 1.72,
 		w: 11.5,
 		h: .32,
 		fontFace: FONT_FACE,
 		fontSize: 12,
 		bold: true,
-		color: "FF9859"
+		color: isDark ? "F3C669" : FPT_BLUE
 	});
 	pptxSlide.addText(slide.title, {
 		x: .75,
-		y: 2.15,
+		y: 2.12,
 		w: 11.5,
-		h: 1.65,
+		h: 1.75,
 		fontFace: FONT_FACE,
-		fontSize: 36,
+		fontSize: 32,
 		bold: true,
-		color: WHITE,
+		color: isDark ? WHITE : SLATE_900,
 		valign: "top"
 	});
 	if (slide.subtitle) pptxSlide.addText(slide.subtitle, {
 		x: .75,
-		y: 3.9,
+		y: 3.96,
 		w: 10.8,
-		h: .9,
+		h: .88,
 		fontFace: FONT_FACE,
-		fontSize: 15,
-		color: "CBD5E1",
+		fontSize: 14.5,
+		color: isDark ? "E7D9CB" : SLATE_600,
 		valign: "top"
 	});
 	pptxSlide.addShape("rect", {
 		x: .75,
-		y: 5.1,
-		w: 1.5,
+		y: 5.05,
+		w: 1.6,
 		h: .08,
 		fill: { color: FPT_BLUE },
 		line: { width: 0 }
 	});
 	pptxSlide.addShape("rect", {
-		x: 2.32,
-		y: 5.1,
+		x: 2.42,
+		y: 5.05,
 		w: 1,
 		h: .08,
 		fill: { color: FPT_ORANGE },
 		line: { width: 0 }
 	});
 	pptxSlide.addShape("rect", {
-		x: 3.39,
-		y: 5.1,
-		w: .75,
+		x: 3.49,
+		y: 5.05,
+		w: .65,
 		h: .08,
-		fill: { color: FPT_GREEN },
+		fill: { color: FPT_NAVY },
 		line: { width: 0 }
 	});
 	if (slide.coverMeta) [
 		{
-			label: "ĐƠN VỊ ĐÀO TẠO",
+			label: "ĐƠN VỊ",
 			val: slide.coverMeta.university
 		},
 		{
-			label: "HỌC PHẦN",
-			val: `${slide.coverMeta.course} (${slide.coverMeta.courseCode})`
+			label: "CHỦ ĐỀ / HỌC PHẦN",
+			val: `${slide.coverMeta.course}${slide.coverMeta.courseCode ? ` (${slide.coverMeta.courseCode})` : ""}`
 		},
 		{
-			label: "GIẢNG VIÊN HƯỚNG DẪN",
+			label: "GIẢNG VIÊN / PHỤ TRÁCH",
 			val: slide.coverMeta.instructor
 		},
 		{
 			label: "NHÓM THỰC HIỆN",
-			val: `${slide.coverMeta.group} · ${slide.coverMeta.date}`
+			val: `${slide.coverMeta.group}${slide.coverMeta.date ? ` · ${slide.coverMeta.date}` : ""}`
 		}
 	].forEach((c, idx) => {
 		const cx = .75 + idx * 2.95;
 		pptxSlide.addText(c.label, {
 			x: cx,
-			y: 5.55,
+			y: 5.5,
 			w: 2.8,
 			h: .25,
 			fontFace: FONT_FACE,
 			fontSize: 8.5,
 			bold: true,
-			color: "94A3B8"
+			color: isDark ? "D6C3B3" : SLATE_500
 		});
 		pptxSlide.addText(c.val, {
 			x: cx,
-			y: 5.82,
+			y: 5.78,
 			w: 2.8,
 			h: .85,
 			fontFace: FONT_FACE,
 			fontSize: 10.5,
 			bold: true,
-			color: WHITE,
+			color: isDark ? WHITE : SLATE_900,
 			valign: "top"
 		});
 	});
 }
 function renderSectionDividerSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
-	pptxSlide.background = { color: FPT_NAVY };
+	pptxSlide.background = { color: KIDO_DARK };
 	addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, customLogoUrl);
 	const meta = slide.sectionMeta;
 	pptxSlide.addText(meta?.chapterIndex ?? `0${slide.chapterNumber}`, {
@@ -27595,7 +23736,7 @@ function renderSectionDividerSlide(pptxSlide, slide, totalSlides, customLogoUrl)
 		fontFace: FONT_FACE,
 		fontSize: 11,
 		bold: true,
-		color: "38BDF8"
+		color: "F3C669"
 	});
 	pptxSlide.addText(slide.title, {
 		x: .65,
@@ -27615,7 +23756,7 @@ function renderSectionDividerSlide(pptxSlide, slide, totalSlides, customLogoUrl)
 		h: 1.15,
 		fontFace: FONT_FACE,
 		fontSize: 13,
-		color: "CBD5E1",
+		color: "E7D9CB",
 		valign: "top"
 	});
 	pptxSlide.addShape("roundRect", {
@@ -27624,13 +23765,13 @@ function renderSectionDividerSlide(pptxSlide, slide, totalSlides, customLogoUrl)
 		w: 5.3,
 		h: 5.5,
 		rectRadius: .14,
-		fill: { color: "0D2952" },
+		fill: { color: "3D2418" },
 		line: {
-			color: "1E3A5F",
+			color: "5C3A21",
 			width: 1
 		}
 	});
-	pptxSlide.addText((meta?.sectionBadge ?? "NỘI DUNG TRỌNG TÂM CỦA CÂU").toUpperCase(), {
+	pptxSlide.addText((meta?.sectionBadge ?? "NỘI DUNG TRỌNG TÂM").toUpperCase(), {
 		x: 7.8,
 		y: 1.55,
 		w: 4.6,
@@ -27638,7 +23779,7 @@ function renderSectionDividerSlide(pptxSlide, slide, totalSlides, customLogoUrl)
 		fontFace: FONT_FACE,
 		fontSize: 10,
 		bold: true,
-		color: "FF9859"
+		color: "F3C669"
 	});
 	(meta?.topics ?? []).forEach((topic, idx) => {
 		const ty = 2.05 + idx * .92;
@@ -27788,7 +23929,7 @@ function renderSplitImageSlide(pptxSlide, slide, contentY, resolvedImages) {
 			h: availH - .72
 		}
 	});
-	else pptxSlide.addText(DEFAULT_IMAGE_ASSETS[media.imageKey]?.title ?? "Hình ảnh FPT", {
+	else pptxSlide.addText(DEFAULT_IMAGE_ASSETS[media.imageKey]?.title ?? "Hình ảnh KIDO", {
 		x: imgX + .3,
 		y: contentY + 1.4,
 		w: 4.73,
@@ -28046,7 +24187,7 @@ function renderProcessTimelineSlide(pptxSlide, slide, contentY) {
 	if (tl.teamList && tl.teamList.length > 0 && bottomH > .6) {
 		const rows = [[
 			{
-				text: "Thành viên Nhóm 5",
+				text: "Thành viên nhóm",
 				options: {
 					bold: true,
 					color: WHITE,
@@ -28243,8 +24384,8 @@ function renderDataChartSlide(pptxSlide, slide, contentY, capturedChartImage) {
 			FPT_ORANGE,
 			FPT_GREEN,
 			FPT_NAVY,
-			"0284C7",
-			"EA580C"
+			"B87D14",
+			"8B5E3C"
 		];
 		pptxSlide.addChart("doughnut", donutData, {
 			x: .8,
@@ -28505,7 +24646,7 @@ function renderEcosystemMatrixSlide(pptxSlide, slide, contentY) {
 		}
 	})), ...mx.table.rows.map((row, rIdx) => {
 		const isHighlightRow = highlightRows.has(rIdx);
-		const bg = isHighlightRow ? "E8F2FA" : rIdx % 2 === 0 ? WHITE : FPT_SURFACE;
+		const bg = isHighlightRow ? "FEF2F2" : rIdx % 2 === 0 ? WHITE : FPT_SURFACE;
 		return row.map((cell, cIdx) => ({
 			text: cell,
 			options: {
@@ -28788,7 +24929,7 @@ function renderQuoteSlide(pptxSlide, slide, contentY) {
 	});
 }
 function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
-	pptxSlide.background = { color: FPT_NAVY };
+	pptxSlide.background = { color: KIDO_DARK };
 	addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, customLogoUrl);
 	const cl = slide.closing;
 	pptxSlide.addText(slide.kicker.toUpperCase(), {
@@ -28799,7 +24940,7 @@ function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
 		fontFace: FONT_FACE,
 		fontSize: 10,
 		bold: true,
-		color: "FF9859"
+		color: "F3C669"
 	});
 	pptxSlide.addText(slide.title, {
 		x: .6,
@@ -28818,7 +24959,7 @@ function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
 		h: .44,
 		fontFace: FONT_FACE,
 		fontSize: 11.5,
-		color: "CBD5E1"
+		color: "E7D9CB"
 	});
 	if (!cl) return;
 	const pw = (12.13 - .44) / 3;
@@ -28831,9 +24972,9 @@ function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
 			w: pw,
 			h: 1.78,
 			rectRadius: .12,
-			fill: { color: "0D2952" },
+			fill: { color: "3D2418" },
 			line: {
-				color: "1E3A5F",
+				color: "5C3A21",
 				width: 1
 			}
 		});
@@ -28862,7 +25003,7 @@ function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
 			h: 1.12,
 			fontFace: FONT_FACE,
 			fontSize: 9.5,
-			color: "CBD5E1",
+			color: "E7D9CB",
 			valign: "top"
 		});
 	});
@@ -28874,7 +25015,7 @@ function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
 		fontFace: FONT_FACE,
 		fontSize: 9.2,
 		bold: true,
-		color: "38BDF8"
+		color: "F3C669"
 	});
 	if (cl.references.length > 8) {
 		const mid = Math.ceil(cl.references.length / 2);
@@ -28887,7 +25028,7 @@ function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
 			h: 2.74,
 			fontFace: FONT_FACE,
 			fontSize: 6.4,
-			color: "E2E8F0",
+			color: "F5ECE3",
 			valign: "top",
 			margin: 0
 		});
@@ -28898,7 +25039,7 @@ function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
 			h: 2.74,
 			fontFace: FONT_FACE,
 			fontSize: 6.4,
-			color: "E2E8F0",
+			color: "F5ECE3",
 			valign: "top",
 			margin: 0
 		});
@@ -28909,11 +25050,11 @@ function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
 		h: 2.74,
 		fontFace: FONT_FACE,
 		fontSize: 8.6,
-		color: "E2E8F0",
+		color: "F5ECE3",
 		valign: "top",
 		margin: 0
 	});
-	pptxSlide.addText("NHÓM 5 · ĐẠI HỌC VĂN LANG", {
+	pptxSlide.addText("NHÓM THỰC HIỆN · TẬP ĐOÀN KIDO", {
 		x: 8.55,
 		y: 4.18,
 		w: 4.18,
@@ -28921,7 +25062,7 @@ function renderClosingSlide(pptxSlide, slide, totalSlides, customLogoUrl) {
 		fontFace: FONT_FACE,
 		fontSize: 9.2,
 		bold: true,
-		color: "FF9859"
+		color: "F3C669"
 	});
 	pptxSlide.addText(`${cl.teamMembers.map((m) => `• ${m}`).join("\n")}\n\n${cl.contactNote}`, {
 		x: 8.55,
@@ -29072,10 +25213,10 @@ function renderFreeformBlocks(pptxSlide, slide, resolvedImages, capturedFreeBloc
 function buildPptxDeck(slides, options = {}) {
 	const pptx = new PptxGenJS();
 	pptx.layout = "LAYOUT_16x9";
-	pptx.author = "Nhóm 5 — Đại học Văn Lang";
-	pptx.company = "Tập đoàn FPT (Phân tích BCTC 2021–2025)";
-	pptx.title = "Phân tích Báo cáo Tài chính Tập đoàn FPT (2021–2025)";
-	pptx.subject = `Báo cáo phân tích BCTC hợp nhất Tập đoàn FPT (${slides.length} slides)`;
+	pptx.author = "Tập đoàn KIDO — Quản trị Chất lượng";
+	pptx.company = "Công ty Cổ phần Tập đoàn KIDO";
+	pptx.title = "Quản trị Chất lượng trong Chuỗi Cung ứng Ngành hàng Bánh — Tập đoàn KIDO";
+	pptx.subject = `Quản trị Chất lượng Chuỗi Cung ứng Ngành hàng Bánh tại Tập đoàn KIDO (${slides.length} slides)`;
 	const resolvedImages = options.resolvedImages ?? {};
 	const totalSlides = slides.length;
 	slides.forEach((slide, index) => {
@@ -29320,13 +25461,13 @@ function buildPptxDeck(slides, options = {}) {
 function buildVisualFidelityPptxDeck(slides, capturedSlideDataUrls) {
 	const pptx = new PptxGenJS();
 	pptx.layout = "LAYOUT_16x9";
-	pptx.author = "Nhóm 5 — Đại học Văn Lang";
-	pptx.company = "Tập đoàn FPT (Phân tích BCTC 2021–2025)";
-	pptx.title = "Phân tích Báo cáo Tài chính Tập đoàn FPT (2021–2025)";
+	pptx.author = "Tập đoàn KIDO — Quản trị Chất lượng";
+	pptx.company = "Công ty Cổ phần Tập đoàn KIDO";
+	pptx.title = "Quản trị Chất lượng trong Chuỗi Cung ứng Ngành hàng Bánh — Tập đoàn KIDO";
 	pptx.subject = `Trình chiếu chuẩn giao diện 16:9 (${slides.length} slides)`;
 	slides.forEach((slide, idx) => {
 		const pptxSlide = pptx.addSlide();
-		pptxSlide.background = { color: slide.theme === "dark" ? FPT_NAVY : slide.theme === "muted" ? FPT_SURFACE : WHITE };
+		pptxSlide.background = { color: slide.theme === "dark" ? KIDO_DARK : slide.theme === "muted" ? FPT_SURFACE : WHITE };
 		const dataUrl = capturedSlideDataUrls[idx];
 		if (dataUrl) pptxSlide.addImage({
 			data: dataUrl,
@@ -29433,20 +25574,20 @@ async function exportSlidesToPptx(slides, options = {}) {
 	const output = await pptx.write({ outputType: "blob" });
 	const blob = output instanceof Blob ? output : new Blob([output], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
 	const modeSuffix = mode === "visual-fidelity" ? "Chuan-Giao-Dien" : "Chinh-Sua-Duoc";
-	triggerBlobDownload(blob, options.fileName ?? (slides.length === 1 ? `FPT-Slide-${String(slides[0].id).padStart(2, "0")}-${modeSuffix}.pptx` : `FPT-Phan-tich-BCTC-${slides.length}-Slides-${modeSuffix}.pptx`));
+	triggerBlobDownload(blob, options.fileName ?? (slides.length === 1 ? `KIDO-Slide-${String(slides[0].id).padStart(2, "0")}-${modeSuffix}.pptx` : `KIDO-Quan-tri-Chat-luong-Banh-${slides.length}-Slides-${modeSuffix}.pptx`));
 	return blob;
 }
 var PROVISIONED_USER_DOMAIN = "fpt-deck.app";
 var COLLABORATOR_PALETTE = [
-	"#F37021",
-	"#0DB14B",
+	"#D99B26",
+	"#15803D",
+	"#5C3A21",
 	"#7C3AED",
-	"#E11D48",
 	"#0891B2",
-	"#D97706"
+	"#EA580C"
 ];
 function pickCollaboratorColor(seed, role) {
-	if (role === "admin") return "#0066B3";
+	if (role === "admin") return "#C8102E";
 	let hash = 0;
 	for (let i = 0; i < seed.length; i += 1) hash = hash * 31 + seed.charCodeAt(i) >>> 0;
 	return COLLABORATOR_PALETTE[hash % COLLABORATOR_PALETTE.length];
@@ -29487,8 +25628,8 @@ function isValidEmailAddress(raw) {
 	return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(normalized);
 }
 /**
-* Chấp nhận cả tên đăng nhập ngắn (vd: nhom5_lan) lẫn email đầy đủ (vd: lan@gmail.com).
-* Tên đăng nhập ngắn tự quy đổi thành `<user>@fpt-deck.app` để xác thực an toàn qua Firebase Auth.
+* Chấp nhận cả tên đăng nhập ngắn (vd: kido_lan) lẫn email đầy đủ (vd: lan@gmail.com).
+* Tên đăng nhập ngắn tự quy đổi thành `<user>@fpt-deck.app` để tương thích với tài khoản Firebase Auth hiện có.
 */
 function resolveLoginIdentifierToEmail(rawInput) {
 	const cleaned = rawInput.trim().toLowerCase();
@@ -67400,8 +63541,8 @@ var firebase_applet_config_default = {
 * để bạn vẫn xem trước và kiểm thử phân quyền 3 cấp mượt mà.
 */
 var ADMIN_EMAIL = "nhgb2605@gmail.com";
-var DECK_ID = "fpt-deck-nhom5-v2";
-var DEFAULT_DECK_TITLE = "Phân tích Báo cáo Tài chính Công ty Cổ phần FPT (2021–2025)";
+var DECK_ID = "kido-bakery-qc-v1";
+var DEFAULT_DECK_TITLE = "Quản trị Chất lượng trong Chuỗi Cung ứng Ngành hàng Bánh — Tập đoàn KIDO";
 var firebaseConfig = firebase_applet_config_default;
 function hasRealValue(val) {
 	if (!val) return false;
@@ -67426,7 +63567,7 @@ if (isFirebaseConfigured) {
 function getProvisionerAuth() {
 	if (!isFirebaseConfigured) return null;
 	if (provisionerAuthInstance) return provisionerAuthInstance;
-	const secondaryApp = getApps().find((a) => a.name === "fpt-provisioner") ?? initializeApp(firebaseConfig, "fpt-provisioner");
+	const secondaryApp = getApps().find((a) => a.name === "kido-provisioner") ?? initializeApp(firebaseConfig, "kido-provisioner");
 	try {
 		provisionerAuthInstance = initializeAuth(secondaryApp, { persistence: inMemoryPersistence });
 	} catch {
@@ -67516,9 +63657,9 @@ function useCollaborativeDeck({ defaultSlides, currentSlideId, isEditMode, onClo
 	const [isLocalDemoMode, setIsLocalDemoMode] = (0, import_react.useState)(!isFirebaseConfigured);
 	const [demoRole, setDemoRole] = (0, import_react.useState)("viewer");
 	const [demoEditors, setDemoEditors] = (0, import_react.useState)([{
-		email: "nhom5_editor@fpt-deck.app",
-		username: "nhom5_editor",
-		displayName: "Cộng tác viên Nhóm 5",
+		email: "kido_editor@fpt-deck.app",
+		username: "kido_editor",
+		displayName: "Cộng tác viên KIDO",
 		authMethod: "password",
 		provisionedUid: "demo-uid-1",
 		addedBy: ADMIN_EMAIL,
@@ -67593,7 +63734,7 @@ function useCollaborativeDeck({ defaultSlides, currentSlideId, isEditMode, onClo
 	const normalizedUserEmail = (0, import_react.useMemo)(() => {
 		if (isLocalDemoMode) {
 			if (demoRole === "admin") return ADMIN_EMAIL;
-			if (demoRole === "editor") return "nhom5_editor@fpt-deck.app";
+			if (demoRole === "editor") return "kido_editor@fpt-deck.app";
 			return null;
 		}
 		return firebaseUser?.email ? normalizeEmail(firebaseUser.email) : null;
@@ -67650,8 +63791,8 @@ function useCollaborativeDeck({ defaultSlides, currentSlideId, isEditMode, onClo
 			if (demoRole === "viewer") return null;
 			return {
 				uid: demoRole === "admin" ? "demo-admin" : "demo-editor",
-				email: demoRole === "admin" ? ADMIN_EMAIL : "nhom5_editor@fpt-deck.app",
-				displayName: demoRole === "admin" ? "Admin FPT (Demo)" : "Cộng tác viên Nhóm 5 (Demo)",
+				email: demoRole === "admin" ? ADMIN_EMAIL : "kido_editor@fpt-deck.app",
+				displayName: demoRole === "admin" ? "Admin KIDO (Demo)" : "Cộng tác viên KIDO (Demo)",
 				photoURL: ""
 			};
 		}
@@ -70504,7 +66645,7 @@ var DraggableResizableBox = ({ blockId, label = "Khối nội dung", className =
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		"data-block-id": blockId,
 		style: wrapperStyle,
-		className: `relative group/block ${isEditMode && !isLocked ? "hover:ring-2 hover:ring-[#0066B3]/45 hover:ring-offset-1 rounded-2xl transition-shadow" : editingPeer ? "rounded-2xl transition-shadow" : ""} ${liveTransform ? "ring-2 ring-[#F37021] shadow-lg" : ""} ${className}`,
+		className: `relative group/block ${isEditMode && !isLocked ? "hover:ring-2 hover:ring-[#C8102E]/45 hover:ring-offset-1 rounded-2xl transition-shadow" : editingPeer ? "rounded-2xl transition-shadow" : ""} ${liveTransform ? "ring-2 ring-[#D99B26] shadow-lg" : ""} ${className}`,
 		children: [
 			editingPeer && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 				"data-testid": "peer-block-badge",
@@ -70533,7 +66674,7 @@ var DraggableResizableBox = ({ blockId, label = "Khối nội dung", className =
 					"aria-label": `Kéo di chuyển ${label}`,
 					title: `Kéo để di chuyển ${label} (tự động căn lưới)`,
 					"data-testid": `drag-handle-${blockId}`,
-					className: "absolute -top-2.5 left-2 z-20 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-[#0066B3] text-white text-[10px] font-bold shadow-sm opacity-0 group-hover/block:opacity-100 focus:opacity-100 cursor-grab active:cursor-grabbing transition-opacity",
+					className: "absolute -top-2.5 left-2 z-20 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-[#C8102E] text-white text-[10px] font-bold shadow-sm opacity-0 group-hover/block:opacity-100 focus:opacity-100 cursor-grab active:cursor-grabbing transition-opacity",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GripVertical, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Kéo" })]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -70542,11 +66683,11 @@ var DraggableResizableBox = ({ blockId, label = "Khối nội dung", className =
 					"aria-label": `Thay đổi kích thước ${label}`,
 					title: `Kéo góc để phóng to / thu nhỏ ${label}`,
 					"data-testid": `resize-handle-${blockId}`,
-					className: "absolute -bottom-2 -right-2 z-20 w-5 h-5 rounded-md bg-[#F37021] text-white flex items-center justify-center shadow-sm opacity-0 group-hover/block:opacity-100 focus:opacity-100 cursor-nwse-resize transition-opacity",
+					className: "absolute -bottom-2 -right-2 z-20 w-5 h-5 rounded-md bg-[#D99B26] text-white flex items-center justify-center shadow-sm opacity-0 group-hover/block:opacity-100 focus:opacity-100 cursor-nwse-resize transition-opacity",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "w-3 h-3" })
 				}),
 				(hasMove || hasResize) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "pointer-events-none absolute -top-2.5 right-16 z-20 px-1.5 py-0.5 rounded bg-[#061B3A]/85 text-white font-mono text-[10px] opacity-0 group-hover/block:opacity-100",
+					className: "pointer-events-none absolute -top-2.5 right-16 z-20 px-1.5 py-0.5 rounded bg-[#1E293B]/85 text-white font-mono text-[10px] opacity-0 group-hover/block:opacity-100",
 					children: [
 						activeTransform.dx,
 						",",
@@ -70564,55 +66705,71 @@ var FptLogo = ({ customLogoUrl, size = "md", onDark = false, className = "" }) =
 		className: `inline-flex items-center gap-3 shrink-0 ${className}`,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 			src: customLogoUrl,
-			alt: "Logo Tập đoàn FPT",
+			alt: "Logo Tập đoàn KIDO",
 			referrerPolicy: "no-referrer",
-			className: `${heightClass} w-auto max-w-[180px] object-contain`
+			className: `${heightClass} w-auto max-w-[200px] object-contain`
 		})
 	});
-	const svgWidth = size === "lg" ? 176 : size === "sm" ? 76 : 104;
-	const svgHeight = size === "lg" ? 64 : size === "sm" ? 28 : 38;
+	const svgWidth = size === "lg" ? 186 : size === "sm" ? 92 : 124;
+	const svgHeight = size === "lg" ? 60 : size === "sm" ? 30 : 40;
+	const subTextColor = onDark ? "#FDE68A" : "#5C3A21";
+	const wordmarkColor = onDark ? "#FFFFFF" : "#C8102E";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: `inline-flex items-center gap-2.5 shrink-0 ${className}`,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 			width: svgWidth,
 			height: svgHeight,
-			viewBox: "0 0 180 66",
+			viewBox: "0 0 186 60",
 			fill: "none",
 			xmlns: "http://www.w3.org/2000/svg",
 			role: "img",
-			"aria-label": "Logo Tập đoàn FPT",
+			"aria-label": "Logo Tập đoàn KIDO",
 			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "2",
+					y: "6",
+					width: "46",
+					height: "46",
+					rx: "12",
+					fill: "#C8102E"
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M12 58C56 64 124 64 166 56",
-					stroke: onDark ? "rgba(255,255,255,0.22)" : "rgba(6,27,58,0.14)",
-					strokeWidth: "2.5",
+					d: "M11 42.5C19 46.5 31 46.5 39 42.5",
+					stroke: "#D99B26",
+					strokeWidth: "3",
 					strokeLinecap: "round"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M18 9C19.2 4.5 23.2 2 27.8 2H56.5C60.6 2 63.4 5.9 62.2 9.8L51.5 47.2C50.3 51.3 46.5 54 42.2 54H13.5C9.4 54 6.6 50.1 7.8 46.2L18 9Z",
-					fill: "#0066B3"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M27.8 14.5H49.2L47.3 21.3H33.9L32.3 27H44.3L42.5 33.4H30.5L27.6 43.8H19.6L27.8 14.5Z",
+					d: "M16 17H21.8V26.4L31.4 17H38.8L27.9 27.6L39.6 38.5H31.8L23.5 30.6L21.8 32.2V38.5H16V17Z",
 					fill: "#FFFFFF"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M72.5 9C73.7 4.5 77.7 2 82.3 2H111C115.1 2 117.9 5.9 116.7 9.8L106 47.2C104.8 51.3 101 54 96.7 54H68C63.9 54 61.1 50.1 62.3 46.2L72.5 9Z",
-					fill: "#F37021"
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "58",
+					y: "33",
+					fill: wordmarkColor,
+					fontFamily: "Plus Jakarta Sans, Be Vietnam Pro, sans-serif",
+					fontWeight: "800",
+					fontSize: "26",
+					letterSpacing: "1.5",
+					children: "KIDO"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					fillRule: "evenodd",
-					clipRule: "evenodd",
-					d: "M82.4 14.5H97.2C103.8 14.5 106.9 18.4 105.4 24.1C103.9 29.8 99.1 33.7 92.2 33.7H85.1L82.3 43.8H74.3L82.4 14.5ZM89.1 20.9L86.8 27.6H92.4C95.3 27.6 97.1 26.2 97.7 24.1C98.3 22.1 97.1 20.9 94.4 20.9H89.1Z",
-					fill: "#FFFFFF"
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "58",
+					y: "38",
+					width: "26",
+					height: "2.6",
+					rx: "1.3",
+					fill: "#D99B26"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M127 9C128.2 4.5 132.2 2 136.8 2H165.5C169.6 2 172.4 5.9 171.2 9.8L160.5 47.2C159.3 51.3 155.5 54 151.2 54H122.5C118.4 54 115.6 50.1 116.8 46.2L127 9Z",
-					fill: "#0DB14B"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M133.4 14.5H160.2L158.3 21.3H148.9L142.6 43.8H134.6L140.9 21.3H131.5L133.4 14.5Z",
-					fill: "#FFFFFF"
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "89",
+					y: "43",
+					fill: subTextColor,
+					fontFamily: "Plus Jakarta Sans, Be Vietnam Pro, sans-serif",
+					fontWeight: "700",
+					fontSize: "10.5",
+					letterSpacing: "2.2",
+					children: "GROUP"
 				})
 			]
 		})
@@ -70687,10 +66844,10 @@ function buildDeltaInfo(values, idx, unit) {
 	return {};
 }
 var FPT_CHART_COLORS = [
-	"#0066B3",
-	"#F37021",
-	"#0DB14B",
-	"#061B3A",
+	"#C8102E",
+	"#D99B26",
+	"#5C3A21",
+	"#15803D",
 	"#64748B"
 ];
 var CHART_KIND_OPTIONS$1 = [
@@ -70833,8 +66990,8 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 					}),
 					"aria-pressed": active,
 					title: isRec ? "Đề xuất phù hợp nhất cho bộ số liệu này" : void 0,
-					className: `inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${active ? "bg-[#0066B3] text-white" : isRec ? "bg-[#0066B3]/10 text-[#0066B3] hover:bg-[#0066B3]/20 ring-1 ring-[#0066B3]/30" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`,
-					children: [isRec && !active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-2.5 h-2.5 text-[#F37021]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: opt.label })]
+					className: `inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${active ? "bg-[#C8102E] text-white" : isRec ? "bg-[#C8102E]/10 text-[#C8102E] hover:bg-[#C8102E]/20 ring-1 ring-[#C8102E]/30" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`,
+					children: [isRec && !active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-2.5 h-2.5 text-[#D99B26]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: opt.label })]
 				}, opt.kind);
 			})
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -70855,7 +67012,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 							series: nextSeries
 						});
 					},
-					className: `w-3.5 h-3.5 rounded-full cursor-pointer border-2 transition-transform hover:scale-110 ${s.color.toUpperCase() === hex ? "border-[#061B3A] scale-110" : "border-white"}`,
+					className: `w-3.5 h-3.5 rounded-full cursor-pointer border-2 transition-transform hover:scale-110 ${s.color.toUpperCase() === hex ? "border-[#5C3A21] scale-110" : "border-white"}`,
 					style: { backgroundColor: hex }
 				}, hex))
 			}, sIdx))
@@ -70908,7 +67065,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 							type: "button",
 							onClick: () => setReplayKey((k) => k + 1),
 							"aria-label": "Chạy lại hiệu ứng biểu đồ",
-							className: "inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#0066B3] hover:bg-slate-100 transition-colors cursor-pointer",
+							className: "inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#C8102E] hover:bg-[#FAF6F0] transition-colors cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Chạy lại" })]
 						})]
 					})]
@@ -70982,7 +67139,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 									x: cx,
 									y: 186,
 									textAnchor: "middle",
-									className: "fill-[#061B3A] text-[20px] font-mono font-extrabold tabular-nums",
+									className: "fill-[#1E293B] text-[20px] font-mono font-extrabold tabular-nums",
 									children: activeSlice ? `${formatViNumber(activeSlice.share * 100, 1)}%` : formatViNumber(total * countUp, decimals > 1 ? 1 : decimals)
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
@@ -71002,9 +67159,9 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 								type: "button",
 								onMouseEnter: () => setHoveredIdx(sl.idx),
 								onMouseLeave: () => setHoveredIdx(null),
-								className: `w-full text-left px-3 py-2 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${isActive ? "border-[#0066B3] bg-[#0066B3]/5 shadow-xs" : "border-slate-200/80 bg-slate-50/60 hover:bg-white"}`,
+								className: `w-full text-left px-3 py-2 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${isActive ? "border-[#C8102E] bg-[#C8102E]/5 shadow-xs" : "border-[#E8E1D9] bg-[#FFFDF9] hover:bg-white"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "inline-flex items-center gap-2 text-xs font-semibold text-slate-700 truncate",
+									className: "inline-flex items-center gap-2 text-xs font-semibold text-[#1E293B] truncate",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "w-3 h-3 rounded-[3px] shrink-0",
 										style: { backgroundColor: sl.color }
@@ -71013,7 +67170,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 										children: sl.label
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono text-xs font-bold tabular-nums text-[#061B3A] shrink-0",
+									className: "font-mono text-xs font-bold tabular-nums text-[#1E293B] shrink-0",
 									children: [
 										formatViNumber(sl.value * countUp, decimals),
 										" (",
@@ -71068,7 +67225,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 							type: "button",
 							onClick: () => setReplayKey((k) => k + 1),
 							"aria-label": "Chạy lại hiệu ứng biểu đồ",
-							className: "inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#0066B3] hover:bg-slate-100 transition-colors cursor-pointer",
+							className: "inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#C8102E] hover:bg-[#FAF6F0] transition-colors cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Chạy lại" })]
 						})]
 					})]
@@ -71107,7 +67264,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 						const valX = padL + (val - scale.min) / range * plotW;
 						const rectX = Math.min(zeroX, valX);
 						const rectW = Math.max(4, Math.abs(valX - zeroX));
-						const fill = val >= 0 ? "#0DB14B" : val <= severeNegThreshold ? "#F37021" : "#0066B3";
+						const fill = val >= 0 ? "#15803D" : val <= severeNegThreshold ? "#C8102E" : "#D99B26";
 						const isActive = hoveredIdx === idx;
 						const formattedVal = val > 0 ? `+${formatViNumber(animVal, decimals)}` : formatViNumber(animVal, decimals);
 						const textOnRight = val >= 0 || rectX - padL < 86;
@@ -71134,14 +67291,14 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 									width: plotW,
 									height: Math.max(1, rowStep - 4),
 									rx: 6,
-									fill: isActive ? "#0066B3" : "transparent",
+									fill: isActive ? "#C8102E" : "transparent",
 									fillOpacity: isActive ? .06 : 0
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
 									x: padL - 10,
 									y: yCenter + 4,
 									textAnchor: "end",
-									className: `text-[12.5px] transition-colors ${isActive ? "fill-[#061B3A] font-bold" : "fill-slate-700 font-medium"}`,
+									className: `text-[12.5px] transition-colors ${isActive ? "fill-[#1E293B] font-bold" : "fill-slate-700 font-medium"}`,
 									children: label
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
@@ -71251,15 +67408,15 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "inline-flex items-center gap-1.5 text-xs lg:text-sm text-slate-700 font-medium",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inline-block w-3 h-3 rounded-[3px] bg-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Mốc đầu / cuối" })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inline-block w-3 h-3 rounded-[3px] bg-[#5C3A21]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Mốc đầu / cuối" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "inline-flex items-center gap-1.5 text-xs lg:text-sm text-slate-700 font-medium",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inline-block w-3 h-3 rounded-[3px] bg-[#0DB14B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tác động tăng (+)" })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inline-block w-3 h-3 rounded-[3px] bg-[#15803D]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tác động tăng (+)" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "inline-flex items-center gap-1.5 text-xs lg:text-sm text-slate-700 font-medium",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inline-block w-3 h-3 rounded-[3px] bg-[#F37021]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tác động giảm (−)" })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inline-block w-3 h-3 rounded-[3px] bg-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tác động giảm (−)" })]
 							})
 						]
 					})
@@ -71272,7 +67429,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 						type: "button",
 						onClick: () => setReplayKey((k) => k + 1),
 						"aria-label": "Chạy lại hiệu ứng biểu đồ",
-						className: "inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#0066B3] hover:bg-slate-100 transition-colors cursor-pointer",
+						className: "inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#C8102E] hover:bg-[#FAF6F0] transition-colors cursor-pointer",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Chạy lại" })]
 					})]
 				})]
@@ -71343,7 +67500,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 						width: Math.max(8, slotW - 8),
 						height: plotH,
 						rx: 8,
-						fill: "#0066B3",
+						fill: "#C8102E",
 						fillOpacity: .055,
 						className: "pointer-events-none"
 					}),
@@ -71354,7 +67511,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 							x: cx,
 							y: padT + plotH + (hasNegValues ? 36 : 24),
 							textAnchor: "middle",
-							className: `text-[12px] transition-colors ${isActive ? "fill-[#0066B3] font-extrabold" : "fill-slate-700 font-semibold"}`,
+							className: `text-[12px] transition-colors ${isActive ? "fill-[#C8102E] font-extrabold" : "fill-slate-700 font-semibold"}`,
 							children: label
 						}, `${label}-${idx}`);
 					}),
@@ -71438,7 +67595,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 										stroke: "#FFFFFF",
 										strokeWidth: 3.5
 									},
-									className: `${denseLargeLabels ? count >= 3 ? "text-[8.6px]" : "text-[9px]" : "text-[11px]"} font-mono tabular-nums ${isColActive ? "fill-[#061B3A] font-extrabold" : "fill-slate-800 font-semibold"}`,
+									className: `${denseLargeLabels ? count >= 3 ? "text-[8.6px]" : "text-[9px]" : "text-[11px]"} font-mono tabular-nums ${isColActive ? "fill-[#1E293B] font-extrabold" : "fill-slate-800 font-semibold"}`,
 									children: formatViNumber(animVal, decimals > 1 ? 1 : decimals)
 								})] }, `${series.name}-${sIdx}`);
 							})]
@@ -71567,7 +67724,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 											stroke: "#FFFFFF",
 											strokeWidth: 3.5
 										},
-										className: `${visibleSeries.length >= 4 ? "text-[9.5px]" : "text-[10.5px]"} font-mono tabular-nums ${isPointActive ? "fill-[#061B3A] font-extrabold" : "fill-slate-800 font-semibold"}`,
+										className: `${visibleSeries.length >= 4 ? "text-[9.5px]" : "text-[10.5px]"} font-mono tabular-nums ${isPointActive ? "fill-[#1E293B] font-extrabold" : "fill-slate-800 font-semibold"}`,
 										children: [formatViNumber(pt.v * countUp, decimals), (series.unit ?? config.yAxisUnit) === "%" ? "%" : ""]
 									})] }, `${series.name}-${idx}`);
 								})
@@ -71629,7 +67786,7 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 								x,
 								yTop,
 								h: Math.max(4, yBottom - yTop),
-								fill: isEndpoint ? "#0066B3" : val >= 0 ? "#0DB14B" : "#F37021",
+								fill: isEndpoint ? "#5C3A21" : val >= 0 ? "#15803D" : "#C8102E",
 								connectorY: toY(endVal)
 							};
 						});
@@ -71715,14 +67872,14 @@ var AnimatedChart = ({ config, isEditMode = false, onUpdateConfig }) => {
 	});
 };
 var ChartTooltip = ({ tooltip }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-	className: "pointer-events-none absolute z-20 min-w-[230px] rounded-xl bg-[#061B3A]/95 backdrop-blur-xs text-white px-3.5 py-2.5 shadow-2xl border border-white/15 transition-all duration-150",
+	className: "pointer-events-none absolute z-20 min-w-[230px] rounded-xl bg-[#2A1810]/95 backdrop-blur-xs text-white px-3.5 py-2.5 shadow-2xl border border-[#F3C669]/25 transition-all duration-150",
 	style: {
 		left: `${tooltip.xPercent}%`,
 		top: `${tooltip.yPercent}%`,
 		transform: "translate(-50%, 0)"
 	},
 	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-		className: "text-xs font-bold text-[#60B4FF] mb-1.5 border-b border-white/15 pb-1",
+		className: "text-xs font-bold text-[#F3C669] mb-1.5 border-b border-white/15 pb-1",
 		children: tooltip.title
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "space-y-1.5",
@@ -71740,7 +67897,7 @@ var ChartTooltip = ({ tooltip }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)
 					className: "font-mono font-bold tabular-nums text-white",
 					children: item.value
 				}), item.delta && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: `px-1.5 py-0.5 rounded text-[10px] font-mono font-bold tabular-nums ${item.deltaTone === "up" ? "bg-[#0DB14B]/25 text-[#4ADE80]" : item.deltaTone === "down" ? "bg-[#F37021]/25 text-[#FF9859]" : "bg-white/10 text-white/80"}`,
+					className: `px-1.5 py-0.5 rounded text-[10px] font-mono font-bold tabular-nums ${item.deltaTone === "up" ? "bg-[#15803D]/30 text-[#4ADE80]" : item.deltaTone === "down" ? "bg-[#C8102E]/35 text-[#FDA4AF]" : "bg-white/10 text-white/80"}`,
 					children: item.delta
 				})]
 			})]
@@ -71792,21 +67949,21 @@ var EditableImageFrame = ({ imageKey, customUrl, caption, fit = "cover", compact
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 		className: `flex flex-col h-full min-h-0 ${className}`,
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: `relative flex-1 min-h-0 ${compact ? "min-h-[92px]" : "min-h-[180px]"} rounded-2xl overflow-hidden bg-slate-100 border border-[#E2E8F0] shadow-xs group`,
+			className: `relative flex-1 min-h-0 ${compact ? "min-h-[92px]" : "min-h-[180px]"} rounded-2xl overflow-hidden bg-[#FAF6F0] border border-[#E8E1D9] shadow-xs group`,
 			children: [
 				canEditImage ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => setMenuOpen((o) => !o),
 					"aria-label": `Tùy chỉnh hình ảnh: ${defaultAsset.title}`,
-					className: "relative block w-full h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] focus-visible:ring-offset-2 cursor-pointer",
+					className: "relative block w-full h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] focus-visible:ring-offset-2 cursor-pointer",
 					children: [!imgFailed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 						src: resolvedSrc,
 						alt: defaultAsset.alt,
 						referrerPolicy: "no-referrer",
 						onError: () => setImgFailed(true),
-						className: `absolute inset-0 w-full h-full ${effectiveFit === "contain" ? "object-contain bg-slate-50 p-1.5" : "object-cover"} transition-transform duration-300 ease-out group-hover:scale-[1.02]`
+						className: `absolute inset-0 w-full h-full ${effectiveFit === "contain" ? "object-contain bg-[#FFFDF9] p-1.5" : "object-cover"} transition-transform duration-300 ease-out group-hover:scale-[1.02]`
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#061B3A] via-[#0066B3] to-[#0DB14B] text-white",
+						className: "absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#5C3A21] via-[#C8102E] to-[#D99B26] text-white",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-8 h-8 mb-2 opacity-85" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -71819,10 +67976,10 @@ var EditableImageFrame = ({ imageKey, customUrl, caption, fit = "cover", compact
 							})
 						]
 					}), !menuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "absolute inset-0 bg-[#061B3A]/0 group-hover:bg-[#061B3A]/40 transition-colors duration-200 flex items-end justify-between p-3",
+						className: "absolute inset-0 bg-[#2A1810]/0 group-hover:bg-[#2A1810]/35 transition-colors duration-200 flex items-end justify-between p-3",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/95 text-[#061B3A] text-xs font-semibold shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-3.5 h-3.5 text-[#F37021]" }), compact ? "Đổi ảnh" : "Tải ảnh / Dán link / Tỷ lệ"]
+							className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/95 text-[#1E293B] text-xs font-semibold shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-3.5 h-3.5 text-[#C8102E]" }), compact ? "Đổi ảnh" : "Tải ảnh / Dán link / Tỷ lệ"]
 						})
 					})]
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -71835,9 +67992,9 @@ var EditableImageFrame = ({ imageKey, customUrl, caption, fit = "cover", compact
 						draggable: false,
 						referrerPolicy: "no-referrer",
 						onError: () => setImgFailed(true),
-						className: `absolute inset-0 w-full h-full pointer-events-none select-none ${effectiveFit === "contain" ? "object-contain bg-slate-50 p-1.5" : "object-cover"}`
+						className: `absolute inset-0 w-full h-full pointer-events-none select-none ${effectiveFit === "contain" ? "object-contain bg-[#FFFDF9] p-1.5" : "object-cover"}`
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#061B3A] via-[#0066B3] to-[#0DB14B] text-white",
+						className: "absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#5C3A21] via-[#C8102E] to-[#D99B26] text-white",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "font-display font-semibold text-sm",
 							children: defaultAsset.title
@@ -71848,12 +68005,12 @@ var EditableImageFrame = ({ imageKey, customUrl, caption, fit = "cover", compact
 					role: "dialog",
 					"aria-label": "Tùy chọn khung hình ảnh",
 					onClick: (e) => e.stopPropagation(),
-					className: "absolute inset-2 z-20 rounded-xl bg-white/98 backdrop-blur-md border border-slate-200 shadow-xl p-3 flex flex-col justify-between gap-2 overflow-y-auto text-slate-800",
+					className: "absolute inset-2 z-20 rounded-xl bg-white/98 backdrop-blur-md border border-[#E8E1D9] shadow-xl p-3 flex flex-col justify-between gap-2 overflow-y-auto text-slate-800",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-xs font-bold text-[#061B3A] truncate",
+								className: "text-xs font-bold text-[#1E293B] truncate",
 								children: "Tùy chỉnh khung ảnh"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
@@ -71869,13 +68026,13 @@ var EditableImageFrame = ({ imageKey, customUrl, caption, fit = "cover", compact
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => inputRef.current?.click(),
-									className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-xs font-semibold cursor-pointer",
+									className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-semibold cursor-pointer",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-3.5 h-3.5" }), "Tải từ máy"]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: toggleFit,
-									className: "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer",
+									className: "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FAF6F0] hover:bg-[#F3ECE2] text-[#5C3A21] text-xs font-semibold cursor-pointer",
 									children: [effectiveFit === "cover" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimize, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize, { className: "w-3.5 h-3.5" }), effectiveFit === "cover" ? "Cover" : "Contain"]
 								}),
 								customUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -71910,17 +68067,17 @@ var EditableImageFrame = ({ imageKey, customUrl, caption, fit = "cover", compact
 									onChange: (e) => setUrlDraft(e.target.value),
 									placeholder: "Dán link ảnh https://...",
 									"aria-label": "Dán đường dẫn ảnh",
-									className: "w-full pl-7 pr-2 py-1.5 rounded-lg border border-slate-200 text-xs focus:border-[#0066B3] focus:outline-none"
+									className: "w-full pl-7 pr-2 py-1.5 rounded-lg border border-slate-200 text-xs focus:border-[#C8102E] focus:outline-none"
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "submit",
-								className: "px-2.5 py-1.5 rounded-lg bg-[#F37021] hover:bg-[#dc6117] text-white text-xs font-semibold shrink-0 cursor-pointer",
+								className: "px-2.5 py-1.5 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] text-white text-xs font-semibold shrink-0 cursor-pointer",
 								children: "Áp dụng"
 							})]
 						}),
 						onChangeAssetKey && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-[11px] font-semibold text-slate-500 mb-1",
-							children: "Hoặc chọn nhanh ảnh chủ đề FPT:"
+							children: "Hoặc chọn nhanh ảnh chủ đề KIDO:"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "grid grid-cols-4 gap-1.5",
 							children: ALL_IMAGE_KEYS.map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -71931,7 +68088,7 @@ var EditableImageFrame = ({ imageKey, customUrl, caption, fit = "cover", compact
 									setMenuOpen(false);
 								},
 								title: DEFAULT_IMAGE_ASSETS[key].title,
-								className: `h-9 rounded-md overflow-hidden border-2 cursor-pointer transition-all ${key === imageKey ? "border-[#0066B3]" : "border-transparent hover:border-slate-300"}`,
+								className: `h-9 rounded-md overflow-hidden border-2 cursor-pointer transition-all ${key === imageKey ? "border-[#C8102E]" : "border-transparent hover:border-slate-300"}`,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 									src: DEFAULT_IMAGE_ASSETS[key].src,
 									alt: DEFAULT_IMAGE_ASSETS[key].title,
@@ -71960,105 +68117,105 @@ var EditableImageFrame = ({ imageKey, customUrl, caption, fit = "cover", compact
 var EXECUTIVE_ICON_CATALOG = [
 	{
 		key: "growth-trend",
-		label: "Tăng trưởng",
-		category: "Tài chính",
-		defaultColor: "#0DB14B",
-		description: "Biểu trưng tăng trưởng doanh thu, lợi nhuận và CAGR"
+		label: "Tăng trưởng & Năng suất",
+		category: "Hiệu quả",
+		defaultColor: "#15803D",
+		description: "Biểu trưng cải tiến chất lượng, năng suất và tăng trưởng ổn định"
 	},
 	{
 		key: "bar-chart",
 		label: "Biểu đồ KPI",
-		category: "Tài chính",
-		defaultColor: "#0066B3",
-		description: "Phân tích hiệu suất kinh doanh đa giai đoạn"
+		category: "Đo lường",
+		defaultColor: "#C8102E",
+		description: "Phân tích chỉ số chất lượng, tỷ lệ đạt chuẩn và hiệu suất chuỗi cung ứng"
 	},
 	{
 		key: "risk-alert",
 		label: "Cảnh báo rủi ro",
-		category: "Quản trị",
-		defaultColor: "#F37021",
-		description: "Cảnh báo độ nhạy tỷ giá, lãi suất, biên lợi nhuận"
+		category: "Kiểm soát",
+		defaultColor: "#D99B26",
+		description: "Điểm kiểm soát tới hạn CCP, lỗi quy trình và cảnh báo tồn kho"
 	},
 	{
 		key: "ai-chip",
-		label: "AI & Bán dẫn",
-		category: "Công nghệ",
-		defaultColor: "#0066B3",
-		description: "FPT AI Factory, GPU Cloud & công nghệ lõi"
+		label: "Công nghệ & Tự động hóa",
+		category: "Vận hành",
+		defaultColor: "#C8102E",
+		description: "Dây chuyền sản xuất bánh tự động, cảm biến nhiệt độ & truy xuất nguồn gốc"
 	},
 	{
 		key: "globe-network",
-		label: "Toàn cầu hóa",
-		category: "Chiến lược",
-		defaultColor: "#0066B3",
-		description: "Xuất khẩu phần mềm toàn cầu (Nhật, Mỹ, EU, APAC)"
+		label: "Mạng lưới cung ứng",
+		category: "Chuỗi cung ứng",
+		defaultColor: "#5C3A21",
+		description: "Kết nối nhà cung cấp nguyên liệu, kho lạnh và hệ thống phân phối"
 	},
 	{
 		key: "shield-check",
-		label: "An toàn & Kỷ luật",
-		category: "Quản trị",
-		defaultColor: "#0DB14B",
-		description: "Cấu trúc vốn an toàn, kiểm soát rủi ro và thanh khoản"
+		label: "An toàn & Chuẩn QC",
+		category: "Chất lượng",
+		defaultColor: "#15803D",
+		description: "Chứng nhận ISO 22000, HACCP, vệ sinh an toàn thực phẩm và kiểm định"
 	},
 	{
 		key: "cash-flow",
-		label: "Dòng tiền CFO",
-		category: "Tài chính",
-		defaultColor: "#0DB14B",
-		description: "Dòng tiền hoạt động kinh doanh và dòng tiền tự do FCF"
+		label: "Luân chuyển & Tồn kho",
+		category: "Chuỗi cung ứng",
+		defaultColor: "#D99B26",
+		description: "Vòng quay nguyên liệu, tồn kho FEFO/FIFO và tối ưu chi phí chất lượng"
 	},
 	{
 		key: "target-goal",
-		label: "Mục tiêu 2026",
+		label: "Mục tiêu & Giải pháp",
 		category: "Chiến lược",
-		defaultColor: "#F37021",
-		description: "Kế hoạch chiến lược, KPI trọng tâm và hàm ý quản trị"
+		defaultColor: "#C8102E",
+		description: "KPI trọng tâm, chuẩn hóa quy trình và giải pháp cải tiến liên tục"
 	},
 	{
 		key: "building-corp",
-		label: "Tập đoàn FPT",
+		label: "Tập đoàn KIDO",
 		category: "Doanh nghiệp",
-		defaultColor: "#061B3A",
-		description: "Hệ sinh thái Công nghệ – Viễn thông – Giáo dục"
+		defaultColor: "#5C3A21",
+		description: "Hệ thống nhà máy, trung tâm phân phối và vận hành ngành hàng bánh"
 	},
 	{
 		key: "award-star",
-		label: "Dẫn đầu thị phần",
+		label: "Chuẩn mực thương hiệu",
 		category: "Điểm nhấn",
-		defaultColor: "#F37021",
-		description: "Thành tựu nổi bật, định vị thương hiệu và cổ tức bền vững"
+		defaultColor: "#D99B26",
+		description: "Uy tín thương hiệu thực phẩm, chất lượng sản phẩm và sự hài lòng khách hàng"
 	}
 ];
 var FPT_ICON_COLORS = [
 	{
-		label: "FPT Blue",
-		hex: "#0066B3"
+		label: "Đỏ KIDO",
+		hex: "#C8102E"
 	},
 	{
-		label: "FPT Orange",
-		hex: "#F37021"
+		label: "Vàng Bánh Nướng",
+		hex: "#D99B26"
 	},
 	{
-		label: "FPT Green",
-		hex: "#0DB14B"
+		label: "Nâu Cacao",
+		hex: "#5C3A21"
 	},
 	{
-		label: "FPT Navy",
-		hex: "#061B3A"
+		label: "Xanh Đạt Chuẩn",
+		hex: "#15803D"
 	}
 ];
-/** Auto-pick the most relevant executive icon based on Vietnamese financial/tech keywords */
+/** Auto-pick the most relevant executive icon based on Vietnamese supply chain & quality keywords */
 function pickSemanticIconForText(text) {
 	const lower = text.toLowerCase();
-	if (/rủi ro|cảnh báo|áp lực|suy giảm|thách thức|nợ xấu|độ nhạy|nhạy cảm|biến động|giảm/.test(lower)) return "risk-alert";
-	if (/\bai\b|gpu|chip|bán dẫn|cloud|factory|công nghệ|chuyển đổi số|dx|phần mềm|kỹ thuật số/.test(lower)) return "ai-chip";
-	if (/dòng tiền|cfo|cfi|cff|fcf|tiền mặt|tiền gửi|thanh khoản|cổ tức/.test(lower)) return "cash-flow";
-	if (/toàn cầu|quốc tế|nhật bản|châu âu|hoa kỳ|mỹ|apac|xuất khẩu|nước ngoài/.test(lower)) return "globe-network";
-	if (/an toàn|bảo vệ|ổn định|vững chắc|phòng thủ|kỷ luật|bảo mật|thanh toán/.test(lower)) return "shield-check";
-	if (/mục tiêu|kế hoạch|dự báo|2026|khuyến nghị|giải pháp|hàm ý|chiến lược|kịch bản/.test(lower)) return "target-goal";
-	if (/tăng trưởng|cagr|bứt phá|đột phá|vượt|biên|roe|roa|ros|lợi nhuận|doanh thu/.test(lower)) return "growth-trend";
-	if (/hệ sinh thái|tập đoàn|viễn thông|giáo dục|cơ cấu|tài sản|nguồn vốn|vốn chủ/.test(lower)) return "building-corp";
-	if (/dẫn đầu|vị thế|uy tín|thành tựu|top|nhóm 5|kết luận/.test(lower)) return "award-star";
+	if (/rủi ro|cảnh báo|áp lực|suy giảm|thách thức|lỗi|hỏng|\bccp\b|hết hạn|biến động|giảm/.test(lower)) return "risk-alert";
+	if (/dây chuyền|tự động|công nghệ|cảm biến|truy xuất|mã qr|số hóa|erp|thiết bị/.test(lower)) return "ai-chip";
+	if (/tồn kho|luân chuyển|fifo|fefo|chi phí|vòng quay|dòng chảy|vận chuyển/.test(lower)) return "cash-flow";
+	if (/chuỗi cung ứng|phân phối|nhà cung cấp|logistics|mạng lưới|đại lý|xuất khẩu/.test(lower)) return "globe-network";
+	if (/an toàn|chất lượng|haccp|iso|qc|qa|kiểm định|kiểm soát|vệ sinh|đạt chuẩn|bảo quản/.test(lower)) return "shield-check";
+	if (/mục tiêu|kế hoạch|khuyến nghị|giải pháp|cải tiến|chiến lược|đề xuất/.test(lower)) return "target-goal";
+	if (/tăng trưởng|năng suất|hiệu suất|vượt|tỷ lệ|hiệu quả|doanh thu/.test(lower)) return "growth-trend";
+	if (/nhà máy|tập đoàn|kido|cơ cấu|hệ thống|vận hành|ngành hàng bánh/.test(lower)) return "building-corp";
+	if (/dẫn đầu|vị thế|uy tín|thành tựu|thương hiệu|kết luận|khách hàng/.test(lower)) return "award-star";
 	return "bar-chart";
 }
 var ExecutiveIcon = ({ iconKey, color, size = 24, animated = true, className = "" }) => {
@@ -72409,10 +68566,10 @@ var CHART_KIND_OPTIONS = [
 	}
 ];
 var SERIES_COLORS = [
-	"#0066B3",
-	"#F37021",
-	"#0DB14B",
-	"#061B3A"
+	"#C8102E",
+	"#D99B26",
+	"#15803D",
+	"#5C3A21"
 ];
 var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activeSlidePeers = [], customImages, onUpdateSlide, onDraggingChange, onReportActivity }) => {
 	const blocks = slide.freeBlocks ?? [];
@@ -72532,7 +68689,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 		children: blocks.map((rawBlock) => {
 			const block = liveBlock?.id === rawBlock.id ? liveBlock : rawBlock;
 			const editingPeer = canEdit ? activeSlidePeers.find((p) => p.activeField === `free:${block.id}` || p.activeField === `drag:free:${block.id}` || p.activeField === `resize:free:${block.id}`) : void 0;
-			const kindLabel = block.kind === "text" ? "Ô văn bản" : block.kind === "image" ? "Khung ảnh" : block.kind === "icon" ? "Icon FPT" : block.kind === "gif" ? "Ảnh GIF động" : block.kind === "table" ? "Bảng dữ liệu" : "Biểu đồ";
+			const kindLabel = block.kind === "text" ? "Ô văn bản" : block.kind === "image" ? "Khung ảnh" : block.kind === "icon" ? "Icon KIDO" : block.kind === "gif" ? "Ảnh GIF động" : block.kind === "table" ? "Bảng dữ liệu" : "Biểu đồ";
 			const isEditingThisChart = isEditMode && block.kind === "chart" && editingChartId === block.id;
 			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"data-testid": `free-block-${block.kind}`,
@@ -72547,7 +68704,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 					height: block.height,
 					...editingPeer ? { boxShadow: `0 0 0 2px ${editingPeer.accentColor}` } : {}
 				},
-				className: `pointer-events-auto absolute rounded-2xl bg-white/97 backdrop-blur-xs border shadow-md flex flex-col ${isEditMode ? "border-[#0066B3]/60 ring-2 ring-[#0066B3]/15" : "border-[#E2E8F0]"}`,
+				className: `pointer-events-auto absolute rounded-2xl bg-white/97 backdrop-blur-xs border shadow-md flex flex-col ${isEditMode ? "border-[#C8102E]/55 ring-2 ring-[#C8102E]/15" : "border-[#E8E1D9]"}`,
 				children: [
 					editingPeer && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 						style: { backgroundColor: editingPeer.accentColor },
@@ -72559,7 +68716,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 						] })]
 					}),
 					isEditMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-2 px-2.5 py-1 bg-[#061B3A] text-white rounded-t-2xl text-[11px] shrink-0",
+						className: "flex items-center justify-between gap-2 px-2.5 py-1 bg-[#5C3A21] text-white rounded-t-2xl text-[11px] shrink-0",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
@@ -72567,7 +68724,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 								onPointerDown: (e) => startDrag(block, e),
 								"aria-label": "Kéo khối tự do",
 								className: "inline-flex items-center gap-1 font-semibold cursor-grab active:cursor-grabbing disabled:opacity-50 shrink-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GripVertical, { className: "w-3.5 h-3.5 text-[#FF9859]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: kindLabel })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GripVertical, { className: "w-3.5 h-3.5 text-[#F3C669]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: kindLabel })]
 							}),
 							block.kind === "table" && block.tableData && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-1 ml-auto mr-1",
@@ -72642,7 +68799,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 								type: "button",
 								"data-testid": "free-chart-edit-data-btn",
 								onClick: () => setEditingChartId((cur) => cur === block.id ? null : block.id),
-								className: `ml-auto mr-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold cursor-pointer ${isEditingThisChart ? "bg-[#F37021] text-white" : "bg-white/15 hover:bg-white/25 text-white"}`,
+								className: `ml-auto mr-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold cursor-pointer ${isEditingThisChart ? "bg-[#D99B26] text-white" : "bg-white/15 hover:bg-white/25 text-white"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-2.5 h-2.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isEditingThisChart ? "Xem biểu đồ" : "Sửa số liệu" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -72684,7 +68841,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 									onReportActivity?.(null);
 								},
 								style: {
-									color: block.textStyle?.color ?? "#061B3A",
+									color: block.textStyle?.color ?? "#1E293B",
 									fontWeight: block.textStyle?.bold ? 700 : 500,
 									textAlign: block.textStyle?.align ?? "left"
 								},
@@ -72692,7 +68849,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 								children: block.text
 							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								style: {
-									color: block.textStyle?.color ?? "#061B3A",
+									color: block.textStyle?.color ?? "#1E293B",
 									fontWeight: block.textStyle?.bold ? 700 : 500,
 									textAlign: block.textStyle?.align ?? "left"
 								},
@@ -72751,17 +68908,17 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 										});
 										onReportActivity?.(null);
 									},
-									className: "font-display font-bold text-sm text-[#061B3A] outline-none px-1 cursor-text",
+									className: "font-display font-bold text-sm text-[#1E293B] outline-none px-1 cursor-text",
 									children: block.tableData.title || "Tiêu đề bảng"
 								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-display font-bold text-sm text-[#061B3A] px-1",
+									className: "font-display font-bold text-sm text-[#1E293B] px-1",
 									children: block.tableData.title
 								})), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "flex-1 min-h-0 overflow-auto rounded-xl border border-[#0066B3]/25",
+									className: "flex-1 min-h-0 overflow-auto rounded-xl border border-[#C8102E]/25",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
 										className: "w-full border-collapse text-xs",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
-											className: "bg-[#061B3A] text-white",
+											className: "bg-[#C8102E] text-white",
 											children: block.tableData.headers.map((header, colIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
 												className: "px-2.5 py-2 text-left font-bold border-r border-white/15 last:border-r-0 whitespace-nowrap",
 												children: isEditMode ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -72803,7 +68960,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 										}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
 											className: "divide-y divide-slate-200",
 											children: block.tableData.rows.map((row, rowIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
-												className: rowIdx % 2 === 0 ? "bg-white" : "bg-[#F4F6F9]/80",
+												className: rowIdx % 2 === 0 ? "bg-white" : "bg-[#FAF6F0]/90",
 												children: block.tableData.headers.map((_, colIdx) => {
 													const cellVal = row[colIdx] ?? "";
 													const commitCell = (nextVal) => {
@@ -72821,7 +68978,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 														});
 													};
 													return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-														className: `px-2.5 py-1.5 border-r border-slate-200/75 last:border-r-0 align-top text-slate-800 ${colIdx === 0 ? "font-mono font-semibold text-[#061B3A] w-10" : ""} ${colIdx === 2 ? "font-mono tabular-nums" : ""}`,
+														className: `px-2.5 py-1.5 border-r border-[#E8E1D9]/80 last:border-r-0 align-top text-slate-800 ${colIdx === 0 ? "font-mono font-semibold text-[#1E293B] w-10" : ""} ${colIdx === 2 ? "font-mono tabular-nums" : ""}`,
 														children: isEditMode ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 															contentEditable: true,
 															suppressContentEditableWarning: true,
@@ -72837,7 +68994,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 																commitCell(nextVal);
 																onReportActivity?.(null);
 															},
-															className: "outline-none min-h-[18px] leading-snug cursor-text focus:bg-blue-50/70 rounded px-0.5",
+															className: "outline-none min-h-[18px] leading-snug cursor-text focus:bg-red-50/70 rounded px-0.5",
 															children: cellVal
 														}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 															className: "min-h-[18px] leading-snug",
@@ -72856,7 +69013,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 									className: "flex flex-wrap items-center gap-2",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-											className: "flex items-center gap-1 font-semibold text-[#061B3A]",
+											className: "flex items-center gap-1 font-semibold text-[#1E293B]",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Loại:" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 												value: block.chartConfig.kind,
 												onChange: (e) => updateBlock({
@@ -72874,7 +69031,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-											className: "flex items-center gap-1 font-semibold text-[#061B3A]",
+											className: "flex items-center gap-1 font-semibold text-[#1E293B]",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đơn vị:" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 												type: "text",
 												value: block.chartConfig.yAxisUnit,
@@ -72906,7 +69063,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 													}
 												});
 											},
-											className: "px-2 py-1 rounded bg-[#0066B3]/10 text-[#0066B3] font-semibold hover:bg-[#0066B3]/20 cursor-pointer",
+											className: "px-2 py-1 rounded bg-[#C8102E]/10 text-[#C8102E] font-semibold hover:bg-[#C8102E]/20 cursor-pointer",
 											children: "+ Mốc"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -72928,7 +69085,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 													}
 												});
 											},
-											className: "px-2 py-1 rounded bg-[#0DB14B]/10 text-[#067A33] font-semibold hover:bg-[#0DB14B]/20 cursor-pointer",
+											className: "px-2 py-1 rounded bg-[#15803D]/10 text-[#15803D] font-semibold hover:bg-[#15803D]/20 cursor-pointer",
 											children: "+ Chuỗi"
 										})
 									]
@@ -72937,7 +69094,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
 										className: "w-full border-collapse text-[11px]",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-											className: "bg-slate-100 text-[#061B3A]",
+											className: "bg-[#FAF6F0] text-[#1E293B]",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
 												className: "p-1.5 text-left font-bold border-r border-slate-200",
 												children: "Chuỗi dữ liệu"
@@ -73028,12 +69185,12 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "rounded-2xl p-3 flex items-center justify-center",
 									style: {
-										backgroundColor: `${block.iconColor ?? "#0066B3"}14`,
-										border: `1px solid ${block.iconColor ?? "#0066B3"}30`
+										backgroundColor: `${block.iconColor ?? "#C8102E"}14`,
+										border: `1px solid ${block.iconColor ?? "#C8102E"}30`
 									},
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExecutiveIcon, {
 										iconKey: block.iconKey ?? "growth-trend",
-										color: block.iconColor ?? "#0066B3",
+										color: block.iconColor ?? "#C8102E",
 										size: Math.max(32, Math.min(72, Math.round(Math.min(block.width, block.height) * .4))),
 										animated: block.iconAnimated ?? true
 									})
@@ -73058,10 +69215,10 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 											iconLabel: txt
 										});
 									},
-									className: "text-xs font-bold text-[#061B3A] leading-tight outline-none px-1 cursor-text",
+									className: "text-xs font-bold text-[#1E293B] leading-tight outline-none px-1 cursor-text",
 									children: block.iconLabel || "Nhãn Icon"
 								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-xs font-bold text-[#061B3A] leading-tight px-1",
+									className: "text-xs font-bold text-[#1E293B] leading-tight px-1",
 									children: block.iconLabel
 								}))]
 							}),
@@ -73069,7 +69226,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 								className: "flex-1 min-h-0 flex flex-col items-center justify-center gap-1.5",
 								children: [block.gifUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 									src: block.gifUrl,
-									alt: block.imageCaption || "GIF minh họa FPT",
+									alt: block.imageCaption || "GIF minh họa KIDO",
 									referrerPolicy: "no-referrer",
 									draggable: false,
 									onContextMenu: (e) => {
@@ -73077,7 +69234,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 									},
 									className: "w-full flex-1 min-h-0 object-contain rounded-xl select-none"
 								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "w-full flex-1 rounded-xl bg-[#F4F6F9] border border-dashed border-slate-300 flex items-center justify-center text-xs text-slate-500",
+									className: "w-full flex-1 rounded-xl bg-[#FAF6F0] border border-dashed border-[#E8E1D9] flex items-center justify-center text-xs text-slate-500",
 									children: "Chưa có URL GIF"
 								}), block.imageCaption && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "text-[11px] font-medium text-slate-600 text-center truncate w-full",
@@ -73090,7 +69247,7 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 						type: "button",
 						onPointerDown: (e) => startResize(block, e),
 						"aria-label": "Kéo thay đổi kích thước khối",
-						className: "absolute -bottom-2 -right-2 w-5 h-5 rounded-md bg-[#F37021] text-white flex items-center justify-center shadow-sm cursor-nwse-resize",
+						className: "absolute -bottom-2 -right-2 w-5 h-5 rounded-md bg-[#D99B26] text-white flex items-center justify-center shadow-sm cursor-nwse-resize",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "w-3 h-3" })
 					})
 				]
@@ -73100,15 +69257,15 @@ var FreeformBlocksLayer = ({ slide, isEditMode, isLocked, canEdit = false, activ
 };
 // src/components/layouts/CoverAndSectionLayouts.tsx
 var ACCENT_TOP_BORDER = {
-	blue: "bg-[#0066B3]",
-	orange: "bg-[#F37021]",
-	green: "bg-[#0DB14B]",
-	navy: "bg-[#061B3A]"
+	blue: "bg-[#C8102E]",
+	orange: "bg-[#D99B26]",
+	green: "bg-[#15803D]",
+	navy: "bg-[#5C3A21]"
 };
 var ACCENT_TEXT_ON_DARK = {
-	blue: "text-[#60B4FF]",
-	orange: "text-[#FF9859]",
-	green: "text-[#4ADE80]",
+	blue: "text-[#FDA4AF]",
+	orange: "text-[#FCD34D]",
+	green: "text-[#86EFAC]",
 	navy: "text-white"
 };
 function resolveBackdropUrl(slide, customImages) {
@@ -73120,9 +69277,25 @@ var CoverLayout = ({ slide, customLogoUrl, customImages }) => {
 	const ctx = useCanvasEditor();
 	const meta = slide.coverMeta;
 	const backdropUrl = resolveBackdropUrl(slide, customImages);
+	const isDark = slide.theme === "dark";
+	const updateMeta = (patch) => {
+		if (!ctx || !meta) return;
+		ctx.onUpdateSlide({
+			...slide,
+			coverMeta: {
+				...meta,
+				...patch
+			}
+		});
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "relative h-full w-full flex flex-col justify-between p-10 lg:p-14 text-white overflow-hidden",
+		className: `relative h-full w-full flex flex-col justify-between p-9 lg:p-14 overflow-hidden ${isDark ? "bg-[#2A1810] text-white" : "bg-[#FFFDF9] text-[#1E293B]"}`,
 		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute top-0 inset-x-0 h-1.5 z-20",
+				style: { background: "linear-gradient(90deg, #C8102E 0%, #D71920 50%, #D99B26 85%, #5C3A21 100%)" }
+			}),
 			backdropUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"aria-hidden": "true",
 				className: "pointer-events-none absolute inset-0 z-0",
@@ -73130,33 +69303,44 @@ var CoverLayout = ({ slide, customLogoUrl, customImages }) => {
 					src: backdropUrl,
 					alt: "",
 					referrerPolicy: "no-referrer",
-					className: "w-full h-full object-cover opacity-25 scale-105"
+					className: `w-full h-full object-cover scale-105 ${isDark ? "opacity-20" : "opacity-[0.13]"}`
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "absolute inset-0",
-					style: { background: "linear-gradient(110deg, rgba(6,27,58,0.96) 0%, rgba(6,27,58,0.88) 54%, rgba(0,102,179,0.58) 100%)" }
+					style: { background: isDark ? "linear-gradient(110deg, rgba(42,24,16,0.96) 0%, rgba(42,24,16,0.88) 55%, rgba(200,16,46,0.45) 100%)" : "linear-gradient(108deg, rgba(255,253,249,0.98) 0%, rgba(255,253,249,0.94) 58%, rgba(250,243,232,0.78) 100%)" }
 				})]
+			}),
+			!isDark && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute -right-24 -top-24 w-[420px] h-[420px] rounded-full opacity-35 z-0",
+				style: { background: "radial-gradient(circle, rgba(217,155,38,0.22) 0%, rgba(200,16,46,0.06) 48%, transparent 72%)" }
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative z-10 flex items-start justify-between gap-6 stagger-1",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FptLogo, {
 					customLogoUrl,
 					size: "lg",
-					onDark: true
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "text-right text-sm text-white/80 leading-relaxed",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "font-semibold text-white tracking-wide",
-						children: meta?.university
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "font-mono tabular-nums text-white/75",
-						children: [meta?.ticker, " · 2021–2025"]
-					})]
+					onDark: isDark
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: `text-right text-sm leading-relaxed ${isDark ? "text-white/80" : "text-[#475569]"}`,
+					children: meta && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
+						as: "p",
+						styleKey: "cover-university",
+						value: meta.university,
+						onCommit: (university) => updateMeta({ university }),
+						className: `font-semibold tracking-wide ${isDark ? "text-white" : "text-[#1E293B]"}`
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
+						as: "p",
+						styleKey: "cover-ticker",
+						value: meta.ticker,
+						onCommit: (ticker) => updateMeta({ ticker }),
+						className: `font-mono text-xs tabular-nums mt-0.5 ${isDark ? "text-[#FDE68A]" : "text-[#5C3A21]"}`
+					})] })
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DraggableResizableBox, {
 				blockId: "cover-hero",
 				label: "Tiêu đề trang bìa",
-				className: "relative z-10 max-w-4xl my-auto py-6 stagger-2",
+				className: "relative z-10 max-w-5xl my-auto py-4 stagger-2",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "p",
@@ -73166,7 +69350,7 @@ var CoverLayout = ({ slide, customLogoUrl, customImages }) => {
 							...slide,
 							kicker
 						}),
-						className: "text-sm font-medium text-[#FF9859] tracking-wide mb-4"
+						className: `text-xs lg:text-sm font-bold tracking-[0.08em] uppercase mb-4 ${isDark ? "text-[#FCD34D]" : "text-[#C8102E]"}`
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "h1",
@@ -73176,7 +69360,7 @@ var CoverLayout = ({ slide, customLogoUrl, customImages }) => {
 							...slide,
 							title
 						}),
-						className: "font-display font-extrabold text-4xl lg:text-[52px] leading-[1.12] tracking-tight text-white"
+						className: `font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] leading-[1.16] tracking-tight ${isDark ? "text-white" : "text-[#1E293B]"}`
 					}),
 					slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "p",
@@ -73186,67 +69370,82 @@ var CoverLayout = ({ slide, customLogoUrl, customImages }) => {
 							...slide,
 							subtitle
 						}),
-						className: "mt-5 text-xl lg:text-2xl text-white/85 font-normal leading-relaxed max-w-3xl"
+						className: `mt-5 text-base lg:text-lg font-normal leading-relaxed max-w-3xl ${isDark ? "text-white/85" : "text-[#475569]"}`
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-8 flex items-center gap-2 max-w-md",
+						className: "mt-7 flex items-center gap-2 max-w-sm",
 						"aria-hidden": "true",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 flex-1 rounded-full bg-[#0066B3]" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 flex-1 rounded-full bg-[#F37021]" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 flex-1 rounded-full bg-[#0DB14B]" })
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 flex-[2] rounded-full bg-[#C8102E]" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 flex-1 rounded-full bg-[#D99B26]" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 w-10 rounded-full bg-[#5C3A21]" })
 						]
 					})
 				]
 			}),
 			meta && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "relative z-10 pt-6 border-t border-white/15 grid grid-cols-2 lg:grid-cols-12 gap-6 text-sm stagger-3",
+				className: `relative z-10 pt-5 border-t grid grid-cols-2 lg:grid-cols-12 gap-5 text-sm stagger-3 ${isDark ? "border-white/15" : "border-[#E8E1D9]"}`,
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "lg:col-span-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-white/60 text-xs mb-1",
-								children: "Học phần"
+								className: `text-xs font-medium mb-1 ${isDark ? "text-white/60" : "text-[#64748B]"}`,
+								children: "Học phần / Chuyên đề"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "font-medium text-white text-base leading-snug",
-								children: meta.course
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
+								as: "p",
+								styleKey: "cover-course",
+								value: meta.course,
+								onCommit: (course) => updateMeta({ course }),
+								className: `font-semibold text-sm lg:text-[15px] leading-snug ${isDark ? "text-white" : "text-[#1E293B]"}`
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "font-mono text-xs text-white/60 mt-0.5",
-								children: meta.courseCode
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
+								as: "p",
+								styleKey: "cover-course-code",
+								value: meta.courseCode,
+								onCommit: (courseCode) => updateMeta({ courseCode }),
+								className: `font-mono text-xs mt-0.5 ${isDark ? "text-white/65" : "text-[#5C3A21]"}`
 							})
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "lg:col-span-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-white/60 text-xs mb-1",
+							className: `text-xs font-medium mb-1 ${isDark ? "text-white/60" : "text-[#64748B]"}`,
 							children: "Giảng viên hướng dẫn"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "font-medium text-white text-base",
-							children: meta.instructor
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
+							as: "p",
+							styleKey: "cover-instructor",
+							value: meta.instructor,
+							onCommit: (instructor) => updateMeta({ instructor }),
+							className: `font-semibold text-sm lg:text-[15px] ${isDark ? "text-white" : "text-[#1E293B]"}`
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "lg:col-span-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-white/60 text-xs mb-1",
+							className: `text-xs font-medium mb-1 ${isDark ? "text-white/60" : "text-[#64748B]"}`,
 							children: "Nhóm thực hiện"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "font-medium text-white text-base",
-							children: meta.group
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
+							as: "p",
+							styleKey: "cover-group",
+							value: meta.group,
+							onCommit: (group) => updateMeta({ group }),
+							className: `font-semibold text-sm lg:text-[15px] ${isDark ? "text-white" : "text-[#1E293B]"}`
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "lg:col-span-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-white/60 text-xs mb-1",
-							children: "Địa điểm & Ngày thực hiện"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "font-medium text-white text-base tabular-nums",
-							children: meta.date
+							className: `text-xs font-medium mb-1 ${isDark ? "text-white/60" : "text-[#64748B]"}`,
+							children: "Địa điểm & Thời gian"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
+							as: "p",
+							styleKey: "cover-date",
+							value: meta.date,
+							onCommit: (date) => updateMeta({ date }),
+							className: `font-semibold text-sm lg:text-[15px] tabular-nums ${isDark ? "text-white" : "text-[#1E293B]"}`
 						})]
 					})
 				]
@@ -73258,8 +69457,9 @@ var SectionDividerLayout = ({ slide, customImages }) => {
 	const ctx = useCanvasEditor();
 	const meta = slide.sectionMeta;
 	const backdropUrl = resolveBackdropUrl(slide, customImages);
+	const isDark = slide.theme === "dark";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "relative h-full w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-white",
+		className: `relative h-full w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${isDark ? "text-white" : "text-[#1E293B]"}`,
 		children: [
 			backdropUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"aria-hidden": "true",
@@ -73268,39 +69468,39 @@ var SectionDividerLayout = ({ slide, customImages }) => {
 					src: backdropUrl,
 					alt: "",
 					referrerPolicy: "no-referrer",
-					className: "w-full h-full object-cover opacity-20"
+					className: `w-full h-full object-cover ${isDark ? "opacity-20" : "opacity-10"}`
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "absolute inset-0",
-					style: { background: "linear-gradient(95deg, rgba(6,27,58,0.96) 0%, rgba(6,27,58,0.88) 55%, rgba(6,27,58,0.72) 100%)" }
+					style: { background: isDark ? "linear-gradient(95deg, rgba(42,24,16,0.96) 0%, rgba(42,24,16,0.88) 55%, rgba(200,16,46,0.45) 100%)" : "linear-gradient(95deg, rgba(255,253,249,0.97) 0%, rgba(255,253,249,0.92) 58%, rgba(250,246,240,0.82) 100%)" }
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DraggableResizableBox, {
 				blockId: "section-left",
 				label: "Tiêu đề chương",
-				className: "relative z-10 lg:col-span-7 flex flex-col justify-center stagger-1",
+				className: "relative z-10 lg:col-span-7 flex flex-col justify-center stagger-1 p-2",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-4 mb-5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-sm",
+								className: `w-14 h-14 rounded-2xl border flex items-center justify-center shrink-0 shadow-xs ${isDark ? "bg-white/10 border-white/20" : "bg-[#C8102E]/10 border-[#C8102E]/20"}`,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExecutiveIcon, {
 									iconKey: pickSemanticIconForText(`${slide.chapterTitle} ${slide.title}`),
-									color: "#FF9859",
+									color: isDark ? "#FCD34D" : "#C8102E",
 									size: 30,
 									animated: true
 								})
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-mono font-bold text-6xl lg:text-7xl text-[#F37021] tabular-nums leading-none",
+								className: "font-mono font-bold text-6xl lg:text-7xl text-[#C8102E] tabular-nums leading-none",
 								children: meta?.chapterIndex
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-12 w-px bg-white/20",
+								className: `h-12 w-px ${isDark ? "bg-white/20" : "bg-[#E8E1D9]"}`,
 								"aria-hidden": "true"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-sm text-white/80 space-y-1",
+								className: `text-sm space-y-1 ${isDark ? "text-white/80" : "text-[#475569]"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 									as: "p",
 									styleKey: "kicker",
@@ -73309,10 +69509,10 @@ var SectionDividerLayout = ({ slide, customImages }) => {
 										...slide,
 										kicker
 									}),
-									className: "font-medium text-white"
+									className: `font-semibold ${isDark ? "text-white" : "text-[#1E293B]"}`
 								}), meta && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "inline-flex items-center gap-1.5 font-mono text-white/75 text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { className: "w-3.5 h-3.5 text-[#0DB14B]" }), meta.sectionBadge || `${meta.topics.length} nội dung trọng tâm`]
+									className: "inline-flex items-center gap-1.5 font-mono text-xs",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { className: "w-3.5 h-3.5 text-[#D99B26]" }), meta.sectionBadge || `${meta.topics.length} nội dung trọng tâm`]
 								})]
 							})
 						]
@@ -73325,7 +69525,7 @@ var SectionDividerLayout = ({ slide, customImages }) => {
 							...slide,
 							title
 						}),
-						className: "font-display font-extrabold text-3xl lg:text-[44px] leading-[1.15] tracking-tight text-white"
+						className: `font-display font-extrabold text-3xl lg:text-[42px] leading-[1.15] tracking-tight ${isDark ? "text-white" : "text-[#1E293B]"}`
 					}),
 					slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "p",
@@ -73335,15 +69535,15 @@ var SectionDividerLayout = ({ slide, customImages }) => {
 							...slide,
 							subtitle
 						}),
-						className: "mt-5 text-lg lg:text-xl text-white/85 leading-relaxed max-w-2xl"
+						className: `mt-5 text-lg lg:text-xl leading-relaxed max-w-2xl ${isDark ? "text-white/85" : "text-[#475569]"}`
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "mt-8 flex items-center gap-2 max-w-xs",
 						"aria-hidden": "true",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1 flex-1 rounded-full bg-[#0066B3]" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1 flex-1 rounded-full bg-[#F37021]" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1 flex-1 rounded-full bg-[#0DB14B]" })
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1 flex-[2] rounded-full bg-[#C8102E]" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1 flex-1 rounded-full bg-[#D99B26]" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1 w-8 rounded-full bg-[#5C3A21]" })
 						]
 					})
 				]
@@ -73353,16 +69553,16 @@ var SectionDividerLayout = ({ slide, customImages }) => {
 				label: "Lộ trình chương",
 				className: "relative z-10 lg:col-span-5 stagger-2",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-2xl bg-[#0B254A]/85 backdrop-blur-sm border border-white/15 p-7 lg:p-8 shadow-xl",
+					className: `rounded-2xl border p-7 lg:p-8 shadow-sm ${isDark ? "bg-[#3A2218]/85 backdrop-blur-sm border-white/15" : "bg-white border-[#E8E1D9]"}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs font-semibold tracking-wider text-[#60B4FF] mb-5",
-						children: "Nội dung trọng tâm của chương"
+						className: `text-xs font-bold tracking-wider uppercase mb-5 ${isDark ? "text-[#FCD34D]" : "text-[#C8102E]"}`,
+						children: "Nội dung trọng tâm của phần"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
 						className: "space-y-4",
 						children: meta.topics.map((topic, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-							className: "flex items-start gap-3.5 text-base lg:text-[18px] text-white/95 leading-snug",
+							className: `flex items-start gap-3.5 text-base lg:text-[17px] leading-snug ${isDark ? "text-white/95" : "text-[#1E293B]"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-mono text-sm font-bold text-[#F37021] tabular-nums mt-0.5 shrink-0",
+								className: "font-mono text-sm font-bold text-[#D99B26] tabular-nums mt-0.5 shrink-0",
 								children: [
 									"0",
 									idx + 1,
@@ -73395,7 +69595,7 @@ var ClosingQaLayout = ({ slide, customLogoUrl, customImages }) => {
 	const closing = slide.closing;
 	const backdropUrl = resolveBackdropUrl(slide, customImages);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "relative h-full w-full flex flex-col justify-between text-white",
+		className: "relative h-full w-full flex flex-col justify-between text-white p-2",
 		children: [
 			backdropUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"aria-hidden": "true",
@@ -73407,7 +69607,7 @@ var ClosingQaLayout = ({ slide, customLogoUrl, customImages }) => {
 					className: "w-full h-full object-cover opacity-15"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "absolute inset-0",
-					style: { background: "linear-gradient(180deg, rgba(6,27,58,0.92) 0%, rgba(6,27,58,0.96) 100%)" }
+					style: { background: "linear-gradient(180deg, rgba(42,24,16,0.92) 0%, rgba(42,24,16,0.97) 100%)" }
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -73423,7 +69623,7 @@ var ClosingQaLayout = ({ slide, customLogoUrl, customImages }) => {
 								...slide,
 								kicker
 							}),
-							className: "text-xs font-semibold text-[#FF9859] mb-1"
+							className: "text-xs font-semibold text-[#FCD34D] mb-1"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 							as: "h2",
@@ -73508,7 +69708,7 @@ var ClosingQaLayout = ({ slide, customLogoUrl, customImages }) => {
 					className: "lg:col-span-9 min-h-0 flex flex-col",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-2 text-xs font-semibold text-white/75 mb-1 shrink-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "w-3.5 h-3.5 text-[#60B4FF]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "w-3.5 h-3.5 text-[#FCD34D]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 							"Tài liệu tham khảo (",
 							closing.references.length,
 							" nguồn)"
@@ -73518,7 +69718,7 @@ var ClosingQaLayout = ({ slide, customLogoUrl, customImages }) => {
 						children: closing.references.map((ref, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
 							className: "break-words",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "text-[#FF9859] font-mono mr-1",
+								className: "text-[#FCD34D] font-mono mr-1",
 								children: [idx + 1, "."]
 							}), ref]
 						}, `${idx}-${ref}`))
@@ -73527,8 +69727,8 @@ var ClosingQaLayout = ({ slide, customLogoUrl, customImages }) => {
 					className: "lg:col-span-3 flex flex-col justify-between bg-white/[0.04] rounded-xl p-2.5 border border-white/10",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-2 text-xs font-semibold text-white/75 mb-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-3.5 h-3.5 text-[#0DB14B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-							"Thành viên Nhóm 5 (",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-3.5 h-3.5 text-[#86EFAC]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+							"Nhóm thực hiện (",
 							closing.teamMembers.length,
 							")"
 						] })]
@@ -73536,7 +69736,7 @@ var ClosingQaLayout = ({ slide, customLogoUrl, customImages }) => {
 						className: "space-y-0.5 text-[10.5px] text-white/90 leading-snug",
 						children: closing.teamMembers.map((member, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: ["• ", member] }, idx))
 					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-1.5 pt-1.5 border-t border-white/10 text-[10px] text-[#60B4FF] font-mono leading-snug",
+						className: "mt-1.5 pt-1.5 border-t border-white/10 text-[10px] text-[#FCD34D] font-mono leading-snug",
 						children: closing.contactNote
 					})]
 				})]
@@ -73563,7 +69763,7 @@ var BlankCanvasLayout = ({ slide, onInsertBlock, onInsertTable, onInsertChartPre
 					...slide,
 					title
 				}),
-				className: "font-display font-extrabold text-2xl lg:text-[32px] leading-[1.16] text-[#061B3A]"
+				className: "font-display font-extrabold text-2xl lg:text-[32px] leading-[1.16] text-[#1E293B]"
 			}), slide.subtitle ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 				as: "p",
 				styleKey: "subtitle",
@@ -73572,18 +69772,18 @@ var BlankCanvasLayout = ({ slide, onInsertBlock, onInsertTable, onInsertChartPre
 					...slide,
 					subtitle
 				}),
-				className: "mt-1 text-sm lg:text-base text-slate-600 leading-snug"
+				className: "mt-1 text-sm lg:text-base text-[#475569] leading-snug"
 			}) : null]
 		}), isEditMode && !hasBlocks && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-testid": "blank-slide-quick-insert",
-			className: "my-auto mx-auto w-full max-w-2xl rounded-2xl border-2 border-dashed border-[#0066B3]/30 bg-[#F8FAFC]/90 p-6 text-center shadow-xs",
+			className: "my-auto mx-auto w-full max-w-2xl rounded-2xl border-2 border-dashed border-[#C8102E]/30 bg-[#FFFDF9]/95 p-6 text-center shadow-xs",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "font-display font-bold text-lg text-[#061B3A]",
+					className: "font-display font-bold text-lg text-[#1E293B]",
 					children: "Slide trắng tự do — Chọn phần tử để thêm ngay"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-1 text-xs text-slate-500",
+					className: "mt-1 text-xs text-[#475569]",
 					children: "Mọi phần tử sau khi chèn đều có thể kéo thả, đổi kích thước, sửa trực tiếp và hoàn tác bằng Ctrl+Z."
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -73593,18 +69793,18 @@ var BlankCanvasLayout = ({ slide, onInsertBlock, onInsertTable, onInsertChartPre
 							type: "button",
 							"data-testid": "blank-add-roster-table",
 							onClick: () => onInsertTable?.("group-roster"),
-							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#0066B3]/30 hover:border-[#0066B3] hover:bg-[#0066B3]/5 text-[#061B3A] transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Table2, { className: "w-5 h-5 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#C8102E]/30 hover:border-[#C8102E] hover:bg-rose-50/40 text-[#1E293B] transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Table2, { className: "w-5 h-5 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-xs font-bold",
-								children: "Bảng Danh sách Nhóm 5"
+								children: "Bảng Danh sách Nhóm"
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							"data-testid": "blank-add-custom-table",
 							onClick: () => onInsertTable?.("blank"),
-							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0066B3] hover:bg-slate-50 text-[#061B3A] transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Table2, { className: "w-5 h-5 text-[#F37021]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E8E1D9] hover:border-[#D99B26] hover:bg-amber-50/40 text-[#1E293B] transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Table2, { className: "w-5 h-5 text-[#D99B26]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-xs font-bold",
 								children: "Bảng trống tùy chỉnh"
 							})]
@@ -73613,8 +69813,8 @@ var BlankCanvasLayout = ({ slide, onInsertBlock, onInsertTable, onInsertChartPre
 							type: "button",
 							"data-testid": "blank-add-bar-chart",
 							onClick: () => onInsertChartPreset?.("grouped-bar"),
-							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0DB14B] hover:bg-emerald-50/40 text-[#061B3A] transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartColumn, { className: "w-5 h-5 text-[#0DB14B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E8E1D9] hover:border-[#15803D] hover:bg-emerald-50/40 text-[#1E293B] transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartColumn, { className: "w-5 h-5 text-[#15803D]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-xs font-bold",
 								children: "Biểu đồ Cột / Đường"
 							})]
@@ -73623,8 +69823,8 @@ var BlankCanvasLayout = ({ slide, onInsertBlock, onInsertTable, onInsertChartPre
 							type: "button",
 							"data-testid": "blank-add-donut-chart",
 							onClick: () => onInsertChartPreset?.("donut"),
-							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0DB14B] hover:bg-emerald-50/40 text-[#061B3A] transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartPie, { className: "w-5 h-5 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E8E1D9] hover:border-[#C8102E] hover:bg-rose-50/40 text-[#1E293B] transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartPie, { className: "w-5 h-5 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-xs font-bold",
 								children: "Biểu đồ Donut tỷ trọng"
 							})]
@@ -73633,8 +69833,8 @@ var BlankCanvasLayout = ({ slide, onInsertBlock, onInsertTable, onInsertChartPre
 							type: "button",
 							"data-testid": "blank-add-text",
 							onClick: () => onInsertBlock?.("text"),
-							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0066B3] hover:bg-slate-50 text-[#061B3A] transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Type, { className: "w-5 h-5 text-[#061B3A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E8E1D9] hover:border-[#5C3A21] hover:bg-[#FAF6F0] text-[#1E293B] transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Type, { className: "w-5 h-5 text-[#5C3A21]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-xs font-bold",
 								children: "Ô văn bản mới"
 							})]
@@ -73643,8 +69843,8 @@ var BlankCanvasLayout = ({ slide, onInsertBlock, onInsertTable, onInsertChartPre
 							type: "button",
 							"data-testid": "blank-add-image",
 							onClick: () => onInsertBlock?.("image"),
-							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#F37021] hover:bg-orange-50/40 text-[#061B3A] transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-5 h-5 text-[#F37021]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-[#E8E1D9] hover:border-[#D99B26] hover:bg-amber-50/40 text-[#1E293B] transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-5 h-5 text-[#D99B26]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-xs font-bold",
 								children: "Khung hình ảnh"
 							})]
@@ -73654,8 +69854,8 @@ var BlankCanvasLayout = ({ slide, onInsertBlock, onInsertTable, onInsertChartPre
 				onOpenIconGifPicker && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: onOpenIconGifPicker,
-					className: "mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F37021]/10 hover:bg-[#F37021] text-[#C84E0E] hover:text-white text-xs font-semibold transition-colors cursor-pointer",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hoặc chèn Icon động FPT / Ảnh GIF" })]
+					className: "mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D99B26]/14 hover:bg-[#D99B26] text-[#5C3A21] hover:text-white text-xs font-semibold transition-colors cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hoặc chèn Icon doanh nghiệp / Ảnh GIF" })]
 				})
 			]
 		})]
@@ -73666,96 +69866,96 @@ var BOX_STYLE_OPTIONS = [
 	{
 		id: "kpi-highlight",
 		label: "KPI Highlight Box",
-		shortDesc: "Thanh nhấn màu phía trên, số nổi bật kèm badge tăng/giảm ▲▼",
-		previewAccent: "#0066B3"
+		shortDesc: "Thanh nhấn màu KIDO phía trên, số nổi bật kèm badge tăng/giảm ▲▼",
+		previewAccent: "#C8102E"
 	},
 	{
 		id: "insight-callout",
 		label: "Insight / Callout Box",
-		shortDesc: "Nền pha màu nhẹ FPT, viền trái 4px nổi bật kèm icon nhận định",
-		previewAccent: "#0DB14B"
+		shortDesc: "Nền kem ấm nhẹ, viền trái 4px nổi bật kèm icon nhận định",
+		previewAccent: "#D99B26"
 	},
 	{
 		id: "structured-card",
 		label: "Structured Content Card",
-		shortDesc: "Bo góc 16px, bóng đổ đa tầng, tiêu đề chuyển sắc nhẹ đồng đều",
-		previewAccent: "#061B3A"
+		shortDesc: "Bo góc 16px, bóng đổ đa tầng nhẹ, tiêu đề chuyển sắc tinh tế",
+		previewAccent: "#5C3A21"
 	},
 	{
 		id: "comparison-risk",
 		label: "Comparison / Risk Card",
-		shortDesc: "Tương phản rõ Cơ hội vs Rủi ro, Điểm mạnh vs Điểm cần lưu ý",
-		previewAccent: "#F37021"
+		shortDesc: "Tương phản rõ Điểm mạnh vs Điểm cải tiến, Chuẩn đạt vs Sai lệch",
+		previewAccent: "#D71920"
 	},
 	{
 		id: "financial-table",
-		label: "Financial Table Box",
-		shortDesc: "Header xanh #0066B3 chữ trắng, sọc zebra, tabular-nums thẳng cột",
-		previewAccent: "#0066B3"
+		label: "Data Table Box",
+		shortDesc: "Header đỏ KIDO #C8102E chữ trắng, sọc zebra, tabular-nums thẳng cột",
+		previewAccent: "#C8102E"
 	}
 ];
 var ACCENT_HEX = {
-	blue: "#0066B3",
-	orange: "#F37021",
-	green: "#0DB14B",
-	navy: "#061B3A"
+	blue: "#C8102E",
+	orange: "#D99B26",
+	green: "#15803D",
+	navy: "#5C3A21"
 };
 var TINT_BG = {
-	blue: "bg-blue-50/75",
-	orange: "bg-orange-50/80",
+	blue: "bg-rose-50/75",
+	orange: "bg-amber-50/80",
 	green: "bg-emerald-50/75",
-	navy: "bg-slate-100/85"
+	navy: "bg-[#FAF6F0]"
 };
 var LEFT_BORDER = {
-	blue: "border-l-4 border-l-[#0066B3]",
-	orange: "border-l-4 border-l-[#F37021]",
-	green: "border-l-4 border-l-[#0DB14B]",
-	navy: "border-l-4 border-l-[#061B3A]"
+	blue: "border-l-4 border-l-[#C8102E]",
+	orange: "border-l-4 border-l-[#D99B26]",
+	green: "border-l-4 border-l-[#15803D]",
+	navy: "border-l-4 border-l-[#5C3A21]"
 };
 var HEADER_GRADIENT = {
-	blue: "bg-gradient-to-r from-[#0066B3]/10 via-[#0066B3]/4 to-transparent",
-	orange: "bg-gradient-to-r from-[#F37021]/12 via-[#F37021]/4 to-transparent",
-	green: "bg-gradient-to-r from-[#0DB14B]/12 via-[#0DB14B]/4 to-transparent",
-	navy: "bg-gradient-to-r from-[#061B3A]/10 via-[#061B3A]/4 to-transparent"
+	blue: "bg-gradient-to-r from-[#C8102E]/10 via-[#C8102E]/4 to-transparent",
+	orange: "bg-gradient-to-r from-[#D99B26]/14 via-[#D99B26]/5 to-transparent",
+	green: "bg-gradient-to-r from-[#15803D]/12 via-[#15803D]/4 to-transparent",
+	navy: "bg-gradient-to-r from-[#5C3A21]/10 via-[#5C3A21]/4 to-transparent"
 };
 var ICON_BADGE_BG = {
-	blue: "bg-[#0066B3]/10 border border-[#0066B3]/20",
-	orange: "bg-[#F37021]/10 border border-[#F37021]/20",
-	green: "bg-[#0DB14B]/10 border border-[#0DB14B]/20",
-	navy: "bg-[#061B3A]/8 border border-[#061B3A]/15"
+	blue: "bg-[#C8102E]/10 border border-[#C8102E]/20",
+	orange: "bg-[#D99B26]/14 border border-[#D99B26]/28",
+	green: "bg-[#15803D]/10 border border-[#15803D]/20",
+	navy: "bg-[#5C3A21]/10 border border-[#5C3A21]/20"
 };
 /**
 * Returns Tailwind classes implementing the 5 Corporate Clean executive Box styles
-* so users can switch card treatments seamlessly in Edit Mode.
+* tailored to the KIDO Bakery light-mode identity.
 */
 function getExecutiveBoxChrome(boxStyle, accent, defaultVariant = "structured-card") {
 	switch (boxStyle ?? defaultVariant) {
 		case "kpi-highlight": return {
-			containerClass: "rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_2px_8px_rgba(6,27,58,0.05),0_1px_2px_rgba(6,27,58,0.04)] hover:shadow-[0_8px_20px_rgba(6,27,58,0.09)]",
+			containerClass: "rounded-2xl bg-white border border-[#E8E1D9] shadow-[0_2px_8px_rgba(92,58,33,0.05),0_1px_2px_rgba(30,41,59,0.04)] hover:shadow-[0_8px_20px_rgba(200,16,46,0.09)]",
 			showTopBar: true,
 			headerBgClass: "",
 			iconBadgeClass: ICON_BADGE_BG[accent]
 		};
 		case "insight-callout": return {
-			containerClass: `rounded-2xl ${TINT_BG[accent]} border border-[#E2E8F0] ${LEFT_BORDER[accent]} shadow-xs`,
+			containerClass: `rounded-2xl ${TINT_BG[accent]} border border-[#E8E1D9] ${LEFT_BORDER[accent]} shadow-xs`,
 			showTopBar: false,
 			headerBgClass: "",
-			iconBadgeClass: "bg-white shadow-xs border border-slate-200/80"
+			iconBadgeClass: "bg-white shadow-xs border border-[#E8E1D9]"
 		};
 		case "comparison-risk": return {
-			containerClass: accent === "orange" ? "rounded-2xl bg-gradient-to-b from-orange-50/65 to-white border border-[#F37021]/30 shadow-[0_3px_10px_rgba(243,112,33,0.07)]" : accent === "green" ? "rounded-2xl bg-gradient-to-b from-emerald-50/65 to-white border border-[#0DB14B]/30 shadow-[0_3px_10px_rgba(13,177,75,0.07)]" : "rounded-2xl bg-gradient-to-b from-blue-50/60 to-white border border-[#0066B3]/25 shadow-[0_3px_10px_rgba(0,102,179,0.07)]",
+			containerClass: accent === "orange" ? "rounded-2xl bg-gradient-to-b from-amber-50/70 to-white border border-[#D99B26]/35 shadow-[0_3px_10px_rgba(217,155,38,0.08)]" : accent === "green" ? "rounded-2xl bg-gradient-to-b from-emerald-50/65 to-white border border-[#15803D]/30 shadow-[0_3px_10px_rgba(21,128,61,0.07)]" : accent === "navy" ? "rounded-2xl bg-gradient-to-b from-[#FAF6F0] to-white border border-[#5C3A21]/25 shadow-[0_3px_10px_rgba(92,58,33,0.07)]" : "rounded-2xl bg-gradient-to-b from-rose-50/65 to-white border border-[#C8102E]/25 shadow-[0_3px_10px_rgba(200,16,46,0.07)]",
 			showTopBar: true,
 			headerBgClass: HEADER_GRADIENT[accent],
-			iconBadgeClass: "bg-white border border-slate-200/80 shadow-xs"
+			iconBadgeClass: "bg-white border border-[#E8E1D9] shadow-xs"
 		};
 		case "financial-table": return {
-			containerClass: "rounded-2xl bg-white border border-[#0066B3]/25 shadow-[0_4px_14px_rgba(6,27,58,0.06)]",
+			containerClass: "rounded-2xl bg-white border border-[#C8102E]/22 shadow-[0_4px_14px_rgba(92,58,33,0.06)]",
 			showTopBar: true,
 			headerBgClass: HEADER_GRADIENT[accent],
 			iconBadgeClass: ICON_BADGE_BG[accent]
 		};
 		default: return {
-			containerClass: "rounded-[16px] bg-white border border-[#E2E8F0] shadow-[0_1px_2px_rgba(6,27,58,0.04),0_6px_16px_rgba(6,27,58,0.045)] hover:shadow-[0_10px_24px_rgba(6,27,58,0.08)]",
+			containerClass: "rounded-[16px] bg-white border border-[#E8E1D9] shadow-[0_1px_2px_rgba(30,41,59,0.04),0_6px_16px_rgba(92,58,33,0.045)] hover:shadow-[0_10px_24px_rgba(200,16,46,0.08)]",
 			showTopBar: true,
 			headerBgClass: HEADER_GRADIENT[accent],
 			iconBadgeClass: ICON_BADGE_BG[accent]
@@ -73773,36 +69973,36 @@ var TrendDeltaBadge = ({ text, children }) => {
 	const dir = classifyTrendDirection(text);
 	const alreadyHasArrow = /^[▲▼↑↓]/.test(text.trim());
 	if (dir === "up") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-		className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-[#0DB14B]/30 text-[#067A33] text-[11px] font-mono font-bold tabular-nums",
+		className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-[#15803D]/30 text-[#15803D] text-[11px] font-mono font-bold tabular-nums",
 		children: [!alreadyHasArrow && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 			"aria-hidden": "true",
 			children: "▲"
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: children ?? text })]
 	});
 	if (dir === "down") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-		className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-50 border border-[#F37021]/35 text-[#C84E0E] text-[11px] font-mono font-bold tabular-nums",
+		className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 border border-[#C8102E]/30 text-[#C8102E] text-[11px] font-mono font-bold tabular-nums",
 		children: [!alreadyHasArrow && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 			"aria-hidden": "true",
 			children: "▼"
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: children ?? text })]
 	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-		className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-mono font-semibold tabular-nums",
+		className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FAF6F0] border border-[#E8E1D9] text-[#5C3A21] text-[11px] font-mono font-semibold tabular-nums",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: children ?? text })
 	});
 };
 // src/components/layouts/NarrativeLayouts.tsx
 var ACCENT_TOP_BAR$2 = {
-	blue: "bg-[#0066B3]",
-	orange: "bg-[#F37021]",
-	green: "bg-[#0DB14B]",
-	navy: "bg-[#061B3A]"
+	blue: "bg-[#C8102E]",
+	orange: "bg-[#D99B26]",
+	green: "bg-[#15803D]",
+	navy: "bg-[#5C3A21]"
 };
 var ACCENT_TEXT$2 = {
-	blue: "text-[#0066B3]",
-	orange: "text-[#F37021]",
-	green: "text-[#0DB14B]",
-	navy: "text-[#061B3A]"
+	blue: "text-[#C8102E]",
+	orange: "text-[#B87D14]",
+	green: "text-[#15803D]",
+	navy: "text-[#5C3A21]"
 };
 var BULLET_ACCENTS = [
 	"blue",
@@ -73842,6 +70042,11 @@ var BigKpiLayout = ({ slide, customImages }) => {
 	const ctx = useCanvasEditor();
 	const kpis = slide.kpis ?? [];
 	const { slots, updateSlot, removeSlot } = useVisualStripUpdater(slide);
+	const hiddenSet = new Set(slide.hiddenElements ?? []);
+	const visibleMediaSlots = slots.slice(0, 2).map((slot, idx) => ({
+		slot,
+		idx
+	})).filter(({ idx }) => !hiddenSet.has(`kpi-media-${idx}`));
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "h-full flex flex-col gap-3.5 min-h-0",
 		children: [
@@ -73856,7 +70061,7 @@ var BigKpiLayout = ({ slide, customImages }) => {
 							...slide,
 							kicker
 						}),
-						className: "text-sm font-semibold text-[#0066B3] mb-1"
+						className: "text-sm font-semibold text-[#C8102E] mb-1"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "h2",
@@ -73866,7 +70071,7 @@ var BigKpiLayout = ({ slide, customImages }) => {
 							...slide,
 							title
 						}),
-						className: "font-display font-extrabold text-3xl lg:text-[34px] leading-[1.14] text-[#061B3A]"
+						className: "font-display font-extrabold text-3xl lg:text-[34px] leading-[1.14] text-[#1E293B]"
 					}),
 					slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "p",
@@ -73876,12 +70081,12 @@ var BigKpiLayout = ({ slide, customImages }) => {
 							...slide,
 							subtitle
 						}),
-						className: "mt-1 text-base text-slate-600 max-w-4xl leading-snug"
+						className: "mt-1 text-base text-[#475569] max-w-4xl leading-snug"
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 flex-1 min-h-0 stagger-2",
+				className: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 flex-1 min-h-0 stagger-2 ${visibleMediaSlots.length === 0 ? "max-h-[420px] mt-2" : ""}`,
 				children: kpis.map((kpi, idx) => {
 					const chrome = getExecutiveBoxChrome(slide.boxStyle, kpi.accent, "kpi-highlight");
 					const iconKey = pickSemanticIconForText(`${kpi.label} ${kpi.detail}`);
@@ -73993,9 +70198,9 @@ var BigKpiLayout = ({ slide, customImages }) => {
 					}, `${kpi.label}-${idx}`);
 				})
 			}),
-			slots.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "grid grid-cols-1 md:grid-cols-2 gap-3.5 h-[144px] lg:h-[168px] shrink-0 stagger-3",
-				children: slots.slice(0, 2).map((slot, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DraggableResizableBox, {
+			visibleMediaSlots.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: `grid grid-cols-1 ${visibleMediaSlots.length === 1 ? "md:grid-cols-1" : "md:grid-cols-2"} gap-3.5 h-[144px] lg:h-[168px] shrink-0 stagger-3`,
+				children: visibleMediaSlots.map(({ slot, idx }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DraggableResizableBox, {
 					blockId: `kpi-media-${idx}`,
 					label: `Ảnh minh họa ${idx + 1}`,
 					className: "h-full min-h-0",
@@ -74082,7 +70287,7 @@ var SplitImageLayout = ({ slide, customImages }) => {
 							...slide,
 							kicker
 						}),
-						className: "text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+						className: "text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "h2",
@@ -74092,7 +70297,7 @@ var SplitImageLayout = ({ slide, customImages }) => {
 							...slide,
 							title
 						}),
-						className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.14] text-[#061B3A]"
+						className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.14] text-[#1E293B]"
 					}),
 					slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "p",
@@ -74102,7 +70307,7 @@ var SplitImageLayout = ({ slide, customImages }) => {
 							...slide,
 							subtitle
 						}),
-						className: "mt-1 text-sm lg:text-[15.5px] text-slate-600 leading-snug"
+						className: "mt-1 text-sm lg:text-[15.5px] text-[#475569] leading-snug"
 					})
 				]
 			}),
@@ -74116,11 +70321,11 @@ var SplitImageLayout = ({ slide, customImages }) => {
 						blockId: `split-bullet-${idx}`,
 						label: `Thẻ ý chính 0${idx + 1}`,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: `overflow-hidden transition-all duration-200 hover:border-[#0066B3]/45 ${chrome.containerClass}`,
+							className: `overflow-hidden transition-all duration-200 hover:border-[#C8102E]/45 ${chrome.containerClass}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: `px-4 pt-2.5 pb-1.5 flex items-center justify-between gap-2.5 ${chrome.headerBgClass}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
-									className: "font-display font-bold text-[15.5px] lg:text-[16.5px] text-[#061B3A] flex items-baseline gap-2",
+									className: "font-display font-bold text-[15.5px] lg:text-[16.5px] text-[#1E293B] flex items-baseline gap-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: `font-mono text-xs lg:text-sm font-bold tabular-nums shrink-0 ${ACCENT_TEXT$2[accent]}`,
 										children: [
@@ -74185,14 +70390,14 @@ var SplitImageLayout = ({ slide, customImages }) => {
 				label: "Thanh điểm nhấn",
 				className: "shrink-0",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-2xl bg-[#061B3A] border-l-4 border-l-[#F37021] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm",
+					className: "rounded-2xl bg-[#5C3A21] border-l-4 border-l-[#D99B26] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-2.5 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "w-6 h-6 rounded-md bg-white/10 flex items-center justify-center shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExecutiveIcon, {
 								iconKey: pickSemanticIconForText(media.callout.label),
-								color: "#FF9859",
+								color: "#FCD34D",
 								size: 15
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
@@ -74209,10 +70414,10 @@ var SplitImageLayout = ({ slide, customImages }) => {
 									}
 								}
 							}),
-							className: "text-xs lg:text-sm font-medium text-white/85"
+							className: "text-xs lg:text-sm font-medium text-white/90"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "font-mono font-bold text-base lg:text-lg text-[#FF9859] tabular-nums",
+						className: "font-mono font-bold text-base lg:text-lg text-[#FCD34D] tabular-nums",
 						children: ctx?.isEditMode ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 							as: "span",
 							styleKey: "callout-value",
@@ -74260,7 +70465,7 @@ var ProcessTimelineLayout = ({ slide, customImages }) => {
 							...slide,
 							kicker
 						}),
-						className: "text-sm font-semibold text-[#0066B3] mb-1"
+						className: "text-sm font-semibold text-[#C8102E] mb-1"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "h2",
@@ -74270,7 +70475,7 @@ var ProcessTimelineLayout = ({ slide, customImages }) => {
 							...slide,
 							title
 						}),
-						className: "font-display font-extrabold text-3xl lg:text-[36px] leading-[1.16] text-[#061B3A]"
+						className: "font-display font-extrabold text-3xl lg:text-[36px] leading-[1.16] text-[#1E293B]"
 					}),
 					slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "p",
@@ -74280,7 +70485,7 @@ var ProcessTimelineLayout = ({ slide, customImages }) => {
 							...slide,
 							subtitle
 						}),
-						className: "mt-1.5 text-base lg:text-lg text-slate-600 max-w-4xl leading-relaxed"
+						className: "mt-1.5 text-base lg:text-lg text-[#475569] max-w-4xl leading-relaxed"
 					})
 				]
 			}),
@@ -74305,7 +70510,7 @@ var ProcessTimelineLayout = ({ slide, customImages }) => {
 										className: `font-mono font-bold text-sm tabular-nums ${ACCENT_TEXT$2[step.accent]}`,
 										children: step.marker
 									}), step.metric ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-mono text-xs font-bold text-[#061B3A] tabular-nums",
+										className: "font-mono text-xs font-bold text-[#1E293B] tabular-nums",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatedNumber, {
 											value: step.metric,
 											delayMs: idx * 85 + 100,
@@ -74336,7 +70541,7 @@ var ProcessTimelineLayout = ({ slide, customImages }) => {
 												}
 											});
 										},
-										className: "font-display font-bold text-base lg:text-[17px] text-[#061B3A] leading-snug"
+										className: "font-display font-bold text-base lg:text-[17px] text-[#1E293B] leading-snug"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 										as: "p",
 										styleKey: `tl-sub-${idx}`,
@@ -74354,7 +70559,7 @@ var ProcessTimelineLayout = ({ slide, customImages }) => {
 												}
 											});
 										},
-										className: "mt-2 text-[14.5px] text-slate-600 leading-relaxed tabular-nums"
+										className: "mt-2 text-[14.5px] text-[#475569] leading-relaxed tabular-nums"
 									})] })
 								})
 							]
@@ -74363,33 +70568,33 @@ var ProcessTimelineLayout = ({ slide, customImages }) => {
 				})
 			}),
 			tl.teamList ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-white border border-[#E2E8F0] shadow-xs px-5 py-3.5 stagger-3",
+				className: "rounded-2xl bg-white border border-[#E8E1D9] shadow-xs px-5 py-3.5 stagger-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-wrap items-center justify-between gap-2 mb-2.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-xs font-bold text-[#0066B3]",
+						className: "text-xs font-bold text-[#C8102E]",
 						children: [
 							"Danh sách ",
 							tl.teamList.length,
-							" thành viên Nhóm 5 · Trường Đại học Văn Lang"
+							" thành viên nhóm thực hiện"
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-[11px] text-slate-500",
-						children: "Nhóm trưởng (C): Đặng Anh Thư — Lên kế hoạch, triển khai nhiệm vụ nhóm"
+						className: "text-[11px] text-[#475569]",
+						children: "Nhấp để chỉnh sửa hoặc chèn bảng danh sách nhóm trực tiếp"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-2 text-sm",
 					children: tl.teamList.map((member, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-2 rounded-lg bg-[#F4F6F9]/80 px-2.5 py-1.5",
+						className: "flex items-center justify-between gap-2 rounded-lg bg-[#FAF6F0] px-2.5 py-1.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "font-medium text-slate-800 truncate text-[13px]",
+							className: "font-medium text-[#1E293B] truncate text-[13px]",
 							children: [
 								i + 1,
 								". ",
 								member.name
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "font-mono text-[11px] text-slate-500 tabular-nums shrink-0",
+							className: "font-mono text-[11px] text-[#475569] tabular-nums shrink-0",
 							children: member.mssv
 						})]
 					}, member.mssv))
@@ -74414,16 +70619,16 @@ var ProcessTimelineLayout = ({ slide, customImages }) => {
 						onRemoveSlot: ctx?.isEditMode ? () => removeSlot(idx) : void 0
 					}, slot.id))
 				}), tl.footerNote && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `${slots.length > 0 ? "lg:col-span-7" : "lg:col-span-12"} rounded-2xl bg-blue-50/70 border border-[#0066B3]/20 border-l-4 border-l-[#0066B3] shadow-xs px-5 py-3.5 text-[15px] lg:text-[15.5px] text-slate-700 leading-relaxed tabular-nums flex items-center gap-3`,
+					className: `${slots.length > 0 ? "lg:col-span-7" : "lg:col-span-12"} rounded-2xl bg-rose-50/70 border border-[#C8102E]/20 border-l-4 border-l-[#C8102E] shadow-xs px-5 py-3.5 text-[15px] lg:text-[15.5px] text-[#334155] leading-relaxed tabular-nums flex items-center gap-3`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "w-8 h-8 rounded-xl bg-white border border-[#0066B3]/20 flex items-center justify-center shrink-0 shadow-xs",
+						className: "w-8 h-8 rounded-xl bg-white border border-[#C8102E]/20 flex items-center justify-center shrink-0 shadow-xs",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExecutiveIcon, {
 							iconKey: pickSemanticIconForText(tl.footerNote),
-							color: "#0066B3",
+							color: "#C8102E",
 							size: 18
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "font-bold text-[#0066B3] mr-1.5",
+						className: "font-bold text-[#C8102E] mr-1.5",
 						children: "Điểm nhấn phân tích:"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "span",
@@ -74460,7 +70665,7 @@ var QuoteLayout = ({ slide, customImages }) => {
 						...slide,
 						kicker
 					}),
-					className: "text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+					className: "text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 					as: "h2",
 					styleKey: "title",
@@ -74469,7 +70674,7 @@ var QuoteLayout = ({ slide, customImages }) => {
 						...slide,
 						title
 					}),
-					className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#061B3A]"
+					className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#1E293B]"
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -74479,11 +70684,11 @@ var QuoteLayout = ({ slide, customImages }) => {
 					label: "Khối trích dẫn",
 					className: slots.length > 0 ? "lg:col-span-8" : "lg:col-span-12",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("blockquote", {
-						className: "rounded-2xl bg-blue-50/55 border border-[#0066B3]/15 border-l-4 border-l-[#F37021] px-5 py-4 shadow-xs",
+						className: "rounded-2xl bg-[#FAF6F0] border border-[#E8E1D9] border-l-4 border-l-[#C8102E] px-5 py-4 shadow-xs",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-start gap-3.5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Quote, {
-								className: "w-7 h-7 text-[#F37021] shrink-0 mt-0.5",
+								className: "w-7 h-7 text-[#D99B26] shrink-0 mt-0.5",
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 								as: "p",
@@ -74496,9 +70701,9 @@ var QuoteLayout = ({ slide, customImages }) => {
 										statement
 									}
 								}),
-								className: "font-display font-bold text-base lg:text-[20px] leading-[1.34] text-[#061B3A]"
+								className: "font-display font-bold text-base lg:text-[20px] leading-[1.34] text-[#1E293B]"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
-								className: "mt-2 text-xs lg:text-sm font-medium text-slate-500",
+								className: "mt-2 text-xs lg:text-sm font-medium text-[#475569]",
 								children: ["— ", q.attribution]
 							})] })]
 						})
@@ -74594,26 +70799,26 @@ var QuoteLayout = ({ slide, customImages }) => {
 };
 // src/components/layouts/InteractiveLayouts.tsx
 var ACCENT_TOP_BAR$1 = {
-	blue: "bg-[#0066B3]",
-	orange: "bg-[#F37021]",
-	green: "bg-[#0DB14B]",
-	navy: "bg-[#061B3A]"
+	blue: "bg-[#C8102E]",
+	orange: "bg-[#D99B26]",
+	green: "bg-[#15803D]",
+	navy: "bg-[#5C3A21]"
 };
 var ACCENT_TEXT$1 = {
-	blue: "text-[#0066B3]",
-	orange: "text-[#F37021]",
-	green: "text-[#0DB14B]",
-	navy: "text-[#061B3A]"
+	blue: "text-[#C8102E]",
+	orange: "text-[#B87D14]",
+	green: "text-[#15803D]",
+	navy: "text-[#5C3A21]"
 };
 var ACCENT_BG_ACTIVE = {
-	blue: "bg-[#0066B3] text-white",
-	orange: "bg-[#F37021] text-white",
-	green: "bg-[#0DB14B] text-white"
+	blue: "bg-[#C8102E] text-white",
+	orange: "bg-[#D99B26] text-white",
+	green: "bg-[#15803D] text-white"
 };
 var SUMMARY_CALLOUT_STYLES = [
-	"bg-blue-50/60 border-[#0066B3]/20 border-l-4 border-l-[#0066B3]",
-	"bg-orange-50/65 border-[#F37021]/25 border-l-4 border-l-[#F37021]",
-	"bg-emerald-50/65 border-[#0DB14B]/25 border-l-4 border-l-[#0DB14B]"
+	"bg-rose-50/60 border-[#C8102E]/20 border-l-4 border-l-[#C8102E]",
+	"bg-amber-50/65 border-[#D99B26]/28 border-l-4 border-l-[#D99B26]",
+	"bg-emerald-50/65 border-[#15803D]/25 border-l-4 border-l-[#15803D]"
 ];
 var InteractiveTabsLayout = ({ slide, customImages }) => {
 	const ctx = useCanvasEditor();
@@ -74636,7 +70841,7 @@ var InteractiveTabsLayout = ({ slide, customImages }) => {
 							...slide,
 							kicker
 						}),
-						className: "text-sm font-semibold text-[#0066B3] mb-1"
+						className: "text-sm font-semibold text-[#C8102E] mb-1"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "h2",
@@ -74646,7 +70851,7 @@ var InteractiveTabsLayout = ({ slide, customImages }) => {
 							...slide,
 							title
 						}),
-						className: "font-display font-extrabold text-3xl lg:text-[36px] leading-[1.16] text-[#061B3A]"
+						className: "font-display font-extrabold text-3xl lg:text-[36px] leading-[1.16] text-[#1E293B]"
 					}),
 					slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "p",
@@ -74656,14 +70861,14 @@ var InteractiveTabsLayout = ({ slide, customImages }) => {
 							...slide,
 							subtitle
 						}),
-						className: "mt-1.5 text-lg text-slate-600 leading-relaxed"
+						className: "mt-1.5 text-lg text-[#475569] leading-relaxed"
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				role: "tablist",
 				"aria-label": slide.title,
-				className: "flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-slate-200/75 w-fit stagger-2",
+				className: "flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] w-fit stagger-2",
 				children: tabs.map((tab) => {
 					const isActive = tab.id === activeTab.id;
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -74671,7 +70876,7 @@ var InteractiveTabsLayout = ({ slide, customImages }) => {
 						role: "tab",
 						"aria-selected": isActive,
 						onClick: () => setActiveId(tab.id),
-						className: `px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] ${isActive ? `${ACCENT_BG_ACTIVE[tab.accent]} shadow-sm` : "text-slate-700 hover:text-[#061B3A] hover:bg-white/75"}`,
+						className: `px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] ${isActive ? `${ACCENT_BG_ACTIVE[tab.accent]} shadow-sm` : "text-[#475569] hover:text-[#1E293B] hover:bg-white/80"}`,
 						children: tab.label
 					}, tab.id);
 				})
@@ -74682,7 +70887,7 @@ var InteractiveTabsLayout = ({ slide, customImages }) => {
 				className: "flex-1 min-h-0 stagger-3",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					role: "tabpanel",
-					className: "h-full rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_2px_10px_rgba(6,27,58,0.05)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 anim-fade",
+					className: "h-full rounded-2xl bg-white border border-[#E8E1D9] shadow-[0_2px_10px_rgba(92,58,33,0.05)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 anim-fade",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: `${activeTab.imageKey ? "lg:col-span-7" : "lg:col-span-12"} p-6 lg:p-7 flex flex-col justify-between`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -74718,11 +70923,11 @@ var InteractiveTabsLayout = ({ slide, customImages }) => {
 									tabs: nextTabs
 								});
 							},
-							className: "mt-4 text-lg font-medium text-[#061B3A] leading-relaxed"
+							className: "mt-4 text-lg font-medium text-[#1E293B] leading-relaxed"
 						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 							className: "mt-4 space-y-2.5",
 							children: activeTab.bullets.map((bullet, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-								className: "flex items-start gap-3 text-[16px] lg:text-[17px] text-slate-700 leading-relaxed tabular-nums",
+								className: "flex items-start gap-3 text-[16px] lg:text-[17px] text-[#334155] leading-relaxed tabular-nums",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 									className: `font-mono font-bold text-sm mt-1 shrink-0 ${ACCENT_TEXT$1[activeTab.accent]}`,
 									children: [
@@ -74752,7 +70957,7 @@ var InteractiveTabsLayout = ({ slide, customImages }) => {
 							}, `${activeTab.id}-b-${idx}`))
 						})]
 					}), activeTab.imageKey && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "lg:col-span-5 p-4 bg-[#F4F6F9] border-t lg:border-t-0 lg:border-l border-[#E2E8F0]",
+						className: "lg:col-span-5 p-4 bg-[#FAF6F0] border-t lg:border-t-0 lg:border-l border-[#E8E1D9]",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableImageFrame, {
 							imageKey: activeTab.imageKey,
 							customUrl: activeTab.customImageUrl !== void 0 ? activeTab.customImageUrl : customImages[activeTab.imageKey],
@@ -74826,7 +71031,7 @@ var DataChartLayout = ({ slide, customImages }) => {
 						...slide,
 						kicker
 					}),
-					className: "text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+					className: "text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 					as: "h2",
@@ -74836,7 +71041,7 @@ var DataChartLayout = ({ slide, customImages }) => {
 						...slide,
 						title
 					}),
-					className: "font-display font-extrabold text-xl lg:text-[28px] leading-[1.14] text-[#061B3A]"
+					className: "font-display font-extrabold text-xl lg:text-[28px] leading-[1.14] text-[#1E293B]"
 				}),
 				slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 					as: "p",
@@ -74846,7 +71051,7 @@ var DataChartLayout = ({ slide, customImages }) => {
 						...slide,
 						subtitle
 					}),
-					className: "mt-0.5 text-xs lg:text-[14px] text-slate-600 leading-snug"
+					className: "mt-0.5 text-xs lg:text-[14px] text-[#475569] leading-snug"
 				})
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -74856,7 +71061,7 @@ var DataChartLayout = ({ slide, customImages }) => {
 				label: "Biểu đồ chính",
 				className: "lg:col-span-8 h-full min-h-0 stagger-2",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "h-full rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_2px_10px_rgba(6,27,58,0.05)] p-3 lg:p-3.5 flex flex-col justify-center min-h-0",
+					className: "h-full rounded-2xl bg-white border border-[#E8E1D9] shadow-[0_2px_10px_rgba(92,58,33,0.05)] p-3 lg:p-3.5 flex flex-col justify-center min-h-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatedChart, {
 						config: chartData.config,
 						isEditMode: Boolean(ctx?.isEditMode),
@@ -75023,7 +71228,7 @@ var ComparisonGridLayout = ({ slide, customImages }) => {
 								...slide,
 								kicker
 							}),
-							className: "text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+							className: "text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 							as: "h2",
@@ -75033,7 +71238,7 @@ var ComparisonGridLayout = ({ slide, customImages }) => {
 								...slide,
 								title
 							}),
-							className: "font-display font-extrabold text-xl lg:text-[28px] leading-[1.14] text-[#061B3A]"
+							className: "font-display font-extrabold text-xl lg:text-[28px] leading-[1.14] text-[#1E293B]"
 						}),
 						slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 							as: "p",
@@ -75043,7 +71248,7 @@ var ComparisonGridLayout = ({ slide, customImages }) => {
 								...slide,
 								subtitle
 							}),
-							className: "mt-0.5 text-sm lg:text-[14.5px] text-slate-600 leading-snug"
+							className: "mt-0.5 text-sm lg:text-[14.5px] text-[#475569] leading-snug"
 						})
 					]
 				}), slots[0] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -75232,16 +71437,16 @@ var ComparisonGridLayout = ({ slide, customImages }) => {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-[#061B3A] border-l-4 border-l-[#F37021] text-white px-4 py-2.5 text-xs lg:text-[14px] leading-snug stagger-3 shrink-0 flex items-center gap-2.5 shadow-sm",
+				className: "rounded-2xl bg-[#5C3A21] border-l-4 border-l-[#D99B26] text-white px-4 py-2.5 text-xs lg:text-[14px] leading-snug stagger-3 shrink-0 flex items-center gap-2.5 shadow-sm",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "w-6 h-6 rounded-md bg-white/10 flex items-center justify-center shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExecutiveIcon, {
 						iconKey: "target-goal",
-						color: "#FF9859",
+						color: "#FCD34D",
 						size: 15
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "font-semibold text-[#FF9859] mr-1.5",
+					className: "font-semibold text-[#FCD34D] mr-1.5",
 					children: "Hàm ý quản trị:"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 					as: "span",
@@ -75318,7 +71523,7 @@ var EcosystemMatrixLayout = ({ slide, customImages }) => {
 								...slide,
 								kicker
 							}),
-							className: "text-sm font-semibold text-[#0066B3] mb-0.5"
+							className: "text-sm font-semibold text-[#C8102E] mb-0.5"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 							as: "h2",
@@ -75328,7 +71533,7 @@ var EcosystemMatrixLayout = ({ slide, customImages }) => {
 								...slide,
 								title
 							}),
-							className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#061B3A]"
+							className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#1E293B]"
 						}),
 						slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 							as: "p",
@@ -75338,7 +71543,7 @@ var EcosystemMatrixLayout = ({ slide, customImages }) => {
 								...slide,
 								subtitle
 							}),
-							className: "mt-1 text-sm lg:text-[15px] text-slate-600 leading-snug"
+							className: "mt-1 text-sm lg:text-[15px] text-[#475569] leading-snug"
 						})
 					]
 				}), slots[0] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -75369,18 +71574,18 @@ var EcosystemMatrixLayout = ({ slide, customImages }) => {
 				label: "Bảng số liệu",
 				className: "stagger-2 flex-1 min-h-0 flex flex-col justify-center",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-2xl bg-white border border-[#0066B3]/25 shadow-[0_4px_16px_rgba(6,27,58,0.06)] overflow-hidden flex flex-col max-h-full",
+					className: "rounded-2xl bg-white border border-[#C8102E]/22 shadow-[0_4px_16px_rgba(92,58,33,0.06)] overflow-hidden flex flex-col max-h-full",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "overflow-x-auto overflow-y-auto",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
 							className: "w-full border-collapse",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
-								className: "bg-[#0066B3] text-white",
+								className: "bg-[#C8102E] text-white",
 								children: table.headers.map((header, hIdx) => {
 									const isNum = numericColSet.has(hIdx);
 									const isFocusCol = table.highlightCol === hIdx;
 									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-										className: `${isUltraCompact ? "px-3 py-1.5 text-xs" : isCompact ? "px-3.5 py-2 text-xs lg:text-[13px]" : "px-4 py-2.5 text-xs lg:text-sm"} font-bold tracking-wide whitespace-nowrap ${isNum ? "text-right font-mono tabular-nums" : "text-left"} ${isFocusCol ? "bg-[#061B3A] text-white border-b-2 border-b-[#F37021]" : ""}`,
+										className: `${isUltraCompact ? "px-3 py-1.5 text-xs" : isCompact ? "px-3.5 py-2 text-xs lg:text-[13px]" : "px-4 py-2.5 text-xs lg:text-sm"} font-bold tracking-wide whitespace-nowrap ${isNum ? "text-right font-mono tabular-nums" : "text-left"} ${isFocusCol ? "bg-[#5C3A21] text-white border-b-2 border-b-[#D99B26]" : ""}`,
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 											as: "span",
 											styleKey: `mat-h-${hIdx}`,
@@ -75402,18 +71607,18 @@ var EcosystemMatrixLayout = ({ slide, customImages }) => {
 									}, `${header}-${hIdx}`);
 								})
 							}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
-								className: `divide-y divide-slate-200/80 ${isUltraCompact ? "text-[11.5px] lg:text-[12.5px]" : isCompact ? "text-[12.5px] lg:text-[13.5px]" : "text-[13.5px] lg:text-[14.5px]"}`,
+								className: `divide-y divide-[#E8E1D9]/80 ${isUltraCompact ? "text-[11.5px] lg:text-[12.5px]" : isCompact ? "text-[12.5px] lg:text-[13.5px]" : "text-[13.5px] lg:text-[14.5px]"}`,
 								children: table.rows.map((row, rowIdx) => {
 									const isHighlightRow = highlightRowSet.has(rowIdx);
 									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
-										className: isHighlightRow ? "bg-[#0066B3]/[0.09] font-bold" : rowIdx % 2 === 0 ? "bg-white hover:bg-blue-50/40" : "bg-[#F4F6F9]/85 hover:bg-blue-50/50",
+										className: isHighlightRow ? "bg-[#C8102E]/[0.08] font-bold" : rowIdx % 2 === 0 ? "bg-white hover:bg-rose-50/35" : "bg-[#FFFDF9] hover:bg-rose-50/45",
 										children: row.map((cell, colIdx) => {
 											const isNum = numericColSet.has(colIdx);
 											const isFocusCol = table.highlightCol === colIdx;
 											const isNeg = isNum && /^[-−]/.test(cell.trim());
 											const isPos = isNum && /^\+/.test(cell.trim());
 											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-												className: `${isUltraCompact ? "px-3 py-1" : isCompact ? "px-3.5 py-1.5" : "px-4 py-2"} align-middle leading-snug ${colIdx === 0 ? isHighlightRow ? "font-bold text-[#061B3A]" : "font-semibold text-[#061B3A]" : isNum ? "text-right font-mono tabular-nums whitespace-nowrap" : "text-slate-700"} ${isFocusCol ? isHighlightRow ? "bg-[#0066B3]/[0.16] text-[#0066B3] font-extrabold" : "bg-[#0066B3]/[0.06] text-[#0066B3] font-bold" : isNeg ? "text-[#D9531E] font-semibold" : isPos ? "text-[#098A3A] font-semibold" : ""}`,
+												className: `${isUltraCompact ? "px-3 py-1" : isCompact ? "px-3.5 py-1.5" : "px-4 py-2"} align-middle leading-snug ${colIdx === 0 ? isHighlightRow ? "font-bold text-[#1E293B]" : "font-semibold text-[#1E293B]" : isNum ? "text-right font-mono tabular-nums whitespace-nowrap" : "text-[#334155]"} ${isFocusCol ? isHighlightRow ? "bg-[#C8102E]/[0.14] text-[#C8102E] font-extrabold" : "bg-[#C8102E]/[0.06] text-[#C8102E] font-bold" : isNeg ? "text-[#C8102E] font-semibold" : isPos ? "text-[#15803D] font-semibold" : ""}`,
 												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 													as: "span",
 													styleKey: `mat-c-${rowIdx}-${colIdx}`,
@@ -75439,7 +71644,7 @@ var EcosystemMatrixLayout = ({ slide, customImages }) => {
 							})]
 						})
 					}), table.footnote && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "px-4 py-1.5 bg-[#F4F6F9] border-t border-slate-200/80 text-[11px] text-slate-500 leading-snug",
+						className: "px-4 py-1.5 bg-[#FAF6F0] border-t border-[#E8E1D9] text-[11px] text-[#475569] leading-snug",
 						children: table.footnote
 					})]
 				})
@@ -75447,9 +71652,9 @@ var EcosystemMatrixLayout = ({ slide, customImages }) => {
 			mat.summaryPoints.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: `grid grid-cols-1 gap-3 stagger-3 shrink-0 ${mat.summaryPoints.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`,
 				children: mat.summaryPoints.map((point, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `rounded-xl border shadow-xs px-3.5 py-2.5 text-[13px] lg:text-[13.5px] text-slate-700 leading-snug tabular-nums ${SUMMARY_CALLOUT_STYLES[idx % SUMMARY_CALLOUT_STYLES.length]}`,
+					className: `rounded-xl border shadow-xs px-3.5 py-2.5 text-[13px] lg:text-[13.5px] text-[#334155] leading-snug tabular-nums ${SUMMARY_CALLOUT_STYLES[idx % SUMMARY_CALLOUT_STYLES.length]}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "font-mono font-bold text-[#061B3A] mr-1.5",
+						className: "font-mono font-bold text-[#1E293B] mr-1.5",
 						children: [
 							"0",
 							idx + 1,
@@ -75491,7 +71696,7 @@ var AudienceQuizLayout = ({ slide }) => {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "max-w-4xl",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-sm font-semibold text-[#F37021] mb-1 flex items-center gap-2",
+						className: "text-sm font-semibold text-[#C8102E] mb-1 flex items-center gap-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleQuestionMark, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: slide.kicker })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "h2",
@@ -75501,17 +71706,17 @@ var AudienceQuizLayout = ({ slide }) => {
 							...slide,
 							title
 						}),
-						className: "font-display font-extrabold text-2xl lg:text-[34px] leading-[1.18] text-[#061B3A]"
+						className: "font-display font-extrabold text-2xl lg:text-[34px] leading-[1.18] text-[#1E293B]"
 					})]
 				}), isAnswered && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => setSelectedId(null),
-					className: "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0",
+					className: "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FAF6F0] hover:bg-[#F3EDE6] text-[#5C3A21] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" }), "Làm lại câu hỏi"]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-[#061B3A] text-white px-6 py-5 stagger-2",
+				className: "rounded-2xl bg-[#5C3A21] text-white px-6 py-5 stagger-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 					as: "p",
 					styleKey: "quiz-prompt",
@@ -75525,7 +71730,7 @@ var AudienceQuizLayout = ({ slide }) => {
 					}),
 					className: "font-display font-bold text-lg lg:text-[22px] leading-snug"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-1.5 text-sm text-white/75",
+					className: "mt-1.5 text-sm text-white/80",
 					children: quiz.context
 				})]
 			}),
@@ -75535,42 +71740,42 @@ var AudienceQuizLayout = ({ slide }) => {
 					const isSelected = selectedId === opt.id;
 					const votes = opt.simulatedVotes + (isSelected ? 1 : 0);
 					const pct = Math.round(votes / totalVotes * 100);
-					let borderClass = "border-[#E2E8F0] hover:border-[#0066B3] bg-white shadow-xs";
+					let borderClass = "border-[#E8E1D9] hover:border-[#C8102E] bg-white shadow-xs";
 					if (isAnswered) {
-						if (opt.isCorrect) borderClass = "border-[#0DB14B] bg-[#0DB14B]/[0.07]";
-						else if (isSelected && !opt.isCorrect) borderClass = "border-[#F37021] bg-[#F37021]/[0.07]";
-						else borderClass = "border-[#E2E8F0] bg-slate-50/70 opacity-75";
+						if (opt.isCorrect) borderClass = "border-[#15803D] bg-[#15803D]/[0.07]";
+						else if (isSelected && !opt.isCorrect) borderClass = "border-[#C8102E] bg-[#C8102E]/[0.07]";
+						else borderClass = "border-[#E8E1D9] bg-[#FAF6F0]/70 opacity-75";
 					}
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setSelectedId(opt.id),
 						"aria-pressed": isSelected,
-						className: `text-left rounded-2xl border-2 p-4 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] ${borderClass}`,
+						className: `text-left rounded-2xl border-2 p-4 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] ${borderClass}`,
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-start justify-between gap-3",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "font-semibold text-[16px] lg:text-[17px] text-[#061B3A] leading-snug",
+										className: "font-semibold text-[16px] lg:text-[17px] text-[#1E293B] leading-snug",
 										children: opt.label
 									}),
-									isAnswered && opt.isCorrect && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-5 h-5 text-[#0DB14B] shrink-0 mt-0.5" }),
-									isAnswered && isSelected && !opt.isCorrect && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleX, { className: "w-5 h-5 text-[#F37021] shrink-0 mt-0.5" })
+									isAnswered && opt.isCorrect && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-5 h-5 text-[#15803D] shrink-0 mt-0.5" }),
+									isAnswered && isSelected && !opt.isCorrect && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleX, { className: "w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" })
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mt-1 text-sm text-slate-600 leading-snug",
+								className: "mt-1 text-sm text-[#475569] leading-snug",
 								children: opt.detail
 							}),
 							isAnswered && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-2.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between text-xs font-mono font-semibold text-slate-600 tabular-nums mb-1",
+									className: "flex items-center justify-between text-xs font-mono font-semibold text-[#475569] tabular-nums mb-1",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tỷ lệ bình chọn tham khảo" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [pct, "%"] })]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "h-1.5 w-full rounded-full bg-slate-200 overflow-hidden",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: `h-full rounded-full transition-all duration-300 ${opt.isCorrect ? "bg-[#0DB14B]" : "bg-[#0066B3]/60"}`,
+										className: `h-full rounded-full transition-all duration-300 ${opt.isCorrect ? "bg-[#15803D]" : "bg-[#D99B26]/70"}`,
 										style: { width: `${pct}%` }
 									})
 								})]
@@ -75580,7 +71785,7 @@ var AudienceQuizLayout = ({ slide }) => {
 				})
 			}),
 			isAnswered && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: `rounded-2xl border px-5 py-3.5 text-[16px] leading-relaxed tabular-nums ${selectedOption?.isCorrect ? "bg-[#0DB14B]/10 border-[#0DB14B]/40 text-[#061B3A]" : "bg-[#F37021]/10 border-[#F37021]/40 text-[#061B3A]"}`,
+				className: `rounded-2xl border px-5 py-3.5 text-[16px] leading-relaxed tabular-nums ${selectedOption?.isCorrect ? "bg-[#15803D]/10 border-[#15803D]/40 text-[#1E293B]" : "bg-[#D99B26]/12 border-[#D99B26]/40 text-[#1E293B]"}`,
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "font-bold mr-2",
 					children: selectedOption?.isCorrect ? "Chính xác!" : "Góc nhìn chuẩn xác:"
@@ -75591,14 +71796,14 @@ var AudienceQuizLayout = ({ slide }) => {
 };
 // src/components/layouts/VisualGalleryLayouts.tsx
 var ACCENT_TOP_BAR = {
-	blue: "bg-[#0066B3]",
-	orange: "bg-[#F37021]",
-	green: "bg-[#0DB14B]"
+	blue: "bg-[#C8102E]",
+	orange: "bg-[#D99B26]",
+	green: "bg-[#15803D]"
 };
 var ACCENT_TEXT = {
-	blue: "text-[#0066B3]",
-	orange: "text-[#F37021]",
-	green: "text-[#0DB14B]"
+	blue: "text-[#C8102E]",
+	orange: "text-[#B87D14]",
+	green: "text-[#15803D]"
 };
 var BentoGalleryLayout = ({ slide, customImages }) => {
 	const ctx = useCanvasEditor();
@@ -75631,7 +71836,7 @@ var BentoGalleryLayout = ({ slide, customImages }) => {
 						...slide,
 						kicker
 					}),
-					className: "text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+					className: "text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 					as: "h2",
@@ -75641,7 +71846,7 @@ var BentoGalleryLayout = ({ slide, customImages }) => {
 						...slide,
 						title
 					}),
-					className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#061B3A]"
+					className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#1E293B]"
 				}),
 				slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 					as: "p",
@@ -75651,7 +71856,7 @@ var BentoGalleryLayout = ({ slide, customImages }) => {
 						...slide,
 						subtitle
 					}),
-					className: "mt-1 text-sm lg:text-[15px] text-slate-600 leading-snug"
+					className: "mt-1 text-sm lg:text-[15px] text-[#475569] leading-snug"
 				})
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -75809,7 +72014,7 @@ var PhotoShowcaseLayout = ({ slide, customImages }) => {
 							...slide,
 							kicker
 						}),
-						className: "text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+						className: "text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "h2",
@@ -75819,7 +72024,7 @@ var PhotoShowcaseLayout = ({ slide, customImages }) => {
 							...slide,
 							title
 						}),
-						className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#061B3A]"
+						className: "font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#1E293B]"
 					}),
 					slide.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
 						as: "p",
@@ -75829,7 +72034,7 @@ var PhotoShowcaseLayout = ({ slide, customImages }) => {
 							...slide,
 							subtitle
 						}),
-						className: "mt-1 text-sm lg:text-[15.5px] text-slate-600 leading-snug"
+						className: "mt-1 text-sm lg:text-[15.5px] text-[#475569] leading-snug"
 					})
 				]
 			}),
@@ -75921,7 +72126,7 @@ var SlideRenderer = ({ slide, slideIndex, totalSlides, direction, transitionMode
 	const isDark = slide.theme === "dark";
 	const isCover = slide.layout === "cover";
 	const displayNumber = slideIndex !== void 0 ? slideIndex + 1 : slide.id;
-	const bgClass = slide.theme === "dark" ? "bg-[#061B3A] text-white" : slide.theme === "muted" ? "bg-[#F4F6F9] text-slate-900" : "bg-white text-slate-900";
+	const bgClass = slide.theme === "dark" ? "bg-[#2A1810] text-white" : slide.theme === "muted" ? "bg-[#FFFDF9] text-[#1E293B]" : "bg-white text-[#1E293B]";
 	const animClass = effectiveEditMode ? "" : transitionMode === "fade" ? "anim-fade" : transitionMode === "zoom" ? "anim-zoom" : direction === "next" ? "anim-slide-next" : "anim-slide-prev";
 	const handlePointerMove = (e) => {
 		if (!canEdit || !onReportPointer) return;
@@ -75945,7 +72150,7 @@ var SlideRenderer = ({ slide, slideIndex, totalSlides, direction, transitionMode
 						borderColor: `${peer.accentColor}55`,
 						backgroundColor: isDark ? "rgba(255,255,255,0.12)" : `${peer.accentColor}12`
 					},
-					className: `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${isDark ? "text-white" : "text-[#061B3A]"}`,
+					className: `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${isDark ? "text-white" : "text-[#1E293B]"}`,
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							style: { backgroundColor: peer.accentColor },
@@ -76092,7 +72297,7 @@ var SlideRenderer = ({ slide, slideIndex, totalSlides, direction, transitionMode
 					children: renderPeerStatusBadges()
 				}),
 				!isCover && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-					className: `relative z-10 flex items-center justify-between gap-4 px-8 lg:px-10 pt-3.5 pb-3 shrink-0 ${isDark ? "bg-[#061B3A]/75 backdrop-blur-xs" : "bg-white/90 backdrop-blur-xs"}`,
+					className: `relative z-10 flex items-center justify-between gap-4 px-8 lg:px-10 pt-3.5 pb-3 shrink-0 ${isDark ? "bg-[#2A1810]/85 backdrop-blur-xs" : "bg-[#FFFDF9]/95 backdrop-blur-xs"}`,
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FptLogo, {
 							customLogoUrl,
@@ -76102,13 +72307,13 @@ var SlideRenderer = ({ slide, slideIndex, totalSlides, direction, transitionMode
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "hidden sm:flex items-center gap-2 min-w-0",
 							children: slide.chapterNumber > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: `inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide shrink-0 ${isDark ? "bg-[#F37021]/20 text-[#FF9859] border border-[#F37021]/35" : "bg-[#0066B3]/10 text-[#0066B3] border border-[#0066B3]/20"}`,
-								children: ["Câu ", slide.chapterNumber]
+								className: `inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wide shrink-0 ${isDark ? "bg-[#D99B26]/20 text-[#FDE68A] border border-[#D99B26]/35" : "bg-[#C8102E]/10 text-[#C8102E] border border-[#C8102E]/20"}`,
+								children: ["Phần ", slide.chapterNumber]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: `text-xs font-semibold truncate ${isDark ? "text-white/80" : "text-slate-600"}`,
+								className: `text-xs font-semibold truncate ${isDark ? "text-white/85" : "text-[#475569]"}`,
 								children: slide.chapterTitle
 							})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: `inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold truncate ${isDark ? "bg-white/10 text-white/85 border border-white/15" : "bg-[#F4F6F9] text-slate-600 border border-[#E2E8F0]"}`,
+								className: `inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold truncate ${isDark ? "bg-white/10 text-white/85 border border-white/15" : "bg-[#FAF6F0] text-[#5C3A21] border border-[#E8E1D9]"}`,
 								children: slide.chapterTitle
 							})
 						}),
@@ -76118,11 +72323,11 @@ var SlideRenderer = ({ slide, slideIndex, totalSlides, direction, transitionMode
 								className: "hidden md:flex",
 								children: renderPeerStatusBadges()
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: `px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold tabular-nums shrink-0 ${isDark ? "bg-white/10 text-white/90 border border-white/15" : "bg-[#F4F6F9] text-[#061B3A] border border-[#E2E8F0]"}`,
+								className: `px-2.5 py-0.5 rounded-md font-mono text-[11px] font-bold tabular-nums shrink-0 ${isDark ? "bg-white/10 text-white/90 border border-white/15" : "bg-[#FAF6F0] text-[#5C3A21] border border-[#E8E1D9]"}`,
 								children: [
 									String(displayNumber).padStart(2, "0"),
 									" / ",
-									totalSlides
+									String(totalSlides).padStart(2, "0")
 								]
 							})]
 						}),
@@ -76130,8 +72335,8 @@ var SlideRenderer = ({ slide, slideIndex, totalSlides, direction, transitionMode
 							"aria-hidden": "true",
 							className: "pointer-events-none absolute bottom-0 inset-x-0 h-[2px]",
 							style: {
-								background: isDark ? "linear-gradient(90deg, rgba(0,102,179,0.85) 0%, rgba(243,112,33,0.9) 52%, rgba(13,177,75,0.85) 100%)" : "linear-gradient(90deg, #0066B3 0%, #F37021 52%, #0DB14B 100%)",
-								opacity: isDark ? .85 : .75
+								background: isDark ? "linear-gradient(90deg, rgba(200,16,46,0.9) 0%, rgba(217,155,38,0.92) 60%, rgba(92,58,33,0.75) 100%)" : "linear-gradient(90deg, #C8102E 0%, #D99B26 65%, #5C3A21 100%)",
+								opacity: isDark ? .9 : .8
 							}
 						})
 					]
@@ -76197,24 +72402,24 @@ var SlideRenderer = ({ slide, slideIndex, totalSlides, direction, transitionMode
 // src/components/EditorWorkspaceBars.tsx
 var FPT_TEXT_COLORS = [
 	{
-		label: "Xanh đậm FPT",
-		hex: "#061B3A"
+		label: "Xám than KIDO",
+		hex: "#1E293B"
 	},
 	{
-		label: "FPT Blue",
-		hex: "#0066B3"
+		label: "Đỏ KIDO",
+		hex: "#C8102E"
 	},
 	{
-		label: "FPT Orange",
-		hex: "#F37021"
+		label: "Vàng Bánh Nướng",
+		hex: "#D99B26"
 	},
 	{
-		label: "FPT Green",
-		hex: "#0DB14B"
+		label: "Nâu Cacao",
+		hex: "#5C3A21"
 	},
 	{
-		label: "Xám trung tính",
-		hex: "#475569"
+		label: "Xanh Đạt Chuẩn",
+		hex: "#15803D"
 	}
 ];
 var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEdit, isAdmin, userProfile, isSigningIn, authError, syncState, syncErrorDetail, isRealtimeConnected = false, onRetrySync, isLocalDemoMode, demoRole, presenceList, otherPeers, isEditMode, isEditorDrawerOpen, hasCustomLogo, customLogoUrl, activeStyleKey, statusMessage, onSetEditMode, onToggleEditorDrawer, onToggleExport, onSignIn, onSignOut, onOpenShareModal, onChangeDemoRole, onJumpToSlideId, onUploadLogo, onResetLogo, canUndo, canRedo, onUndo, onRedo, onAddBlankSlide, onInsertBlock, onInsertTable, onInsertChartPreset, onRestoreHiddenElements, onOpenIconGifPicker, onSwitchLayout, onAutoBalanceSlide, onUpdateSlide, onExportProjectJson, onImportProjectJson, onResetAllProject }) => {
@@ -76316,13 +72521,13 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 	const currentLayoutLabel = LAYOUT_PRESETS.find((p) => p.layout === slide.layout && (!p.imagePosition || p.imagePosition === (slide.splitMedia?.imagePosition ?? "right")))?.label ?? "Đổi bố cục (11 mẫu)";
 	const roleBadgeLabel = role === "admin" ? "Admin" : role === "editor" ? "Cộng tác viên" : "Chỉ xem";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "shrink-0 z-30 bg-white text-slate-900 border-b border-[#E2E8F0]",
+		className: "shrink-0 z-30 bg-white text-[#1E293B] border-b border-[#E8E1D9]",
 		children: [
 			isLocalDemoMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"data-testid": "local-demo-banner",
-				className: "px-4 lg:px-6 py-1.5 bg-[#F37021]/10 border-b border-[#F37021]/25 flex flex-wrap items-center justify-between gap-2 text-xs",
+				className: "px-4 lg:px-6 py-1.5 bg-[#D99B26]/12 border-b border-[#D99B26]/30 flex flex-wrap items-center justify-between gap-2 text-xs",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "font-medium text-[#061B3A]",
+					className: "font-medium text-[#1E293B]",
 					children: "Chế độ Demo Nội bộ (chưa cấu hình Firebase Cloud) — Chuyển nhanh vai trò để xem thử:"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "flex items-center gap-1",
@@ -76333,7 +72538,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 					].map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: () => onChangeDemoRole(r),
-						className: `px-2 py-0.5 rounded-md text-[11px] font-semibold cursor-pointer ${demoRole === r ? "bg-[#061B3A] text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}`,
+						className: `px-2 py-0.5 rounded-md text-[11px] font-semibold cursor-pointer ${demoRole === r ? "bg-[#5C3A21] text-white" : "bg-white border border-[#E8E1D9] text-[#475569] hover:bg-[#FAF6F0]"}`,
 						children: r === "viewer" ? "Khách xem" : r === "editor" ? "Editor" : "Admin"
 					}, r))
 				})]
@@ -76350,14 +72555,14 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								onDark: false
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "hidden md:inline-block h-4 w-px bg-[#E2E8F0]",
+								className: "hidden md:inline-block h-4 w-px bg-[#E8E1D9]",
 								"aria-hidden": "true"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "hidden md:flex items-center gap-2 text-xs text-slate-600 min-w-0",
+								className: "hidden md:flex items-center gap-2 text-xs text-[#475569] min-w-0",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "font-mono font-bold text-[#061B3A] tabular-nums whitespace-nowrap",
+										className: "font-mono font-bold text-[#1E293B] tabular-nums whitespace-nowrap",
 										children: [
 											"Slide ",
 											slideIndex + 1,
@@ -76372,29 +72577,29 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "truncate font-medium",
-										children: slide.chapterNumber > 0 ? `Câu ${slide.chapterNumber}: ${slide.chapterTitle}` : slide.chapterTitle
+										children: slide.chapterNumber > 0 ? `Phần ${slide.chapterNumber}: ${slide.chapterTitle}` : slide.chapterTitle
 									})
 								]
 							}),
 							statusMessage ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								"data-testid": "workspace-status",
-								className: "hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#0DB14B] whitespace-nowrap",
+								className: "hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#15803D] whitespace-nowrap",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), statusMessage]
 							}) : !canEdit && !isLocalDemoMode && isRealtimeConnected ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								"data-testid": "viewer-live-sync-indicator",
 								title: "Tự động cập nhật thời gian thực ngay khi bài trình chiếu được chỉnh sửa",
-								className: "hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0DB14B] whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1.5 h-1.5 rounded-full bg-[#0DB14B] animate-pulse" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Trực tiếp" })]
+								className: "hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#15803D] whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1.5 h-1.5 rounded-full bg-[#15803D] animate-pulse" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Trực tiếp" })]
 							}) : canEdit && !isLocalDemoMode && syncState === "syncing" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#0066B3] whitespace-nowrap",
+								className: "hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#C8102E] whitespace-nowrap",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3 h-3 animate-spin" }), "Đang đồng bộ..."]
 							}) : canEdit && !isLocalDemoMode && syncState === "saved" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#0DB14B] whitespace-nowrap",
+								className: "hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#15803D] whitespace-nowrap",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "w-3.5 h-3.5" }), "Đã lưu Cloud"]
 							}) : canEdit && syncState === "error" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								"data-testid": "sync-error-indicator",
 								title: syncErrorDetail || "Không thể đồng bộ lên Cloud",
-								className: "hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#D95B10] whitespace-nowrap",
+								className: "hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#C8102E] whitespace-nowrap",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudOff, { className: "w-3.5 h-3.5 shrink-0" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Lỗi đồng bộ" }),
@@ -76402,7 +72607,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 										type: "button",
 										"data-testid": "retry-sync-btn",
 										onClick: onRetrySync,
-										className: "px-1.5 py-0.5 rounded bg-[#F37021]/12 hover:bg-[#F37021] hover:text-white text-[#C84E0E] text-[10px] font-bold transition-colors cursor-pointer",
+										className: "px-1.5 py-0.5 rounded bg-[#C8102E]/10 hover:bg-[#C8102E] hover:text-white text-[#C8102E] text-[10px] font-bold transition-colors cursor-pointer",
 										children: "Thử lại"
 									})
 								]
@@ -76412,20 +72617,20 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 					canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						role: "group",
 						"aria-label": "Chế độ làm việc",
-						className: "flex items-center p-1 rounded-xl bg-[#F4F6F9] border border-[#E2E8F0] shrink-0",
+						className: "flex items-center p-1 rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] shrink-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							"data-testid": "mode-present-btn",
 							onClick: () => onSetEditMode(false),
 							"aria-pressed": !isEditMode,
-							className: `inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${!isEditMode ? "bg-[#0066B3] text-white shadow-xs" : "text-slate-600 hover:text-[#061B3A]"}`,
+							className: `inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${!isEditMode ? "bg-[#5C3A21] text-white shadow-xs" : "text-[#475569] hover:text-[#1E293B]"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Trình chiếu" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							"data-testid": "mode-edit-btn",
 							onClick: () => onSetEditMode(true),
 							"aria-pressed": isEditMode,
-							className: `inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isEditMode ? "bg-[#F37021] text-white shadow-xs" : "text-slate-600 hover:text-[#061B3A]"}`,
+							className: `inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isEditMode ? "bg-[#C8102E] text-white shadow-xs" : "text-[#475569] hover:text-[#1E293B]"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Chỉnh sửa" })]
 						})]
 					}),
@@ -76442,7 +72647,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 									"aria-expanded": presenceMenuOpen,
 									"aria-label": "Cộng tác viên đang trực tuyến",
 									title: "Xem ai đang ở slide nào và đang chỉnh sửa gì",
-									className: `inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border transition-colors cursor-pointer ${presenceMenuOpen ? "border-[#0066B3] bg-[#0066B3]/5" : "border-[#E2E8F0] bg-white hover:bg-[#F4F6F9]"}`,
+									className: `inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border transition-colors cursor-pointer ${presenceMenuOpen ? "border-[#C8102E] bg-[#C8102E]/5" : "border-[#E8E1D9] bg-white hover:bg-[#FAF6F0]"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center -space-x-1.5",
 										children: [(otherPeers.length > 0 ? otherPeers : presenceList).slice(0, 4).map((peer) => {
@@ -76465,19 +72670,19 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 											children: ["+", presenceList.length - 4]
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#061B3A] tabular-nums",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `w-1.5 h-1.5 rounded-full ${otherPeers.length > 0 ? "bg-[#0DB14B] animate-pulse" : "bg-slate-400"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: presenceList.length })]
+										className: "hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E293B] tabular-nums",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `w-1.5 h-1.5 rounded-full ${otherPeers.length > 0 ? "bg-[#15803D] animate-pulse" : "bg-slate-400"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: presenceList.length })]
 									})]
 								}), presenceMenuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									"data-testid": "presence-popover",
-									className: "fixed right-4 lg:right-6 top-[54px] z-50 w-[330px] rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-3",
+									className: "fixed right-4 lg:right-6 top-[54px] z-50 w-[330px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-3",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center justify-between pb-2 mb-2 border-b border-slate-100",
+											className: "flex items-center justify-between pb-2 mb-2 border-b border-[#E8E1D9]/60",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 												className: "flex items-center gap-1.5",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-4 h-4 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-													className: "text-xs font-bold text-[#061B3A]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-4 h-4 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "text-xs font-bold text-[#1E293B]",
 													children: [
 														"Đang cộng tác trực tiếp (",
 														presenceList.length,
@@ -76485,12 +72690,12 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 													]
 												})]
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-[10px] font-semibold text-[#0DB14B]",
+												className: "text-[10px] font-semibold text-[#15803D]",
 												children: "Realtime"
 											})]
 										}),
 										otherPeers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs text-slate-500 leading-relaxed py-2",
+											className: "text-xs text-[#475569] leading-relaxed py-2",
 											children: "Chưa có cộng tác viên nào khác đang mở bài trình chiếu. Khi có người vào chỉnh sửa, bạn sẽ thấy ngay vị trí slide, con trỏ và mục họ đang sửa tại đây."
 										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 											className: "space-y-1.5 max-h-64 overflow-y-auto pr-0.5",
@@ -76500,7 +72705,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 												const activity = peer.activeLabel || (peer.isEditing ? "Đang chỉnh sửa slide" : "Đang xem slide");
 												const initials = (peer.displayName || peer.email || "U").trim().slice(0, 2).toUpperCase();
 												return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-													className: "flex items-center justify-between gap-2 p-2 rounded-xl border border-slate-100 hover:border-slate-200 bg-[#F8FAFC]",
+													className: "flex items-center justify-between gap-2 p-2 rounded-xl border border-[#E8E1D9]/80 hover:border-[#D99B26]/50 bg-[#FFFDF9]",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 														className: "flex items-center gap-2 min-w-0",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -76517,7 +72722,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 																className: "flex items-center gap-1.5",
 																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																	className: "text-xs font-bold text-[#061B3A] truncate",
+																	className: "text-xs font-bold text-[#1E293B] truncate",
 																	children: peer.displayName
 																}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 																	className: "text-[10px] font-semibold text-slate-500 shrink-0",
@@ -76541,14 +72746,14 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 															onJumpToSlideId(peer.currentSlideId);
 															setPresenceMenuOpen(false);
 														},
-														className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer",
+														className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đi tới" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3 h-3" })]
 													})]
 												}, peer.uid);
 											})
 										}),
 										userProfile && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500",
+											className: "mt-2 pt-2 border-t border-[#E8E1D9]/60 flex items-center justify-between text-[11px] text-[#475569]",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 												className: "truncate",
 												children: [
@@ -76558,7 +72763,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 													slideIndex + 1
 												]
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "font-semibold text-[#0066B3] shrink-0",
+												className: "font-semibold text-[#C8102E] shrink-0",
 												children: isEditMode ? "Đang sửa" : "Đang xem"
 											})]
 										})
@@ -76569,7 +72774,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								type: "button",
 								"data-testid": "open-share-modal-btn",
 								onClick: onOpenShareModal,
-								className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F37021] hover:bg-[#dc6117] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+								className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "hidden sm:inline",
 									children: "Chia sẻ & Phân quyền"
@@ -76579,37 +72784,37 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								type: "button",
 								"data-testid": "top-logo-upload-btn",
 								onClick: () => logoInputRef.current?.click(),
-								className: "hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F4F6F9] text-xs font-semibold text-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5 text-[#F37021]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Thay Logo FPT" })]
+								className: "hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E8E1D9] bg-white hover:bg-[#FAF6F0] text-xs font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5 text-[#D99B26]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Thay Logo KIDO" })]
 							}),
 							canEdit && hasCustomLogo && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: onResetLogo,
-								title: "Khôi phục Logo FPT chuẩn",
-								"aria-label": "Khôi phục Logo FPT chuẩn",
-								className: "hidden xl:inline-flex items-center p-1.5 rounded-lg border border-[#E2E8F0] text-slate-500 hover:text-slate-800 hover:bg-[#F4F6F9] cursor-pointer",
+								title: "Khôi phục Logo KIDO chuẩn",
+								"aria-label": "Khôi phục Logo KIDO chuẩn",
+								className: "hidden xl:inline-flex items-center p-1.5 rounded-lg border border-[#E8E1D9] text-slate-500 hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" })
 							}),
 							canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								"data-testid": "top-export-btn",
 								onClick: onToggleExport,
-								className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+								className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "hidden sm:inline",
 									children: "Tải PPTX / PDF"
 								})]
 							}),
 							userProfile ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1.5 pl-1 border-l border-[#E2E8F0]",
+								className: "flex items-center gap-1.5 pl-1 border-l border-[#E8E1D9]",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									title: `${userProfile.displayName} (${userProfile.email}) · ${roleBadgeLabel}`,
-									className: "flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#F4F6F9] border border-[#E2E8F0]",
+									className: "flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#FAF6F0] border border-[#E8E1D9]",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "w-5 h-5 rounded-full bg-[#061B3A] text-white text-[10px] font-bold flex items-center justify-center shrink-0",
+										className: "w-5 h-5 rounded-full bg-[#5C3A21] text-white text-[10px] font-bold flex items-center justify-center shrink-0",
 										children: (userProfile.displayName || userProfile.email).slice(0, 1).toUpperCase()
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hidden md:inline text-[11px] font-semibold text-[#061B3A] max-w-[110px] truncate",
+										className: "hidden md:inline text-[11px] font-semibold text-[#1E293B] max-w-[110px] truncate",
 										children: roleBadgeLabel
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -76618,7 +72823,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 									onClick: onSignOut,
 									title: "Đăng xuất tài khoản",
 									"aria-label": "Đăng xuất tài khoản",
-									className: "p-1.5 rounded-lg border border-[#E2E8F0] text-slate-600 hover:text-slate-900 hover:bg-[#F4F6F9] cursor-pointer",
+									className: "p-1.5 rounded-lg border border-[#E8E1D9] text-[#475569] hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "w-3.5 h-3.5" })
 								})]
 							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -76627,8 +72832,8 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								disabled: isSigningIn,
 								onClick: onSignIn,
 								title: "Đăng nhập bằng Email & Mật khẩu (Admin / Cộng tác viên)",
-								className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F4F6F9] text-xs font-semibold text-[#061B3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50",
-								children: [isSigningIn ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin text-[#0066B3]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogIn, { className: "w-3.5 h-3.5 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đăng nhập" })]
+								className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E8E1D9] bg-white hover:bg-[#FAF6F0] text-xs font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50",
+								children: [isSigningIn ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin text-[#C8102E]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogIn, { className: "w-3.5 h-3.5 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đăng nhập" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								ref: logoInputRef,
@@ -76657,13 +72862,13 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 			}),
 			canEdit && isEditMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"data-testid": "edit-mode-toolbar",
-				className: "px-4 lg:px-6 h-10 bg-[#F4F6F9] border-t border-[#E2E8F0] flex items-center justify-between gap-2 overflow-x-auto",
+				className: "px-4 lg:px-6 h-10 bg-[#FAF6F0] border-t border-[#E8E1D9] flex items-center justify-between gap-2 overflow-x-auto",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-1.5 shrink-0",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white overflow-hidden shrink-0",
+								className: "inline-flex items-center rounded-lg border border-[#E8E1D9] bg-white overflow-hidden shrink-0",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
@@ -76672,14 +72877,14 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 										onClick: onUndo,
 										title: "Hoàn tác chỉnh sửa trước đó (Ctrl + Z)",
 										"aria-label": "Hoàn tác (Ctrl+Z)",
-										className: "inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#061B3A] hover:bg-[#F4F6F9] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Undo2, { className: "w-3.5 h-3.5 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#FAF6F0] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Undo2, { className: "w-3.5 h-3.5 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "hidden xl:inline",
 											children: "Hoàn tác"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "h-4 w-px bg-[#E2E8F0]",
+										className: "h-4 w-px bg-[#E8E1D9]",
 										"aria-hidden": "true"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -76689,8 +72894,8 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 										onClick: onRedo,
 										title: "Làm lại chỉnh sửa vừa hoàn tác (Ctrl + Y)",
 										"aria-label": "Làm lại (Ctrl+Y)",
-										className: "inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#061B3A] hover:bg-[#F4F6F9] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Redo2, { className: "w-3.5 h-3.5 text-[#0066B3]" })
+										className: "inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#FAF6F0] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Redo2, { className: "w-3.5 h-3.5 text-[#C8102E]" })
 									})
 								]
 							}),
@@ -76699,19 +72904,19 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								"data-testid": "toolbar-add-blank-slide-btn",
 								onClick: onAddBlankSlide,
 								title: "Tạo ngay 1 slide trắng mới sau slide hiện tại",
-								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#F37021]/45 hover:bg-[#F37021] hover:text-white text-[11px] font-semibold text-[#061B3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilePlus2, { className: "w-3.5 h-3.5 text-[#F37021]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "+ Slide trắng" })]
+								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#C8102E]/40 hover:bg-[#C8102E] hover:text-white text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilePlus2, { className: "w-3.5 h-3.5 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "+ Slide trắng" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "h-4 w-px bg-slate-300 mx-0.5",
+								className: "h-4 w-px bg-[#D9CFC2] mx-0.5",
 								"aria-hidden": "true"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								"data-testid": "insert-text-btn",
 								onClick: () => onInsertBlock("text"),
-								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0066B3] text-[11px] font-semibold text-[#061B3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Type, { className: "w-3.5 h-3.5 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "+ Văn bản" })]
+								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Type, { className: "w-3.5 h-3.5 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "+ Văn bản" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								ref: tableMenuRef,
@@ -76726,11 +72931,11 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 										setTableMenuOpen((o) => !o);
 									},
 									"aria-expanded": tableMenuOpen,
-									className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${tableMenuOpen ? "bg-[#0066B3] text-white border-[#0066B3]" : "bg-white border-[#E2E8F0] hover:border-[#0066B3] text-[#061B3A]"}`,
+									className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${tableMenuOpen ? "bg-[#C8102E] text-white border-[#C8102E]" : "bg-white border-[#E8E1D9] hover:border-[#C8102E] text-[#1E293B]"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Table2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "+ Bảng" })]
 								}), tableMenuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									"data-testid": "insert-table-menu",
-									className: "fixed left-4 sm:left-72 top-[92px] z-50 w-[264px] rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-2 space-y-1",
+									className: "fixed left-4 sm:left-72 top-[92px] z-50 w-[264px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-2 space-y-1",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										"data-testid": "insert-table-group-roster",
@@ -76738,13 +72943,13 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 											onInsertTable("group-roster");
 											setTableMenuOpen(false);
 										},
-										className: "w-full text-left p-2.5 rounded-xl hover:bg-[#0066B3]/8 border border-transparent hover:border-[#0066B3]/30 cursor-pointer",
+										className: "w-full text-left p-2.5 rounded-xl hover:bg-[#C8102E]/6 border border-transparent hover:border-[#C8102E]/30 cursor-pointer",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs font-bold text-[#061B3A]",
-											children: "Bảng Danh sách Nhóm 5"
+											className: "text-xs font-bold text-[#1E293B]",
+											children: "Bảng Danh sách Nhóm"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-[10.5px] text-slate-500 mt-0.5",
-											children: "Điền sẵn 8 thành viên & MSSV, sửa trực tiếp nhiệm vụ"
+											className: "text-[10.5px] text-[#475569] mt-0.5",
+											children: "Khung danh sách thành viên & phân công, chỉnh sửa trực tiếp trên slide"
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
@@ -76753,12 +72958,12 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 											onInsertTable("blank");
 											setTableMenuOpen(false);
 										},
-										className: "w-full text-left p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 cursor-pointer",
+										className: "w-full text-left p-2.5 rounded-xl hover:bg-[#FAF6F0] border border-transparent hover:border-[#E8E1D9] cursor-pointer",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs font-bold text-[#061B3A]",
+											className: "text-xs font-bold text-[#1E293B]",
 											children: "Bảng trống tùy chỉnh"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-[10.5px] text-slate-500 mt-0.5",
+											className: "text-[10.5px] text-[#475569] mt-0.5",
 											children: "4 cột × 3 hàng, thêm/xóa hàng & cột ngay trên slide"
 										})]
 									})]
@@ -76768,8 +72973,8 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								type: "button",
 								"data-testid": "insert-image-btn",
 								onClick: () => onInsertBlock("image"),
-								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#F37021] text-[11px] font-semibold text-[#061B3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-3.5 h-3.5 text-[#F37021]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "+ Ảnh" })]
+								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#D99B26] text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-3.5 h-3.5 text-[#D99B26]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "+ Ảnh" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								ref: chartMenuRef,
@@ -76784,36 +72989,36 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 										setChartMenuOpen((o) => !o);
 									},
 									"aria-expanded": chartMenuOpen,
-									className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${chartMenuOpen ? "bg-[#0DB14B] text-white border-[#0DB14B]" : "bg-white border-[#E2E8F0] hover:border-[#0DB14B] text-[#061B3A]"}`,
+									className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${chartMenuOpen ? "bg-[#15803D] text-white border-[#15803D]" : "bg-white border-[#E8E1D9] hover:border-[#15803D] text-[#1E293B]"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartColumn, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "+ Biểu đồ" })]
 								}), chartMenuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									"data-testid": "insert-chart-menu",
-									className: "fixed left-4 sm:left-96 top-[92px] z-50 w-[240px] rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-2 space-y-1",
+									className: "fixed left-4 sm:left-96 top-[92px] z-50 w-[240px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-2 space-y-1",
 									children: [
 										{
 											kind: "grouped-bar",
 											label: "Biểu đồ Cột nhóm",
-											desc: "So sánh nhiều chuỗi theo năm"
+											desc: "So sánh nhiều chỉ số theo giai đoạn"
 										},
 										{
 											kind: "line",
 											label: "Biểu đồ Đường xu hướng",
-											desc: "Theo dõi biên LN, tỷ suất"
+											desc: "Theo dõi tỷ lệ đạt chuẩn, KPI chất lượng"
 										},
 										{
 											kind: "donut",
 											label: "Biểu đồ Donut tỷ trọng",
-											desc: "Cơ cấu phần trăm từng mảng"
+											desc: "Cơ cấu phần trăm nhóm nguyên nhân/sản phẩm"
 										},
 										{
 											kind: "horizontal-bar",
 											label: "Biểu đồ Cột ngang",
-											desc: "Xếp hạng doanh thu/chỉ tiêu"
+											desc: "Xếp hạng nhóm chỉ tiêu hoặc điểm kiểm soát"
 										},
 										{
 											kind: "waterfall",
 											label: "Biểu đồ Thác nước",
-											desc: "Cầu nối biến động LNTT"
+											desc: "Cầu nối biến động chi phí hoặc tỷ lệ lỗi"
 										}
 									].map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
@@ -76822,12 +73027,12 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 											onInsertChartPreset(item.kind);
 											setChartMenuOpen(false);
 										},
-										className: "w-full text-left px-2.5 py-2 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-[#0DB14B]/30 cursor-pointer",
+										className: "w-full text-left px-2.5 py-2 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-[#15803D]/30 cursor-pointer",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs font-bold text-[#061B3A]",
+											className: "text-xs font-bold text-[#1E293B]",
 											children: item.label
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-[10px] text-slate-500",
+											className: "text-[10px] text-[#475569]",
 											children: item.desc
 										})]
 									}, item.kind))
@@ -76837,12 +73042,12 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								type: "button",
 								"data-testid": "insert-icon-gif-btn",
 								onClick: onOpenIconGifPicker,
-								title: "Chèn Icon động SVG FPT hoặc ảnh động GIF / WebP",
-								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#F37021]/45 hover:bg-[#F37021] hover:text-white text-[11px] font-semibold text-[#C84E0E] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+								title: "Chèn Icon động SVG KIDO hoặc ảnh động GIF / WebP",
+								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#D99B26]/50 hover:bg-[#D99B26] hover:text-white text-[11px] font-semibold text-[#9A6708] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "+ Icon / GIF" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "h-4 w-px bg-slate-300 mx-0.5",
+								className: "h-4 w-px bg-[#D9CFC2] mx-0.5",
 								"aria-hidden": "true"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -76856,20 +73061,20 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 										setLayoutMenuOpen((o) => !o);
 									},
 									"aria-expanded": layoutMenuOpen,
-									className: `inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${layoutMenuOpen ? "bg-[#0066B3] text-white border-[#0066B3]" : "bg-white text-[#061B3A] border-[#E2E8F0] hover:border-[#0066B3]"}`,
+									className: `inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${layoutMenuOpen ? "bg-[#C8102E] text-white border-[#C8102E]" : "bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutTemplate, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: currentLayoutLabel })]
 								}), layoutMenuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									"data-testid": "layout-switcher-menu",
-									className: "fixed left-4 sm:left-64 top-[92px] z-50 w-[370px] sm:w-[460px] max-h-[78vh] overflow-y-auto rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-3 space-y-3",
+									className: "fixed left-4 sm:left-64 top-[92px] z-50 w-[370px] sm:w-[460px] max-h-[78vh] overflow-y-auto rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-3 space-y-3",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "rounded-xl bg-[#F4F6F9] border border-[#0066B3]/20 p-2.5",
+										className: "rounded-xl bg-[#FAF6F0] border border-[#C8102E]/20 p-2.5",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center justify-between gap-2 mb-2",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "inline-flex items-center gap-1 text-[11px] font-bold text-[#0066B3]",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5 text-[#F37021]" }), "Đề xuất bố cục cân đối (Mẫu 1)"]
+												className: "inline-flex items-center gap-1 text-[11px] font-bold text-[#C8102E]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5 text-[#D99B26]" }), "Đề xuất bố cục cân đối"]
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "px-2 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-[10px] font-semibold text-[#061B3A]",
+												className: "px-2 py-0.5 rounded-full bg-white border border-[#E8E1D9] text-[10px] font-semibold text-[#1E293B]",
 												children: composition.profileLabel
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -76883,30 +73088,30 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 														onSwitchLayout(rec.layout, rec.imagePosition, rec.hideMediaStrip);
 														setLayoutMenuOpen(false);
 													},
-													className: `text-left p-2 rounded-lg border transition-colors cursor-pointer ${isRecActive ? "border-[#0066B3] bg-[#0066B3]/10" : "border-[#E2E8F0] bg-white hover:border-[#0066B3]/60"}`,
+													className: `text-left p-2 rounded-lg border transition-colors cursor-pointer ${isRecActive ? "border-[#C8102E] bg-[#C8102E]/8" : "border-[#E8E1D9] bg-white hover:border-[#C8102E]/60"}`,
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 														className: "flex items-center justify-between gap-1",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-															className: "text-[11px] font-bold text-[#061B3A] truncate",
+															className: "text-[11px] font-bold text-[#1E293B] truncate",
 															children: rec.label
 														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-															className: "px-1.5 py-0.5 rounded bg-[#F37021]/15 text-[#D95B10] text-[9px] font-bold shrink-0",
+															className: "px-1.5 py-0.5 rounded bg-[#D99B26]/15 text-[#9A6708] text-[9px] font-bold shrink-0",
 															children: rec.badge
 														})]
 													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-														className: "text-[10px] text-slate-600 line-clamp-2 mt-0.5 leading-snug",
+														className: "text-[10px] text-[#475569] line-clamp-2 mt-0.5 leading-snug",
 														children: rec.reason
 													})]
 												}, rec.id);
 											})
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center justify-between pb-1.5 mb-2 border-b border-slate-100",
+										className: "flex items-center justify-between pb-1.5 mb-2 border-b border-[#E8E1D9]/60",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs font-bold text-[#061B3A]",
-											children: "Tất cả 11 mẫu bố cục Corporate Clean"
+											className: "text-xs font-bold text-[#1E293B]",
+											children: "Tất cả 11 mẫu bố cục chuẩn KIDO"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "text-[11px] text-slate-500",
+											className: "text-[11px] text-[#475569]",
 											children: "Giữ nguyên nội dung"
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -76920,15 +73125,15 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 													onSwitchLayout(preset.layout, preset.imagePosition);
 													setLayoutMenuOpen(false);
 												},
-												className: `text-left p-2 rounded-xl border transition-colors cursor-pointer ${isActive ? "border-[#0066B3] bg-[#0066B3]/5" : "border-[#E2E8F0] hover:border-[#0066B3]/50 hover:bg-slate-50"}`,
+												className: `text-left p-2 rounded-xl border transition-colors cursor-pointer ${isActive ? "border-[#C8102E] bg-[#C8102E]/5" : "border-[#E8E1D9] hover:border-[#C8102E]/50 hover:bg-[#FAF6F0]"}`,
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 													className: "flex items-center justify-between gap-1",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														className: "text-xs font-bold text-[#061B3A] truncate",
+														className: "text-xs font-bold text-[#1E293B] truncate",
 														children: preset.label
-													}), isActive && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-[#0066B3] shrink-0" })]
+													}), isActive && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-[#C8102E] shrink-0" })]
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "text-[11px] text-slate-500 line-clamp-1 mt-0.5",
+													className: "text-[11px] text-[#475569] line-clamp-1 mt-0.5",
 													children: preset.shortDesc
 												})]
 											}, preset.id);
@@ -76947,16 +73152,16 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 										setBoxStyleMenuOpen((o) => !o);
 									},
 									"aria-expanded": boxStyleMenuOpen,
-									title: "Đổi 1 trong 5 kiểu Box nội dung chuẩn doanh nghiệp FPT",
-									className: `inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${boxStyleMenuOpen || slide.boxStyle ? "bg-[#061B3A] text-white border-[#061B3A]" : "bg-white text-[#061B3A] border-[#E2E8F0] hover:border-[#0066B3]"}`,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { className: "w-3.5 h-3.5 text-[#FF9859]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: slide.boxStyle ? BOX_STYLE_OPTIONS.find((b) => b.id === slide.boxStyle)?.label.split(" ")[0] ?? "Kiểu Box" : "Kiểu Box (5)" })]
+									title: "Đổi 1 trong 5 kiểu Box nội dung chuẩn doanh nghiệp KIDO",
+									className: `inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${boxStyleMenuOpen || slide.boxStyle ? "bg-[#5C3A21] text-white border-[#5C3A21]" : "bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { className: "w-3.5 h-3.5 text-[#F3C669]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: slide.boxStyle ? BOX_STYLE_OPTIONS.find((b) => b.id === slide.boxStyle)?.label.split(" ")[0] ?? "Kiểu Box" : "Kiểu Box (5)" })]
 								}), boxStyleMenuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									"data-testid": "box-style-menu",
-									className: "fixed left-6 sm:left-96 top-[92px] z-50 w-[330px] rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-3 space-y-2",
+									className: "fixed left-6 sm:left-96 top-[92px] z-50 w-[330px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-3 space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center justify-between pb-1.5 border-b border-slate-100",
+										className: "flex items-center justify-between pb-1.5 border-b border-[#E8E1D9]/60",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs font-bold text-[#061B3A]",
+											className: "text-xs font-bold text-[#1E293B]",
 											children: "5 kiểu Box nội dung doanh nghiệp"
 										}), slide.boxStyle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
@@ -76967,7 +73172,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 												});
 												setBoxStyleMenuOpen(false);
 											},
-											className: "text-[10px] font-semibold text-[#0066B3] hover:underline cursor-pointer",
+											className: "text-[10px] font-semibold text-[#C8102E] hover:underline cursor-pointer",
 											children: "Mặc định"
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -76984,18 +73189,18 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 													});
 													setBoxStyleMenuOpen(false);
 												},
-												className: `w-full text-left p-2 rounded-xl border transition-colors cursor-pointer ${active ? "border-[#0066B3] bg-[#0066B3]/8" : "border-[#E2E8F0] hover:border-[#0066B3]/50 hover:bg-[#F4F6F9]/60"}`,
+												className: `w-full text-left p-2 rounded-xl border transition-colors cursor-pointer ${active ? "border-[#C8102E] bg-[#C8102E]/6" : "border-[#E8E1D9] hover:border-[#C8102E]/50 hover:bg-[#FAF6F0]/70"}`,
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 													className: "flex items-center justify-between gap-2",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-														className: "inline-flex items-center gap-1.5 text-xs font-bold text-[#061B3A]",
+														className: "inline-flex items-center gap-1.5 text-xs font-bold text-[#1E293B]",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 															className: "w-2.5 h-2.5 rounded-full shrink-0",
 															style: { backgroundColor: opt.previewAccent }
 														}), opt.label]
-													}), active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-[#0066B3] shrink-0" })]
+													}), active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-[#C8102E] shrink-0" })]
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "text-[10.5px] text-slate-500 mt-0.5 leading-snug",
+													className: "text-[10.5px] text-[#475569] mt-0.5 leading-snug",
 													children: opt.shortDesc
 												})]
 											}, opt.id);
@@ -77007,15 +73212,15 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								type: "button",
 								"data-testid": "auto-balance-btn",
 								onClick: onAutoBalanceSlide,
-								title: "Tự động căn đều kích thước các ô, chuẩn hóa tỷ lệ ảnh không méo và đồng bộ cỡ chữ Mẫu 1",
-								className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0DB14B]/10 border border-[#0DB14B]/40 hover:bg-[#0DB14B] hover:text-white text-[11px] font-semibold text-[#067A33] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+								title: "Tự động căn đều kích thước các ô, chuẩn hóa tỷ lệ ảnh không méo và đồng bộ cỡ chữ",
+								className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#15803D]/10 border border-[#15803D]/40 hover:bg-[#15803D] hover:text-white text-[11px] font-semibold text-[#15803D] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cân bằng bố cục" })]
 							})
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						"aria-label": "Định dạng chữ nhanh",
-						className: "flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-[#E2E8F0] shrink-0",
+						className: "flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-[#E8E1D9] shrink-0",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "flex items-center gap-0.5",
@@ -77028,12 +73233,12 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 									type: "button",
 									onClick: () => patchTextStyle({ fontSize: sz }),
 									title: `Cỡ chữ ${sz.toUpperCase()}`,
-									className: `px-1.5 py-0.5 rounded text-[10px] font-bold uppercase cursor-pointer ${currentStyle.fontSize === sz ? "bg-[#0066B3] text-white" : "text-slate-600 hover:bg-slate-100"}`,
+									className: `px-1.5 py-0.5 rounded text-[10px] font-bold uppercase cursor-pointer ${currentStyle.fontSize === sz ? "bg-[#C8102E] text-white" : "text-[#475569] hover:bg-[#FAF6F0]"}`,
 									children: sz === "sm" ? "S" : sz === "md" ? "M" : sz === "lg" ? "L" : "XL"
 								}, sz))
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "h-3.5 w-px bg-slate-200",
+								className: "h-3.5 w-px bg-[#E8E1D9]",
 								"aria-hidden": "true"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -77041,11 +73246,11 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								onClick: () => patchTextStyle({ bold: !currentStyle.bold }),
 								"aria-pressed": Boolean(currentStyle.bold),
 								title: "In đậm",
-								className: `p-1 rounded cursor-pointer ${currentStyle.bold ? "bg-[#061B3A] text-white" : "text-slate-600 hover:bg-slate-100"}`,
+								className: `p-1 rounded cursor-pointer ${currentStyle.bold ? "bg-[#5C3A21] text-white" : "text-[#475569] hover:bg-[#FAF6F0]"}`,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bold, { className: "w-3 h-3" })
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "h-3.5 w-px bg-slate-200",
+								className: "h-3.5 w-px bg-[#E8E1D9]",
 								"aria-hidden": "true"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -77055,12 +73260,12 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 									title: c.label,
 									"aria-label": `Đổi màu chữ sang ${c.label}`,
 									onClick: () => patchTextStyle({ color: c.hex }),
-									className: `w-3.5 h-3.5 rounded-full cursor-pointer transition-transform ${currentStyle.color === c.hex ? "ring-2 ring-offset-1 ring-[#F37021] scale-110" : "hover:scale-110"}`,
+									className: `w-3.5 h-3.5 rounded-full cursor-pointer transition-transform ${currentStyle.color === c.hex ? "ring-2 ring-offset-1 ring-[#D99B26] scale-110" : "hover:scale-110"}`,
 									style: { backgroundColor: c.hex }
 								}, c.hex))
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "h-3.5 w-px bg-slate-200",
+								className: "h-3.5 w-px bg-[#E8E1D9]",
 								"aria-hidden": "true"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -77086,7 +73291,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 									title: label,
 									"aria-label": label,
 									onClick: () => patchTextStyle({ align }),
-									className: `p-1 rounded cursor-pointer ${currentStyle.align === align ? "bg-[#0066B3] text-white" : "text-slate-600 hover:bg-slate-100"}`,
+									className: `p-1 rounded cursor-pointer ${currentStyle.align === align ? "bg-[#C8102E] text-white" : "text-[#475569] hover:bg-[#FAF6F0]"}`,
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-3 h-3" })
 								}, align))
 							})
@@ -77103,15 +73308,15 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								}),
 								"aria-pressed": isPositionsLocked,
 								title: isPositionsLocked ? "Mở khóa kéo thả vị trí" : "Khóa vị trí các khối",
-								className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isPositionsLocked ? "bg-[#061B3A] text-white border-[#061B3A]" : "bg-white text-slate-700 border-[#E2E8F0] hover:bg-slate-50"}`,
-								children: [isPositionsLocked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3 h-3 text-[#FF9859]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LockOpen, { className: "w-3 h-3 text-slate-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isPositionsLocked ? "Đã khóa" : "Khóa" })]
+								className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isPositionsLocked ? "bg-[#5C3A21] text-white border-[#5C3A21]" : "bg-white text-[#1E293B] border-[#E8E1D9] hover:bg-[#FAF6F0]"}`,
+								children: [isPositionsLocked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3 h-3 text-[#F3C669]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LockOpen, { className: "w-3 h-3 text-slate-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isPositionsLocked ? "Đã khóa" : "Khóa" })]
 							}),
 							hiddenElementsCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								"data-testid": "restore-hidden-elements-btn",
 								onClick: onRestoreHiddenElements,
 								title: "Khôi phục tất cả phần tử đã xóa trên slide này",
-								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-orange-50 border border-[#F37021]/40 hover:bg-[#F37021] hover:text-white text-[11px] font-semibold text-[#C84E0E] whitespace-nowrap shrink-0 cursor-pointer",
+								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#D99B26]/10 border border-[#D99B26]/45 hover:bg-[#D99B26] hover:text-white text-[11px] font-semibold text-[#9A6708] whitespace-nowrap shrink-0 cursor-pointer",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 									"Hiện lại (",
 									hiddenElementsCount,
@@ -77125,15 +73330,15 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 									blockTransforms: {}
 								}),
 								title: "Đưa tất cả các khối về vị trí lưới chuẩn",
-								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0066B3] text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Move, { className: "w-3 h-3 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đặt lại" })]
+								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Move, { className: "w-3 h-3 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đặt lại" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								"data-testid": "open-detail-drawer-btn",
 								onClick: onToggleEditorDrawer,
 								"aria-pressed": isEditorDrawerOpen,
-								className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isEditorDrawerOpen ? "bg-[#0066B3] text-white border-[#0066B3]" : "bg-white text-slate-700 border-[#E2E8F0] hover:border-[#0066B3]"}`,
+								className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isEditorDrawerOpen ? "bg-[#C8102E] text-white border-[#C8102E]" : "bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Số liệu & Ghi chú" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -77141,28 +73346,28 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 								"data-testid": "export-json-btn",
 								onClick: onExportProjectJson,
 								title: "Xuất toàn bộ dự án (slides, bố cục, ảnh, vị trí) ra file JSON",
-								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0DB14B] text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileJson, { className: "w-3 h-3 text-[#0DB14B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Xuất JSON" })]
+								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#15803D] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileJson, { className: "w-3 h-3 text-[#15803D]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Xuất JSON" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								"data-testid": "import-json-btn",
 								onClick: () => jsonInputRef.current?.click(),
 								title: "Nhập lại file dự án JSON đã lưu",
-								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0066B3] text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3 h-3 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Nhập" })]
+								className: "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3 h-3 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Nhập" })]
 							}),
 							!confirmReset ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setConfirmReset(true),
-								title: "Khôi phục toàn bộ slide gốc theo báo cáo FPT - Nhóm 5",
-								className: "inline-flex items-center gap-1 px-1.5 py-1 rounded-lg border border-transparent hover:border-slate-300 text-[11px] font-medium text-slate-500 hover:text-slate-800 whitespace-nowrap shrink-0 cursor-pointer",
+								title: "Khôi phục toàn bộ slide về mẫu khởi tạo KIDO",
+								className: "inline-flex items-center gap-1 px-1.5 py-1 rounded-lg border border-transparent hover:border-[#E8E1D9] text-[11px] font-medium text-[#475569] hover:text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Gốc" })]
 							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "inline-flex items-center gap-1 bg-white border border-[#F37021] rounded-lg px-2 py-0.5",
+								className: "inline-flex items-center gap-1 bg-white border border-[#C8102E] rounded-lg px-2 py-0.5",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[11px] font-semibold text-[#F37021]",
+										className: "text-[11px] font-semibold text-[#C8102E]",
 										children: "Gốc?"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -77171,7 +73376,7 @@ var EditorWorkspaceBars = ({ slide, slides, slideIndex, totalSlides, role, canEd
 											onResetAllProject();
 											setConfirmReset(false);
 										},
-										className: "px-1.5 py-0.5 rounded bg-[#F37021] text-white text-[10px] font-bold cursor-pointer",
+										className: "px-1.5 py-0.5 rounded bg-[#C8102E] text-white text-[10px] font-bold cursor-pointer",
 										children: "OK"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -77220,13 +73425,13 @@ var SlideSorterSidebar = ({ slides, currentIndex, peersBySlideId, onSelectSlide,
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
 		"aria-label": "Danh sách và sắp xếp thứ tự slide",
 		"data-testid": "slide-sorter-sidebar",
-		className: "w-[236px] shrink-0 bg-white border-r border-[#E2E8F0] flex flex-col h-full overflow-hidden",
+		className: "w-[236px] shrink-0 bg-white border-r border-[#E8E1D9] flex flex-col h-full overflow-hidden",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "px-3 py-2.5 border-b border-[#E2E8F0] bg-[#F4F6F9] space-y-2 shrink-0",
+			className: "px-3 py-2.5 border-b border-[#E8E1D9] bg-[#FAF6F0] space-y-2 shrink-0",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "flex items-center justify-between gap-2",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs font-bold text-[#061B3A]",
+					className: "text-xs font-bold text-[#1E293B]",
 					children: "Danh sách Slide"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					className: "text-[11px] font-mono text-slate-500 tabular-nums",
@@ -77238,15 +73443,15 @@ var SlideSorterSidebar = ({ slides, currentIndex, peersBySlideId, onSelectSlide,
 					type: "button",
 					"data-testid": "add-slide-btn",
 					onClick: () => onAddSlideAfter(currentIndex),
-					className: "inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer",
+					className: "inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Slide mẫu" })]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					"data-testid": "add-blank-slide-btn",
 					onClick: () => onAddBlankSlideAfter(currentIndex),
 					title: "Tạo slide trắng tự do để tự thêm bảng, biểu đồ, ảnh...",
-					className: "inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white hover:bg-[#F37021] text-[#061B3A] hover:text-white border border-[#F37021]/45 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilePlus2, { className: "w-3.5 h-3.5 text-[#F37021] group-hover:text-white" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Slide trắng" })]
+					className: "inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white hover:bg-[#D99B26] text-[#5C3A21] hover:text-white border border-[#D99B26]/50 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilePlus2, { className: "w-3.5 h-3.5 text-[#D99B26]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Slide trắng" })]
 				})]
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -77287,7 +73492,7 @@ var SlideSorterSidebar = ({ slides, currentIndex, peersBySlideId, onSelectSlide,
 						setDragIndex(null);
 						setDropTargetIndex(null);
 					},
-					className: `group rounded-xl border transition-all select-none ${isDropTarget ? "border-[#F37021] ring-2 ring-[#F37021]/30" : isActive ? "border-[#0066B3] bg-[#0066B3]/[0.04] ring-1 ring-[#0066B3]/30" : "border-[#E2E8F0] bg-white hover:border-slate-300"} ${dragIndex === idx ? "opacity-50" : "opacity-100"}`,
+					className: `group rounded-xl border transition-all select-none ${isDropTarget ? "border-[#D99B26] ring-2 ring-[#D99B26]/35" : isActive ? "border-[#C8102E] bg-[#C8102E]/[0.04] ring-1 ring-[#C8102E]/30" : "border-[#E8E1D9] bg-white hover:border-[#D99B26]/60"} ${dragIndex === idx ? "opacity-50" : "opacity-100"}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => onSelectSlide(idx),
@@ -77297,23 +73502,23 @@ var SlideSorterSidebar = ({ slides, currentIndex, peersBySlideId, onSelectSlide,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex flex-col items-center gap-1 pt-0.5 shrink-0 text-slate-400",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GripVertical, { className: "w-3.5 h-3.5 cursor-grab" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: `font-mono text-[11px] font-bold tabular-nums ${isActive ? "text-[#0066B3]" : "text-slate-500"}`,
+									className: `font-mono text-[11px] font-bold tabular-nums ${isActive ? "text-[#C8102E]" : "text-slate-500"}`,
 									children: String(idx + 1).padStart(2, "0")
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: `flex-1 min-w-0 rounded-lg border overflow-hidden ${isDark ? "bg-[#061B3A] border-[#1E3A5F] text-white" : s.theme === "muted" ? "bg-[#F4F6F9] border-[#E2E8F0] text-[#061B3A]" : "bg-white border-[#E2E8F0] text-[#061B3A]"}`,
+								className: `flex-1 min-w-0 rounded-lg border overflow-hidden ${isDark ? "bg-[#2A1810] border-[#5C3A21] text-white" : s.theme === "muted" ? "bg-[#FAF6F0] border-[#E8E1D9] text-[#1E293B]" : "bg-white border-[#E8E1D9] text-[#1E293B]"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "h-1 w-full",
-									style: { background: s.chapterNumber % 3 === 1 ? "#0066B3" : s.chapterNumber % 3 === 2 ? "#F37021" : "#0DB14B" }
+									style: { background: s.chapterNumber % 3 === 1 ? "#C8102E" : s.chapterNumber % 3 === 2 ? "#D99B26" : "#5C3A21" }
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "p-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: `text-[11px] font-bold leading-snug line-clamp-2 ${isDark ? "text-white" : "text-[#061B3A]"}`,
+										className: `text-[11px] font-bold leading-snug line-clamp-2 ${isDark ? "text-white" : "text-[#1E293B]"}`,
 										children: s.title
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "mt-1.5 flex items-center justify-between gap-1 text-[10px]",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: `font-semibold truncate ${isDark ? "text-[#FF9859]" : "text-[#0066B3]"}`,
+											className: `font-semibold truncate ${isDark ? "text-[#F3C669]" : "text-[#C8102E]"}`,
 											children: LAYOUT_SHORT_LABELS[s.layout]
 										}), imageCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: `inline-flex items-center gap-0.5 font-mono shrink-0 ${isDark ? "text-white/60" : "text-slate-400"}`,
@@ -77372,7 +73577,7 @@ var SlideSorterSidebar = ({ slides, currentIndex, peersBySlideId, onSelectSlide,
 								onClick: () => onDuplicateSlide(idx),
 								title: "Nhân bản slide này",
 								"aria-label": `Nhân bản slide ${idx + 1}`,
-								className: "p-1 rounded hover:bg-[#0066B3]/10 text-slate-500 hover:text-[#0066B3] cursor-pointer",
+								className: "p-1 rounded hover:bg-[#C8102E]/10 text-slate-500 hover:text-[#C8102E] cursor-pointer",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3 h-3" })
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -77395,7 +73600,7 @@ var SlideSorterSidebar = ({ slides, currentIndex, peersBySlideId, onSelectSlide,
 // src/components/PresenterToolbar.tsx
 var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen, isEditorOpen, canEdit, editedCount, isGridOpen, isExportOpen, isFullscreen, hasCustomLogo, onPrev, onNext, onChangeTransition, onToggleNotes, onToggleEditor, onToggleGrid, onToggleExport, onToggleFullscreen, onUploadLogo, onResetLogo }) => {
 	const logoInputRef = (0, import_react.useRef)(null);
-	const progressPercent = (currentIndex + 1) / totalSlides * 100;
+	const progressPercent = (currentIndex + 1) / Math.max(1, totalSlides) * 100;
 	const handleLogoFile = async (e) => {
 		const file = e.target.files?.[0];
 		if (!file) return;
@@ -77405,8 +73610,22 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 		e.target.value = "";
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
-		className: "relative z-30 shrink-0 bg-[#061B3A] text-white border-t border-white/10",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "relative z-30 shrink-0 bg-white/95 backdrop-blur-sm text-[#1E293B] border-t border-[#E8E1D9]",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "w-full h-1 bg-[#F3EDE6] overflow-hidden",
+			role: "progressbar",
+			"aria-label": "Tiến độ bài thuyết trình",
+			"aria-valuenow": currentIndex + 1,
+			"aria-valuemin": 1,
+			"aria-valuemax": totalSlides,
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "h-full transition-all duration-300 ease-out",
+				style: {
+					width: `${progressPercent}%`,
+					background: "linear-gradient(90deg, #C8102E 0%, #D99B26 70%, #5C3A21 100%)"
+				}
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "px-4 lg:px-8 h-14 flex items-center justify-between gap-3",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -77417,12 +73636,12 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 							onClick: onPrev,
 							disabled: currentIndex === 0,
 							"aria-label": "Slide trước",
-							className: "p-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer",
+							className: "p-2 rounded-lg bg-[#F8F9FA] hover:bg-[#F3EDE6] border border-[#E8E1D9] text-[#1E293B] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-4 h-4" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							"data-testid": "slide-counter",
-							className: "px-2.5 font-mono text-sm font-semibold tabular-nums text-white whitespace-nowrap",
+							className: "px-2.5 font-mono text-sm font-semibold tabular-nums text-[#1E293B] whitespace-nowrap",
 							children: [
 								"Slide ",
 								currentIndex + 1,
@@ -77435,7 +73654,7 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 							onClick: onNext,
 							disabled: currentIndex === totalSlides - 1,
 							"aria-label": "Slide tiếp theo",
-							className: "p-2 rounded-lg bg-[#F37021] hover:bg-[#dc6117] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer",
+							className: "p-2 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })
 						})
 					]
@@ -77445,7 +73664,7 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						role: "group",
 						"aria-label": "Kiểu hiệu ứng chuyển slide",
-						className: "flex items-center gap-1 p-1 rounded-lg bg-white/[0.08]",
+						className: "flex items-center gap-1 p-1 rounded-lg bg-[#FAF6F0] border border-[#E8E1D9]",
 						children: [
 							"slide",
 							"fade",
@@ -77454,7 +73673,7 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 							type: "button",
 							onClick: () => onChangeTransition(mode),
 							"aria-pressed": transitionMode === mode,
-							className: `px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${transitionMode === mode ? "bg-[#0066B3] text-white" : "text-white/70 hover:text-white"}`,
+							className: `px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${transitionMode === mode ? "bg-[#C8102E] text-white shadow-xs" : "text-[#475569] hover:text-[#1E293B]"}`,
 							children: mode === "slide" ? "Trượt" : mode === "fade" ? "Mờ dần" : "Thu phóng"
 						}, mode))
 					})
@@ -77468,7 +73687,7 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 							onClick: onToggleEditor,
 							"aria-pressed": isEditorOpen,
 							"aria-label": "Sửa nội dung slide hiện tại (phím E)",
-							className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isEditorOpen ? "bg-[#F37021] text-white" : "bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"}`,
+							className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isEditorOpen ? "bg-[#D99B26] border-[#D99B26] text-white shadow-xs" : "bg-[#FFFDF9] border-[#E8E1D9] text-[#1E293B] hover:border-[#C8102E]/40 hover:text-[#C8102E]"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "hidden sm:inline",
 								children: editedCount > 0 ? `Sửa (E) · ${editedCount}` : "Sửa (E)"
@@ -77479,7 +73698,7 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 							onClick: onToggleNotes,
 							"aria-pressed": isNotesOpen,
 							"aria-label": "Mở hoặc đóng ghi chú diễn giả (phím S)",
-							className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isNotesOpen ? "bg-[#0DB14B] text-white" : "bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"}`,
+							className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isNotesOpen ? "bg-[#5C3A21] border-[#5C3A21] text-white shadow-xs" : "bg-[#FFFDF9] border-[#E8E1D9] text-[#1E293B] hover:border-[#5C3A21]/40 hover:text-[#5C3A21]"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "hidden sm:inline",
 								children: "Ghi chú (S)"
@@ -77490,7 +73709,7 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 							onClick: onToggleGrid,
 							"aria-pressed": isGridOpen,
 							"aria-label": `Mở tổng quan ${totalSlides} slides (phím G)`,
-							className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isGridOpen ? "bg-[#0066B3] text-white" : "bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"}`,
+							className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isGridOpen ? "bg-[#C8102E] border-[#C8102E] text-white shadow-xs" : "bg-[#FFFDF9] border-[#E8E1D9] text-[#1E293B] hover:border-[#C8102E]/40 hover:text-[#C8102E]"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutGrid, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								className: "hidden sm:inline",
 								children: [totalSlides, " Slides (G)"]
@@ -77502,7 +73721,7 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 							onClick: onToggleExport,
 							"aria-pressed": isExportOpen,
 							"aria-label": "Tải bài trình chiếu PowerPoint hoặc PDF (phím D)",
-							className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${isExportOpen ? "bg-[#0DB14B] text-white" : "bg-[#0066B3] text-white hover:bg-[#005599]"}`,
+							className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs ${isExportOpen ? "bg-[#15803D] text-white" : "bg-[#C8102E] text-white hover:bg-[#A60D26]"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "hidden sm:inline",
 								children: "Tải về (D)"
@@ -77512,23 +73731,23 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 							type: "button",
 							"data-testid": "bottom-logo-btn",
 							onClick: () => logoInputRef.current?.click(),
-							"aria-label": "Upload Logo FPT tùy chỉnh (.png hoặc .svg)",
-							className: "hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/85 hover:text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5 text-[#FF9859]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Logo FPT" })]
+							"aria-label": "Upload Logo KIDO tùy chỉnh (.png hoặc .svg)",
+							className: "hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFDF9] hover:bg-[#FAF6F0] border border-[#E8E1D9] text-[#5C3A21] hover:border-[#D99B26] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5 text-[#D99B26]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Logo KIDO" })]
 						}),
 						canEdit && hasCustomLogo && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: onResetLogo,
-							"aria-label": "Khôi phục Logo FPT mặc định",
-							className: "hidden lg:inline-flex items-center px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white/75 hover:text-white cursor-pointer",
-							title: "Khôi phục Logo FPT vector mặc định",
+							"aria-label": "Khôi phục Logo KIDO mặc định",
+							className: "hidden lg:inline-flex items-center px-2 py-1.5 rounded-lg bg-[#FAF6F0] hover:bg-[#F3EDE6] border border-[#E8E1D9] text-xs text-[#5C3A21] cursor-pointer",
+							title: "Khôi phục Logo KIDO vector mặc định",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: onToggleFullscreen,
 							"aria-label": isFullscreen ? "Thoát toàn màn hình (phím F)" : "Toàn màn hình (phím F)",
-							className: "p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition-colors cursor-pointer",
+							className: "p-2 rounded-lg bg-[#F8F9FA] hover:bg-[#F3EDE6] border border-[#E8E1D9] text-[#1E293B] transition-colors cursor-pointer",
 							children: isFullscreen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimize2, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "w-4 h-4" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
@@ -77542,20 +73761,6 @@ var PresenterToolbar = ({ currentIndex, totalSlides, transitionMode, isNotesOpen
 					]
 				})
 			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "w-full h-1.5 bg-white/10 overflow-hidden",
-			role: "progressbar",
-			"aria-label": "Tiến độ bài thuyết trình",
-			"aria-valuenow": currentIndex + 1,
-			"aria-valuemin": 1,
-			"aria-valuemax": totalSlides,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "h-full transition-all duration-300 ease-out",
-				style: {
-					width: `${progressPercent}%`,
-					background: "linear-gradient(90deg, #0066B3 0%, #F37021 52%, #0DB14B 100%)"
-				}
-			})
 		})]
 	});
 };
@@ -77600,47 +73805,47 @@ var GridOverviewModal = ({ isOpen, slides, currentIndex, peersBySlideId, onSelec
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-label": `Tổng quan ${slides.length} slides trình chiếu`,
-		className: "fixed inset-0 z-50 bg-[#061B3A]/92 backdrop-blur-sm flex flex-col",
+		className: "fixed inset-0 z-50 bg-[#FFFDF9]/96 backdrop-blur-sm flex flex-col",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "px-6 lg:px-10 py-4 border-b border-white/15 flex flex-wrap items-center justify-between gap-4",
+				className: "px-6 lg:px-10 py-4 border-b border-[#E8E1D9] bg-white flex flex-wrap items-center justify-between gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-					className: "font-display font-bold text-xl text-white",
+					className: "font-display font-bold text-xl text-[#1E293B]",
 					children: [
 						"Tổng quan ",
 						slides.length,
-						" Slides · Phân tích BCTC Tập đoàn FPT"
+						" Slides · Quản trị Chất lượng Chuỗi cung ứng KIDO"
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs text-white/65 mt-0.5",
+					className: "text-xs text-slate-500 mt-0.5",
 					children: "Chọn bất kỳ slide nào để chuyển nhanh · Nhấn Esc hoặc G để đóng"
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "relative",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-white/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 							type: "text",
 							value: query,
 							onChange: (e) => setQuery(e.target.value),
 							placeholder: "Tìm tiêu đề hoặc số slide...",
 							"aria-label": "Tìm kiếm slide",
-							className: "pl-9 pr-3 py-2 rounded-lg bg-white/10 border border-white/15 text-sm text-white placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-[#F37021] w-56"
+							className: "pl-9 pr-3 py-2 rounded-lg bg-[#FAF6F0] border border-[#E8E1D9] text-sm text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8102E] w-56"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onClose,
 						"aria-label": "Đóng tổng quan slide",
-						className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0",
+						className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#FAF6F0] hover:bg-[#F3ECE2] text-[#1E293B] border border-[#E8E1D9] text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" }), "Đóng"]
 					})]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "px-6 lg:px-10 py-3 border-b border-white/10 flex items-center gap-2 overflow-x-auto",
+				className: "px-6 lg:px-10 py-3 border-b border-[#E8E1D9] bg-[#FAF6F0]/70 flex items-center gap-2 overflow-x-auto",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => setSelectedChapter("all"),
-					className: `px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${selectedChapter === "all" ? "bg-[#F37021] text-white" : "bg-white/10 text-white/75 hover:bg-white/15 hover:text-white"}`,
+					className: `px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${selectedChapter === "all" ? "bg-[#C8102E] text-white" : "bg-white border border-[#E8E1D9] text-slate-700 hover:bg-[#FAF6F0]"}`,
 					children: [
 						"Tất cả (",
 						slides.length,
@@ -77651,7 +73856,7 @@ var GridOverviewModal = ({ isOpen, slides, currentIndex, peersBySlideId, onSelec
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setSelectedChapter(ch.number),
-						className: `px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${selectedChapter === ch.number ? "bg-[#0066B3] text-white" : "bg-white/10 text-white/75 hover:bg-white/15 hover:text-white"}`,
+						className: `px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${selectedChapter === ch.number ? "bg-[#5C3A21] text-white" : "bg-white border border-[#E8E1D9] text-slate-700 hover:bg-[#FAF6F0]"}`,
 						children: [
 							ch.shortTitle,
 							" (",
@@ -77664,7 +73869,7 @@ var GridOverviewModal = ({ isOpen, slides, currentIndex, peersBySlideId, onSelec
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "flex-1 overflow-y-auto px-6 lg:px-10 py-6",
 				children: filteredSlides.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "h-48 flex flex-col items-center justify-center text-white/70 text-sm",
+					className: "h-48 flex flex-col items-center justify-center text-slate-500 text-sm",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 						"Không tìm thấy slide phù hợp với từ khóa “",
 						query,
@@ -77685,12 +73890,12 @@ var GridOverviewModal = ({ isOpen, slides, currentIndex, peersBySlideId, onSelec
 							},
 							"aria-label": `Chuyển tới Slide ${idx + 1}: ${slide.title}`,
 							style: leadPeer && !isCurrent ? { borderColor: leadPeer.accentColor } : void 0,
-							className: `group text-left rounded-xl overflow-hidden border-2 transition-all duration-150 cursor-pointer flex flex-col justify-between min-h-[146px] p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F37021] ${isDark ? "bg-[#0A254E] text-white" : slide.theme === "muted" ? "bg-[#F4F6F9] text-slate-900" : "bg-white text-slate-900"} ${isCurrent ? "border-[#F37021] ring-2 ring-[#F37021]/40" : "border-transparent hover:border-[#0066B3]"}`,
+							className: `group text-left rounded-xl overflow-hidden border-2 transition-all duration-150 cursor-pointer flex flex-col justify-between min-h-[146px] p-4 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] ${isDark ? "bg-[#2A1810] text-white" : slide.theme === "muted" ? "bg-[#FAF6F0] text-[#1E293B]" : "bg-white text-[#1E293B]"} ${isCurrent ? "border-[#C8102E] ring-2 ring-[#C8102E]/25" : "border-[#E8E1D9] hover:border-[#D99B26]"}`,
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between gap-2 mb-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: `font-mono text-xs font-bold tabular-nums ${isCurrent ? "text-[#F37021]" : isDark ? "text-[#60B4FF]" : "text-[#0066B3]"}`,
+										className: `font-mono text-xs font-bold tabular-nums ${isCurrent ? "text-[#C8102E]" : isDark ? "text-[#F3C669]" : "text-[#5C3A21]"}`,
 										children: ["Slide ", String(idx + 1).padStart(2, "0")]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: `text-[11px] font-medium ${isDark ? "text-white/60" : "text-slate-500"}`,
@@ -77698,7 +73903,7 @@ var GridOverviewModal = ({ isOpen, slides, currentIndex, peersBySlideId, onSelec
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: `font-display font-bold text-sm leading-snug line-clamp-3 ${isDark ? "text-white" : "text-[#061B3A]"}`,
+									className: `font-display font-bold text-sm leading-snug line-clamp-3 ${isDark ? "text-white" : "text-[#1E293B]"}`,
 									children: slide.title
 								}),
 								slidePeers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -77713,13 +73918,13 @@ var GridOverviewModal = ({ isOpen, slides, currentIndex, peersBySlideId, onSelec
 									}, peer.uid))
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: `mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-medium ${isDark ? "border-white/10 text-white/55" : "border-slate-200 text-slate-500"}`,
+									className: `mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-medium ${isDark ? "border-white/10 text-white/55" : "border-[#E8E1D9] text-slate-500"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "truncate",
-										children: slide.chapterNumber > 0 ? `Câu ${slide.chapterNumber}` : "Mở đầu"
+										children: slide.chapterNumber > 0 ? `Phần ${slide.chapterNumber}` : "Mở đầu"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-mono text-[10px] opacity-80 shrink-0",
-										children: slide.theme === "dark" ? "Bìa / Chương" : "Nội dung"
+										children: slide.theme === "dark" ? "Nền nhấn" : "Nội dung"
 									})]
 								})
 							]
@@ -77737,16 +73942,16 @@ var SpeakerNotesDrawer = ({ isOpen, slides, currentIndex, onClose }) => {
 	const nextSlide = slides[currentIndex + 1];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
 		"aria-label": "Ghi chú diễn giả",
-		className: "fixed lg:static top-0 right-0 bottom-14 lg:inset-auto z-40 w-full max-w-md lg:w-[370px] lg:shrink-0 bg-[#061B3A] text-white border-l border-white/15 shadow-2xl lg:shadow-none flex flex-col",
+		className: "fixed lg:static top-0 right-0 bottom-14 lg:inset-auto z-40 w-full max-w-md lg:w-[370px] lg:shrink-0 bg-[#FFFDF9] text-[#1E293B] border-l border-[#E8E1D9] shadow-2xl lg:shadow-none flex flex-col",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "px-6 py-4 border-b border-white/15 flex items-center justify-between gap-4",
+			className: "px-6 py-4 border-b border-[#E8E1D9] bg-white flex items-center justify-between gap-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center gap-2.5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-5 h-5 text-[#F37021]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-					className: "font-display font-bold text-base text-white",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-5 h-5 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					className: "font-display font-bold text-base text-[#1E293B]",
 					children: "Ghi chú Diễn giả (Phím S)"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-xs font-mono text-white/65 tabular-nums",
+					className: "text-xs font-mono text-slate-500 tabular-nums",
 					children: [
 						"Slide ",
 						currentIndex + 1,
@@ -77754,28 +73959,28 @@ var SpeakerNotesDrawer = ({ isOpen, slides, currentIndex, onClose }) => {
 						slides.length,
 						" ·",
 						" ",
-						slide.chapterNumber > 0 ? `Câu ${slide.chapterNumber}` : slide.chapterTitle
+						slide.chapterNumber > 0 ? `Phần ${slide.chapterNumber}` : slide.chapterTitle
 					]
 				})] })]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				onClick: onClose,
 				"aria-label": "Đóng ghi chú diễn giả",
-				className: "p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
+				className: "p-2 rounded-lg text-slate-500 hover:text-[#1E293B] hover:bg-[#FAF6F0] transition-colors cursor-pointer",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex-1 overflow-y-auto px-6 py-5 space-y-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "text-xs font-semibold tracking-wider text-[#60B4FF] mb-3",
+					className: "text-xs font-semibold tracking-wider text-[#C8102E] mb-3",
 					children: "Ý chính cần trình bày"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 					className: "space-y-3.5",
 					children: slide.speakerNotes.map((note, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-						className: "flex items-start gap-3 text-[15px] text-white/90 leading-relaxed",
+						className: "flex items-start gap-3 text-[15px] text-slate-700 leading-relaxed",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "font-mono text-xs font-bold text-[#F37021] mt-1 shrink-0 tabular-nums",
+							className: "font-mono text-xs font-bold text-[#D99B26] mt-1 shrink-0 tabular-nums",
 							children: [
 								"0",
 								i + 1,
@@ -77785,34 +73990,34 @@ var SpeakerNotesDrawer = ({ isOpen, slides, currentIndex, onClose }) => {
 					}, `${i}-${note}`))
 				})] }),
 				nextSlide && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-xl bg-white/[0.04] border border-white/10 p-4",
+					className: "rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] p-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-xs text-white/55 mb-1",
+						className: "text-xs text-slate-500 mb-1",
 						children: ["Slide kế tiếp · #", currentIndex + 2]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "font-display font-semibold text-sm text-white leading-snug",
+						className: "font-display font-semibold text-sm text-[#1E293B] leading-snug",
 						children: nextSlide.title
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "pt-4 border-t border-white/10",
+					className: "pt-4 border-t border-[#E8E1D9]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 text-xs font-semibold text-white/60 mb-2.5",
+						className: "flex items-center gap-2 text-xs font-semibold text-slate-500 mb-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Keyboard, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Phím tắt trình chiếu" })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-1.5 text-xs text-white/75 font-mono",
+						className: "space-y-1.5 text-xs text-slate-600 font-mono",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-white/95",
+									className: "text-[#1E293B] font-semibold",
 									children: "← / → / Space"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Chuyển slide" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-white/95",
+									className: "text-[#1E293B] font-semibold",
 									children: "G"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 									"Tổng quan ",
@@ -77823,14 +74028,14 @@ var SpeakerNotesDrawer = ({ isOpen, slides, currentIndex, onClose }) => {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-white/95",
+									className: "text-[#1E293B] font-semibold",
 									children: "S"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bật / tắt Ghi chú" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-white/95",
+									className: "text-[#1E293B] font-semibold",
 									children: "F"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Toàn màn hình" })]
 							})
@@ -77842,9 +74047,9 @@ var SpeakerNotesDrawer = ({ isOpen, slides, currentIndex, onClose }) => {
 	});
 };
 // src/components/SlideEditorDrawer.tsx
-var INPUT_CLASS = "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#0066B3] focus:outline-none focus:ring-2 focus:ring-[#0066B3]/15";
-var LABEL_CLASS = "block text-xs font-semibold text-slate-600 mb-1";
-var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlides = 56, isCustomized, editedCount, allOverrides, onUpdateSlide, onResetSlide, onResetAll, onImportOverrides, onSwitchLayout, onAutoBalanceSlide, onReportActivity, onClose }) => {
+var INPUT_CLASS = "w-full rounded-lg border border-[#E8E1D9] bg-white px-3 py-2 text-sm text-[#1E293B] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/15";
+var LABEL_CLASS = "block text-xs font-semibold text-[#475569] mb-1";
+var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlides = 2, isCustomized, editedCount, allOverrides, onUpdateSlide, onResetSlide, onResetAll, onImportOverrides, onSwitchLayout, onAutoBalanceSlide, onReportActivity, onClose }) => {
 	const [activeTab, setActiveTab] = (0, import_react.useState)("content");
 	const [selectedTabItemIdx, setSelectedTabItemIdx] = (0, import_react.useState)(0);
 	const [confirmResetAll, setConfirmResetAll] = (0, import_react.useState)(false);
@@ -77998,7 +74203,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 					config: {
 						...smartDataContext.chartConfig,
 						kind,
-						footnote: slide.matrix?.table.footnote ?? "Nguồn: Chuyển đổi trực tiếp từ bảng số liệu BCTC hợp nhất FPT."
+						footnote: slide.matrix?.table.footnote ?? "Nguồn: Chuyển đổi trực tiếp từ bảng dữ liệu."
 					},
 					insights: autoInsights.length > 0 ? autoInsights.slice(0, 3).map((g) => ({
 						label: g.label,
@@ -78072,7 +74277,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 		const url = URL.createObjectURL(blob);
 		const link = document.createElement("a");
 		link.href = url;
-		link.download = "fpt-presentation-edits.json";
+		link.download = "kido-presentation-edits.json";
 		document.body.appendChild(link);
 		link.click();
 		document.body.removeChild(link);
@@ -78102,15 +74307,15 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 		className: "fixed lg:static inset-y-0 right-0 z-40 w-full max-w-md lg:w-[410px] lg:shrink-0 bg-white text-slate-900 border-l border-slate-200 flex flex-col shadow-2xl lg:shadow-none",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-3",
+				className: "px-5 py-3.5 border-b border-[#E8E1D9] bg-[#FAF6F0] flex items-center justify-between gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-2",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-4 h-4 text-[#F37021] shrink-0" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-4 h-4 text-[#C8102E] shrink-0" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-								className: "font-display font-bold text-sm text-[#061B3A] truncate",
+								className: "font-display font-bold text-sm text-[#1E293B] truncate",
 								children: [
 									"Sửa Slide ",
 									slideIndex !== void 0 ? slideIndex + 1 : slide.id,
@@ -78119,24 +74324,24 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								]
 							}),
 							isCustomized && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[11px] font-semibold text-[#0DB14B] whitespace-nowrap",
+								className: "text-[11px] font-semibold text-[#15803D] whitespace-nowrap",
 								children: "· Đã tùy chỉnh"
 							})
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-slate-500 mt-0.5 truncate",
+						className: "text-xs text-[#475569] mt-0.5 truncate",
 						children: "Thay đổi hiển thị trực tiếp và tự lưu trình duyệt"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: onClose,
 					"aria-label": "Đóng trình chỉnh sửa slide",
-					className: "p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 transition-colors cursor-pointer shrink-0",
+					className: "p-1.5 rounded-lg text-slate-500 hover:bg-[#E8E1D9]/60 hover:text-[#1E293B] transition-colors cursor-pointer shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "px-4 py-2 border-b border-slate-200 bg-white flex items-center gap-1",
+				className: "px-4 py-2 border-b border-[#E8E1D9] bg-white flex items-center gap-1",
 				children: [
 					{
 						id: "content",
@@ -78153,7 +74358,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 				].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => setActiveTab(tab.id),
-					className: `flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${activeTab === tab.id ? "bg-[#0066B3] text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`,
+					className: `flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${activeTab === tab.id ? "bg-[#C8102E] text-white" : "text-[#475569] hover:bg-[#FAF6F0] hover:text-[#1E293B]"}`,
 					children: tab.label
 				}, tab.id))
 			}),
@@ -78208,15 +74413,15 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 										value: "light",
-										children: "Trắng (#FFFFFF)"
+										children: "Trắng tinh gọn (#FFFFFF)"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 										value: "muted",
-										children: "Xám sáng (#F4F6F9)"
+										children: "Kem sáng ấm (#FAF6F0)"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 										value: "dark",
-										children: "Xanh đậm (#061B3A)"
+										children: "Nâu đậm KIDO (#2A1810)"
 									})
 								]
 							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -78230,7 +74435,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								className: INPUT_CLASS,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 									value: "comfortable",
-									children: "Thoáng chuẩn (Mẫu 1)"
+									children: "Thoáng chuẩn (KIDO Light)"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 									value: "compact",
 									children: "Cô đọng (nhiều số liệu)"
@@ -78238,16 +74443,16 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 							})] })]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl border border-slate-200 bg-white p-3.5 space-y-2",
+							className: "rounded-xl border border-[#E8E1D9] bg-white p-3.5 space-y-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-xs font-bold text-[#061B3A]",
-									children: "Kiểu Box nội dung chuẩn FPT (5 mẫu)"
+									className: "text-xs font-bold text-[#1E293B]",
+									children: "Kiểu Box nội dung chuẩn KIDO (5 mẫu)"
 								}), slide.boxStyle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => updateField("boxStyle", void 0),
-									className: "text-[11px] font-semibold text-[#0066B3] hover:underline cursor-pointer",
+									className: "text-[11px] font-semibold text-[#C8102E] hover:underline cursor-pointer",
 									children: "Mặc định"
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -78257,21 +74462,21 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => updateField("boxStyle", opt.id),
-										className: `text-left px-2.5 py-2 rounded-lg border transition-colors cursor-pointer ${active ? "border-[#0066B3] bg-[#0066B3]/8" : "border-slate-200 hover:border-[#0066B3]/50"}`,
+										className: `text-left px-2.5 py-2 rounded-lg border transition-colors cursor-pointer ${active ? "border-[#C8102E] bg-[#C8102E]/6" : "border-[#E8E1D9] hover:border-[#C8102E]/50"}`,
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center justify-between gap-1.5",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "inline-flex items-center gap-1.5 text-xs font-bold text-[#061B3A]",
+												className: "inline-flex items-center gap-1.5 text-xs font-bold text-[#1E293B]",
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 													className: "w-2 h-2 rounded-full",
 													style: { backgroundColor: opt.previewAccent }
 												}), opt.label]
 											}), active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-[10px] font-bold text-[#0066B3]",
+												className: "text-[10px] font-bold text-[#C8102E]",
 												children: "Đang chọn"
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-[11px] text-slate-500 mt-0.5 leading-snug",
+											className: "text-[11px] text-[#475569] mt-0.5 leading-snug",
 											children: opt.shortDesc
 										})]
 									}, opt.id);
@@ -78279,15 +74484,15 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl border border-[#0066B3]/25 bg-[#F4F6F9] p-3.5 space-y-2.5",
+							className: "rounded-xl border border-[#C8102E]/20 bg-[#FAF6F0] p-3.5 space-y-2.5",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between gap-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "inline-flex items-center gap-1.5 text-xs font-bold text-[#0066B3]",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutTemplate, { className: "w-3.5 h-3.5 text-[#F37021]" }), "Gợi ý bố cục cân đối (Mẫu 1)"]
+										className: "inline-flex items-center gap-1.5 text-xs font-bold text-[#C8102E]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutTemplate, { className: "w-3.5 h-3.5 text-[#D99B26]" }), "Gợi ý bố cục cân đối"]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-[#061B3A]",
+										className: "px-2 py-0.5 rounded-full bg-white border border-[#E8E1D9] text-[10px] font-semibold text-[#1E293B]",
 										children: composition.profileLabel
 									})]
 								}),
@@ -78296,18 +74501,18 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									children: composition.recommendations.map((rec) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => onSwitchLayout(rec.layout, rec.imagePosition, rec.hideMediaStrip),
-										className: "text-left p-2 rounded-lg bg-white border border-slate-200 hover:border-[#0066B3] transition-colors cursor-pointer",
+										className: "text-left p-2 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] transition-colors cursor-pointer",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center justify-between gap-1.5",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-xs font-bold text-[#061B3A]",
+												className: "text-xs font-bold text-[#1E293B]",
 												children: rec.label
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "px-1.5 py-0.5 rounded bg-[#F37021]/15 text-[#D95B10] text-[10px] font-bold shrink-0",
+												className: "px-1.5 py-0.5 rounded bg-[#D99B26]/15 text-[#9A6708] text-[10px] font-bold shrink-0",
 												children: rec.badge
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-[11px] text-slate-500 mt-0.5 leading-snug",
+											className: "text-[11px] text-[#475569] mt-0.5 leading-snug",
 											children: rec.reason
 										})]
 									}, rec.id))
@@ -78316,7 +74521,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									type: "button",
 									"data-testid": "drawer-auto-balance-btn",
 									onClick: onAutoBalanceSlide,
-									className: "w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#0DB14B] hover:bg-[#09913d] text-white text-xs font-bold transition-colors cursor-pointer",
+									className: "w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#15803D] hover:bg-[#116830] text-white text-xs font-bold transition-colors cursor-pointer",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }), "Cân bằng bố cục tự động (cỡ chữ, lề & tỷ lệ ảnh)"]
 								})
 							]
@@ -78338,28 +74543,28 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 							})] }),
 							(smartDataContext || slide.layout === "split-image" || slide.layout === "big-kpi" || slide.layout === "comparison-grid") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								"data-testid": "smart-data-assistant",
-								className: "rounded-xl border border-[#0066B3]/25 bg-[#F4F6F9] p-3 space-y-3",
+								className: "rounded-xl border border-[#C8102E]/20 bg-[#FAF6F0] p-3 space-y-3",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center justify-between gap-2",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "inline-flex items-center gap-1.5 text-xs font-bold text-[#0066B3]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5 text-[#F37021]" }), "Phân tích số liệu & Đề xuất biểu đồ"]
+											className: "inline-flex items-center gap-1.5 text-xs font-bold text-[#C8102E]",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5 text-[#D99B26]" }), "Phân tích số liệu & Đề xuất biểu đồ"]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
 											"data-testid": "toggle-paste-table-btn",
 											onClick: () => setPasteBoxOpen((v) => !v),
-											className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${pasteBoxOpen ? "bg-[#0066B3] text-white border-[#0066B3]" : "bg-white text-[#061B3A] border-slate-200 hover:border-[#0066B3]"}`,
+											className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${pasteBoxOpen ? "bg-[#C8102E] text-white border-[#C8102E]" : "bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]"}`,
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ClipboardPaste, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Dán từ Word/Excel" })]
 										})]
 									}),
 									pasteBoxOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "rounded-lg bg-white border border-slate-200 p-2.5 space-y-2",
+										className: "rounded-lg bg-white border border-[#E8E1D9] p-2.5 space-y-2",
 										children: [
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-												className: "text-[11px] text-slate-600 leading-snug",
+												className: "text-[11px] text-[#475569] leading-snug",
 												children: [
-													"Dán trực tiếp bảng số liệu từ Word hoặc Excel (dòng đầu là tiêu đề năm/chỉ tiêu, các cột phân tách bằng Tab, ",
+													"Dán trực tiếp bảng số liệu từ Word hoặc Excel (dòng đầu là tiêu đề kỳ/chỉ tiêu, các cột phân tách bằng Tab, ",
 													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: "|" }),
 													" hoặc ",
 													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: ";" }),
@@ -78371,7 +74576,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 												rows: 5,
 												value: pasteText,
 												onChange: (e) => setPasteText(e.target.value),
-												placeholder: "Chỉ tiêu	2021	2022	2023	2024	2025\nDoanh thu thuần	35.657.263	44.009.528	52.617.901	62.848.794	70.112.825\nLợi nhuận sau thuế	5.349.301	6.491.343	7.788.050	9.427.423	11.232.339",
+												placeholder: "Chỉ tiêu	Q1	Q2	Q3	Q4\nTỷ lệ đạt chuẩn (%)	96,5	97,2	98,0	98,6\nTỷ lệ lỗi đóng gói (%)	1,8	1,4	1,1	0,8",
 												className: `${INPUT_CLASS} font-mono text-[11px] leading-relaxed`
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -78380,13 +74585,13 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 													type: "button",
 													"data-testid": "parse-tabular-chart-btn",
 													onClick: () => handleApplyTabularPaste("chart"),
-													className: "inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-[11px] font-bold cursor-pointer",
+													className: "inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-[11px] font-bold cursor-pointer",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartColumn, { className: "w-3.5 h-3.5" }), "Tạo Biểu đồ & Nhận định"]
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 													type: "button",
 													"data-testid": "parse-tabular-matrix-btn",
 													onClick: () => handleApplyTabularPaste("matrix"),
-													className: "inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#061B3A] hover:bg-[#0c2b59] text-white text-[11px] font-bold cursor-pointer",
+													className: "inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#5C3A21] hover:bg-[#472C19] text-white text-[11px] font-bold cursor-pointer",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Table2, { className: "w-3.5 h-3.5" }), "Nạp Bảng số liệu"]
 												})]
 											})
@@ -78394,7 +74599,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									}),
 									pasteFeedback && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										"data-testid": "smart-assistant-feedback",
-										className: "text-[11px] font-medium text-[#0066B3] bg-white border border-[#0066B3]/20 rounded-lg px-2.5 py-1.5",
+										className: "text-[11px] font-medium text-[#C8102E] bg-white border border-[#C8102E]/20 rounded-lg px-2.5 py-1.5",
 										children: pasteFeedback
 									}),
 									smartDataContext && smartDataContext.recommendations.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -78402,12 +74607,12 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center justify-between",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-												className: "text-[11px] font-bold text-[#061B3A]",
+												className: "text-[11px] font-bold text-[#1E293B]",
 												children: smartDataContext.source === "chart" ? "Đổi nhanh loại biểu đồ đề xuất (không mất số liệu):" : "Chuyển bảng số liệu sang Biểu đồ đề xuất:"
 											}), smartDataContext.source === "chart" && onSwitchLayout && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 												type: "button",
 												onClick: () => onSwitchLayout("ecosystem-matrix", void 0, true),
-												className: "text-[10px] font-semibold text-[#0066B3] hover:underline cursor-pointer",
+												className: "text-[10px] font-semibold text-[#C8102E] hover:underline cursor-pointer",
 												children: "Xem dạng Bảng"
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -78418,18 +74623,18 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 													type: "button",
 													"data-testid": `drawer-chart-rec-${rec.kind}`,
 													onClick: () => handleSelectRecommendedChart(rec.kind),
-													className: `w-full text-left p-2 rounded-lg border transition-colors cursor-pointer ${isActive ? "bg-[#0066B3] text-white border-[#0066B3]" : "bg-white text-[#061B3A] border-slate-200 hover:border-[#0066B3]"}`,
+													className: `w-full text-left p-2 rounded-lg border transition-colors cursor-pointer ${isActive ? "bg-[#C8102E] text-white border-[#C8102E]" : "bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]"}`,
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 														className: "flex items-center justify-between gap-1.5",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 															className: "text-[11px] font-bold",
 															children: rec.label
 														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-															className: `px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 ${isActive ? "bg-white/20 text-white" : "bg-[#F37021]/15 text-[#D95B10]"}`,
+															className: `px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 ${isActive ? "bg-white/20 text-white" : "bg-[#D99B26]/15 text-[#9A6708]"}`,
 															children: rec.badge
 														})]
 													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-														className: `text-[10px] mt-0.5 leading-snug ${isActive ? "text-white/85" : "text-slate-500"}`,
+														className: `text-[10px] mt-0.5 leading-snug ${isActive ? "text-white/85" : "text-[#475569]"}`,
 														children: rec.reason
 													})]
 												}, rec.kind);
@@ -78437,50 +74642,50 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 										})]
 									}),
 									smartDataContext?.analysis && smartDataContext.analysis.insights.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "space-y-1.5 pt-1 border-t border-slate-200/80",
+										className: "space-y-1.5 pt-1 border-t border-[#E8E1D9]",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center justify-between gap-2",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-												className: "text-[11px] font-bold text-[#061B3A]",
+												className: "text-[11px] font-bold text-[#1E293B]",
 												children: "Nhận định tự động (Δ, %, CAGR, Đỉnh/Đáy):"
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 												type: "button",
 												"data-testid": "apply-all-insights-btn",
 												onClick: () => handleApplyAllInsights(smartDataContext.analysis.insights),
-												className: "text-[10px] font-bold text-[#0DB14B] hover:underline cursor-pointer",
+												className: "text-[10px] font-bold text-[#15803D] hover:underline cursor-pointer",
 												children: "Áp dụng tất cả"
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 											className: "space-y-1.5",
 											children: smartDataContext.analysis.insights.map((ins) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 												"data-testid": "smart-insight-item",
-												className: "rounded-lg bg-white border border-slate-200 p-2 flex items-start justify-between gap-2",
+												className: "rounded-lg bg-white border border-[#E8E1D9] p-2 flex items-start justify-between gap-2",
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 													className: "min-w-0",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 														className: "flex items-center gap-1.5 flex-wrap",
 														children: [
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																className: "px-1.5 py-0.5 rounded bg-[#0066B3]/10 text-[#0066B3] text-[9px] font-bold",
+																className: "px-1.5 py-0.5 rounded bg-[#C8102E]/10 text-[#C8102E] text-[9px] font-bold",
 																children: ins.tag
 															}),
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																className: "text-[11px] font-bold text-[#061B3A]",
+																className: "text-[11px] font-bold text-[#1E293B]",
 																children: ins.label
 															}),
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																className: "text-[11px] font-mono font-bold text-[#F37021]",
+																className: "text-[11px] font-mono font-bold text-[#B87D14]",
 																children: ins.value
 															})
 														]
 													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-														className: "text-[10.5px] text-slate-600 mt-0.5 leading-snug",
+														className: "text-[10.5px] text-[#475569] mt-0.5 leading-snug",
 														children: ins.text
 													})]
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 													type: "button",
 													onClick: () => handleInsertInsight(ins),
-													className: "px-2 py-1 rounded-md bg-[#F4F6F9] hover:bg-[#0066B3] hover:text-white text-[#0066B3] text-[10px] font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
+													className: "px-2 py-1 rounded-md bg-[#FAF6F0] hover:bg-[#C8102E] hover:text-white text-[#C8102E] text-[10px] font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
 													children: "+ Chèn"
 												})]
 											}, ins.id))
@@ -78491,7 +74696,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 							slide.layout === "cover" && slide.coverMeta && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-bold text-[#0066B3]",
+									className: "text-xs font-bold text-[#C8102E]",
 									children: "Thông tin Trang bìa"
 								}), [
 									["university", "Trường / Tổ chức"],
@@ -78500,7 +74705,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									["instructor", "Giảng viên hướng dẫn"],
 									["group", "Nhóm thực hiện"],
 									["date", "Thời gian"],
-									["ticker", "Mã chứng khoán"]
+									["ticker", "Nhãn thương hiệu / Ngành hàng"]
 								].map(([field, label]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 									className: LABEL_CLASS,
 									children: label
@@ -78518,14 +74723,14 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#0066B3]",
-										children: "Nội dung Chương / Câu hỏi"
+										className: "text-xs font-bold text-[#C8102E]",
+										children: "Nội dung Chương / Phần"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "grid grid-cols-2 gap-3",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 											className: LABEL_CLASS,
-											children: "Số câu / phần"
+											children: "Số phần / chương"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 											type: "text",
 											value: slide.sectionMeta.chapterIndex,
@@ -78540,7 +74745,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 											type: "text",
 											value: slide.sectionMeta.sectionBadge ?? "",
-											placeholder: "VD: 3 Mục phân tích · 2021–2025",
+											placeholder: "VD: 3 Mục trọng tâm · Chuỗi cung ứng",
 											onChange: (e) => updateField("sectionMeta", {
 												...slide.sectionMeta,
 												sectionBadge: e.target.value
@@ -78572,7 +74777,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 							slide.layout === "big-kpi" && slide.kpis && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-bold text-[#0066B3]",
+									className: "text-xs font-bold text-[#C8102E]",
 									children: "Các thẻ chỉ số KPI"
 								}), slide.kpis.map((kpi, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2",
@@ -78645,7 +74850,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#0066B3]",
+										className: "text-xs font-bold text-[#C8102E]",
 										children: "Nội dung phân tích & Hình ảnh"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -78738,7 +74943,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#0066B3]",
+										className: "text-xs font-bold text-[#C8102E]",
 										children: "Chỉnh sửa từng Tab tương tác"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -78746,7 +74951,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 										children: slide.tabs.map((t, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => setSelectedTabItemIdx(idx),
-											className: `px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer ${selectedTabItemIdx === idx ? "bg-[#F37021] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`,
+											className: `px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer ${selectedTabItemIdx === idx ? "bg-[#C8102E] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`,
 											children: t.label
 										}, t.id))
 									}),
@@ -78825,7 +75030,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#0066B3]",
+										className: "text-xs font-bold text-[#C8102E]",
 										children: "Các mốc tiến trình"
 									}),
 									slide.timeline.steps.map((step, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -78917,7 +75122,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center justify-between gap-2",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs font-bold text-[#0066B3]",
+											className: "text-xs font-bold text-[#C8102E]",
 											children: "Dữ liệu Biểu đồ (cập nhật trực tiếp)"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center gap-1.5",
@@ -79086,7 +75291,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 														}
 													}),
 													"aria-label": `Xóa chuỗi ${s.name}`,
-													className: "p-1.5 rounded text-slate-400 hover:text-[#F37021] cursor-pointer shrink-0",
+													className: "p-1.5 rounded text-slate-400 hover:text-[#C8102E] cursor-pointer shrink-0",
 													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
 												})
 											]
@@ -79141,7 +75346,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "space-y-2.5",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "text-xs font-bold text-[#0066B3]",
+											className: "text-xs font-bold text-[#C8102E]",
 											children: [
 												"Các thẻ nhận định bên phải (",
 												slide.chart.insights.length,
@@ -79203,7 +75408,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#0066B3]",
+										className: "text-xs font-bold text-[#C8102E]",
 										children: "Bảng so sánh 2 cột"
 									}),
 									slide.comparison.columns.map((col, cIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -79289,7 +75494,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center justify-between gap-2",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "text-xs font-bold text-[#0066B3]",
+											className: "text-xs font-bold text-[#C8102E]",
 											children: [
 												"Bảng ma trận & Số liệu (",
 												slide.matrix.table.rows.length,
@@ -79352,7 +75557,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 													}
 												}),
 												"aria-label": `Xóa hàng ${rIdx + 1}`,
-												className: "p-1 rounded text-slate-400 hover:text-[#F37021] cursor-pointer",
+												className: "p-1 rounded text-slate-400 hover:text-[#C8102E] cursor-pointer",
 												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
 											})]
 										}), row.map((cell, cIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -79402,7 +75607,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#0066B3]",
+										className: "text-xs font-bold text-[#C8102E]",
 										children: "Câu hỏi tương tác khán giả"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -79505,7 +75710,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#0066B3]",
+										className: "text-xs font-bold text-[#C8102E]",
 										children: "Trích dẫn & 3 Trụ cột"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -79570,7 +75775,7 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 								className: "space-y-3 pt-2 border-t border-slate-100",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#0066B3]",
+										className: "text-xs font-bold text-[#C8102E]",
 										children: "Trang kết thúc & Tài liệu"
 									}),
 									slide.closing.actionPillars.map((p, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -79628,12 +75833,12 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "text-xs font-bold text-[#0066B3]",
+									className: "text-xs font-bold text-[#C8102E]",
 									children: ["Ghi chú diễn giả Slide ", slide.id]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => updateField("speakerNotes", [...slide.speakerNotes, "Ý trình bày mới..."]),
-									className: "inline-flex items-center gap-1 text-xs font-semibold text-[#0066B3] hover:text-[#061B3A] cursor-pointer",
+									className: "inline-flex items-center gap-1 text-xs font-semibold text-[#C8102E] hover:text-[#5C3A21] cursor-pointer",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5" }), "Thêm ý"]
 								})]
 							}), slide.speakerNotes.map((note, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -79650,15 +75855,15 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									type: "button",
 									onClick: () => updateField("speakerNotes", slide.speakerNotes.filter((_, i) => i !== idx)),
 									"aria-label": `Xóa ghi chú ${idx + 1}`,
-									className: "p-2 rounded-lg text-slate-400 hover:text-[#F37021] hover:bg-slate-100 cursor-pointer",
+									className: "p-2 rounded-lg text-slate-400 hover:text-[#C8102E] hover:bg-[#FAF6F0] cursor-pointer",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
 								})]
 							}, idx))]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "pt-4 border-t border-slate-200 space-y-3",
+							className: "pt-4 border-t border-[#E8E1D9] space-y-3",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "text-xs font-bold text-[#061B3A]",
+									className: "text-xs font-bold text-[#1E293B]",
 									children: [
 										"Sao lưu & Khôi phục (",
 										editedCount,
@@ -79672,13 +75877,13 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 											type: "button",
 											onClick: handleExportJson,
 											disabled: editedCount === 0,
-											className: "inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#0066B3] hover:bg-[#005291] disabled:opacity-40 text-white text-xs font-semibold transition-colors cursor-pointer",
+											className: "inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] disabled:opacity-40 text-white text-xs font-semibold transition-colors cursor-pointer",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), "Xuất JSON"]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
 											onClick: () => importInputRef.current?.click(),
-											className: "inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors cursor-pointer",
+											className: "inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#FAF6F0] hover:bg-[#E8E1D9]/60 text-[#1E293B] text-xs font-semibold transition-colors cursor-pointer",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5" }), "Nhập JSON"]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
@@ -79691,23 +75896,23 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 									]
 								}),
 								importMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#0066B3] bg-[#0066B3]/10 rounded-lg px-3 py-2",
+									className: "text-xs text-[#C8102E] bg-[#C8102E]/10 rounded-lg px-3 py-2",
 									children: importMessage
 								}),
 								editedCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: !confirmResetAll ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => setConfirmResetAll(true),
-									className: "w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[#F37021]/40 text-[#F37021] hover:bg-[#F37021]/10 text-xs font-semibold transition-colors cursor-pointer",
+									className: "w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[#C8102E]/40 text-[#C8102E] hover:bg-[#C8102E]/10 text-xs font-semibold transition-colors cursor-pointer",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }),
 										"Khôi phục toàn bộ ",
 										totalSlides,
-										" slides về báo cáo gốc"
+										" slides về mẫu khởi tạo"
 									]
 								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "rounded-lg border border-[#F37021] bg-[#F37021]/10 p-3 space-y-2",
+									className: "rounded-lg border border-[#C8102E] bg-[#C8102E]/8 p-3 space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-										className: "text-xs font-semibold text-[#061B3A]",
+										className: "text-xs font-semibold text-[#1E293B]",
 										children: [
 											"Xác nhận xóa toàn bộ ",
 											editedCount,
@@ -79721,12 +75926,12 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 												onResetAll();
 												setConfirmResetAll(false);
 											},
-											className: "flex-1 py-1.5 rounded-md bg-[#F37021] text-white text-xs font-semibold cursor-pointer",
+											className: "flex-1 py-1.5 rounded-md bg-[#C8102E] text-white text-xs font-semibold cursor-pointer",
 											children: "Xác nhận khôi phục"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => setConfirmResetAll(false),
-											className: "flex-1 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer",
+											className: "flex-1 py-1.5 rounded-md bg-white border border-[#E8E1D9] text-slate-700 text-xs font-semibold cursor-pointer",
 											children: "Hủy"
 										})]
 									})]
@@ -79737,14 +75942,14 @@ var SlideEditorDrawer = ({ isOpen, canEdit = false, slide, slideIndex, totalSlid
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2",
+				className: "px-5 py-3 border-t border-[#E8E1D9] bg-[#FAF6F0] flex items-center justify-between gap-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "text-[11px] text-slate-500",
-					children: isCustomized ? "Đã lưu thay đổi" : "Đang dùng dữ liệu báo cáo gốc Nhóm 5"
+					className: "text-[11px] text-[#475569]",
+					children: isCustomized ? "Đã lưu thay đổi" : "Đang dùng khung khởi tạo chuẩn KIDO"
 				}), isCustomized && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => onResetSlide(slide.id),
-					className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-[#F37021] hover:text-[#F37021] text-xs font-semibold text-slate-700 transition-colors cursor-pointer",
+					className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] hover:text-[#C8102E] text-xs font-semibold text-[#1E293B] transition-colors cursor-pointer",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }), "Khôi phục slide này"]
 				})]
 			})
@@ -99087,7 +95292,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-t-i4nklG.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url)).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-C2Ybfr2k.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [], import.meta.url)).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -100254,7 +96459,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-41hlUMua.js"), [], import.meta.url)).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-GnPHn8ef.js"), [], import.meta.url)).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -103480,7 +99685,7 @@ async function exportSlidesToPdf({ slides, canEdit = false, prepareSlideNode, fi
 	}
 	if (shouldCancel?.()) return null;
 	const blob = pdf.output("blob");
-	triggerBlobDownload(blob, fileName ?? (slides.length === 1 ? `FPT-Slide-${String(slides[0].id).padStart(2, "0")}.pdf` : `FPT-Phan-tich-BCTC-${slides.length}-Slides.pdf`));
+	triggerBlobDownload(blob, fileName ?? (slides.length === 1 ? `KIDO-Slide-${String(slides[0].id).padStart(2, "0")}.pdf` : `KIDO-Quan-tri-Chat-luong-Banh-${slides.length}-Slides.pdf`));
 	return blob;
 }
 // src/components/ExportModal.tsx
@@ -103594,15 +99799,15 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 		"aria-modal": "true",
 		"aria-labelledby": "export-modal-title",
 		"data-testid": "export-modal",
-		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#061B3A]/75 backdrop-blur-sm",
+		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2A1810]/60 backdrop-blur-sm",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col",
+			className: "w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-[#E8E1D9] overflow-hidden max-h-[92vh] flex flex-col",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-[#061B3A] px-6 py-5 flex items-start justify-between gap-4 text-white shrink-0",
+				className: "bg-[#FFFDF9] border-b border-[#E8E1D9] px-6 py-5 flex items-start justify-between gap-4 text-[#1E293B] shrink-0",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#FF9859]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Xuất bài trình chiếu FPT (Admin & Editor)" })]
+						className: "flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#C8102E]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Xuất bài trình chiếu KIDO (Admin & Editor)" })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						id: "export-modal-title",
@@ -103610,7 +99815,7 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 						children: "Tải file PowerPoint (.pptx) & PDF (.pdf) chuẩn 16:9"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "mt-1 text-xs text-white/75",
+						className: "mt-1 text-xs text-slate-500",
 						children: [
 							"Dựng trên khung chuẩn 1280×720 @2x, đồng bộ 100% phông tiếng Việt, biểu đồ, Icon động/GIF",
 							editedCount > 0 ? ` và ${editedCount} slide đã tùy chỉnh` : "",
@@ -103622,7 +99827,7 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 					onClick: onClose,
 					disabled: isExporting,
 					"aria-label": "Đóng hộp thoại tải file",
-					className: "p-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 transition-colors cursor-pointer",
+					className: "p-2 rounded-lg bg-[#FAF6F0] hover:bg-[#F3ECE2] text-slate-600 disabled:opacity-40 transition-colors cursor-pointer",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -103639,9 +99844,9 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 							onClick: () => setScope("all"),
 							"aria-pressed": scope === "all",
 							"data-testid": "export-scope-all",
-							className: `text-left px-4 py-3 rounded-xl border transition-all cursor-pointer ${scope === "all" ? "border-[#0066B3] bg-[#0066B3]/5 ring-2 ring-[#0066B3]/20" : "border-slate-200 hover:border-slate-300 bg-white"}`,
+							className: `text-left px-4 py-3 rounded-xl border transition-all cursor-pointer ${scope === "all" ? "border-[#C8102E] bg-[#C8102E]/[0.04] ring-2 ring-[#C8102E]/20" : "border-[#E8E1D9] hover:border-slate-300 bg-white"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-sm font-bold text-[#061B3A]",
+								className: "text-sm font-bold text-[#1E293B]",
 								children: [
 									"Toàn bộ ",
 									slides.length,
@@ -103649,7 +99854,7 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-xs text-slate-500 mt-0.5",
-								children: "Đầy đủ 5 câu phân tích, bảng số liệu, biểu đồ và ghi chú diễn giả"
+								children: "Đầy đủ các phần nội dung, bảng số liệu, biểu đồ và ghi chú diễn giả"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
@@ -103657,9 +99862,9 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 							onClick: () => setScope("current"),
 							"aria-pressed": scope === "current",
 							"data-testid": "export-scope-current",
-							className: `text-left px-4 py-3 rounded-xl border transition-all cursor-pointer ${scope === "current" ? "border-[#0066B3] bg-[#0066B3]/5 ring-2 ring-[#0066B3]/20" : "border-slate-200 hover:border-slate-300 bg-white"}`,
+							className: `text-left px-4 py-3 rounded-xl border transition-all cursor-pointer ${scope === "current" ? "border-[#C8102E] bg-[#C8102E]/[0.04] ring-2 ring-[#C8102E]/20" : "border-[#E8E1D9] hover:border-slate-300 bg-white"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-sm font-bold text-[#061B3A]",
+								className: "text-sm font-bold text-[#1E293B]",
 								children: [
 									"Chỉ Slide hiện tại (Slide ",
 									slides[currentIndex]?.id,
@@ -103674,16 +99879,16 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 flex flex-col justify-between gap-3.5",
+							className: "rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] p-4 flex flex-col justify-between gap-3.5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "space-y-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center gap-2.5",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "w-9 h-9 rounded-lg bg-[#F37021] text-white flex items-center justify-center shrink-0",
+										className: "w-9 h-9 rounded-lg bg-[#C8102E] text-white flex items-center justify-center shrink-0",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Presentation, { className: "w-5 h-5" })
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-										className: "text-sm font-extrabold text-[#061B3A]",
+										className: "text-sm font-extrabold text-[#1E293B]",
 										children: "PowerPoint (.pptx · 16:9)"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-xs text-slate-500",
@@ -103698,14 +99903,14 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 										disabled: isExporting,
 										"data-testid": "pptx-mode-visual",
 										onClick: () => setPptxMode("visual-fidelity"),
-										className: `w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${pptxMode === "visual-fidelity" ? "border-[#F37021] bg-[#F37021]/[0.07] ring-1 ring-[#F37021]/30" : "border-slate-200 bg-white hover:border-slate-300"}`,
+										className: `w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${pptxMode === "visual-fidelity" ? "border-[#C8102E] bg-[#C8102E]/[0.05] ring-1 ring-[#C8102E]/25" : "border-[#E8E1D9] bg-white hover:border-slate-300"}`,
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center justify-between gap-1.5",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "inline-flex items-center gap-1 text-xs font-bold text-[#061B3A]",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5 text-[#F37021]" }), "Chế độ 1: Chuẩn giao diện tuyệt đối"]
+												className: "inline-flex items-center gap-1 text-xs font-bold text-[#1E293B]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5 text-[#C8102E]" }), "Chế độ 1: Chuẩn giao diện tuyệt đối"]
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "px-1.5 py-0.5 rounded bg-[#0DB14B]/15 text-[#067A33] text-[9px] font-bold",
+												className: "px-1.5 py-0.5 rounded bg-[#15803D]/15 text-[#15803D] text-[9px] font-bold",
 												children: "Khuyên dùng"
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -103717,10 +99922,10 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 										disabled: isExporting,
 										"data-testid": "pptx-mode-editable",
 										onClick: () => setPptxMode("editable"),
-										className: `w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${pptxMode === "editable" ? "border-[#F37021] bg-[#F37021]/[0.07] ring-1 ring-[#F37021]/30" : "border-slate-200 bg-white hover:border-slate-300"}`,
+										className: `w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${pptxMode === "editable" ? "border-[#C8102E] bg-[#C8102E]/[0.05] ring-1 ring-[#C8102E]/25" : "border-[#E8E1D9] bg-white hover:border-slate-300"}`,
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center gap-1 text-xs font-bold text-[#061B3A]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-3.5 h-3.5 text-[#0066B3]" }), "Chế độ 2: Chỉnh sửa được (Editable)"]
+											className: "flex items-center gap-1 text-xs font-bold text-[#1E293B]",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-3.5 h-3.5 text-[#D99B26]" }), "Chế độ 2: Chỉnh sửa được (Editable)"]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 											className: "text-[11px] text-slate-600 mt-1 leading-snug",
 											children: "Khung chữ & bảng Arial Unicode (10×5,625\") sửa trực tiếp; biểu đồ & Icon/GIF nhúng PNG 2x sắc nét."
@@ -103732,18 +99937,18 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 								"data-testid": "export-pptx-btn",
 								disabled: isExporting,
 								onClick: handleExportPptx,
-								className: "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F37021] hover:bg-[#dc6117] disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer",
+								className: "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A60D26] disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer",
 								children: activeFormat === "pptx" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đang xuất PowerPoint..." })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tải PowerPoint (.pptx)" })] })
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 flex flex-col justify-between gap-4",
+							className: "rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] p-4 flex flex-col justify-between gap-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-2.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "w-9 h-9 rounded-lg bg-[#0066B3] text-white flex items-center justify-center shrink-0",
+									className: "w-9 h-9 rounded-lg bg-[#5C3A21] text-white flex items-center justify-center shrink-0",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-5 h-5" })
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "text-sm font-extrabold text-[#061B3A]",
+									className: "text-sm font-extrabold text-[#1E293B]",
 									children: "Tài liệu PDF (.pdf · 16:9)"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "text-xs text-slate-500",
@@ -103754,7 +99959,7 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
 										className: "flex items-start gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5 text-[#0DB14B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 											"Chờ nạp đủ font ",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Be Vietnam Pro / Plus Jakarta Sans" }),
 											" (0% lỗi dấu tiếng Việt)"
@@ -103762,11 +99967,11 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
 										className: "flex items-start gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { className: "w-3.5 h-3.5 text-[#0066B3] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tắt toàn bộ độ trễ hiệu ứng để mọi cột biểu đồ, KPI & Icon/GIF hiện đầy đủ 100%" })]
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { className: "w-3.5 h-3.5 text-[#D99B26] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tắt toàn bộ độ trễ hiệu ứng để mọi cột biểu đồ, KPI & Icon/GIF hiện đầy đủ 100%" })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
 										className: "flex items-start gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5 text-[#0DB14B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tự xử lý ảnh/GIF qua Canvas chống lỗi CORS để không mất ảnh khi nộp báo cáo" })]
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tự xử lý ảnh/GIF qua Canvas chống lỗi CORS để không mất ảnh khi nộp báo cáo" })]
 									})
 								]
 							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -103774,20 +99979,20 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 								"data-testid": "export-pdf-btn",
 								disabled: isExporting,
 								onClick: handleExportPdf,
-								className: "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0066B3] hover:bg-[#005291] disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer",
+								className: "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#5C3A21] hover:bg-[#472C19] disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer",
 								children: activeFormat === "pdf" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đang xuất PDF..." })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tải PDF (.pdf)" })] })
 							})]
 						})]
 					}),
 					isExporting && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						"data-testid": "export-progress",
-						className: "rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2",
+						className: "rounded-xl border border-[#E8E1D9] bg-[#FAF6F0] p-4 space-y-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between text-xs font-semibold text-[#061B3A]",
+							className: "flex items-center justify-between text-xs font-semibold text-[#1E293B]",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: activeFormat === "pdf" ? `Đang xuất slide PDF: ${progress.current} / ${progress.total}...` : `Đang xuất slide PowerPoint: ${progress.current} / ${progress.total}...` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono tabular-nums text-[#0066B3]",
+									className: "font-mono tabular-nums text-[#C8102E]",
 									children: [progressPct, "%"]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
@@ -103797,12 +100002,12 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 								})]
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-full h-2 rounded-full bg-slate-200 overflow-hidden",
+							className: "w-full h-2 rounded-full bg-[#E8E1D9] overflow-hidden",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "h-full transition-all duration-150",
 								style: {
 									width: `${progressPct}%`,
-									background: "linear-gradient(90deg, #0066B3 0%, #F37021 55%, #0DB14B 100%)"
+									background: "linear-gradient(90deg, #C8102E 0%, #D99B26 60%, #5C3A21 100%)"
 								}
 							})
 						})]
@@ -103810,8 +100015,8 @@ var ExportModal = ({ isOpen, canEdit, slides, currentIndex, editedCount, customL
 					statusMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						"data-testid": "export-success",
 						role: "status",
-						className: "flex items-center gap-2.5 rounded-xl border border-[#0DB14B]/30 bg-[#0DB14B]/10 px-4 py-3 text-xs font-semibold text-[#065F46]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#0DB14B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: statusMessage })]
+						className: "flex items-center gap-2.5 rounded-xl border border-[#15803D]/30 bg-[#15803D]/10 px-4 py-3 text-xs font-semibold text-[#15803D]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-[#15803D] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: statusMessage })]
 					}),
 					errorMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						role: "alert",
@@ -103875,7 +100080,7 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 	};
 	const handleCopyCredentials = async () => {
 		if (!lastProvisioned) return;
-		const text = `Thông tin đăng nhập chỉnh sửa slide FPT:\n- Link: ${shareUrl}\n- Email/User: ${lastProvisioned.email}\n- Password: ${lastProvisioned.password}`;
+		const text = `Thông tin đăng nhập chỉnh sửa slide KIDO:\n- Link: ${shareUrl}\n- Email/User: ${lastProvisioned.email}\n- Password: ${lastProvisioned.password}`;
 		try {
 			await navigator.clipboard.writeText(text);
 			setCopiedCreds(true);
@@ -103933,17 +100138,17 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 		"aria-modal": "true",
 		"aria-labelledby": "share-modal-title",
 		"data-testid": "share-permissions-modal",
-		className: "fixed inset-0 z-50 bg-[#061B3A]/60 backdrop-blur-xs flex items-center justify-center p-4",
+		className: "fixed inset-0 z-50 bg-[#2A1810]/55 backdrop-blur-xs flex items-center justify-center p-4",
 		onClick: onClose,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-xl bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]",
+			className: "w-full max-w-xl bg-white rounded-2xl border border-[#E8E1D9] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]",
 			onClick: (e) => e.stopPropagation(),
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "px-6 py-4 bg-[#061B3A] text-white flex items-center justify-between gap-4",
+				className: "px-6 py-4 bg-[#FFFDF9] border-b border-[#E8E1D9] text-[#1E293B] flex items-center justify-between gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "w-9 h-9 rounded-xl bg-[#F37021] flex items-center justify-center shrink-0",
+						className: "w-9 h-9 rounded-xl bg-[#C8102E] flex items-center justify-center shrink-0",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-4 h-4 text-white" })
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
@@ -103952,7 +100157,7 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 							className: "font-display text-base font-bold truncate",
 							children: "Chia sẻ & Phân quyền Cộng tác (Email/Mật khẩu)"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "text-xs text-white/75 truncate",
+							className: "text-xs text-slate-500 truncate",
 							children: [
 								"Admin cố định: ",
 								ADMIN_EMAIL,
@@ -103964,22 +100169,22 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 					type: "button",
 					onClick: onClose,
 					"aria-label": "Đóng cửa sổ chia sẻ",
-					className: "p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10 cursor-pointer",
+					className: "p-1.5 rounded-lg text-slate-500 hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "p-6 space-y-5 overflow-y-auto",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "rounded-xl bg-[#F4F6F9] border border-[#E2E8F0] p-4",
+						className: "rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] p-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center justify-between gap-2 mb-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-2 text-xs font-bold text-[#061B3A]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { className: "w-4 h-4 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Liên kết Chỉ xem & Thuyết trình (Khách / Khán giả)" })]
+									className: "flex items-center gap-2 text-xs font-bold text-[#1E293B]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { className: "w-4 h-4 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Liên kết Chỉ xem & Thuyết trình (Khách / Khán giả)" })]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[11px] font-semibold text-[#0066B3]",
+									className: "text-[11px] font-semibold text-[#C8102E]",
 									children: "Khóa sửa & tải"
 								})]
 							}),
@@ -103999,12 +100204,12 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 									value: shareUrl,
 									"aria-label": "Đường dẫn chỉ xem",
 									onFocus: (e) => e.currentTarget.select(),
-									className: "flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs font-mono text-slate-700"
+									className: "flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-[#E8E1D9] text-xs font-mono text-slate-700"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									"data-testid": "copy-view-link-btn",
 									onClick: handleCopyLink,
-									className: `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${copiedLink ? "bg-[#0DB14B] text-white" : "bg-[#0066B3] hover:bg-[#005291] text-white"}`,
+									className: `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${copiedLink ? "bg-[#15803D] text-white" : "bg-[#C8102E] hover:bg-[#A60D26] text-white"}`,
 									children: [copiedLink ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedLink ? "Đã sao chép!" : "Sao chép link chỉ xem" })]
 								})]
 							})
@@ -104023,14 +100228,14 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 										")"
 									]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "inline-flex items-center gap-1 text-[11px] font-semibold text-[#0DB14B]",
+									className: "inline-flex items-center gap-1 text-[11px] font-semibold text-[#15803D]",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-3.5 h-3.5" }), "Firestore RBAC"]
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								role: "tablist",
 								"aria-label": "Hình thức cấp quyền",
-								className: "grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F4F6F9] border border-[#E2E8F0]",
+								className: "grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#FAF6F0] border border-[#E8E1D9]",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									role: "tab",
@@ -104039,7 +100244,7 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 										setGrantTab("password");
 										setFeedback(null);
 									},
-									className: `inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${grantTab === "password" ? "bg-[#0066B3] text-white shadow-xs" : "text-slate-600 hover:text-[#061B3A]"}`,
+									className: `inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${grantTab === "password" ? "bg-[#C8102E] text-white shadow-xs" : "text-slate-600 hover:text-[#1E293B]"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tạo Email & Mật khẩu mới" })]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
@@ -104049,13 +100254,13 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 										setGrantTab("existing-email");
 										setFeedback(null);
 									},
-									className: `inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${grantTab === "existing-email" ? "bg-[#0066B3] text-white shadow-xs" : "text-slate-600 hover:text-[#061B3A]"}`,
+									className: `inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${grantTab === "existing-email" ? "bg-[#C8102E] text-white shadow-xs" : "text-slate-600 hover:text-[#1E293B]"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cấp quyền Email có sẵn" })]
 								})]
 							}),
 							grantTab === "password" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 								onSubmit: handleProvisionSubmit,
-								className: "rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 space-y-2.5",
+								className: "rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] p-3.5 space-y-2.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -104067,8 +100272,8 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 										"data-testid": "provision-username-input",
 										value: newUsername,
 										onChange: (e) => setNewUsername(e.target.value),
-										placeholder: "vd: nhom5_hoang",
-										className: "w-full px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs text-slate-800 focus:border-[#0066B3] focus:outline-none"
+										placeholder: "vd: kido_thanhvien",
+										className: "w-full px-3 py-2 rounded-lg bg-white border border-[#E8E1D9] text-xs text-slate-800 focus:border-[#C8102E] focus:outline-none"
 									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 										className: "block text-[11px] font-semibold text-slate-600 mb-1",
 										children: "Tên hiển thị (tùy chọn)"
@@ -104077,8 +100282,8 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 										"data-testid": "provision-displayname-input",
 										value: newDisplayName,
 										onChange: (e) => setNewDisplayName(e.target.value),
-										placeholder: "vd: Mai Thanh Hoàng",
-										className: "w-full px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs text-slate-800 focus:border-[#0066B3] focus:outline-none"
+										placeholder: "vd: Nguyễn Minh Anh",
+										className: "w-full px-3 py-2 rounded-lg bg-white border border-[#E8E1D9] text-xs text-slate-800 focus:border-[#C8102E] focus:outline-none"
 									})] })]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between mb-1",
@@ -104091,7 +100296,7 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 											setNewPassword(generateStrongPassword(10));
 											setShowNewPassword(true);
 										},
-										className: "inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066B3] hover:underline cursor-pointer",
+										className: "inline-flex items-center gap-1 text-[11px] font-semibold text-[#C8102E] hover:underline cursor-pointer",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3" }), "Tạo mật khẩu ngẫu nhiên"]
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -104106,7 +100311,7 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 											value: newPassword,
 											onChange: (e) => setNewPassword(e.target.value),
 											placeholder: "Nhập mật khẩu để gửi cho cộng tác viên",
-											className: "w-full pl-3 pr-9 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs font-mono text-slate-800 focus:border-[#0066B3] focus:outline-none"
+											className: "w-full pl-3 pr-9 py-2 rounded-lg bg-white border border-[#E8E1D9] text-xs font-mono text-slate-800 focus:border-[#C8102E] focus:outline-none"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => setShowNewPassword((s) => !s),
@@ -104118,7 +100323,7 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 										type: "submit",
 										"data-testid": "provision-submit-btn",
 										disabled: submitting || !newUsername.trim() || newPassword.length < 6,
-										className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#F37021] hover:bg-[#dc6117] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
+										className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
 										children: [submitting ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cấp tài khoản" })]
 									})]
 								})] })]
@@ -104132,72 +100337,72 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 									value: emailInput,
 									onChange: (e) => setEmailInput(e.target.value),
 									placeholder: "Nhập Email cộng tác viên (vd: thanhvien@gmail.com)",
-									className: "flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#E2E8F0] text-xs text-slate-800 focus:border-[#0066B3] focus:outline-none"
+									className: "flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#E8E1D9] text-xs text-slate-800 focus:border-[#C8102E] focus:outline-none"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "submit",
 									"data-testid": "add-editor-submit-btn",
 									disabled: submitting || !emailInput.trim(),
-									className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#F37021] hover:bg-[#dc6117] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
+									className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
 									children: [submitting ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Thêm Email" })]
 								})]
 							}),
 							lastProvisioned && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-xl bg-[#0DB14B]/10 border border-[#0DB14B]/30 p-3.5 space-y-2",
+								className: "rounded-xl bg-[#15803D]/10 border border-[#15803D]/30 p-3.5 space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between gap-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#097a34]",
+										className: "text-xs font-bold text-[#15803D]",
 										children: "Tài khoản vừa cấp (hãy sao chép gửi ngay cho Cộng tác viên):"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: handleCopyCredentials,
-										className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0DB14B] text-white text-[11px] font-semibold cursor-pointer",
+										className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#15803D] text-white text-[11px] font-semibold cursor-pointer",
 										children: [copiedCreds ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3 h-3" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedCreds ? "Đã sao chép!" : "Sao chép Email/Pass" })]
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "grid grid-cols-2 gap-2 text-xs font-mono bg-white/80 rounded-lg px-3 py-2 border border-[#0DB14B]/20",
+									className: "grid grid-cols-2 gap-2 text-xs font-mono bg-white/80 rounded-lg px-3 py-2 border border-[#15803D]/20",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-slate-500",
 										children: "Email: "
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-bold text-[#061B3A]",
+										className: "font-bold text-[#1E293B]",
 										children: lastProvisioned.email
 									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-slate-500",
 										children: "Pass: "
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-bold text-[#061B3A]",
+										className: "font-bold text-[#1E293B]",
 										children: lastProvisioned.password
 									})] })]
 								})]
 							}),
 							feedback && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								role: "status",
-								className: `text-xs font-medium px-3 py-2 rounded-lg border ${feedback.ok ? "bg-[#0DB14B]/10 border-[#0DB14B]/30 text-[#097a34]" : "bg-red-50 border-red-200 text-red-700"}`,
+								className: `text-xs font-medium px-3 py-2 rounded-lg border ${feedback.ok ? "bg-[#15803D]/10 border-[#15803D]/30 text-[#15803D]" : "bg-red-50 border-red-200 text-red-700"}`,
 								children: feedback.text
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-xl border border-[#E2E8F0] divide-y divide-slate-100 max-h-48 overflow-y-auto",
+								className: "rounded-xl border border-[#E8E1D9] divide-y divide-slate-100 max-h-48 overflow-y-auto",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "px-3.5 py-2.5 flex items-center justify-between gap-3 bg-slate-50/70",
+									className: "px-3.5 py-2.5 flex items-center justify-between gap-3 bg-[#FAF6F0]/70",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "min-w-0",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs font-semibold text-[#061B3A] truncate",
+											className: "text-xs font-semibold text-[#1E293B] truncate",
 											children: ADMIN_EMAIL
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 											className: "text-[11px] text-slate-500",
 											children: "Toàn quyền chỉnh sửa, xuất file & phân quyền"
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "px-2 py-0.5 rounded-md bg-[#061B3A] text-white text-[10px] font-bold uppercase tracking-wider shrink-0",
+										className: "px-2 py-0.5 rounded-md bg-[#C8102E] text-white text-[10px] font-bold uppercase tracking-wider shrink-0",
 										children: "Admin cố định"
 									})]
 								}), allowedEditors.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "px-4 py-5 text-center text-xs text-slate-500",
 									children: "Chưa có tài khoản cộng tác viên nào được cấp. Hãy tạo Email/Mật khẩu hoặc thêm Email cộng tác viên phía trên."
 								}) : allowedEditors.map((editor) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "px-3.5 py-2.5 flex items-center justify-between gap-3 bg-white hover:bg-slate-50/60",
+									className: "px-3.5 py-2.5 flex items-center justify-between gap-3 bg-white hover:bg-[#FAF6F0]/50",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "min-w-0",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -104206,7 +100411,7 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 												className: "text-xs font-semibold text-slate-800 truncate",
 												children: editor.email
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 bg-[#0066B3]/10 text-[#0066B3]",
+												className: "px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 bg-[#C8102E]/10 text-[#C8102E]",
 												children: "Email/Pass"
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
@@ -104225,11 +100430,11 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-						className: "rounded-xl border border-[#E2E8F0] p-4 bg-white",
+						className: "rounded-xl border border-[#E8E1D9] p-4 bg-white",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-xs font-bold text-[#061B3A]",
+								className: "text-xs font-bold text-[#1E293B]",
 								children: [
 									"Đồng bộ ",
 									totalSlides,
@@ -104246,8 +100451,8 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 									if (isCloudSeeded) setConfirmReseed(true);
 									else onSeedOriginalSlides();
 								},
-								className: "inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#061B3A] hover:bg-[#0b2a58] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
-								children: [isSeedingCloud ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, { className: "w-3.5 h-3.5 text-[#0DB14B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isSeedingCloud ? "Đang đồng bộ..." : isCloudSeeded ? `Đồng bộ lại ${totalSlides} slide gốc` : `Khởi tạo ${totalSlides} slide lên Cloud` })]
+								className: "inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#5C3A21] hover:bg-[#472C19] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
+								children: [isSeedingCloud ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, { className: "w-3.5 h-3.5 text-[#F3C669]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isSeedingCloud ? "Đang đồng bộ..." : isCloudSeeded ? `Đồng bộ lại ${totalSlides} slide gốc` : `Khởi tạo ${totalSlides} slide lên Cloud` })]
 							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-1.5 shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -104256,7 +100461,7 @@ var SharePermissionsModal = ({ isOpen, allowedEditors, isCloudSeeded, isSeedingC
 										setConfirmReseed(false);
 										await onSeedOriginalSlides();
 									},
-									className: "px-3 py-1.5 rounded-lg bg-[#F37021] text-white text-xs font-bold cursor-pointer",
+									className: "px-3 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-bold cursor-pointer",
 									children: "Xác nhận ghi đè"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
@@ -104313,18 +100518,18 @@ var LoginModal = ({ isOpen, isSigningIn, onLoginWithCredentials, onClose }) => {
 		"aria-modal": "true",
 		"aria-labelledby": "login-modal-title",
 		"data-testid": "login-modal",
-		className: "fixed inset-0 z-50 bg-[#061B3A]/65 backdrop-blur-xs flex items-center justify-center p-4",
+		className: "fixed inset-0 z-50 bg-[#2A1810]/55 backdrop-blur-xs flex items-center justify-center p-4",
 		onClick: onClose,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-md bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden",
+			className: "w-full max-w-md bg-white rounded-2xl border border-[#E8E1D9] shadow-2xl overflow-hidden",
 			onClick: (e) => e.stopPropagation(),
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "h-1.5 w-full",
-					style: { background: "linear-gradient(90deg, #0066B3 0%, #F37021 52%, #0DB14B 100%)" }
+					style: { background: "linear-gradient(90deg, #C8102E 0%, #D99B26 62%, #5C3A21 100%)" }
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-6 pt-5 pb-4 flex items-start justify-between gap-4 border-b border-slate-100",
+					className: "px-6 pt-5 pb-4 flex items-start justify-between gap-4 border-b border-[#E8E1D9]/70",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FptLogo, {
 							size: "sm",
@@ -104332,7 +100537,7 @@ var LoginModal = ({ isOpen, isSigningIn, onLoginWithCredentials, onClose }) => {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 							id: "login-modal-title",
-							className: "font-display text-lg font-bold text-[#061B3A] mt-2.5",
+							className: "font-display text-lg font-bold text-[#1E293B] mt-2.5",
 							children: "Đăng nhập Quản trị & Cộng tác"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -104352,9 +100557,9 @@ var LoginModal = ({ isOpen, isSigningIn, onLoginWithCredentials, onClose }) => {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							"data-testid": "login-access-note",
-							className: "rounded-xl bg-[#0066B3]/[0.06] border border-[#0066B3]/20 px-3.5 py-2.5 flex items-start gap-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 text-[#0066B3] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-xs leading-relaxed text-[#061B3A]",
+							className: "rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] px-3.5 py-2.5 flex items-start gap-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 text-[#C8102E] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-xs leading-relaxed text-[#1E293B]",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "font-semibold",
 									children: "Dành riêng cho Quản trị viên (Admin) và Cộng tác viên được phân quyền."
@@ -104386,7 +100591,7 @@ var LoginModal = ({ isOpen, isSigningIn, onLoginWithCredentials, onClose }) => {
 										value: email,
 										onChange: (e) => setEmail(e.target.value),
 										placeholder: "Nhập Email Admin hoặc Cộng tác viên",
-										className: "w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0066B3] focus:outline-none focus:ring-2 focus:ring-[#0066B3]/15 transition-colors"
+										className: "w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/15 transition-colors"
 									})]
 								})] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -104407,7 +100612,7 @@ var LoginModal = ({ isOpen, isSigningIn, onLoginWithCredentials, onClose }) => {
 											value: password,
 											onChange: (e) => setPassword(e.target.value),
 											placeholder: "Nhập mật khẩu",
-											className: "w-full pl-9 pr-10 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0066B3] focus:outline-none focus:ring-2 focus:ring-[#0066B3]/15 transition-colors"
+											className: "w-full pl-9 pr-10 py-2.5 rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/15 transition-colors"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
@@ -104429,7 +100634,7 @@ var LoginModal = ({ isOpen, isSigningIn, onLoginWithCredentials, onClose }) => {
 									type: "submit",
 									"data-testid": "login-password-submit",
 									disabled: busy || !email.trim() || !password,
-									className: "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0066B3] hover:bg-[#005291] disabled:opacity-50 text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer",
+									className: "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A60D26] disabled:opacity-50 text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer",
 									children: [submittingForm ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogIn, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: submittingForm ? "Đang xác thực..." : "Đăng nhập bằng Email" })]
 								})
 							]
@@ -104449,7 +100654,7 @@ var MAX_GIF_BYTES = 563200;
 var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 	const [activeTab, setActiveTab] = (0, import_react.useState)("icons");
 	const [selectedIcon, setSelectedIcon] = (0, import_react.useState)("growth-trend");
-	const [selectedColor, setSelectedColor] = (0, import_react.useState)("#0066B3");
+	const [selectedColor, setSelectedColor] = (0, import_react.useState)("#C8102E");
 	const [iconAnimated, setIconAnimated] = (0, import_react.useState)(true);
 	const [iconLabel, setIconLabel] = (0, import_react.useState)("");
 	const [gifUrl, setGifUrl] = (0, import_react.useState)("");
@@ -104506,50 +100711,50 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		role: "dialog",
 		"aria-modal": "true",
-		"aria-label": "Chèn Icon động & GIF FPT",
+		"aria-label": "Chèn Icon động & GIF KIDO",
 		"data-testid": "icon-gif-picker-modal",
-		className: "fixed inset-0 z-50 bg-[#061B3A]/75 backdrop-blur-xs flex items-center justify-center p-4",
+		className: "fixed inset-0 z-50 bg-[#2A1810]/60 backdrop-blur-xs flex items-center justify-center p-4",
 		onClick: (e) => {
 			if (e.target === e.currentTarget) onClose();
 		},
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-2xl rounded-2xl bg-white border border-[#E2E8F0] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]",
+			className: "w-full max-w-2xl rounded-2xl bg-white border border-[#E8E1D9] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-6 py-4 bg-[#061B3A] text-white flex items-center justify-between gap-4",
+					className: "px-6 py-4 bg-[#FFFDF9] border-b border-[#E8E1D9] text-[#1E293B] flex items-center justify-between gap-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-9 h-9 rounded-xl bg-[#F37021]/20 border border-[#F37021]/40 flex items-center justify-center",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-5 h-5 text-[#FF9859]" })
+							className: "w-9 h-9 rounded-xl bg-[#C8102E]/10 border border-[#C8102E]/25 flex items-center justify-center",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-5 h-5 text-[#C8102E]" })
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 							className: "font-display font-bold text-base",
-							children: "Chèn Icon động & GIF FPT"
+							children: "Chèn Icon động & GIF KIDO"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-white/70",
+							className: "text-xs text-slate-500",
 							children: "Thư viện Icon SVG chuẩn doanh nghiệp & chèn GIF động kéo thả tự do"
 						})] })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onClose,
 						"aria-label": "Đóng cửa sổ chèn Icon và GIF",
-						className: "p-2 rounded-lg text-white/75 hover:text-white hover:bg-white/10 cursor-pointer",
+						className: "p-2 rounded-lg text-slate-500 hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" })
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-6 pt-4 pb-0 border-b border-slate-200 flex items-center gap-2 bg-[#F4F6F9]",
+					className: "px-6 pt-4 pb-0 border-b border-[#E8E1D9] flex items-center gap-2 bg-[#FAF6F0]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						"data-testid": "tab-executive-icons",
 						onClick: () => setActiveTab("icons"),
-						className: `inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer ${activeTab === "icons" ? "border-[#0066B3] text-[#0066B3] bg-white rounded-t-xl" : "border-transparent text-slate-600 hover:text-[#061B3A]"}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Icon Doanh nghiệp FPT (10 mẫu)" })]
+						className: `inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer ${activeTab === "icons" ? "border-[#C8102E] text-[#C8102E] bg-white rounded-t-xl" : "border-transparent text-slate-600 hover:text-[#1E293B]"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Icon Doanh nghiệp KIDO (10 mẫu)" })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						"data-testid": "tab-gif-upload",
 						onClick: () => setActiveTab("gif"),
-						className: `inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer ${activeTab === "gif" ? "border-[#F37021] text-[#F37021] bg-white rounded-t-xl" : "border-transparent text-slate-600 hover:text-[#061B3A]"}`,
+						className: `inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer ${activeTab === "gif" ? "border-[#D99B26] text-[#B87D14] bg-white rounded-t-xl" : "border-transparent text-slate-600 hover:text-[#1E293B]"}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Film, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tải lên GIF / WebP hoặc URL" })]
 					})]
 				}),
@@ -104568,9 +100773,9 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 										setSelectedColor(item.defaultColor);
 									},
 									title: item.description,
-									className: `p-3 rounded-xl border text-center flex flex-col items-center gap-2 transition-all cursor-pointer ${isActive ? "border-[#0066B3] bg-[#0066B3]/8 ring-2 ring-[#0066B3]/20" : "border-[#E2E8F0] bg-white hover:border-[#0066B3]/50 hover:bg-[#F4F6F9]/60"}`,
+									className: `p-3 rounded-xl border text-center flex flex-col items-center gap-2 transition-all cursor-pointer ${isActive ? "border-[#C8102E] bg-[#C8102E]/[0.06] ring-2 ring-[#C8102E]/20" : "border-[#E8E1D9] bg-white hover:border-[#D99B26]/60 hover:bg-[#FAF6F0]/60"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "w-10 h-10 rounded-xl bg-[#F4F6F9] flex items-center justify-center",
+										className: "w-10 h-10 rounded-xl bg-[#FAF6F0] flex items-center justify-center",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExecutiveIcon, {
 											iconKey: item.key,
 											color: isActive ? selectedColor : item.defaultColor,
@@ -104578,27 +100783,27 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 											animated: iconAnimated
 										})
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[11px] font-bold text-[#061B3A] leading-tight",
+										className: "text-[11px] font-bold text-[#1E293B] leading-tight",
 										children: item.label
 									})]
 								}, item.key);
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl bg-[#F4F6F9] border border-[#E2E8F0] p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center",
+							className: "rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "sm:col-span-4",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-[11px] font-bold text-slate-600 mb-2",
-										children: "Màu thương hiệu FPT"
+										children: "Màu thương hiệu KIDO"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "flex items-center gap-2",
 										children: FPT_ICON_COLORS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => setSelectedColor(c.hex),
 											title: c.label,
-											className: `w-7 h-7 rounded-full cursor-pointer transition-transform ${selectedColor === c.hex ? "ring-2 ring-offset-2 ring-[#F37021] scale-110" : "hover:scale-105"}`,
+											className: `w-7 h-7 rounded-full cursor-pointer transition-transform ${selectedColor === c.hex ? "ring-2 ring-offset-2 ring-[#D99B26] scale-110" : "hover:scale-105"}`,
 											style: { backgroundColor: c.hex }
 										}, c.hex))
 									})]
@@ -104611,7 +100816,7 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => setIconAnimated((v) => !v),
-										className: `w-full px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${iconAnimated ? "bg-[#0DB14B]/12 border-[#0DB14B] text-[#067A33]" : "bg-white border-slate-300 text-slate-600"}`,
+										className: `w-full px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${iconAnimated ? "bg-[#15803D]/12 border-[#15803D] text-[#15803D]" : "bg-white border-slate-300 text-slate-600"}`,
 										children: iconAnimated ? "Đang bật (Động)" : "Tĩnh (Static)"
 									})]
 								}),
@@ -104624,8 +100829,8 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 										type: "text",
 										value: iconLabel,
 										onChange: (e) => setIconLabel(e.target.value),
-										placeholder: "VD: CAGR +18,4% hoặc AI Factory...",
-										className: "w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-[#061B3A] focus:outline-none focus:border-[#0066B3]"
+										placeholder: "VD: Kiểm soát HACCP / ISO 22000...",
+										className: "w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-[#1E293B] focus:outline-none focus:border-[#C8102E]"
 									})]
 								})
 							]
@@ -104639,7 +100844,7 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 								type: "button",
 								"data-testid": "confirm-insert-icon-btn",
 								onClick: handleInsertIcon,
-								className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0066B3] hover:bg-[#005291] text-white text-xs font-bold shadow-xs cursor-pointer shrink-0",
+								className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-bold shadow-xs cursor-pointer shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Chèn Icon vào Slide" })]
 							})]
 						})
@@ -104647,23 +100852,23 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-xl border-2 border-dashed border-[#0066B3]/35 bg-[#F4F6F9]/70 p-4 flex flex-col items-center justify-center text-center gap-2.5",
+								className: "rounded-xl border-2 border-dashed border-[#C8102E]/35 bg-[#FAF6F0]/70 p-4 flex flex-col items-center justify-center text-center gap-2.5",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] flex items-center justify-center",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-5 h-5 text-[#F37021]" })
+										className: "w-10 h-10 rounded-xl bg-white border border-[#E8E1D9] flex items-center justify-center",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-5 h-5 text-[#C8102E]" })
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-bold text-[#061B3A]",
+										className: "text-xs font-bold text-[#1E293B]",
 										children: "Tải file .GIF / .WebP từ máy"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-[11px] text-slate-500 mt-0.5",
-										children: "Tối đa 2 MB · Tự động đồng bộ Firebase"
+										children: "Tối đa 550 KB · Tự động đồng bộ Firebase"
 									})] }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => gifInputRef.current?.click(),
-										className: "px-3.5 py-1.5 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-xs font-semibold cursor-pointer",
+										className: "px-3.5 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-semibold cursor-pointer",
 										children: "Chọn file GIF / WebP"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
@@ -104675,10 +100880,10 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 									})
 								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-3",
+								className: "rounded-xl border border-[#E8E1D9] bg-white p-4 space-y-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-									className: "flex items-center gap-1.5 text-xs font-bold text-[#061B3A] mb-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { className: "w-3.5 h-3.5 text-[#0066B3]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hoặc dán đường dẫn URL GIF / WebP" })]
+									className: "flex items-center gap-1.5 text-xs font-bold text-[#1E293B] mb-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { className: "w-3.5 h-3.5 text-[#C8102E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hoặc dán đường dẫn URL GIF / WebP" })]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 									type: "url",
 									"data-testid": "gif-url-input",
@@ -104688,7 +100893,7 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 										setGifUrl(e.target.value);
 									},
 									placeholder: "https://media.giphy.com/.../animation.gif",
-									className: "w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-[#061B3A] focus:outline-none focus:border-[#0066B3]"
+									className: "w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-[#1E293B] focus:outline-none focus:border-[#C8102E]"
 								})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 									className: "block text-[11px] font-semibold text-slate-600 mb-1",
 									children: "Chú thích nhỏ (tùy chọn)"
@@ -104696,13 +100901,13 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 									type: "text",
 									value: gifCaption,
 									onChange: (e) => setGifCaption(e.target.value),
-									placeholder: "VD: Minh họa luồng AI FPT",
-									className: "w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-[#061B3A] focus:outline-none focus:border-[#0066B3]"
+									placeholder: "VD: Minh họa quy trình đóng gói",
+									className: "w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-[#1E293B] focus:outline-none focus:border-[#C8102E]"
 								})] })]
 							})]
 						}),
 						gifUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-xl bg-[#F4F6F9] border border-[#E2E8F0] p-3 flex items-center gap-4",
+							className: "rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] p-3 flex items-center gap-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "w-24 h-20 rounded-lg bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
@@ -104714,7 +100919,7 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0 flex-1",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-bold text-[#061B3A]",
+									className: "text-xs font-bold text-[#1E293B]",
 									children: "Xem trước GIF đã sẵn sàng"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "text-[11px] text-slate-500 mt-0.5 truncate",
@@ -104736,7 +100941,7 @@ var IconGifPickerModal = ({ isOpen, onInsertBlock, onClose }) => {
 								type: "button",
 								"data-testid": "confirm-insert-gif-btn",
 								onClick: handleInsertGif,
-								className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F37021] hover:bg-[#dc6117] text-white text-xs font-bold shadow-xs cursor-pointer shrink-0",
+								className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D99B26] hover:bg-[#B87D14] text-white text-xs font-bold shadow-xs cursor-pointer shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Film, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Chèn GIF vào Slide" })]
 							})]
 						})
@@ -105126,7 +101331,7 @@ function App() {
 			logoUrl: url,
 			customImages: imagesRef.current
 		});
-		flashStatus("Đã cập nhật Logo FPT");
+		flashStatus("Đã cập nhật Logo KIDO");
 	}, [
 		canEdit,
 		recordUndoPoint,
@@ -105143,7 +101348,7 @@ function App() {
 			logoUrl: null,
 			customImages: imagesRef.current
 		});
-		flashStatus("Đã khôi phục Logo FPT gốc");
+		flashStatus("Đã khôi phục Logo KIDO gốc");
 	}, [
 		canEdit,
 		recordUndoPoint,
@@ -105406,7 +101611,7 @@ function App() {
 		slidesRef.current = nextSlides;
 		setSlides(nextSlides);
 		collab.syncSingleSlide(updatedSlide, nextSlides, logoRef.current, imagesRef.current);
-		flashStatus(preset === "group-roster" ? "Đã chèn bảng Danh sách Nhóm 5" : "Đã chèn bảng trống tùy chỉnh");
+		flashStatus(preset === "group-roster" ? "Đã chèn bảng Danh sách Nhóm" : "Đã chèn bảng trống tùy chỉnh");
 	}, [
 		canEdit,
 		recordUndoPoint,
@@ -105447,7 +101652,7 @@ function App() {
 		slidesRef.current = nextSlides;
 		setSlides(nextSlides);
 		collab.syncSingleSlide(updatedSlide, nextSlides, logoRef.current, imagesRef.current);
-		flashStatus(block.kind === "icon" ? "Đã chèn Icon FPT vào slide" : block.kind === "gif" ? "Đã chèn ảnh GIF động vào slide" : "Đã chèn khối mới vào slide");
+		flashStatus(block.kind === "icon" ? "Đã chèn Icon vào slide" : block.kind === "gif" ? "Đã chèn ảnh GIF động vào slide" : "Đã chèn khối mới vào slide");
 	}, [
 		canEdit,
 		recordUndoPoint,
@@ -105495,7 +101700,7 @@ function App() {
 			customLogoUrl,
 			customImages
 		});
-		triggerBlobDownload(new Blob([json], { type: "application/json;charset=utf-8" }), `FPT-Presentation-Project-${slides.length}slides.json`);
+		triggerBlobDownload(new Blob([json], { type: "application/json;charset=utf-8" }), `KIDO-Bakery-QC-Project-${slides.length}slides.json`);
 		flashStatus("Đã xuất file dự án JSON");
 	}, [
 		canEdit,
@@ -105547,7 +101752,7 @@ function App() {
 	}, [slides]);
 	const effectiveEditMode = canEdit && isEditMode;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "h-screen w-screen overflow-hidden flex flex-col bg-[#F4F6F9]",
+		className: "h-screen w-screen overflow-hidden flex flex-col bg-[#FAF6F0]",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditorWorkspaceBars, {
 				slide: currentSlide,
@@ -105777,26 +101982,26 @@ var ErrorBoundary = class extends import_react.Component {
 	}
 	render() {
 		if (this.state.hasError) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "min-h-screen w-full bg-[#F4F6F9] flex items-center justify-center p-6",
+			className: "min-h-screen w-full bg-[#FAF6F0] flex items-center justify-center p-6",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "max-w-md w-full bg-white border border-[#E2E8F0] rounded-2xl shadow-sm p-6 text-center",
+				className: "max-w-md w-full bg-white border border-[#E8E1D9] rounded-2xl shadow-sm p-6 text-center",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "w-12 h-12 rounded-xl bg-[#F37021]/10 text-[#F37021] flex items-center justify-center mx-auto mb-4",
+						className: "w-12 h-12 rounded-xl bg-[#D99B26]/15 text-[#B87D14] flex items-center justify-center mx-auto mb-4",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-6 h-6" })
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-						className: "font-display text-lg font-bold text-[#061B3A]",
+						className: "font-display text-lg font-bold text-[#1E293B]",
 						children: "Phiên làm việc gặp sự cố tạm thời"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-sm text-slate-600 mt-2 leading-relaxed",
+						className: "text-sm text-[#475569] mt-2 leading-relaxed",
 						children: "Vui lòng tải lại trang để tiếp tục trình chiếu hoặc kiểm tra quyền truy cập tài khoản."
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => window.location.reload(),
-						className: "mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0066B3] hover:bg-[#005291] text-white text-sm font-semibold cursor-pointer",
+						className: "mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A60D26] text-white text-sm font-semibold cursor-pointer transition-colors",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tải lại ứng dụng" })]
 					})
 				]

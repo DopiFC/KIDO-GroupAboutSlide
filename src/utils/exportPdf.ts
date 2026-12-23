@@ -89,8 +89,8 @@ export async function exportSlidesToPdf({
   const resolvedName =
     fileName ??
     (slides.length === 1
-      ? `FPT-Slide-${String(slides[0].id).padStart(2, '0')}.pdf`
-      : `FPT-Phan-tich-BCTC-${slides.length}-Slides.pdf`);
+      ? `KIDO-Slide-${String(slides[0].id).padStart(2, '0')}.pdf`
+      : `KIDO-Quan-tri-Chat-luong-Banh-${slides.length}-Slides.pdf`);
 
   triggerBlobDownload(blob, resolvedName);
   return blob;

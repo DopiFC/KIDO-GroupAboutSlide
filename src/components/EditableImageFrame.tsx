@@ -85,14 +85,14 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
       <div
         className={`relative flex-1 min-h-0 ${
           compact ? 'min-h-[92px]' : 'min-h-[180px]'
-        } rounded-2xl overflow-hidden bg-slate-100 border border-[#E2E8F0] shadow-xs group`}
+        } rounded-2xl overflow-hidden bg-[#FAF6F0] border border-[#E8E1D9] shadow-xs group`}
       >
         {canEditImage ? (
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={`Tùy chỉnh hình ảnh: ${defaultAsset.title}`}
-            className="relative block w-full h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] focus-visible:ring-offset-2 cursor-pointer"
+            className="relative block w-full h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] focus-visible:ring-offset-2 cursor-pointer"
           >
             {!imgFailed ? (
               <img
@@ -101,11 +101,11 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
                 className={`absolute inset-0 w-full h-full ${
-                  effectiveFit === 'contain' ? 'object-contain bg-slate-50 p-1.5' : 'object-cover'
+                  effectiveFit === 'contain' ? 'object-contain bg-[#FFFDF9] p-1.5' : 'object-cover'
                 } transition-transform duration-300 ease-out group-hover:scale-[1.02]`}
               />
             ) : (
-              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#061B3A] via-[#0066B3] to-[#0DB14B] text-white">
+              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#5C3A21] via-[#C8102E] to-[#D99B26] text-white">
                 <ImagePlus className="w-8 h-8 mb-2 opacity-85" />
                 <p className="font-display font-semibold text-sm">{defaultAsset.title}</p>
                 <p className="text-xs text-white/80 mt-1">Nhấp để chọn ảnh hoặc dán link</p>
@@ -114,9 +114,9 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
 
             {/* Subtle hover upload prompt (Editors & Admin only) */}
             {!menuOpen && (
-              <div className="absolute inset-0 bg-[#061B3A]/0 group-hover:bg-[#061B3A]/40 transition-colors duration-200 flex items-end justify-between p-3">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/95 text-[#061B3A] text-xs font-semibold shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
-                  <ImagePlus className="w-3.5 h-3.5 text-[#F37021]" />
+              <div className="absolute inset-0 bg-[#2A1810]/0 group-hover:bg-[#2A1810]/35 transition-colors duration-200 flex items-end justify-between p-3">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/95 text-[#1E293B] text-xs font-semibold shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                  <ImagePlus className="w-3.5 h-3.5 text-[#C8102E]" />
                   {compact ? 'Đổi ảnh' : 'Tải ảnh / Dán link / Tỷ lệ'}
                 </span>
               </div>
@@ -136,27 +136,27 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
                 className={`absolute inset-0 w-full h-full pointer-events-none select-none ${
-                  effectiveFit === 'contain' ? 'object-contain bg-slate-50 p-1.5' : 'object-cover'
+                  effectiveFit === 'contain' ? 'object-contain bg-[#FFFDF9] p-1.5' : 'object-cover'
                 }`}
               />
             ) : (
-              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#061B3A] via-[#0066B3] to-[#0DB14B] text-white">
+              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#5C3A21] via-[#C8102E] to-[#D99B26] text-white">
                 <p className="font-display font-semibold text-sm">{defaultAsset.title}</p>
               </div>
             )}
           </div>
         )}
 
-        {/* Direct Image Action Popover (Upload, Paste URL, Cover/Contain, FPT Gallery, Delete) */}
+        {/* Direct Image Action Popover (Upload, Paste URL, Cover/Contain, KIDO Gallery, Delete) */}
         {canEditImage && menuOpen && (
           <div
             role="dialog"
             aria-label="Tùy chọn khung hình ảnh"
             onClick={(e) => e.stopPropagation()}
-            className="absolute inset-2 z-20 rounded-xl bg-white/98 backdrop-blur-md border border-slate-200 shadow-xl p-3 flex flex-col justify-between gap-2 overflow-y-auto text-slate-800"
+            className="absolute inset-2 z-20 rounded-xl bg-white/98 backdrop-blur-md border border-[#E8E1D9] shadow-xl p-3 flex flex-col justify-between gap-2 overflow-y-auto text-slate-800"
           >
             <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
-              <span className="text-xs font-bold text-[#061B3A] truncate">
+              <span className="text-xs font-bold text-[#1E293B] truncate">
                 Tùy chỉnh khung ảnh
               </span>
               <button
@@ -173,7 +173,7 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-semibold cursor-pointer"
               >
                 <ImagePlus className="w-3.5 h-3.5" />
                 Tải từ máy
@@ -182,7 +182,7 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
               <button
                 type="button"
                 onClick={toggleFit}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FAF6F0] hover:bg-[#F3ECE2] text-[#5C3A21] text-xs font-semibold cursor-pointer"
               >
                 {effectiveFit === 'cover' ? (
                   <Minimize className="w-3.5 h-3.5" />
@@ -232,22 +232,22 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
                   onChange={(e) => setUrlDraft(e.target.value)}
                   placeholder="Dán link ảnh https://..."
                   aria-label="Dán đường dẫn ảnh"
-                  className="w-full pl-7 pr-2 py-1.5 rounded-lg border border-slate-200 text-xs focus:border-[#0066B3] focus:outline-none"
+                  className="w-full pl-7 pr-2 py-1.5 rounded-lg border border-slate-200 text-xs focus:border-[#C8102E] focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="px-2.5 py-1.5 rounded-lg bg-[#F37021] hover:bg-[#dc6117] text-white text-xs font-semibold shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] text-white text-xs font-semibold shrink-0 cursor-pointer"
               >
                 Áp dụng
               </button>
             </form>
 
-            {/* Quick pick from 8 built-in FPT editorial photos */}
+            {/* Quick pick from built-in KIDO bakery QC photos */}
             {onChangeAssetKey && (
               <div>
                 <p className="text-[11px] font-semibold text-slate-500 mb-1">
-                  Hoặc chọn nhanh ảnh chủ đề FPT:
+                  Hoặc chọn nhanh ảnh chủ đề KIDO:
                 </p>
                 <div className="grid grid-cols-4 gap-1.5">
                   {ALL_IMAGE_KEYS.map((key) => (
@@ -261,7 +261,7 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
                       }}
                       title={DEFAULT_IMAGE_ASSETS[key].title}
                       className={`h-9 rounded-md overflow-hidden border-2 cursor-pointer transition-all ${
-                        key === imageKey ? 'border-[#0066B3]' : 'border-transparent hover:border-slate-300'
+                        key === imageKey ? 'border-[#C8102E]' : 'border-transparent hover:border-slate-300'
                       }`}
                     >
                       <img

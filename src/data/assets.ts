@@ -8,61 +8,61 @@ export interface DefaultImageAsset {
 
 export const DEFAULT_IMAGE_ASSETS: Record<ImageAssetKey, DefaultImageAsset> = {
   campus: {
-    src: './images/fpt_tech_campus_1797262092468.jpg',
-    alt: 'Khu tổ hợp văn phòng công nghệ hiện đại Tập đoàn FPT',
-    title: 'Tổ hợp Văn phòng Công nghệ FPT',
+    src: './images/kido_bakery_qc_lab.jpg',
+    alt: 'Phòng kiểm soát chất lượng (QC/QA) ngành hàng bánh tại nhà máy thực phẩm hiện đại',
+    title: 'Phòng Kiểm định Chất lượng (QC/QA) Ngành hàng Bánh',
   },
   aiFactory: {
-    src: './images/fpt_ai_factory_1797262092783.jpg',
-    alt: 'Hạ tầng siêu máy tính và nhà máy trí tuệ nhân tạo FPT AI Factory',
-    title: 'Hạ tầng Trí tuệ nhân tạo FPT AI Factory',
+    src: './images/kido_bakery_production.jpg',
+    alt: 'Dây chuyền sản xuất và nướng bánh công nghiệp tự động hóa đạt chuẩn vệ sinh',
+    title: 'Dây chuyền Sản xuất Bánh Công nghiệp Chuẩn GMP',
   },
   digitalTransform: {
-    src: './images/fpt_digital_transform_1797262093661.jpg',
-    alt: 'Đội ngũ kỹ sư và chuyên gia chuyển đổi số doanh nghiệp FPT',
-    title: 'Chuyển đổi số & Dịch vụ CNTT Toàn cầu',
+    src: './images/kido_supply_chain_logistics.jpg',
+    alt: 'Trung tâm kho vận và phân phối chuỗi cung ứng thực phẩm kiểm soát nhiệt độ',
+    title: 'Kho vận & Phân phối Chuỗi cung ứng Thực phẩm',
   },
   telecomDataCenter: {
-    src: './images/fpt_telecom_datacenter_1797262096005.jpg',
-    alt: 'Hạ tầng cáp quang viễn thông và trung tâm dữ liệu đạt chuẩn Tier 3',
-    title: 'Hạ tầng Viễn thông & Trung tâm dữ liệu IDC',
+    src: './images/kido_raw_ingredients_qc.jpg',
+    alt: 'Kiểm tra nguyên liệu đầu vào ngành hàng bánh: bột mì, bơ, trứng và độ ẩm',
+    title: 'Kiểm soát Chất lượng Nguyên liệu Đầu vào (IQC)',
   },
   education: {
-    src: './images/fpt_education_campus_1797262093269.jpg',
-    alt: 'Không gian đào tạo công nghệ, trí tuệ nhân tạo và bán dẫn FPT Education',
-    title: 'Hệ sinh thái Giáo dục & Nguồn nhân lực FPT',
+    src: './images/kido_bakery_qc_lab.jpg',
+    alt: 'Đội ngũ chuyên viên kiểm định cảm quan và an toàn thực phẩm ngành hàng bánh',
+    title: 'Đội ngũ Kiểm định & An toàn Thực phẩm',
   },
   boardroom: {
-    src: './images/fpt_corporate_boardroom_1797344307135.jpg',
-    alt: 'Phòng họp điều hành chiến lược tài chính Tập đoàn FPT',
-    title: 'Quản trị Điều hành & Chiến lược Tài chính FPT',
+    src: './images/kido_supply_chain_logistics.jpg',
+    alt: 'Hệ thống điều phối kho bãi và truy xuất nguồn gốc chuỗi cung ứng bánh',
+    title: 'Điều phối Chuỗi cung ứng & Truy xuất Nguồn gốc',
   },
   globalEngineers: {
-    src: './images/fpt_global_engineers_1797344306836.jpg',
-    alt: 'Đội ngũ kỹ sư phần mềm Việt Nam và quốc tế hợp tác dự án chuyển đổi số',
-    title: 'Đội ngũ Kỹ sư Phần mềm Toàn cầu FPT',
+    src: './images/kido_bakery_production.jpg',
+    alt: 'Giám sát thông số vận hành và kiểm tra bán thành phẩm trên băng chuyền sản xuất bánh',
+    title: 'Kiểm soát Chất lượng Trong Quá trình (IPQC)',
   },
   semiconductorCloud: {
-    src: './images/fpt_semiconductor_cloud_1797344306525.jpg',
-    alt: 'Phòng thí nghiệm bán dẫn và hạ tầng điện toán đám mây thế hệ mới FPT',
-    title: 'Bán dẫn, Điện toán Đám mây & AI Thế hệ mới',
+    src: './images/kido_raw_ingredients_qc.jpg',
+    alt: 'Đo lường độ ẩm, định lượng và tiêu chuẩn hóa nguyên liệu làm bánh',
+    title: 'Tiêu chuẩn hóa & Đo lường Nguyên liệu',
   },
 };
 
 export const ALL_IMAGE_KEYS: ImageAssetKey[] = [
   'campus',
-  'boardroom',
   'aiFactory',
   'digitalTransform',
-  'globalEngineers',
   'telecomDataCenter',
+  'boardroom',
+  'globalEngineers',
   'semiconductorCloud',
   'education',
 ];
 
 /**
- * Deterministically assigns curated FPT editorial photography to >= 85% of slides
- * based on chapter, topic, and layout so the deck looks visually rich immediately.
+ * Deterministically assigns curated KIDO bakery & supply-chain QC photography
+ * based on chapter, topic, and layout while keeping every slot independently replaceable.
  */
 export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
   if (slide.hideMediaStrip) return [];
@@ -70,7 +70,6 @@ export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
     return slide.visualImages;
   }
 
-  // Layouts that already embed dedicated imagery
   if (slide.layout === 'split-image' && slide.splitMedia) {
     return [
       {
@@ -104,18 +103,16 @@ export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
     if (tabImgs.length > 0) return tabImgs;
   }
 
-  // Keep audience quizzes clean and focused on the poll
-  if (slide.layout === 'audience-quiz') return [];
+  if (slide.layout === 'audience-quiz' || slide.layout === 'blank') return [];
 
   const textHint = `${slide.title} ${slide.kicker} ${slide.subtitle ?? ''}`.toLowerCase();
 
-  // Cover & Chapter Dividers & Closing: atmospheric FPT backdrop
   if (slide.layout === 'cover') {
     return [
       {
         id: `cover-bg-${slide.id}`,
-        imageKey: 'campus',
-        caption: 'Tổ hợp Văn phòng Công nghệ Tập đoàn FPT',
+        imageKey: 'aiFactory',
+        caption: DEFAULT_IMAGE_ASSETS.aiFactory.title,
         fit: 'cover',
       },
     ];
@@ -124,10 +121,10 @@ export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
   if (slide.layout === 'section-divider') {
     const chapterBg: Record<number, ImageAssetKey> = {
       1: 'campus',
-      2: 'boardroom',
-      3: 'telecomDataCenter',
-      4: 'aiFactory',
-      5: 'semiconductorCloud',
+      2: 'telecomDataCenter',
+      3: 'aiFactory',
+      4: 'digitalTransform',
+      5: 'boardroom',
     };
     const key = chapterBg[slide.chapterNumber] ?? 'campus';
     return [
@@ -144,39 +141,35 @@ export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
     return [
       {
         id: `close-bg-${slide.id}`,
-        imageKey: 'boardroom',
-        caption: 'Ban Điều hành & Hội thảo Phản biện BCTC FPT',
+        imageKey: 'campus',
+        caption: DEFAULT_IMAGE_ASSETS.campus.title,
         fit: 'cover',
       },
     ];
   }
 
-  // Keyword-aware thematic image pairing for Big KPI, Timeline, Comparison, Matrix, Quote, and Data Charts
   const pickPrimaryPair = (): [ImageAssetKey, ImageAssetKey] => {
-    if (textHint.includes('ai') || textHint.includes('gpu') || textHint.includes('nvidia')) {
-      return ['aiFactory', 'semiconductorCloud'];
+    if (textHint.includes('nguyên liệu') || textHint.includes('đầu vào') || textHint.includes('iqc')) {
+      return ['telecomDataCenter', 'campus'];
     }
-    if (textHint.includes('viễn thông') || textHint.includes('telecom') || textHint.includes('idc') || textHint.includes('dữ liệu')) {
-      return ['telecomDataCenter', 'semiconductorCloud'];
+    if (textHint.includes('sản xuất') || textHint.includes('nhà máy') || textHint.includes('dây chuyền')) {
+      return ['aiFactory', 'campus'];
     }
-    if (textHint.includes('giáo dục') || textHint.includes('nhân lực') || textHint.includes('bán dẫn')) {
-      return ['education', 'globalEngineers'];
+    if (textHint.includes('kho') || textHint.includes('vận tải') || textHint.includes('phân phối') || textHint.includes('logistics')) {
+      return ['digitalTransform', 'aiFactory'];
     }
-    if (textHint.includes('quốc tế') || textHint.includes('nhật') || textHint.includes('toàn cầu') || textHint.includes('phần mềm')) {
-      return ['globalEngineers', 'digitalTransform'];
-    }
-    if (textHint.includes('rủi ro') || textHint.includes('kiểm soát') || textHint.includes('quản trị') || textHint.includes('tài chính')) {
-      return ['boardroom', 'campus'];
+    if (textHint.includes('kiểm định') || textHint.includes('haccp') || textHint.includes('iso') || textHint.includes('chất lượng')) {
+      return ['campus', 'telecomDataCenter'];
     }
     const byChapter: Record<number, [ImageAssetKey, ImageAssetKey]> = {
-      0: ['campus', 'boardroom'],
-      1: ['campus', 'globalEngineers'],
-      2: ['boardroom', 'digitalTransform'],
-      3: ['telecomDataCenter', 'boardroom'],
-      4: ['aiFactory', 'globalEngineers'],
-      5: ['semiconductorCloud', 'boardroom'],
+      0: ['campus', 'aiFactory'],
+      1: ['campus', 'telecomDataCenter'],
+      2: ['telecomDataCenter', 'aiFactory'],
+      3: ['aiFactory', 'digitalTransform'],
+      4: ['digitalTransform', 'campus'],
+      5: ['campus', 'digitalTransform'],
     };
-    return byChapter[slide.chapterNumber] ?? ['campus', 'digitalTransform'];
+    return byChapter[slide.chapterNumber] ?? ['campus', 'aiFactory'];
   };
 
   const [primary, secondary] = pickPrimaryPair();
@@ -198,7 +191,6 @@ export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
     ];
   }
 
-  // Keep dense financial tables & comparisons spacious with full table width by default
   if (
     slide.layout === 'ecosystem-matrix' &&
     (slide.matrix?.table.rows.length ?? 0) >= 6
@@ -235,7 +227,6 @@ export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
     ];
   }
 
-  // Data chart slides keep the chart dominant and attach 1 compact thematic thumbnail banner above the insights column
   if (slide.layout === 'data-chart') {
     return [
       {

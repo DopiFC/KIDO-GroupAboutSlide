@@ -10,16 +10,18 @@ import {
   getSlideExportBackground,
 } from './exportCapture';
 
-const FPT_BLUE = '0066B3';
-const FPT_ORANGE = 'F37021';
-const FPT_GREEN = '0DB14B';
-const FPT_NAVY = '061B3A';
-const FPT_SURFACE = 'F4F6F9';
-const SLATE_900 = '0F172A';
+const FPT_BLUE = 'C8102E';     // KIDO Crimson Red (Primary)
+const FPT_ORANGE = 'D99B26';   // KIDO Golden Crust (Accent)
+const FPT_GREEN = '15803D';    // Quality Pass Green
+const FPT_NAVY = '5C3A21';     // Bakery Warm Brown (Deep Accent)
+const KIDO_DARK = '2A1810';    // Rich Dark Cocoa (Dark Slides)
+const KIDO_IVORY = 'FFFDF9';   // Warm Bakery Ivory (Light Cover)
+const FPT_SURFACE = 'FAF6F0';  // Soft Cream Surface
+const SLATE_900 = '1E293B';
 const SLATE_700 = '334155';
 const SLATE_600 = '475569';
 const SLATE_500 = '64748B';
-const SLATE_200 = 'E2E8F0';
+const SLATE_200 = 'E8E1D9';
 const WHITE = 'FFFFFF';
 
 /** Cross-platform Unicode Vietnamese-safe font available on all Windows & macOS systems */
@@ -285,51 +287,51 @@ function drawFptLogoMark(
     return;
   }
 
-  const bw = 0.28 * scale;
-  const bh = 0.28 * scale;
-  const gap = 0.04 * scale;
-  const blocks: { letter: string; fill: string }[] = [
-    { letter: 'F', fill: FPT_BLUE },
-    { letter: 'P', fill: FPT_ORANGE },
-    { letter: 'T', fill: FPT_GREEN },
-  ];
+  const badgeW = 0.86 * scale;
+  const badgeH = 0.30 * scale;
 
-  blocks.forEach((b, i) => {
-    const bx = x + i * (bw + gap);
-    pptxSlide.addShape('roundRect', {
-      x: bx,
-      y,
-      w: bw,
-      h: bh,
-      rectRadius: 0.08,
-      fill: { color: b.fill },
-      line: { color: b.fill, width: 0 },
-    });
-    pptxSlide.addText(b.letter, {
-      x: bx,
-      y,
-      w: bw,
-      h: bh,
-      align: 'center',
-      valign: 'middle',
-      bold: true,
-      italic: true,
-      color: WHITE,
-      fontFace: FONT_FACE,
-      fontSize: Math.max(8, Math.round(12 * scale)),
-      margin: 0,
-    });
+  // KIDO Crimson Emblem
+  pptxSlide.addShape('roundRect', {
+    x,
+    y,
+    w: badgeW,
+    h: badgeH,
+    rectRadius: 0.08,
+    fill: { color: FPT_BLUE },
+    line: { color: FPT_BLUE, width: 0 },
+  });
+  // Golden Crust bottom accent bar
+  pptxSlide.addShape('rect', {
+    x: x + 0.06 * scale,
+    y: y + badgeH - 0.04 * scale,
+    w: badgeW - 0.12 * scale,
+    h: 0.035 * scale,
+    fill: { color: FPT_ORANGE },
+    line: { width: 0 },
+  });
+  pptxSlide.addText('KIDO', {
+    x,
+    y: y - 0.01 * scale,
+    w: badgeW,
+    h: badgeH - 0.02 * scale,
+    align: 'center',
+    valign: 'middle',
+    bold: true,
+    color: WHITE,
+    fontFace: FONT_FACE,
+    fontSize: Math.max(8, Math.round(11.5 * scale)),
+    margin: 0,
   });
 
-  pptxSlide.addText('CORPORATION', {
-    x: x + 3 * (bw + gap) + 0.05 * scale,
+  pptxSlide.addText('TẬP ĐOÀN KIDO', {
+    x: x + badgeW + 0.08 * scale,
     y: y + 0.04 * scale,
-    w: 1.2 * scale,
-    h: 0.2 * scale,
+    w: 1.5 * scale,
+    h: 0.22 * scale,
     fontFace: FONT_FACE,
     fontSize: Math.max(7, Math.round(7.5 * scale)),
     bold: true,
-    color: onDark ? 'CBD5E1' : SLATE_600,
+    color: onDark ? 'F3E6D3' : FPT_NAVY,
     margin: 0,
   });
 }
@@ -347,7 +349,7 @@ function addInnerHeaderAndTitle(
 
   const chapterText =
     slide.chapterNumber > 0
-      ? `Câu ${slide.chapterNumber} · ${slide.chapterTitle}`
+      ? `Phần ${slide.chapterNumber} · ${slide.chapterTitle}`
       : slide.chapterTitle;
 
   pptxSlide.addText(chapterText, {
@@ -358,7 +360,7 @@ function addInnerHeaderAndTitle(
     align: 'center',
     fontFace: FONT_FACE,
     fontSize: 9.5,
-    color: isDark ? '94A3B8' : SLATE_500,
+    color: isDark ? 'D6C3B3' : SLATE_500,
     margin: 0,
   });
 
@@ -371,7 +373,7 @@ function addInnerHeaderAndTitle(
     fontFace: FONT_FACE,
     fontSize: 10,
     bold: true,
-    color: isDark ? 'CBD5E1' : SLATE_600,
+    color: isDark ? 'F3E6D3' : SLATE_600,
     margin: 0,
   });
 
@@ -381,14 +383,14 @@ function addInnerHeaderAndTitle(
     y: 0.62,
     w: 12.23,
     h: 0.015,
-    fill: { color: isDark ? '1E3A5F' : SLATE_200 },
+    fill: { color: isDark ? '4A2D1E' : SLATE_200 },
     line: { width: 0 },
   });
 
-  // Bottom FPT tri-color accent strip
-  pptxSlide.addShape('rect', { x: 0, y: 7.42, w: 4.5, h: 0.08, fill: { color: FPT_BLUE }, line: { width: 0 } });
-  pptxSlide.addShape('rect', { x: 4.5, y: 7.42, w: 4.4, h: 0.08, fill: { color: FPT_ORANGE }, line: { width: 0 } });
-  pptxSlide.addShape('rect', { x: 8.9, y: 7.42, w: 4.433, h: 0.08, fill: { color: FPT_GREEN }, line: { width: 0 } });
+  // Bottom KIDO Crimson-Gold-Brown accent strip
+  pptxSlide.addShape('rect', { x: 0, y: 7.42, w: 7.8, h: 0.08, fill: { color: FPT_BLUE }, line: { width: 0 } });
+  pptxSlide.addShape('rect', { x: 7.8, y: 7.42, w: 3.3, h: 0.08, fill: { color: FPT_ORANGE }, line: { width: 0 } });
+  pptxSlide.addShape('rect', { x: 11.1, y: 7.42, w: 2.233, h: 0.08, fill: { color: FPT_NAVY }, line: { width: 0 } });
 }
 
 function addSlideHeadingBlock(
@@ -443,98 +445,99 @@ function renderCoverSlide(
   slide: SlideData,
   customLogoUrl?: string | null
 ): void {
-  pptxSlide.background = { color: FPT_NAVY };
+  const isDark = slide.theme === 'dark';
+  pptxSlide.background = { color: isDark ? KIDO_DARK : KIDO_IVORY };
 
-  // Subtle decorative brand bars on right
-  pptxSlide.addShape('rect', { x: 12.95, y: 0, w: 0.38, h: 2.5, fill: { color: FPT_BLUE }, line: { width: 0 } });
-  pptxSlide.addShape('rect', { x: 12.95, y: 2.5, w: 0.38, h: 2.5, fill: { color: FPT_ORANGE }, line: { width: 0 } });
-  pptxSlide.addShape('rect', { x: 12.95, y: 5.0, w: 0.38, h: 2.5, fill: { color: FPT_GREEN }, line: { width: 0 } });
+  // Subtle decorative KIDO brand bars on right
+  pptxSlide.addShape('rect', { x: 12.95, y: 0, w: 0.38, h: 4.2, fill: { color: FPT_BLUE }, line: { width: 0 } });
+  pptxSlide.addShape('rect', { x: 12.95, y: 4.2, w: 0.38, h: 2.0, fill: { color: FPT_ORANGE }, line: { width: 0 } });
+  pptxSlide.addShape('rect', { x: 12.95, y: 6.2, w: 0.38, h: 1.3, fill: { color: FPT_NAVY }, line: { width: 0 } });
 
-  drawFptLogoMark(pptxSlide, 0.75, 0.6, 1.55, true, customLogoUrl);
+  drawFptLogoMark(pptxSlide, 0.75, 0.6, 1.45, isDark, customLogoUrl);
 
   if (slide.coverMeta?.ticker) {
     pptxSlide.addText(slide.coverMeta.ticker, {
-      x: 8.5,
+      x: 8.2,
       y: 0.68,
-      w: 4.1,
+      w: 4.4,
       h: 0.35,
       align: 'right',
       fontFace: FONT_FACE,
-      fontSize: 11,
+      fontSize: 10.5,
       bold: true,
-      color: '94A3B8',
+      color: isDark ? 'F3C669' : FPT_NAVY,
     });
   }
 
   pptxSlide.addText(slide.kicker.toUpperCase(), {
     x: 0.75,
-    y: 1.75,
+    y: 1.72,
     w: 11.5,
     h: 0.32,
     fontFace: FONT_FACE,
     fontSize: 12,
     bold: true,
-    color: 'FF9859',
+    color: isDark ? 'F3C669' : FPT_BLUE,
   });
 
   pptxSlide.addText(slide.title, {
     x: 0.75,
-    y: 2.15,
+    y: 2.12,
     w: 11.5,
-    h: 1.65,
+    h: 1.75,
     fontFace: FONT_FACE,
-    fontSize: 36,
+    fontSize: 32,
     bold: true,
-    color: WHITE,
+    color: isDark ? WHITE : SLATE_900,
     valign: 'top',
   });
 
   if (slide.subtitle) {
     pptxSlide.addText(slide.subtitle, {
       x: 0.75,
-      y: 3.9,
+      y: 3.96,
       w: 10.8,
-      h: 0.9,
+      h: 0.88,
       fontFace: FONT_FACE,
-      fontSize: 15,
-      color: 'CBD5E1',
+      fontSize: 14.5,
+      color: isDark ? 'E7D9CB' : SLATE_600,
       valign: 'top',
     });
   }
 
-  // Tri-color signature divider
-  pptxSlide.addShape('rect', { x: 0.75, y: 5.1, w: 1.5, h: 0.08, fill: { color: FPT_BLUE }, line: { width: 0 } });
-  pptxSlide.addShape('rect', { x: 2.32, y: 5.1, w: 1.0, h: 0.08, fill: { color: FPT_ORANGE }, line: { width: 0 } });
-  pptxSlide.addShape('rect', { x: 3.39, y: 5.1, w: 0.75, h: 0.08, fill: { color: FPT_GREEN }, line: { width: 0 } });
+  // KIDO signature divider
+  pptxSlide.addShape('rect', { x: 0.75, y: 5.05, w: 1.6, h: 0.08, fill: { color: FPT_BLUE }, line: { width: 0 } });
+  pptxSlide.addShape('rect', { x: 2.42, y: 5.05, w: 1.0, h: 0.08, fill: { color: FPT_ORANGE }, line: { width: 0 } });
+  pptxSlide.addShape('rect', { x: 3.49, y: 5.05, w: 0.65, h: 0.08, fill: { color: FPT_NAVY }, line: { width: 0 } });
 
   if (slide.coverMeta) {
     const cols = [
-      { label: 'ĐƠN VỊ ĐÀO TẠO', val: slide.coverMeta.university },
-      { label: 'HỌC PHẦN', val: `${slide.coverMeta.course} (${slide.coverMeta.courseCode})` },
-      { label: 'GIẢNG VIÊN HƯỚNG DẪN', val: slide.coverMeta.instructor },
-      { label: 'NHÓM THỰC HIỆN', val: `${slide.coverMeta.group} · ${slide.coverMeta.date}` },
+      { label: 'ĐƠN VỊ', val: slide.coverMeta.university },
+      { label: 'CHỦ ĐỀ / HỌC PHẦN', val: `${slide.coverMeta.course}${slide.coverMeta.courseCode ? ` (${slide.coverMeta.courseCode})` : ''}` },
+      { label: 'GIẢNG VIÊN / PHỤ TRÁCH', val: slide.coverMeta.instructor },
+      { label: 'NHÓM THỰC HIỆN', val: `${slide.coverMeta.group}${slide.coverMeta.date ? ` · ${slide.coverMeta.date}` : ''}` },
     ];
     cols.forEach((c, idx) => {
       const cx = 0.75 + idx * 2.95;
       pptxSlide.addText(c.label, {
         x: cx,
-        y: 5.55,
+        y: 5.5,
         w: 2.8,
         h: 0.25,
         fontFace: FONT_FACE,
         fontSize: 8.5,
         bold: true,
-        color: '94A3B8',
+        color: isDark ? 'D6C3B3' : SLATE_500,
       });
       pptxSlide.addText(c.val, {
         x: cx,
-        y: 5.82,
+        y: 5.78,
         w: 2.8,
         h: 0.85,
         fontFace: FONT_FACE,
         fontSize: 10.5,
         bold: true,
-        color: WHITE,
+        color: isDark ? WHITE : SLATE_900,
         valign: 'top',
       });
     });
@@ -547,7 +550,7 @@ function renderSectionDividerSlide(
   totalSlides: number,
   customLogoUrl?: string | null
 ): void {
-  pptxSlide.background = { color: FPT_NAVY };
+  pptxSlide.background = { color: KIDO_DARK };
   addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, customLogoUrl);
 
   const meta = slide.sectionMeta;
@@ -571,7 +574,7 @@ function renderSectionDividerSlide(
     fontFace: FONT_FACE,
     fontSize: 11,
     bold: true,
-    color: '38BDF8',
+    color: 'F3C669',
   });
 
   pptxSlide.addText(slide.title, {
@@ -594,7 +597,7 @@ function renderSectionDividerSlide(
       h: 1.15,
       fontFace: FONT_FACE,
       fontSize: 13,
-      color: 'CBD5E1',
+      color: 'E7D9CB',
       valign: 'top',
     });
   }
@@ -606,12 +609,12 @@ function renderSectionDividerSlide(
     w: 5.3,
     h: 5.5,
     rectRadius: 0.14,
-    fill: { color: '0D2952' },
-    line: { color: '1E3A5F', width: 1 },
+    fill: { color: '3D2418' },
+    line: { color: '5C3A21', width: 1 },
   });
 
   pptxSlide.addText(
-    (meta?.sectionBadge ?? 'NỘI DUNG TRỌNG TÂM CỦA CÂU').toUpperCase(),
+    (meta?.sectionBadge ?? 'NỘI DUNG TRỌNG TÂM').toUpperCase(),
     {
       x: 7.8,
       y: 1.55,
@@ -620,7 +623,7 @@ function renderSectionDividerSlide(
       fontFace: FONT_FACE,
       fontSize: 10,
       bold: true,
-      color: 'FF9859',
+      color: 'F3C669',
     }
   );
 
@@ -790,7 +793,7 @@ function renderSplitImageSlide(
       sizing: { type: 'cover', w: imgW - 0.16, h: availH - 0.72 },
     });
   } else {
-    pptxSlide.addText(DEFAULT_IMAGE_ASSETS[media.imageKey]?.title ?? 'Hình ảnh FPT', {
+    pptxSlide.addText(DEFAULT_IMAGE_ASSETS[media.imageKey]?.title ?? 'Hình ảnh KIDO', {
       x: imgX + 0.3,
       y: contentY + 1.4,
       w: imgW - 0.6,
@@ -1080,7 +1083,7 @@ function renderProcessTimelineSlide(
   if (tl.teamList && tl.teamList.length > 0 && bottomH > 0.6) {
     const rows: PptxGenJS.TableRow[] = [
       [
-        { text: 'Thành viên Nhóm 5', options: { bold: true, color: WHITE, fill: { color: FPT_NAVY } } },
+        { text: 'Thành viên nhóm', options: { bold: true, color: WHITE, fill: { color: FPT_NAVY } } },
         { text: 'MSSV', options: { bold: true, color: WHITE, fill: { color: FPT_NAVY } } },
         { text: 'Phụ trách nội dung', options: { bold: true, color: WHITE, fill: { color: FPT_NAVY } } },
       ],
@@ -1151,7 +1154,7 @@ function renderDataChartSlide(
     line: { color: SLATE_200, width: 1 },
   });
 
-  // In Editable Mode 2 with browser DOM capture, embed the crisp 2x PNG of the FPT chart so axes/labels never break
+  // In Editable Mode 2 with browser DOM capture, embed the crisp 2x PNG of the chart so axes/labels never break
   if (capturedChartImage && capturedChartImage.startsWith('data:image/')) {
     pptxSlide.addImage({
       data: capturedChartImage,
@@ -1239,7 +1242,7 @@ function renderDataChartSlide(
         values: (firstSeries?.values ?? []).map((v) => Math.max(0.01, Math.abs(v))),
       },
     ];
-    const donutPalette = [FPT_BLUE, FPT_ORANGE, FPT_GREEN, FPT_NAVY, '0284C7', 'EA580C'];
+    const donutPalette = [FPT_BLUE, FPT_ORANGE, FPT_GREEN, FPT_NAVY, 'B87D14', '8B5E3C'];
     pptxSlide.addChart('doughnut', donutData, {
       x: chartX + 0.25,
       y: contentY + 0.16,
@@ -1534,7 +1537,7 @@ function renderEcosystemMatrixSlide(
     })),
     ...mx.table.rows.map((row, rIdx) => {
       const isHighlightRow = highlightRows.has(rIdx);
-      const bg = isHighlightRow ? 'E8F2FA' : rIdx % 2 === 0 ? WHITE : FPT_SURFACE;
+      const bg = isHighlightRow ? 'FEF2F2' : rIdx % 2 === 0 ? WHITE : FPT_SURFACE;
       return row.map((cell, cIdx) => ({
         text: cell,
         options: {
@@ -1817,7 +1820,7 @@ function renderClosingSlide(
   totalSlides: number,
   customLogoUrl?: string | null
 ): void {
-  pptxSlide.background = { color: FPT_NAVY };
+  pptxSlide.background = { color: KIDO_DARK };
   addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, customLogoUrl);
 
   const cl = slide.closing;
@@ -1829,7 +1832,7 @@ function renderClosingSlide(
     fontFace: FONT_FACE,
     fontSize: 10,
     bold: true,
-    color: 'FF9859',
+    color: 'F3C669',
   });
   pptxSlide.addText(slide.title, {
     x: 0.6,
@@ -1849,7 +1852,7 @@ function renderClosingSlide(
       h: 0.44,
       fontFace: FONT_FACE,
       fontSize: 11.5,
-      color: 'CBD5E1',
+      color: 'E7D9CB',
     });
   }
 
@@ -1867,8 +1870,8 @@ function renderClosingSlide(
       w: pw,
       h: 1.78,
       rectRadius: 0.12,
-      fill: { color: '0D2952' },
-      line: { color: '1E3A5F', width: 1 },
+      fill: { color: '3D2418' },
+      line: { color: '5C3A21', width: 1 },
     });
     pptxSlide.addShape('rect', {
       x: px,
@@ -1895,7 +1898,7 @@ function renderClosingSlide(
       h: 1.12,
       fontFace: FONT_FACE,
       fontSize: 9.5,
-      color: 'CBD5E1',
+      color: 'E7D9CB',
       valign: 'top',
     });
   });
@@ -1909,7 +1912,7 @@ function renderClosingSlide(
     fontFace: FONT_FACE,
     fontSize: 9.2,
     bold: true,
-    color: '38BDF8',
+    color: 'F3C669',
   });
   if (cl.references.length > 8) {
     const mid = Math.ceil(cl.references.length / 2);
@@ -1922,7 +1925,7 @@ function renderClosingSlide(
       h: 2.74,
       fontFace: FONT_FACE,
       fontSize: 6.4,
-      color: 'E2E8F0',
+      color: 'F5ECE3',
       valign: 'top',
       margin: 0,
     });
@@ -1933,7 +1936,7 @@ function renderClosingSlide(
       h: 2.74,
       fontFace: FONT_FACE,
       fontSize: 6.4,
-      color: 'E2E8F0',
+      color: 'F5ECE3',
       valign: 'top',
       margin: 0,
     });
@@ -1947,14 +1950,14 @@ function renderClosingSlide(
         h: 2.74,
         fontFace: FONT_FACE,
         fontSize: 8.6,
-        color: 'E2E8F0',
+        color: 'F5ECE3',
         valign: 'top',
         margin: 0,
       }
     );
   }
 
-  pptxSlide.addText('NHÓM 5 · ĐẠI HỌC VĂN LANG', {
+  pptxSlide.addText('NHÓM THỰC HIỆN · TẬP ĐOÀN KIDO', {
     x: 8.55,
     y: 4.18,
     w: 4.18,
@@ -1962,7 +1965,7 @@ function renderClosingSlide(
     fontFace: FONT_FACE,
     fontSize: 9.2,
     bold: true,
-    color: 'FF9859',
+    color: 'F3C669',
   });
   pptxSlide.addText(
     `${cl.teamMembers.map((m) => `• ${m}`).join('\n')}\n\n${cl.contactNote}`,
@@ -2121,10 +2124,10 @@ export function buildPptxDeck(
 ): PptxGenJS {
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_16x9'; // 10 x 5.625 inch standard 16:9 widescreen
-  pptx.author = 'Nhóm 5 — Đại học Văn Lang';
-  pptx.company = 'Tập đoàn FPT (Phân tích BCTC 2021–2025)';
-  pptx.title = 'Phân tích Báo cáo Tài chính Tập đoàn FPT (2021–2025)';
-  pptx.subject = `Báo cáo phân tích BCTC hợp nhất Tập đoàn FPT (${slides.length} slides)`;
+  pptx.author = 'Tập đoàn KIDO — Quản trị Chất lượng';
+  pptx.company = 'Công ty Cổ phần Tập đoàn KIDO';
+  pptx.title = 'Quản trị Chất lượng trong Chuỗi Cung ứng Ngành hàng Bánh — Tập đoàn KIDO';
+  pptx.subject = `Quản trị Chất lượng Chuỗi Cung ứng Ngành hàng Bánh tại Tập đoàn KIDO (${slides.length} slides)`;
 
   const resolvedImages = options.resolvedImages ?? {};
   const totalSlides = slides.length;
@@ -2403,15 +2406,15 @@ export function buildVisualFidelityPptxDeck(
 ): PptxGenJS {
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_16x9';
-  pptx.author = 'Nhóm 5 — Đại học Văn Lang';
-  pptx.company = 'Tập đoàn FPT (Phân tích BCTC 2021–2025)';
-  pptx.title = 'Phân tích Báo cáo Tài chính Tập đoàn FPT (2021–2025)';
+  pptx.author = 'Tập đoàn KIDO — Quản trị Chất lượng';
+  pptx.company = 'Công ty Cổ phần Tập đoàn KIDO';
+  pptx.title = 'Quản trị Chất lượng trong Chuỗi Cung ứng Ngành hàng Bánh — Tập đoàn KIDO';
   pptx.subject = `Trình chiếu chuẩn giao diện 16:9 (${slides.length} slides)`;
 
   slides.forEach((slide, idx) => {
     const pptxSlide = pptx.addSlide();
     pptxSlide.background = {
-      color: slide.theme === 'dark' ? FPT_NAVY : slide.theme === 'muted' ? FPT_SURFACE : WHITE,
+      color: slide.theme === 'dark' ? KIDO_DARK : slide.theme === 'muted' ? FPT_SURFACE : WHITE,
     };
 
     const dataUrl = capturedSlideDataUrls[idx];
@@ -2481,7 +2484,7 @@ export async function exportSlidesToPptx(
       ...(options.capturedFreeBlockImages ?? {}),
     };
 
-    // Snapshot charts & Icon/GIF/Chart freeform blocks at 2x PNG so Editable PPTX keeps exact FPT visual quality
+    // Snapshot charts & Icon/GIF/Chart freeform blocks at 2x PNG so Editable PPTX keeps exact visual quality
     if (options.prepareSlideNode) {
       const fontCache = createFontCssCache();
       for (let i = 0; i < slides.length; i++) {
@@ -2574,8 +2577,8 @@ export async function exportSlidesToPptx(
   const fileName =
     options.fileName ??
     (slides.length === 1
-      ? `FPT-Slide-${String(slides[0].id).padStart(2, '0')}-${modeSuffix}.pptx`
-      : `FPT-Phan-tich-BCTC-${slides.length}-Slides-${modeSuffix}.pptx`);
+      ? `KIDO-Slide-${String(slides[0].id).padStart(2, '0')}-${modeSuffix}.pptx`
+      : `KIDO-Quan-tri-Chat-luong-Banh-${slides.length}-Slides-${modeSuffix}.pptx`);
 
   triggerBlobDownload(blob, fileName);
   return blob;

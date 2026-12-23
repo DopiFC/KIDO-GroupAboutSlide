@@ -75,28 +75,28 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       aria-modal="true"
       aria-labelledby="login-modal-title"
       data-testid="login-modal"
-      className="fixed inset-0 z-50 bg-[#061B3A]/65 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#2A1810]/55 backdrop-blur-xs flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden"
+        className="w-full max-w-md bg-white rounded-2xl border border-[#E8E1D9] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top FPT Tri-Color Accent Strip */}
+        {/* Top KIDO Crimson & Golden Crust Accent Strip */}
         <div
           className="h-1.5 w-full"
           style={{
-            background: 'linear-gradient(90deg, #0066B3 0%, #F37021 52%, #0DB14B 100%)',
+            background: 'linear-gradient(90deg, #C8102E 0%, #D99B26 62%, #5C3A21 100%)',
           }}
         />
 
         {/* Header */}
-        <div className="px-6 pt-5 pb-4 flex items-start justify-between gap-4 border-b border-slate-100">
+        <div className="px-6 pt-5 pb-4 flex items-start justify-between gap-4 border-b border-[#E8E1D9]/70">
           <div>
             <FptLogo size="sm" onDark={false} />
             <h2
               id="login-modal-title"
-              className="font-display text-lg font-bold text-[#061B3A] mt-2.5"
+              className="font-display text-lg font-bold text-[#1E293B] mt-2.5"
             >
               Đăng nhập Quản trị &amp; Cộng tác
             </h2>
@@ -118,10 +118,10 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         <div className="p-6 space-y-4">
           <div
             data-testid="login-access-note"
-            className="rounded-xl bg-[#0066B3]/[0.06] border border-[#0066B3]/20 px-3.5 py-2.5 flex items-start gap-2.5"
+            className="rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] px-3.5 py-2.5 flex items-start gap-2.5"
           >
-            <ShieldCheck className="w-4 h-4 text-[#0066B3] shrink-0 mt-0.5" />
-            <div className="text-xs leading-relaxed text-[#061B3A]">
+            <ShieldCheck className="w-4 h-4 text-[#C8102E] shrink-0 mt-0.5" />
+            <div className="text-xs leading-relaxed text-[#1E293B]">
               <p className="font-semibold">
                 Dành riêng cho Quản trị viên (Admin) và Cộng tác viên được phân quyền.
               </p>
@@ -154,7 +154,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Nhập Email Admin hoặc Cộng tác viên"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0066B3] focus:outline-none focus:ring-2 focus:ring-[#0066B3]/15 transition-colors"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/15 transition-colors"
                 />
               </div>
             </div>
@@ -178,7 +178,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Nhập mật khẩu"
-                  className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0066B3] focus:outline-none focus:ring-2 focus:ring-[#0066B3]/15 transition-colors"
+                  className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/15 transition-colors"
                 />
                 <button
                   type="button"
@@ -207,7 +207,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               type="submit"
               data-testid="login-password-submit"
               disabled={busy || !email.trim() || !password}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0066B3] hover:bg-[#005291] disabled:opacity-50 text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A60D26] disabled:opacity-50 text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer"
             >
               {submittingForm ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

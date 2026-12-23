@@ -13,17 +13,17 @@ import { EditableImageFrame } from '../EditableImageFrame';
 import { ExecutiveIcon, pickSemanticIconForText } from '../ExecutiveIcons';
 
 const ACCENT_TOP_BAR = {
-  blue: 'bg-[#0066B3]',
-  orange: 'bg-[#F37021]',
-  green: 'bg-[#0DB14B]',
-  navy: 'bg-[#061B3A]',
+  blue: 'bg-[#C8102E]',
+  orange: 'bg-[#D99B26]',
+  green: 'bg-[#15803D]',
+  navy: 'bg-[#5C3A21]',
 };
 
 const ACCENT_TEXT = {
-  blue: 'text-[#0066B3]',
-  orange: 'text-[#F37021]',
-  green: 'text-[#0DB14B]',
-  navy: 'text-[#061B3A]',
+  blue: 'text-[#C8102E]',
+  orange: 'text-[#B87D14]',
+  green: 'text-[#15803D]',
+  navy: 'text-[#5C3A21]',
 };
 
 const BULLET_ACCENTS: ('blue' | 'orange' | 'green')[] = ['blue', 'orange', 'green'];
@@ -67,6 +67,11 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
   const ctx = useCanvasEditor();
   const kpis = slide.kpis ?? [];
   const { slots, updateSlot, removeSlot } = useVisualStripUpdater(slide);
+  const hiddenSet = new Set(slide.hiddenElements ?? []);
+  const visibleMediaSlots = slots
+    .slice(0, 2)
+    .map((slot, idx) => ({ slot, idx }))
+    .filter(({ idx }) => !hiddenSet.has(`kpi-media-${idx}`));
 
   return (
     <div className="h-full flex flex-col gap-3.5 min-h-0">
@@ -76,14 +81,14 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
           styleKey="kicker"
           value={slide.kicker}
           onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className="text-sm font-semibold text-[#0066B3] mb-1"
+          className="text-sm font-semibold text-[#C8102E] mb-1"
         />
         <EditableText
           as="h2"
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-extrabold text-3xl lg:text-[34px] leading-[1.14] text-[#061B3A]"
+          className="font-display font-extrabold text-3xl lg:text-[34px] leading-[1.14] text-[#1E293B]"
         />
         {slide.subtitle && (
           <EditableText
@@ -91,13 +96,17 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className="mt-1 text-base text-slate-600 max-w-4xl leading-snug"
+            className="mt-1 text-base text-[#475569] max-w-4xl leading-snug"
           />
         )}
       </div>
 
       {/* 4 Executive KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 flex-1 min-h-0 stagger-2">
+      <div
+        className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 flex-1 min-h-0 stagger-2 ${
+          visibleMediaSlots.length === 0 ? 'max-h-[420px] mt-2' : ''
+        }`}
+      >
         {kpis.map((kpi, idx) => {
           const chrome = getExecutiveBoxChrome(slide.boxStyle, kpi.accent, 'kpi-highlight');
           const iconKey = pickSemanticIconForText(`${kpi.label} ${kpi.detail}`);
@@ -202,10 +211,14 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
         })}
       </div>
 
-      {/* Curated FPT Visual Photo Strip */}
-      {slots.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 h-[144px] lg:h-[168px] shrink-0 stagger-3">
-          {slots.slice(0, 2).map((slot, idx) => (
+      {/* Curated KIDO Visual Photo Strip */}
+      {visibleMediaSlots.length > 0 && (
+        <div
+          className={`grid grid-cols-1 ${
+            visibleMediaSlots.length === 1 ? 'md:grid-cols-1' : 'md:grid-cols-2'
+          } gap-3.5 h-[144px] lg:h-[168px] shrink-0 stagger-3`}
+        >
+          {visibleMediaSlots.map(({ slot, idx }) => (
             <DraggableResizableBox
               key={slot.id}
               blockId={`kpi-media-${idx}`}
@@ -290,14 +303,14 @@ export const SplitImageLayout: React.FC<MediaCapableProps> = ({
           styleKey="kicker"
           value={slide.kicker}
           onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className="text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+          className="text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
         />
         <EditableText
           as="h2"
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-extrabold text-2xl lg:text-[31px] leading-[1.14] text-[#061B3A]"
+          className="font-display font-extrabold text-2xl lg:text-[31px] leading-[1.14] text-[#1E293B]"
         />
         {slide.subtitle && (
           <EditableText
@@ -305,7 +318,7 @@ export const SplitImageLayout: React.FC<MediaCapableProps> = ({
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className="mt-1 text-sm lg:text-[15.5px] text-slate-600 leading-snug"
+            className="mt-1 text-sm lg:text-[15.5px] text-[#475569] leading-snug"
           />
         )}
       </div>
@@ -322,12 +335,12 @@ export const SplitImageLayout: React.FC<MediaCapableProps> = ({
               label={`Thẻ ý chính 0${idx + 1}`}
             >
               <div
-                className={`overflow-hidden transition-all duration-200 hover:border-[#0066B3]/45 ${chrome.containerClass}`}
+                className={`overflow-hidden transition-all duration-200 hover:border-[#C8102E]/45 ${chrome.containerClass}`}
               >
                 <div
                   className={`px-4 pt-2.5 pb-1.5 flex items-center justify-between gap-2.5 ${chrome.headerBgClass}`}
                 >
-                  <h3 className="font-display font-bold text-[15.5px] lg:text-[16.5px] text-[#061B3A] flex items-baseline gap-2">
+                  <h3 className="font-display font-bold text-[15.5px] lg:text-[16.5px] text-[#1E293B] flex items-baseline gap-2">
                     <span
                       className={`font-mono text-xs lg:text-sm font-bold tabular-nums shrink-0 ${ACCENT_TEXT[accent]}`}
                     >
@@ -373,12 +386,12 @@ export const SplitImageLayout: React.FC<MediaCapableProps> = ({
 
       {media.callout && (
         <DraggableResizableBox blockId="split-callout" label="Thanh điểm nhấn" className="shrink-0">
-          <div className="rounded-2xl bg-[#061B3A] border-l-4 border-l-[#F37021] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div className="rounded-2xl bg-[#5C3A21] border-l-4 border-l-[#D99B26] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="w-6 h-6 rounded-md bg-white/10 flex items-center justify-center shrink-0">
                 <ExecutiveIcon
                   iconKey={pickSemanticIconForText(media.callout.label)}
-                  color="#FF9859"
+                  color="#FCD34D"
                   size={15}
                 />
               </span>
@@ -392,10 +405,10 @@ export const SplitImageLayout: React.FC<MediaCapableProps> = ({
                     splitMedia: { ...media, callout: { ...media.callout!, label } },
                   })
                 }
-                className="text-xs lg:text-sm font-medium text-white/85"
+                className="text-xs lg:text-sm font-medium text-white/90"
               />
             </div>
-            <span className="font-mono font-bold text-base lg:text-lg text-[#FF9859] tabular-nums">
+            <span className="font-mono font-bold text-base lg:text-lg text-[#FCD34D] tabular-nums">
               {ctx?.isEditMode ? (
                 <EditableText
                   as="span"
@@ -452,14 +465,14 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
           styleKey="kicker"
           value={slide.kicker}
           onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className="text-sm font-semibold text-[#0066B3] mb-1"
+          className="text-sm font-semibold text-[#C8102E] mb-1"
         />
         <EditableText
           as="h2"
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-extrabold text-3xl lg:text-[36px] leading-[1.16] text-[#061B3A]"
+          className="font-display font-extrabold text-3xl lg:text-[36px] leading-[1.16] text-[#1E293B]"
         />
         {slide.subtitle && (
           <EditableText
@@ -467,7 +480,7 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className="mt-1.5 text-base lg:text-lg text-slate-600 max-w-4xl leading-relaxed"
+            className="mt-1.5 text-base lg:text-lg text-[#475569] max-w-4xl leading-relaxed"
           />
         )}
       </div>
@@ -503,7 +516,7 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                     {step.marker}
                   </span>
                   {step.metric ? (
-                    <span className="font-mono text-xs font-bold text-[#061B3A] tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[#1E293B] tabular-nums">
                       <AnimatedNumber
                         value={step.metric}
                         delayMs={idx * 85 + 100}
@@ -528,7 +541,7 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                         const steps = tl.steps.map((s, i) => (i === idx ? { ...s, title } : s));
                         ctx?.onUpdateSlide({ ...slide, timeline: { ...tl, steps } });
                       }}
-                      className="font-display font-bold text-base lg:text-[17px] text-[#061B3A] leading-snug"
+                      className="font-display font-bold text-base lg:text-[17px] text-[#1E293B] leading-snug"
                     />
                     <EditableText
                       as="p"
@@ -540,7 +553,7 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                         );
                         ctx?.onUpdateSlide({ ...slide, timeline: { ...tl, steps } });
                       }}
-                      className="mt-2 text-[14.5px] text-slate-600 leading-relaxed tabular-nums"
+                      className="mt-2 text-[14.5px] text-[#475569] leading-relaxed tabular-nums"
                     />
                   </div>
                 </div>
@@ -550,27 +563,27 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
         })}
       </div>
 
-      {/* Team Roster OR Compact FPT Visual Strip + Insight Callout Footer */}
+      {/* Team Roster OR Compact KIDO Visual Strip + Insight Callout Footer */}
       {tl.teamList ? (
-        <div className="rounded-2xl bg-white border border-[#E2E8F0] shadow-xs px-5 py-3.5 stagger-3">
+        <div className="rounded-2xl bg-white border border-[#E8E1D9] shadow-xs px-5 py-3.5 stagger-3">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <p className="text-xs font-bold text-[#0066B3]">
-              Danh sách {tl.teamList.length} thành viên Nhóm 5 · Trường Đại học Văn Lang
+            <p className="text-xs font-bold text-[#C8102E]">
+              Danh sách {tl.teamList.length} thành viên nhóm thực hiện
             </p>
-            <p className="text-[11px] text-slate-500">
-              Nhóm trưởng (C): Đặng Anh Thư — Lên kế hoạch, triển khai nhiệm vụ nhóm
+            <p className="text-[11px] text-[#475569]">
+              Nhấp để chỉnh sửa hoặc chèn bảng danh sách nhóm trực tiếp
             </p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-2 text-sm">
             {tl.teamList.map((member, i) => (
               <div
                 key={member.mssv}
-                className="flex items-center justify-between gap-2 rounded-lg bg-[#F4F6F9]/80 px-2.5 py-1.5"
+                className="flex items-center justify-between gap-2 rounded-lg bg-[#FAF6F0] px-2.5 py-1.5"
               >
-                <span className="font-medium text-slate-800 truncate text-[13px]">
+                <span className="font-medium text-[#1E293B] truncate text-[13px]">
                   {i + 1}. {member.name}
                 </span>
-                <span className="font-mono text-[11px] text-slate-500 tabular-nums shrink-0">
+                <span className="font-mono text-[11px] text-[#475569] tabular-nums shrink-0">
                   {member.mssv}
                 </span>
               </div>
@@ -608,17 +621,17 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
             <div
               className={`${
                 slots.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
-              } rounded-2xl bg-blue-50/70 border border-[#0066B3]/20 border-l-4 border-l-[#0066B3] shadow-xs px-5 py-3.5 text-[15px] lg:text-[15.5px] text-slate-700 leading-relaxed tabular-nums flex items-center gap-3`}
+              } rounded-2xl bg-rose-50/70 border border-[#C8102E]/20 border-l-4 border-l-[#C8102E] shadow-xs px-5 py-3.5 text-[15px] lg:text-[15.5px] text-[#334155] leading-relaxed tabular-nums flex items-center gap-3`}
             >
-              <span className="w-8 h-8 rounded-xl bg-white border border-[#0066B3]/20 flex items-center justify-center shrink-0 shadow-xs">
+              <span className="w-8 h-8 rounded-xl bg-white border border-[#C8102E]/20 flex items-center justify-center shrink-0 shadow-xs">
                 <ExecutiveIcon
                   iconKey={pickSemanticIconForText(tl.footerNote)}
-                  color="#0066B3"
+                  color="#C8102E"
                   size={18}
                 />
               </span>
               <div>
-                <span className="font-bold text-[#0066B3] mr-1.5">Điểm nhấn phân tích:</span>
+                <span className="font-bold text-[#C8102E] mr-1.5">Điểm nhấn phân tích:</span>
                 <EditableText
                   as="span"
                   styleKey="tl-footer"
@@ -653,27 +666,27 @@ export const QuoteLayout: React.FC<MediaCapableProps> = ({
           styleKey="kicker"
           value={slide.kicker}
           onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className="text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+          className="text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
         />
         <EditableText
           as="h2"
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#061B3A]"
+          className="font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#1E293B]"
         />
       </div>
 
-      {/* Editorial Pull Quote + FPT Visual Accent */}
+      {/* Editorial Pull Quote + KIDO Visual Accent */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center my-auto min-h-0 stagger-2">
         <DraggableResizableBox
           blockId="quote-statement"
           label="Khối trích dẫn"
           className={slots.length > 0 ? 'lg:col-span-8' : 'lg:col-span-12'}
         >
-          <blockquote className="rounded-2xl bg-blue-50/55 border border-[#0066B3]/15 border-l-4 border-l-[#F37021] px-5 py-4 shadow-xs">
+          <blockquote className="rounded-2xl bg-[#FAF6F0] border border-[#E8E1D9] border-l-4 border-l-[#C8102E] px-5 py-4 shadow-xs">
             <div className="flex items-start gap-3.5">
-              <QuoteIcon className="w-7 h-7 text-[#F37021] shrink-0 mt-0.5" aria-hidden="true" />
+              <QuoteIcon className="w-7 h-7 text-[#D99B26] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <EditableText
                   as="p"
@@ -682,9 +695,9 @@ export const QuoteLayout: React.FC<MediaCapableProps> = ({
                   onCommit={(statement) =>
                     ctx?.onUpdateSlide({ ...slide, quote: { ...q, statement } })
                   }
-                  className="font-display font-bold text-base lg:text-[20px] leading-[1.34] text-[#061B3A]"
+                  className="font-display font-bold text-base lg:text-[20px] leading-[1.34] text-[#1E293B]"
                 />
-                <footer className="mt-2 text-xs lg:text-sm font-medium text-slate-500">
+                <footer className="mt-2 text-xs lg:text-sm font-medium text-[#475569]">
                   — {q.attribution}
                 </footer>
               </div>

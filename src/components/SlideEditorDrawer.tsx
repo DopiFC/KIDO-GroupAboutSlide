@@ -58,16 +58,16 @@ interface SlideEditorDrawerProps {
 type EditorTab = 'general' | 'content' | 'notes';
 
 const INPUT_CLASS =
-  'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#0066B3] focus:outline-none focus:ring-2 focus:ring-[#0066B3]/15';
+  'w-full rounded-lg border border-[#E8E1D9] bg-white px-3 py-2 text-sm text-[#1E293B] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/15';
 
-const LABEL_CLASS = 'block text-xs font-semibold text-slate-600 mb-1';
+const LABEL_CLASS = 'block text-xs font-semibold text-[#475569] mb-1';
 
 export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
   isOpen,
   canEdit = false,
   slide,
   slideIndex,
-  totalSlides = 56,
+  totalSlides = 2,
   isCustomized,
   editedCount,
   allOverrides,
@@ -241,7 +241,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             kind,
             footnote:
               slide.matrix?.table.footnote ??
-              'Nguồn: Chuyển đổi trực tiếp từ bảng số liệu BCTC hợp nhất FPT.',
+              'Nguồn: Chuyển đổi trực tiếp từ bảng dữ liệu.',
           },
           insights:
             autoInsights.length > 0
@@ -335,7 +335,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'fpt-presentation-edits.json';
+    link.download = 'kido-presentation-edits.json';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -368,20 +368,20 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
       className="fixed lg:static inset-y-0 right-0 z-40 w-full max-w-md lg:w-[410px] lg:shrink-0 bg-white text-slate-900 border-l border-slate-200 flex flex-col shadow-2xl lg:shadow-none"
     >
       {/* Header */}
-      <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+      <div className="px-5 py-3.5 border-b border-[#E8E1D9] bg-[#FAF6F0] flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Pencil className="w-4 h-4 text-[#F37021] shrink-0" />
-            <h2 className="font-display font-bold text-sm text-[#061B3A] truncate">
+            <Pencil className="w-4 h-4 text-[#C8102E] shrink-0" />
+            <h2 className="font-display font-bold text-sm text-[#1E293B] truncate">
               Sửa Slide {slideIndex !== undefined ? slideIndex + 1 : slide.id} / {totalSlides}
             </h2>
             {isCustomized && (
-              <span className="text-[11px] font-semibold text-[#0DB14B] whitespace-nowrap">
+              <span className="text-[11px] font-semibold text-[#15803D] whitespace-nowrap">
                 · Đã tùy chỉnh
               </span>
             )}
           </div>
-          <p className="text-xs text-slate-500 mt-0.5 truncate">
+          <p className="text-xs text-[#475569] mt-0.5 truncate">
             Thay đổi hiển thị trực tiếp và tự lưu trình duyệt
           </p>
         </div>
@@ -390,14 +390,14 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Đóng trình chỉnh sửa slide"
-          className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 transition-colors cursor-pointer shrink-0"
+          className="p-1.5 rounded-lg text-slate-500 hover:bg-[#E8E1D9]/60 hover:text-[#1E293B] transition-colors cursor-pointer shrink-0"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
       {/* Editor Sub-tabs */}
-      <div className="px-4 py-2 border-b border-slate-200 bg-white flex items-center gap-1">
+      <div className="px-4 py-2 border-b border-[#E8E1D9] bg-white flex items-center gap-1">
         {(
           [
             { id: 'content', label: 'Dữ liệu & Nội dung' },
@@ -411,8 +411,8 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             onClick={() => setActiveTab(tab.id)}
             className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === tab.id
-                ? 'bg-[#0066B3] text-white'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                ? 'bg-[#C8102E] text-white'
+                : 'text-[#475569] hover:bg-[#FAF6F0] hover:text-[#1E293B]'
             }`}
           >
             {tab.label}
@@ -474,9 +474,9 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                   onChange={(e) => updateField('theme', e.target.value as SlideTheme)}
                   className={INPUT_CLASS}
                 >
-                  <option value="light">Trắng (#FFFFFF)</option>
-                  <option value="muted">Xám sáng (#F4F6F9)</option>
-                  <option value="dark">Xanh đậm (#061B3A)</option>
+                  <option value="light">Trắng tinh gọn (#FFFFFF)</option>
+                  <option value="muted">Kem sáng ấm (#FAF6F0)</option>
+                  <option value="dark">Nâu đậm KIDO (#2A1810)</option>
                 </select>
               </div>
 
@@ -495,23 +495,23 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                   }
                   className={INPUT_CLASS}
                 >
-                  <option value="comfortable">Thoáng chuẩn (Mẫu 1)</option>
+                  <option value="comfortable">Thoáng chuẩn (KIDO Light)</option>
                   <option value="compact">Cô đọng (nhiều số liệu)</option>
                 </select>
               </div>
             </div>
 
             {/* 5 Corporate Box Styles Selector */}
-            <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">
+            <div className="rounded-xl border border-[#E8E1D9] bg-white p-3.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#061B3A]">
-                  Kiểu Box nội dung chuẩn FPT (5 mẫu)
+                <span className="text-xs font-bold text-[#1E293B]">
+                  Kiểu Box nội dung chuẩn KIDO (5 mẫu)
                 </span>
                 {slide.boxStyle && (
                   <button
                     type="button"
                     onClick={() => updateField('boxStyle', undefined)}
-                    className="text-[11px] font-semibold text-[#0066B3] hover:underline cursor-pointer"
+                    className="text-[11px] font-semibold text-[#C8102E] hover:underline cursor-pointer"
                   >
                     Mặc định
                   </button>
@@ -527,12 +527,12 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                       onClick={() => updateField('boxStyle', opt.id as BoxStyleVariant)}
                       className={`text-left px-2.5 py-2 rounded-lg border transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#0066B3] bg-[#0066B3]/8'
-                          : 'border-slate-200 hover:border-[#0066B3]/50'
+                          ? 'border-[#C8102E] bg-[#C8102E]/6'
+                          : 'border-[#E8E1D9] hover:border-[#C8102E]/50'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#061B3A]">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E293B]">
                           <span
                             className="w-2 h-2 rounded-full"
                             style={{ backgroundColor: opt.previewAccent }}
@@ -540,10 +540,10 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                           {opt.label}
                         </span>
                         {active && (
-                          <span className="text-[10px] font-bold text-[#0066B3]">Đang chọn</span>
+                          <span className="text-[10px] font-bold text-[#C8102E]">Đang chọn</span>
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                      <p className="text-[11px] text-[#475569] mt-0.5 leading-snug">
                         {opt.shortDesc}
                       </p>
                     </button>
@@ -553,13 +553,13 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             </div>
 
             {/* Smart Layout Composition & Auto-Balance */}
-            <div className="rounded-xl border border-[#0066B3]/25 bg-[#F4F6F9] p-3.5 space-y-2.5">
+            <div className="rounded-xl border border-[#C8102E]/20 bg-[#FAF6F0] p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0066B3]">
-                  <LayoutTemplate className="w-3.5 h-3.5 text-[#F37021]" />
-                  Gợi ý bố cục cân đối (Mẫu 1)
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C8102E]">
+                  <LayoutTemplate className="w-3.5 h-3.5 text-[#D99B26]" />
+                  Gợi ý bố cục cân đối
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-[#061B3A]">
+                <span className="px-2 py-0.5 rounded-full bg-white border border-[#E8E1D9] text-[10px] font-semibold text-[#1E293B]">
                   {composition.profileLabel}
                 </span>
               </div>
@@ -573,15 +573,15 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                       onClick={() =>
                         onSwitchLayout(rec.layout, rec.imagePosition, rec.hideMediaStrip)
                       }
-                      className="text-left p-2 rounded-lg bg-white border border-slate-200 hover:border-[#0066B3] transition-colors cursor-pointer"
+                      className="text-left p-2 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] transition-colors cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="text-xs font-bold text-[#061B3A]">{rec.label}</span>
-                        <span className="px-1.5 py-0.5 rounded bg-[#F37021]/15 text-[#D95B10] text-[10px] font-bold shrink-0">
+                        <span className="text-xs font-bold text-[#1E293B]">{rec.label}</span>
+                        <span className="px-1.5 py-0.5 rounded bg-[#D99B26]/15 text-[#9A6708] text-[10px] font-bold shrink-0">
                           {rec.badge}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                      <p className="text-[11px] text-[#475569] mt-0.5 leading-snug">
                         {rec.reason}
                       </p>
                     </button>
@@ -594,7 +594,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                   type="button"
                   data-testid="drawer-auto-balance-btn"
                   onClick={onAutoBalanceSlide}
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#0DB14B] hover:bg-[#09913d] text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#15803D] hover:bg-[#116830] text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   Cân bằng bố cục tự động (cỡ chữ, lề & tỷ lệ ảnh)
@@ -624,11 +624,11 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {(smartDataContext || slide.layout === 'split-image' || slide.layout === 'big-kpi' || slide.layout === 'comparison-grid') && (
               <div
                 data-testid="smart-data-assistant"
-                className="rounded-xl border border-[#0066B3]/25 bg-[#F4F6F9] p-3 space-y-3"
+                className="rounded-xl border border-[#C8102E]/20 bg-[#FAF6F0] p-3 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0066B3]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#F37021]" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C8102E]">
+                    <Sparkles className="w-3.5 h-3.5 text-[#D99B26]" />
                     Phân tích số liệu & Đề xuất biểu đồ
                   </span>
                   <button
@@ -637,8 +637,8 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                     onClick={() => setPasteBoxOpen((v) => !v)}
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
                       pasteBoxOpen
-                        ? 'bg-[#0066B3] text-white border-[#0066B3]'
-                        : 'bg-white text-[#061B3A] border-slate-200 hover:border-[#0066B3]'
+                        ? 'bg-[#C8102E] text-white border-[#C8102E]'
+                        : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]'
                     }`}
                   >
                     <ClipboardPaste className="w-3 h-3" />
@@ -648,16 +648,16 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
 
                 {/* Word / Excel Tabular Paste Area */}
                 {pasteBoxOpen && (
-                  <div className="rounded-lg bg-white border border-slate-200 p-2.5 space-y-2">
-                    <p className="text-[11px] text-slate-600 leading-snug">
-                      Dán trực tiếp bảng số liệu từ Word hoặc Excel (dòng đầu là tiêu đề năm/chỉ tiêu, các cột phân tách bằng Tab, <code>|</code> hoặc <code>;</code>):
+                  <div className="rounded-lg bg-white border border-[#E8E1D9] p-2.5 space-y-2">
+                    <p className="text-[11px] text-[#475569] leading-snug">
+                      Dán trực tiếp bảng số liệu từ Word hoặc Excel (dòng đầu là tiêu đề kỳ/chỉ tiêu, các cột phân tách bằng Tab, <code>|</code> hoặc <code>;</code>):
                     </p>
                     <textarea
                       data-testid="tabular-paste-textarea"
                       rows={5}
                       value={pasteText}
                       onChange={(e) => setPasteText(e.target.value)}
-                      placeholder={'Chỉ tiêu\t2021\t2022\t2023\t2024\t2025\nDoanh thu thuần\t35.657.263\t44.009.528\t52.617.901\t62.848.794\t70.112.825\nLợi nhuận sau thuế\t5.349.301\t6.491.343\t7.788.050\t9.427.423\t11.232.339'}
+                      placeholder={'Chỉ tiêu\tQ1\tQ2\tQ3\tQ4\nTỷ lệ đạt chuẩn (%)\t96,5\t97,2\t98,0\t98,6\nTỷ lệ lỗi đóng gói (%)\t1,8\t1,4\t1,1\t0,8'}
                       className={`${INPUT_CLASS} font-mono text-[11px] leading-relaxed`}
                     />
                     <div className="grid grid-cols-2 gap-1.5">
@@ -665,7 +665,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                         type="button"
                         data-testid="parse-tabular-chart-btn"
                         onClick={() => handleApplyTabularPaste('chart')}
-                        className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-[11px] font-bold cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-[11px] font-bold cursor-pointer"
                       >
                         <BarChart3 className="w-3.5 h-3.5" />
                         Tạo Biểu đồ & Nhận định
@@ -674,7 +674,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                         type="button"
                         data-testid="parse-tabular-matrix-btn"
                         onClick={() => handleApplyTabularPaste('matrix')}
-                        className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#061B3A] hover:bg-[#0c2b59] text-white text-[11px] font-bold cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#5C3A21] hover:bg-[#472C19] text-white text-[11px] font-bold cursor-pointer"
                       >
                         <Table2 className="w-3.5 h-3.5" />
                         Nạp Bảng số liệu
@@ -686,7 +686,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                 {pasteFeedback && (
                   <p
                     data-testid="smart-assistant-feedback"
-                    className="text-[11px] font-medium text-[#0066B3] bg-white border border-[#0066B3]/20 rounded-lg px-2.5 py-1.5"
+                    className="text-[11px] font-medium text-[#C8102E] bg-white border border-[#C8102E]/20 rounded-lg px-2.5 py-1.5"
                   >
                     {pasteFeedback}
                   </p>
@@ -696,7 +696,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                 {smartDataContext && smartDataContext.recommendations.length > 0 && (
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <p className="text-[11px] font-bold text-[#061B3A]">
+                      <p className="text-[11px] font-bold text-[#1E293B]">
                         {smartDataContext.source === 'chart'
                           ? 'Đổi nhanh loại biểu đồ đề xuất (không mất số liệu):'
                           : 'Chuyển bảng số liệu sang Biểu đồ đề xuất:'}
@@ -705,7 +705,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                         <button
                           type="button"
                           onClick={() => onSwitchLayout('ecosystem-matrix', undefined, true)}
-                          className="text-[10px] font-semibold text-[#0066B3] hover:underline cursor-pointer"
+                          className="text-[10px] font-semibold text-[#C8102E] hover:underline cursor-pointer"
                         >
                           Xem dạng Bảng
                         </button>
@@ -724,8 +724,8 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                             onClick={() => handleSelectRecommendedChart(rec.kind)}
                             className={`w-full text-left p-2 rounded-lg border transition-colors cursor-pointer ${
                               isActive
-                                ? 'bg-[#0066B3] text-white border-[#0066B3]'
-                                : 'bg-white text-[#061B3A] border-slate-200 hover:border-[#0066B3]'
+                                ? 'bg-[#C8102E] text-white border-[#C8102E]'
+                                : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1.5">
@@ -734,7 +734,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                                 className={`px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 ${
                                   isActive
                                     ? 'bg-white/20 text-white'
-                                    : 'bg-[#F37021]/15 text-[#D95B10]'
+                                    : 'bg-[#D99B26]/15 text-[#9A6708]'
                                 }`}
                               >
                                 {rec.badge}
@@ -742,7 +742,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                             </div>
                             <p
                               className={`text-[10px] mt-0.5 leading-snug ${
-                                isActive ? 'text-white/85' : 'text-slate-500'
+                                isActive ? 'text-white/85' : 'text-[#475569]'
                               }`}
                             >
                               {rec.reason}
@@ -756,9 +756,9 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
 
                 {/* Auto-Analyzed Trend Insights (CAGR, %, Peak/Trough, Share, +/-) */}
                 {smartDataContext?.analysis && smartDataContext.analysis.insights.length > 0 && (
-                  <div className="space-y-1.5 pt-1 border-t border-slate-200/80">
+                  <div className="space-y-1.5 pt-1 border-t border-[#E8E1D9]">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[11px] font-bold text-[#061B3A]">
+                      <p className="text-[11px] font-bold text-[#1E293B]">
                         Nhận định tự động (Δ, %, CAGR, Đỉnh/Đáy):
                       </p>
                       <button
@@ -767,7 +767,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                         onClick={() =>
                           handleApplyAllInsights(smartDataContext.analysis!.insights)
                         }
-                        className="text-[10px] font-bold text-[#0DB14B] hover:underline cursor-pointer"
+                        className="text-[10px] font-bold text-[#15803D] hover:underline cursor-pointer"
                       >
                         Áp dụng tất cả
                       </button>
@@ -777,28 +777,28 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                         <div
                           key={ins.id}
                           data-testid="smart-insight-item"
-                          className="rounded-lg bg-white border border-slate-200 p-2 flex items-start justify-between gap-2"
+                          className="rounded-lg bg-white border border-[#E8E1D9] p-2 flex items-start justify-between gap-2"
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="px-1.5 py-0.5 rounded bg-[#0066B3]/10 text-[#0066B3] text-[9px] font-bold">
+                              <span className="px-1.5 py-0.5 rounded bg-[#C8102E]/10 text-[#C8102E] text-[9px] font-bold">
                                 {ins.tag}
                               </span>
-                              <span className="text-[11px] font-bold text-[#061B3A]">
+                              <span className="text-[11px] font-bold text-[#1E293B]">
                                 {ins.label}
                               </span>
-                              <span className="text-[11px] font-mono font-bold text-[#F37021]">
+                              <span className="text-[11px] font-mono font-bold text-[#B87D14]">
                                 {ins.value}
                               </span>
                             </div>
-                            <p className="text-[10.5px] text-slate-600 mt-0.5 leading-snug">
+                            <p className="text-[10.5px] text-[#475569] mt-0.5 leading-snug">
                               {ins.text}
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => handleInsertInsight(ins)}
-                            className="px-2 py-1 rounded-md bg-[#F4F6F9] hover:bg-[#0066B3] hover:text-white text-[#0066B3] text-[10px] font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                            className="px-2 py-1 rounded-md bg-[#FAF6F0] hover:bg-[#C8102E] hover:text-white text-[#C8102E] text-[10px] font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                           >
                             + Chèn
                           </button>
@@ -813,7 +813,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* COVER */}
             {slide.layout === 'cover' && slide.coverMeta && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Thông tin Trang bìa</p>
+                <p className="text-xs font-bold text-[#C8102E]">Thông tin Trang bìa</p>
                 {(
                   [
                     ['university', 'Trường / Tổ chức'],
@@ -822,7 +822,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                     ['instructor', 'Giảng viên hướng dẫn'],
                     ['group', 'Nhóm thực hiện'],
                     ['date', 'Thời gian'],
-                    ['ticker', 'Mã chứng khoán'],
+                    ['ticker', 'Nhãn thương hiệu / Ngành hàng'],
                   ] as const
                 ).map(([field, label]) => (
                   <div key={field}>
@@ -846,10 +846,10 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* SECTION DIVIDER */}
             {slide.layout === 'section-divider' && slide.sectionMeta && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Nội dung Chương / Câu hỏi</p>
+                <p className="text-xs font-bold text-[#C8102E]">Nội dung Chương / Phần</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className={LABEL_CLASS}>Số câu / phần</label>
+                    <label className={LABEL_CLASS}>Số phần / chương</label>
                     <input
                       type="text"
                       value={slide.sectionMeta.chapterIndex}
@@ -867,7 +867,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                     <input
                       type="text"
                       value={slide.sectionMeta.sectionBadge ?? ''}
-                      placeholder="VD: 3 Mục phân tích · 2021–2025"
+                      placeholder="VD: 3 Mục trọng tâm · Chuỗi cung ứng"
                       onChange={(e) =>
                         updateField('sectionMeta', {
                           ...slide.sectionMeta!,
@@ -900,7 +900,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* BIG KPI */}
             {slide.layout === 'big-kpi' && slide.kpis && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Các thẻ chỉ số KPI</p>
+                <p className="text-xs font-bold text-[#C8102E]">Các thẻ chỉ số KPI</p>
                 {slide.kpis.map((kpi, idx) => (
                   <div
                     key={idx}
@@ -968,7 +968,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* SPLIT IMAGE */}
             {slide.layout === 'split-image' && slide.splitMedia && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Nội dung phân tích & Hình ảnh</p>
+                <p className="text-xs font-bold text-[#C8102E]">Nội dung phân tích & Hình ảnh</p>
                 <div>
                   <label className={LABEL_CLASS}>Chú thích ảnh</label>
                   <input
@@ -1046,7 +1046,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* INTERACTIVE TABS */}
             {slide.layout === 'interactive-tabs' && slide.tabs && slide.tabs.length > 0 && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Chỉnh sửa từng Tab tương tác</p>
+                <p className="text-xs font-bold text-[#C8102E]">Chỉnh sửa từng Tab tương tác</p>
                 <div className="flex flex-wrap gap-1.5">
                   {slide.tabs.map((t, idx) => (
                     <button
@@ -1055,7 +1055,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                       onClick={() => setSelectedTabItemIdx(idx)}
                       className={`px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer ${
                         selectedTabItemIdx === idx
-                          ? 'bg-[#F37021] text-white'
+                          ? 'bg-[#C8102E] text-white'
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
@@ -1138,7 +1138,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* PROCESS TIMELINE */}
             {slide.layout === 'process-timeline' && slide.timeline && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Các mốc tiến trình</p>
+                <p className="text-xs font-bold text-[#C8102E]">Các mốc tiến trình</p>
                 {slide.timeline.steps.map((step, idx) => (
                   <div
                     key={idx}
@@ -1217,7 +1217,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {slide.layout === 'data-chart' && slide.chart && (
               <div className="space-y-4 pt-2 border-t border-slate-100">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-bold text-[#0066B3]">
+                  <p className="text-xs font-bold text-[#C8102E]">
                     Dữ liệu Biểu đồ (cập nhật trực tiếp)
                   </p>
                   <div className="flex items-center gap-1.5">
@@ -1373,7 +1373,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                             })
                           }
                           aria-label={`Xóa chuỗi ${s.name}`}
-                          className="p-1.5 rounded text-slate-400 hover:text-[#F37021] cursor-pointer shrink-0"
+                          className="p-1.5 rounded text-slate-400 hover:text-[#C8102E] cursor-pointer shrink-0"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1431,7 +1431,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
 
                 {/* Right-side Insights */}
                 <div className="space-y-2.5">
-                  <p className="text-xs font-bold text-[#0066B3]">
+                  <p className="text-xs font-bold text-[#C8102E]">
                     Các thẻ nhận định bên phải ({slide.chart.insights.length})
                   </p>
                   {slide.chart.insights.map((ins, idx) => (
@@ -1483,7 +1483,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* COMPARISON GRID */}
             {slide.layout === 'comparison-grid' && slide.comparison && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Bảng so sánh 2 cột</p>
+                <p className="text-xs font-bold text-[#C8102E]">Bảng so sánh 2 cột</p>
                 {slide.comparison.columns.map((col, cIdx) => (
                   <div
                     key={cIdx}
@@ -1557,7 +1557,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {slide.layout === 'ecosystem-matrix' && slide.matrix && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-bold text-[#0066B3]">
+                  <p className="text-xs font-bold text-[#C8102E]">
                     Bảng ma trận & Số liệu ({slide.matrix.table.rows.length} dòng)
                   </p>
                   <button
@@ -1624,7 +1624,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                             })
                           }
                           aria-label={`Xóa hàng ${rIdx + 1}`}
-                          className="p-1 rounded text-slate-400 hover:text-[#F37021] cursor-pointer"
+                          className="p-1 rounded text-slate-400 hover:text-[#C8102E] cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1680,7 +1680,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* AUDIENCE QUIZ */}
             {slide.layout === 'audience-quiz' && slide.quiz && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Câu hỏi tương tác khán giả</p>
+                <p className="text-xs font-bold text-[#C8102E]">Câu hỏi tương tác khán giả</p>
                 <div>
                   <label className={LABEL_CLASS}>Câu hỏi chính</label>
                   <textarea
@@ -1765,7 +1765,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* QUOTE */}
             {slide.layout === 'quote' && slide.quote && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Trích dẫn & 3 Trụ cột</p>
+                <p className="text-xs font-bold text-[#C8102E]">Trích dẫn & 3 Trụ cột</p>
                 <div>
                   <label className={LABEL_CLASS}>Câu trích dẫn</label>
                   <textarea
@@ -1823,7 +1823,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             {/* CLOSING QA */}
             {slide.layout === 'closing-qa' && slide.closing && (
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <p className="text-xs font-bold text-[#0066B3]">Trang kết thúc & Tài liệu</p>
+                <p className="text-xs font-bold text-[#C8102E]">Trang kết thúc & Tài liệu</p>
                 {slide.closing.actionPillars.map((p, idx) => (
                   <div
                     key={idx}
@@ -1873,7 +1873,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
           <div className="space-y-5">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold text-[#0066B3]">Ghi chú diễn giả Slide {slide.id}</p>
+                <p className="text-xs font-bold text-[#C8102E]">Ghi chú diễn giả Slide {slide.id}</p>
                 <button
                   type="button"
                   onClick={() =>
@@ -1882,7 +1882,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                       'Ý trình bày mới...',
                     ])
                   }
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0066B3] hover:text-[#061B3A] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#C8102E] hover:text-[#5C3A21] cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Thêm ý
@@ -1911,7 +1911,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                         )
                       }
                       aria-label={`Xóa ghi chú ${idx + 1}`}
-                      className="p-2 rounded-lg text-slate-400 hover:text-[#F37021] hover:bg-slate-100 cursor-pointer"
+                      className="p-2 rounded-lg text-slate-400 hover:text-[#C8102E] hover:bg-[#FAF6F0] cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -1921,8 +1921,8 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
             </div>
 
             {/* Backup & Reset */}
-            <div className="pt-4 border-t border-slate-200 space-y-3">
-              <p className="text-xs font-bold text-[#061B3A]">
+            <div className="pt-4 border-t border-[#E8E1D9] space-y-3">
+              <p className="text-xs font-bold text-[#1E293B]">
                 Sao lưu & Khôi phục ({editedCount} slide đã chỉnh sửa)
               </p>
 
@@ -1931,7 +1931,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                   type="button"
                   onClick={handleExportJson}
                   disabled={editedCount === 0}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#0066B3] hover:bg-[#005291] disabled:opacity-40 text-white text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] disabled:opacity-40 text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Xuất JSON
@@ -1939,7 +1939,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => importInputRef.current?.click()}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#FAF6F0] hover:bg-[#E8E1D9]/60 text-[#1E293B] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   Nhập JSON
@@ -1954,7 +1954,7 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
               </div>
 
               {importMessage && (
-                <p className="text-xs text-[#0066B3] bg-[#0066B3]/10 rounded-lg px-3 py-2">
+                <p className="text-xs text-[#C8102E] bg-[#C8102E]/10 rounded-lg px-3 py-2">
                   {importMessage}
                 </p>
               )}
@@ -1965,14 +1965,14 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                     <button
                       type="button"
                       onClick={() => setConfirmResetAll(true)}
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[#F37021]/40 text-[#F37021] hover:bg-[#F37021]/10 text-xs font-semibold transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[#C8102E]/40 text-[#C8102E] hover:bg-[#C8102E]/10 text-xs font-semibold transition-colors cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
-                      Khôi phục toàn bộ {totalSlides} slides về báo cáo gốc
+                      Khôi phục toàn bộ {totalSlides} slides về mẫu khởi tạo
                     </button>
                   ) : (
-                    <div className="rounded-lg border border-[#F37021] bg-[#F37021]/10 p-3 space-y-2">
-                      <p className="text-xs font-semibold text-[#061B3A]">
+                    <div className="rounded-lg border border-[#C8102E] bg-[#C8102E]/8 p-3 space-y-2">
+                      <p className="text-xs font-semibold text-[#1E293B]">
                         Xác nhận xóa toàn bộ {editedCount} slide đã chỉnh sửa?
                       </p>
                       <div className="flex items-center gap-2">
@@ -1982,14 +1982,14 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
                             onResetAll();
                             setConfirmResetAll(false);
                           }}
-                          className="flex-1 py-1.5 rounded-md bg-[#F37021] text-white text-xs font-semibold cursor-pointer"
+                          className="flex-1 py-1.5 rounded-md bg-[#C8102E] text-white text-xs font-semibold cursor-pointer"
                         >
                           Xác nhận khôi phục
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmResetAll(false)}
-                          className="flex-1 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                          className="flex-1 py-1.5 rounded-md bg-white border border-[#E8E1D9] text-slate-700 text-xs font-semibold cursor-pointer"
                         >
                           Hủy
                         </button>
@@ -2004,15 +2004,15 @@ export const SlideEditorDrawer: React.FC<SlideEditorDrawerProps> = ({
       </div>
 
       {/* Footer */}
-      <div className="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
-        <span className="text-[11px] text-slate-500">
-          {isCustomized ? 'Đã lưu thay đổi' : 'Đang dùng dữ liệu báo cáo gốc Nhóm 5'}
+      <div className="px-5 py-3 border-t border-[#E8E1D9] bg-[#FAF6F0] flex items-center justify-between gap-2">
+        <span className="text-[11px] text-[#475569]">
+          {isCustomized ? 'Đã lưu thay đổi' : 'Đang dùng khung khởi tạo chuẩn KIDO'}
         </span>
         {isCustomized && (
           <button
             type="button"
             onClick={() => onResetSlide(slide.id)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-[#F37021] hover:text-[#F37021] text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] hover:text-[#C8102E] text-xs font-semibold text-[#1E293B] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Khôi phục slide này

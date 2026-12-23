@@ -84,10 +84,10 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
 
   const bgClass =
     slide.theme === 'dark'
-      ? 'bg-[#061B3A] text-white'
+      ? 'bg-[#2A1810] text-white'
       : slide.theme === 'muted'
-        ? 'bg-[#F4F6F9] text-slate-900'
-        : 'bg-white text-slate-900';
+        ? 'bg-[#FFFDF9] text-[#1E293B]'
+        : 'bg-white text-[#1E293B]';
 
   const animClass = effectiveEditMode
     ? ''
@@ -132,7 +132,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                 backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : `${peer.accentColor}12`,
               }}
               className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${
-                isDark ? 'text-white' : 'text-[#061B3A]'
+                isDark ? 'text-white' : 'text-[#1E293B]'
               }`}
             >
               <span
@@ -338,11 +338,11 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
           <div className="absolute top-4 right-6 z-30">{renderPeerStatusBadges()}</div>
         )}
 
-        {/* Persistent Corporate Clean FPT Brand Header on all inner slides */}
+        {/* Persistent Corporate Clean KIDO Brand Header on all inner slides */}
         {!isCover && (
           <header
             className={`relative z-10 flex items-center justify-between gap-4 px-8 lg:px-10 pt-3.5 pb-3 shrink-0 ${
-              isDark ? 'bg-[#061B3A]/75 backdrop-blur-xs' : 'bg-white/90 backdrop-blur-xs'
+              isDark ? 'bg-[#2A1810]/85 backdrop-blur-xs' : 'bg-[#FFFDF9]/95 backdrop-blur-xs'
             }`}
           >
             <FptLogo customLogoUrl={customLogoUrl} size="sm" onDark={isDark} />
@@ -351,17 +351,17 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
               {slide.chapterNumber > 0 ? (
                 <>
                   <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide shrink-0 ${
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wide shrink-0 ${
                       isDark
-                        ? 'bg-[#F37021]/20 text-[#FF9859] border border-[#F37021]/35'
-                        : 'bg-[#0066B3]/10 text-[#0066B3] border border-[#0066B3]/20'
+                        ? 'bg-[#D99B26]/20 text-[#FDE68A] border border-[#D99B26]/35'
+                        : 'bg-[#C8102E]/10 text-[#C8102E] border border-[#C8102E]/20'
                     }`}
                   >
-                    Câu {slide.chapterNumber}
+                    Phần {slide.chapterNumber}
                   </span>
                   <span
                     className={`text-xs font-semibold truncate ${
-                      isDark ? 'text-white/80' : 'text-slate-600'
+                      isDark ? 'text-white/85' : 'text-[#475569]'
                     }`}
                   >
                     {slide.chapterTitle}
@@ -369,10 +369,10 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                 </>
               ) : (
                 <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold truncate ${
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold truncate ${
                     isDark
                       ? 'bg-white/10 text-white/85 border border-white/15'
-                      : 'bg-[#F4F6F9] text-slate-600 border border-[#E2E8F0]'
+                      : 'bg-[#FAF6F0] text-[#5C3A21] border border-[#E8E1D9]'
                   }`}
                 >
                   {slide.chapterTitle}
@@ -384,25 +384,25 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
               <div className="hidden md:flex">{renderPeerStatusBadges()}</div>
 
               <div
-                className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold tabular-nums shrink-0 ${
+                className={`px-2.5 py-0.5 rounded-md font-mono text-[11px] font-bold tabular-nums shrink-0 ${
                   isDark
                     ? 'bg-white/10 text-white/90 border border-white/15'
-                    : 'bg-[#F4F6F9] text-[#061B3A] border border-[#E2E8F0]'
+                    : 'bg-[#FAF6F0] text-[#5C3A21] border border-[#E8E1D9]'
                 }`}
               >
-                {String(displayNumber).padStart(2, '0')} / {totalSlides}
+                {String(displayNumber).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
               </div>
             </div>
 
-            {/* Thin 2px Corporate FPT Tri-Color Gradient Accent Line */}
+            {/* Thin 2px Corporate KIDO Crimson -> Golden Crust Accent Line */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px]"
               style={{
                 background: isDark
-                  ? 'linear-gradient(90deg, rgba(0,102,179,0.85) 0%, rgba(243,112,33,0.9) 52%, rgba(13,177,75,0.85) 100%)'
-                  : 'linear-gradient(90deg, #0066B3 0%, #F37021 52%, #0DB14B 100%)',
-                opacity: isDark ? 0.85 : 0.75,
+                  ? 'linear-gradient(90deg, rgba(200,16,46,0.9) 0%, rgba(217,155,38,0.92) 60%, rgba(92,58,33,0.75) 100%)'
+                  : 'linear-gradient(90deg, #C8102E 0%, #D99B26 65%, #5C3A21 100%)',
+                opacity: isDark ? 0.9 : 0.8,
               }}
             />
           </header>

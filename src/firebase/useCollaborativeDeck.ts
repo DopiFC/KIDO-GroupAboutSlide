@@ -138,9 +138,9 @@ export function useCollaborativeDeck({
   const [demoRole, setDemoRole] = useState<UserRole>('viewer');
   const [demoEditors, setDemoEditors] = useState<AllowedEditorRecord[]>([
     {
-      email: 'nhom5_editor@fpt-deck.app',
-      username: 'nhom5_editor',
-      displayName: 'Cộng tác viên Nhóm 5',
+      email: 'kido_editor@fpt-deck.app',
+      username: 'kido_editor',
+      displayName: 'Cộng tác viên KIDO',
       authMethod: 'password',
       provisionedUid: 'demo-uid-1',
       addedBy: ADMIN_EMAIL,
@@ -234,7 +234,7 @@ export function useCollaborativeDeck({
   const normalizedUserEmail = useMemo(() => {
     if (isLocalDemoMode) {
       if (demoRole === 'admin') return ADMIN_EMAIL;
-      if (demoRole === 'editor') return 'nhom5_editor@fpt-deck.app';
+      if (demoRole === 'editor') return 'kido_editor@fpt-deck.app';
       return null;
     }
     return firebaseUser?.email ? normalizeEmail(firebaseUser.email) : null;
@@ -297,8 +297,8 @@ export function useCollaborativeDeck({
       if (demoRole === 'viewer') return null;
       return {
         uid: demoRole === 'admin' ? 'demo-admin' : 'demo-editor',
-        email: demoRole === 'admin' ? ADMIN_EMAIL : 'nhom5_editor@fpt-deck.app',
-        displayName: demoRole === 'admin' ? 'Admin FPT (Demo)' : 'Cộng tác viên Nhóm 5 (Demo)',
+        email: demoRole === 'admin' ? ADMIN_EMAIL : 'kido_editor@fpt-deck.app',
+        displayName: demoRole === 'admin' ? 'Admin KIDO (Demo)' : 'Cộng tác viên KIDO (Demo)',
         photoURL: '',
       };
     }
@@ -328,7 +328,7 @@ export function useCollaborativeDeck({
     });
   }, [defaultSlides]);
 
-  // 4. Lắng nghe realtime metadata `presentations/fpt-deck`
+  // 4. Lắng nghe realtime metadata `presentations/${DECK_ID}`
   useEffect(() => {
     if (isLocalDemoMode || !db) return;
     const deckRef = doc(db, 'presentations', DECK_ID);
@@ -395,7 +395,7 @@ export function useCollaborativeDeck({
     return () => unsub();
   }, [isLocalDemoMode, applyMergedCloudState]);
 
-  // 4B. Tự động khởi tạo tài liệu gốc `presentations/fpt-deck` ngay khi Admin hoặc Cộng tác viên kết nối
+  // 4B. Tự động khởi tạo tài liệu gốc `presentations/${DECK_ID}` ngay khi Admin hoặc Cộng tác viên kết nối
   // Giúp đồng bộ slide & trạng thái trực tuyến hoạt động tức thì mà không cần bấm nút khởi tạo thủ công
   useEffect(() => {
     if (
@@ -434,7 +434,7 @@ export function useCollaborativeDeck({
       });
   }, [isLocalDemoMode, canEdit, normalizedUserEmail, deckDocChecked, isCloudSeeded, defaultSlides]);
 
-  // 5. Lắng nghe realtime từng document slide `presentations/fpt-deck/slides`
+  // 5. Lắng nghe realtime từng document slide `presentations/${DECK_ID}/slides`
   useEffect(() => {
     if (isLocalDemoMode || !db) return;
     slidesInitialLoadedRef.current = false;

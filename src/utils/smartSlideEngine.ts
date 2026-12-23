@@ -10,7 +10,7 @@ import type {
 } from '../types/presentation';
 import { formatViNumber } from './presentation';
 
-export const FPT_SERIES_PALETTE = ['#0066B3', '#F37021', '#0DB14B', '#061B3A', '#64748B'] as const;
+export const FPT_SERIES_PALETTE = ['#C8102E', '#D99B26', '#15803D', '#5C3A21', '#64748B'] as const;
 
 export interface ParsedTabularResult {
   headers: string[];
@@ -874,7 +874,7 @@ export function analyzeSlideComposition(slide: SlideData): SlideCompositionAnaly
       },
       {
         id: 'rec-kpi-media',
-        label: '4 Thẻ KPI + Dải 2 ảnh FPT',
+        label: '4 Thẻ KPI + Dải 2 ảnh minh họa',
         reason: 'Cân bằng giữa thông số lớn ở nửa trên và 2 ảnh minh họa ở nửa dưới.',
         layout: 'big-kpi',
         hideMediaStrip: false,
@@ -989,7 +989,7 @@ export function autoBalanceSlideLayout(slide: SlideData): {
 
   if (next.textStyles && Object.keys(next.textStyles).length > 0) {
     next.textStyles = {};
-    adjustments.push('đồng bộ cỡ chữ chuẩn Mẫu 1');
+    adjustments.push('đồng bộ cỡ chữ chuẩn KIDO');
   }
 
   // Normalize image fits so no photo stretches or distorts

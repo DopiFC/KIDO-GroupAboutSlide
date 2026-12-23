@@ -97,7 +97,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
 
   const handleCopyCredentials = async () => {
     if (!lastProvisioned) return;
-    const text = `Thông tin đăng nhập chỉnh sửa slide FPT:\n- Link: ${shareUrl}\n- Email/User: ${lastProvisioned.email}\n- Password: ${lastProvisioned.password}`;
+    const text = `Thông tin đăng nhập chỉnh sửa slide KIDO:\n- Link: ${shareUrl}\n- Email/User: ${lastProvisioned.email}\n- Password: ${lastProvisioned.password}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopiedCreds(true);
@@ -155,24 +155,24 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
       aria-modal="true"
       aria-labelledby="share-modal-title"
       data-testid="share-permissions-modal"
-      className="fixed inset-0 z-50 bg-[#061B3A]/60 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#2A1810]/55 backdrop-blur-xs flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-xl bg-white rounded-2xl border border-[#E8E1D9] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-[#061B3A] text-white flex items-center justify-between gap-4">
+        <div className="px-6 py-4 bg-[#FFFDF9] border-b border-[#E8E1D9] text-[#1E293B] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#F37021] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#C8102E] flex items-center justify-center shrink-0">
               <Users className="w-4 h-4 text-white" />
             </div>
             <div className="min-w-0">
               <h2 id="share-modal-title" className="font-display text-base font-bold truncate">
                 Chia sẻ &amp; Phân quyền Cộng tác (Email/Mật khẩu)
               </h2>
-              <p className="text-xs text-white/75 truncate">
+              <p className="text-xs text-slate-500 truncate">
                 Admin cố định: {ADMIN_EMAIL}
                 {isLocalDemoMode ? ' (Chế độ Demo cục bộ)' : ''}
               </p>
@@ -182,7 +182,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng cửa sổ chia sẻ"
-            className="p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10 cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-500 hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -191,13 +191,13 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
         {/* Body */}
         <div className="p-6 space-y-5 overflow-y-auto">
           {/* 1. Sao chép link chỉ xem */}
-          <section className="rounded-xl bg-[#F4F6F9] border border-[#E2E8F0] p-4">
+          <section className="rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] p-4">
             <div className="flex items-center justify-between gap-2 mb-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#061B3A]">
-                <Link2 className="w-4 h-4 text-[#0066B3]" />
+              <div className="flex items-center gap-2 text-xs font-bold text-[#1E293B]">
+                <Link2 className="w-4 h-4 text-[#C8102E]" />
                 <span>Liên kết Chỉ xem &amp; Thuyết trình (Khách / Khán giả)</span>
               </div>
-              <span className="text-[11px] font-semibold text-[#0066B3]">Khóa sửa &amp; tải</span>
+              <span className="text-[11px] font-semibold text-[#C8102E]">Khóa sửa &amp; tải</span>
             </div>
             <p className="text-xs text-slate-600 mb-3 leading-relaxed">
               Người nhận link mở ngay toàn bộ {totalSlides} slide để trình chiếu, xem biểu đồ động và
@@ -210,7 +210,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                 value={shareUrl}
                 aria-label="Đường dẫn chỉ xem"
                 onFocus={(e) => e.currentTarget.select()}
-                className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs font-mono text-slate-700"
+                className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-[#E8E1D9] text-xs font-mono text-slate-700"
               />
               <button
                 type="button"
@@ -218,8 +218,8 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                 onClick={handleCopyLink}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   copiedLink
-                    ? 'bg-[#0DB14B] text-white'
-                    : 'bg-[#0066B3] hover:bg-[#005291] text-white'
+                    ? 'bg-[#15803D] text-white'
+                    : 'bg-[#C8102E] hover:bg-[#A60D26] text-white'
                 }`}
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -234,7 +234,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Cấp quyền Cộng tác viên ({allowedEditors.length})
               </h3>
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0DB14B]">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#15803D]">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Firestore RBAC
               </span>
@@ -244,7 +244,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
             <div
               role="tablist"
               aria-label="Hình thức cấp quyền"
-              className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F4F6F9] border border-[#E2E8F0]"
+              className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#FAF6F0] border border-[#E8E1D9]"
             >
               <button
                 type="button"
@@ -256,8 +256,8 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                 }}
                 className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   grantTab === 'password'
-                    ? 'bg-[#0066B3] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-[#061B3A]'
+                    ? 'bg-[#C8102E] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-[#1E293B]'
                 }`}
               >
                 <KeyRound className="w-3.5 h-3.5" />
@@ -273,8 +273,8 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                 }}
                 className={`inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   grantTab === 'existing-email'
-                    ? 'bg-[#0066B3] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-[#061B3A]'
+                    ? 'bg-[#C8102E] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-[#1E293B]'
                 }`}
               >
                 <Mail className="w-3.5 h-3.5" />
@@ -285,7 +285,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
             {grantTab === 'password' ? (
               <form
                 onSubmit={handleProvisionSubmit}
-                className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 space-y-2.5"
+                className="rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] p-3.5 space-y-2.5"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
@@ -298,8 +298,8 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                       data-testid="provision-username-input"
                       value={newUsername}
                       onChange={(e) => setNewUsername(e.target.value)}
-                      placeholder="vd: nhom5_hoang"
-                      className="w-full px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs text-slate-800 focus:border-[#0066B3] focus:outline-none"
+                      placeholder="vd: kido_thanhvien"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-[#E8E1D9] text-xs text-slate-800 focus:border-[#C8102E] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -311,8 +311,8 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                       data-testid="provision-displayname-input"
                       value={newDisplayName}
                       onChange={(e) => setNewDisplayName(e.target.value)}
-                      placeholder="vd: Mai Thanh Hoàng"
-                      className="w-full px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs text-slate-800 focus:border-[#0066B3] focus:outline-none"
+                      placeholder="vd: Nguyễn Minh Anh"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-[#E8E1D9] text-xs text-slate-800 focus:border-[#C8102E] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -328,7 +328,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                         setNewPassword(generateStrongPassword(10));
                         setShowNewPassword(true);
                       }}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066B3] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#C8102E] hover:underline cursor-pointer"
                     >
                       <Sparkles className="w-3 h-3" />
                       Tạo mật khẩu ngẫu nhiên
@@ -344,7 +344,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         placeholder="Nhập mật khẩu để gửi cho cộng tác viên"
-                        className="w-full pl-3 pr-9 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs font-mono text-slate-800 focus:border-[#0066B3] focus:outline-none"
+                        className="w-full pl-3 pr-9 py-2 rounded-lg bg-white border border-[#E8E1D9] text-xs font-mono text-slate-800 focus:border-[#C8102E] focus:outline-none"
                       />
                       <button
                         type="button"
@@ -363,7 +363,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                       type="submit"
                       data-testid="provision-submit-btn"
                       disabled={submitting || !newUsername.trim() || newPassword.length < 6}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#F37021] hover:bg-[#dc6117] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {submitting ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -384,13 +384,13 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="Nhập Email cộng tác viên (vd: thanhvien@gmail.com)"
-                  className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#E2E8F0] text-xs text-slate-800 focus:border-[#0066B3] focus:outline-none"
+                  className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#E8E1D9] text-xs text-slate-800 focus:border-[#C8102E] focus:outline-none"
                 />
                 <button
                   type="submit"
                   data-testid="add-editor-submit-btn"
                   disabled={submitting || !emailInput.trim()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#F37021] hover:bg-[#dc6117] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {submitting ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -404,28 +404,28 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
 
             {/* Temporary Credentials Copy Card right after provisioning */}
             {lastProvisioned && (
-              <div className="rounded-xl bg-[#0DB14B]/10 border border-[#0DB14B]/30 p-3.5 space-y-2">
+              <div className="rounded-xl bg-[#15803D]/10 border border-[#15803D]/30 p-3.5 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-bold text-[#097a34]">
+                  <p className="text-xs font-bold text-[#15803D]">
                     Tài khoản vừa cấp (hãy sao chép gửi ngay cho Cộng tác viên):
                   </p>
                   <button
                     type="button"
                     onClick={handleCopyCredentials}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0DB14B] text-white text-[11px] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#15803D] text-white text-[11px] font-semibold cursor-pointer"
                   >
                     {copiedCreds ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                     <span>{copiedCreds ? 'Đã sao chép!' : 'Sao chép Email/Pass'}</span>
                   </button>
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-xs font-mono bg-white/80 rounded-lg px-3 py-2 border border-[#0DB14B]/20">
+                <div className="grid grid-cols-2 gap-2 text-xs font-mono bg-white/80 rounded-lg px-3 py-2 border border-[#15803D]/20">
                   <div>
                     <span className="text-slate-500">Email: </span>
-                    <span className="font-bold text-[#061B3A]">{lastProvisioned.email}</span>
+                    <span className="font-bold text-[#1E293B]">{lastProvisioned.email}</span>
                   </div>
                   <div>
                     <span className="text-slate-500">Pass: </span>
-                    <span className="font-bold text-[#061B3A]">{lastProvisioned.password}</span>
+                    <span className="font-bold text-[#1E293B]">{lastProvisioned.password}</span>
                   </div>
                 </div>
               </div>
@@ -436,7 +436,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                 role="status"
                 className={`text-xs font-medium px-3 py-2 rounded-lg border ${
                   feedback.ok
-                    ? 'bg-[#0DB14B]/10 border-[#0DB14B]/30 text-[#097a34]'
+                    ? 'bg-[#15803D]/10 border-[#15803D]/30 text-[#15803D]'
                     : 'bg-red-50 border-red-200 text-red-700'
                 }`}
               >
@@ -445,14 +445,14 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
             )}
 
             {/* Authorized Users List */}
-            <div className="rounded-xl border border-[#E2E8F0] divide-y divide-slate-100 max-h-48 overflow-y-auto">
+            <div className="rounded-xl border border-[#E8E1D9] divide-y divide-slate-100 max-h-48 overflow-y-auto">
               {/* Fixed Admin row */}
-              <div className="px-3.5 py-2.5 flex items-center justify-between gap-3 bg-slate-50/70">
+              <div className="px-3.5 py-2.5 flex items-center justify-between gap-3 bg-[#FAF6F0]/70">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#061B3A] truncate">{ADMIN_EMAIL}</p>
+                  <p className="text-xs font-semibold text-[#1E293B] truncate">{ADMIN_EMAIL}</p>
                   <p className="text-[11px] text-slate-500">Toàn quyền chỉnh sửa, xuất file &amp; phân quyền</p>
                 </div>
-                <span className="px-2 py-0.5 rounded-md bg-[#061B3A] text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
+                <span className="px-2 py-0.5 rounded-md bg-[#C8102E] text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
                   Admin cố định
                 </span>
               </div>
@@ -466,14 +466,14 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                 allowedEditors.map((editor) => (
                   <div
                     key={editor.email}
-                    className="px-3.5 py-2.5 flex items-center justify-between gap-3 bg-white hover:bg-slate-50/60"
+                    className="px-3.5 py-2.5 flex items-center justify-between gap-3 bg-white hover:bg-[#FAF6F0]/50"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <p className="text-xs font-semibold text-slate-800 truncate">
                           {editor.email}
                         </p>
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 bg-[#0066B3]/10 text-[#0066B3]">
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 bg-[#C8102E]/10 text-[#C8102E]">
                           Email/Pass
                         </span>
                       </div>
@@ -502,10 +502,10 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
           </section>
 
           {/* 3. Khởi tạo / Đồng bộ toàn bộ slide gốc lên Cloud */}
-          <section className="rounded-xl border border-[#E2E8F0] p-4 bg-white">
+          <section className="rounded-xl border border-[#E8E1D9] p-4 bg-white">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-bold text-[#061B3A]">
+                <p className="text-xs font-bold text-[#1E293B]">
                   Đồng bộ {totalSlides} slide chuẩn lên Cloud Firestore
                 </p>
                 <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
@@ -527,12 +527,12 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                       void onSeedOriginalSlides();
                     }
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#061B3A] hover:bg-[#0b2a58] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#5C3A21] hover:bg-[#472C19] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {isSeedingCloud ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : (
-                    <CloudUpload className="w-3.5 h-3.5 text-[#0DB14B]" />
+                    <CloudUpload className="w-3.5 h-3.5 text-[#F3C669]" />
                   )}
                   <span>
                     {isSeedingCloud
@@ -550,7 +550,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                       setConfirmReseed(false);
                       await onSeedOriginalSlides();
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-[#F37021] text-white text-xs font-bold cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-bold cursor-pointer"
                   >
                     Xác nhận ghi đè
                   </button>

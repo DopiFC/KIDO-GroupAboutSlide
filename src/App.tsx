@@ -567,7 +567,7 @@ export default function App() {
         logoUrl: url,
         customImages: imagesRef.current,
       });
-      flashStatus('Đã cập nhật Logo FPT');
+      flashStatus('Đã cập nhật Logo KIDO');
     },
     [canEdit, recordUndoPoint, collab, flashStatus]
   );
@@ -582,7 +582,7 @@ export default function App() {
       logoUrl: null,
       customImages: imagesRef.current,
     });
-    flashStatus('Đã khôi phục Logo FPT gốc');
+    flashStatus('Đã khôi phục Logo KIDO gốc');
   }, [canEdit, recordUndoPoint, collab, flashStatus]);
 
   const handleReplaceImage = useCallback(
@@ -837,7 +837,7 @@ export default function App() {
       setSlides(nextSlides);
       collab.syncSingleSlide(updatedSlide, nextSlides, logoRef.current, imagesRef.current);
       flashStatus(
-        preset === 'group-roster' ? 'Đã chèn bảng Danh sách Nhóm 5' : 'Đã chèn bảng trống tùy chỉnh'
+        preset === 'group-roster' ? 'Đã chèn bảng Danh sách Nhóm' : 'Đã chèn bảng trống tùy chỉnh'
       );
     },
     [canEdit, recordUndoPoint, collab, flashStatus]
@@ -883,7 +883,7 @@ export default function App() {
       collab.syncSingleSlide(updatedSlide, nextSlides, logoRef.current, imagesRef.current);
       flashStatus(
         block.kind === 'icon'
-          ? 'Đã chèn Icon FPT vào slide'
+          ? 'Đã chèn Icon vào slide'
           : block.kind === 'gif'
             ? 'Đã chèn ảnh GIF động vào slide'
             : 'Đã chèn khối mới vào slide'
@@ -933,7 +933,7 @@ export default function App() {
       customImages,
     });
     const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-    triggerBlobDownload(blob, `FPT-Presentation-Project-${slides.length}slides.json`);
+    triggerBlobDownload(blob, `KIDO-Bakery-QC-Project-${slides.length}slides.json`);
     flashStatus('Đã xuất file dự án JSON');
   }, [canEdit, slides, customLogoUrl, customImages, flashStatus]);
 
@@ -982,8 +982,8 @@ export default function App() {
   const effectiveEditMode = canEdit && isEditMode;
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#F4F6F9]">
-      {/* Top Corporate Clean Mode Bar (RBAC-Gated) + Contextual Visual Edit Strip */}
+    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#FAF6F0]">
+      {/* Top Corporate Light Mode Bar (RBAC-Gated) + Contextual Visual Edit Strip */}
       <EditorWorkspaceBars
         slide={currentSlide}
         slides={slides}
@@ -1129,7 +1129,7 @@ export default function App() {
         )}
       </div>
 
-      {/* Bottom Presenter Control Bar + FPT Tri-Color Progress Bar */}
+      {/* Bottom Presenter Control Bar + KIDO Progress Bar */}
       <PresenterToolbar
         currentIndex={currentIndex}
         totalSlides={slides.length}

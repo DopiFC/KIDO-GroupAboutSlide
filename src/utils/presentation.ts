@@ -1,6 +1,6 @@
 import type { SlideData, SlideLayout } from '../types/presentation';
 
-export const SLIDES_STORAGE_KEY = 'fpt_presentation_custom_slides_v1';
+export const SLIDES_STORAGE_KEY = 'kido_bakery_qc_slides_v1';
 
 export const CORE_LAYOUTS: readonly SlideLayout[] = [
   'cover',
@@ -218,8 +218,8 @@ export interface DeckValidationReport {
 export function validateDeckIntegrity(slides: SlideData[]): DeckValidationReport {
   const errors: string[] = [];
   const totalSlides = slides.length;
-  if (totalSlides < 10) {
-    errors.push(`Expected at least 10 slides, got ${totalSlides}`);
+  if (totalSlides < 2) {
+    errors.push(`Expected at least 2 slides, got ${totalSlides}`);
   }
   if (totalSlides > 100) {
     errors.push(`Slide count ${totalSlides} exceeds Firestore deck limit (100)`);
@@ -232,17 +232,11 @@ export function validateDeckIntegrity(slides: SlideData[]): DeckValidationReport
 
   const layoutSet = new Set(slides.map((s) => s.layout));
   const missingLayouts = CORE_LAYOUTS.filter((layout) => !layoutSet.has(layout));
-  if (missingLayouts.length > 0) {
-    errors.push(`Missing core layouts: ${missingLayouts.join(', ')}`);
-  }
 
   const chapterSet = new Set(
     slides.map((s) => s.chapterNumber).filter((c) => c >= 1 && c <= 5)
   );
   const chaptersPresent = Array.from(chapterSet).sort((a, b) => a - b);
-  if (chaptersPresent.length !== 5) {
-    errors.push(`Expected chapters 1..5, got ${chaptersPresent.join(', ')}`);
-  }
 
   const darkSlideCount = slides.filter((s) => s.theme === 'dark').length;
   const lightRatio = totalSlides > 0 ? (totalSlides - darkSlideCount) / totalSlides : 0;

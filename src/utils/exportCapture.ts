@@ -9,22 +9,22 @@ const FALLBACK_PLACEHOLDER_SVG = `data:image/svg+xml;charset=utf-8,${encodeURICo
   `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
     <defs>
       <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#061B3A"/>
-        <stop offset="55%" stop-color="#0066B3"/>
-        <stop offset="100%" stop-color="#0DB14B"/>
+        <stop offset="0%" stop-color="#2A1810"/>
+        <stop offset="55%" stop-color="#C8102E"/>
+        <stop offset="100%" stop-color="#D99B26"/>
       </linearGradient>
     </defs>
     <rect width="800" height="500" fill="url(#g)"/>
-    <rect x="330" y="210" width="40" height="40" rx="8" fill="#0066B3"/>
-    <rect x="380" y="210" width="40" height="40" rx="8" fill="#F37021"/>
-    <rect x="430" y="210" width="40" height="40" rx="8" fill="#0DB14B"/>
-    <text x="400" y="290" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">FPT CORPORATION</text>
+    <rect x="330" y="198" width="140" height="54" rx="12" fill="#C8102E"/>
+    <rect x="330" y="258" width="140" height="6" rx="3" fill="#D99B26"/>
+    <text x="400" y="233" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="3" text-anchor="middle">KIDO</text>
+    <text x="400" y="295" fill="#FFFDF9" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">TẬP ĐOÀN KIDO · NGÀNH HÀNG BÁNH</text>
   </svg>`
 )}`;
 
 export function getSlideExportBackground(theme: SlideTheme): string {
-  if (theme === 'dark') return '#061B3A';
-  if (theme === 'muted') return '#F4F6F9';
+  if (theme === 'dark') return '#2A1810';
+  if (theme === 'muted') return '#FAF6F0';
   return '#FFFFFF';
 }
 

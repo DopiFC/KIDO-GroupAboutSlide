@@ -5,11 +5,14 @@
   --font-sans: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-fpt-blue: #0066B3;
-  --color-fpt-orange: #F37021;
-  --color-fpt-green: #0DB14B;
-  --color-fpt-navy: #061B3A;
-  --color-fpt-surface: #F4F6F9;
+  --color-kido-red: #C8102E;
+  --color-kido-crimson: #D71920;
+  --color-kido-gold: #D99B26;
+  --color-kido-brown: #5C3A21;
+  --color-kido-green: #15803D;
+  --color-kido-cream: #FFFDF9;
+  --color-kido-surface: #F8F9FA;
+  --color-kido-ink: #1E293B;
 }
 
 @layer base {
@@ -335,14 +338,14 @@
   animation: iconBarWave 2.4s ease-in-out 0.5s infinite;
 }
 
-/* Subtle executive dot-grid textures for Corporate Clean slides */
+/* Subtle warm executive dot-grid textures for KIDO Light Mode slides */
 .slide-dot-grid-light {
-  background-image: radial-gradient(rgba(6, 27, 58, 0.065) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(92, 58, 33, 0.06) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
 .slide-dot-grid-dark {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 253, 249, 0.085) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -365,27 +368,27 @@
 
 .edit-snap-grid {
   background-image:
-    linear-gradient(to right, rgba(0, 102, 179, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 102, 179, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(200, 16, 46, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 16, 46, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .editable-inline:hover {
-  outline: 1.5px dashed rgba(0, 102, 179, 0.55);
+  outline: 1.5px dashed rgba(200, 16, 46, 0.55);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 .editable-inline:focus {
-  outline: 2px solid #0066B3;
+  outline: 2px solid #C8102E;
   outline-offset: 3px;
   border-radius: 6px;
-  background-color: rgba(0, 102, 179, 0.05);
+  background-color: rgba(200, 16, 46, 0.05);
 }
 
 [data-peer-editor] {
   position: relative;
-  outline: 2px solid var(--peer-color, #F37021);
+  outline: 2px solid var(--peer-color, #D99B26);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -398,7 +401,7 @@
   z-index: 35;
   pointer-events: none;
   user-select: none;
-  background-color: var(--peer-color, #F37021);
+  background-color: var(--peer-color, #D99B26);
   color: #ffffff;
   font-family: var(--font-sans);
   font-size: 10px;
@@ -408,7 +411,7 @@
   padding: 4px 7px;
   border-radius: 5px;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(6, 27, 58, 0.22);
+  box-shadow: 0 2px 6px rgba(30, 41, 59, 0.22);
 }
 
 /* Viewer anti-download, anti-drag & print protection (not applied for Admin/Editor) */
@@ -441,7 +444,7 @@
     font-family: var(--font-sans);
     font-size: 20px;
     font-weight: 700;
-    color: #061B3A;
+    color: #1E293B;
     background: #ffffff;
   }
 }

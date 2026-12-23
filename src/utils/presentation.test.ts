@@ -21,131 +21,33 @@ import {
 } from './smartSlideEngine';
 import { slidesData } from '../data/slidesData';
 
-test('slidesData passes flexible integrity checks with 56 slides, 5 chapters, and >= 85% light slides', () => {
+test('slidesData provides a clean-slate 2-slide KIDO Bakery QC starter deck in Light Mode with zero FPT leakage', () => {
   const report = validateDeckIntegrity(slidesData);
-  assert.equal(report.totalSlides, 56, 'Deck should contain 56 slides tailored to FPT - Nhom 5.docx');
-  assert.deepEqual(report.chaptersPresent, [1, 2, 3, 4, 5]);
-  assert.deepEqual(report.missingLayouts, []);
-  assert.equal(report.darkSlideCount, 7, 'Only Cover, 5 Chapter Dividers, and Closing should be dark');
-  assert.ok(report.lightRatio >= 0.85, `Expected >= 85% light slides, got ${report.lightRatio}`);
+  assert.equal(report.totalSlides, 2, 'Starter deck should contain exactly 2 clean-slate slides (Cover + Sample Content)');
+  assert.equal(report.darkSlideCount, 0, 'Both KIDO starter slides should use Light Mode');
+  assert.equal(report.lightRatio, 1, 'Expected 100% light slides for KIDO starter deck');
   assert.equal(report.isValid, true, `Validation errors: ${report.errors.join('; ')}`);
 
-  // No dummy quiz slides should exist in the faithful report deck
-  const quizzes = slidesData.filter((s) => s.layout === 'audience-quiz');
-  assert.equal(quizzes.length, 0, 'Deck must not contain fabricated quiz slides');
-});
+  // Slide 1 Cover + Slide 2 Sample Content
+  assert.equal(slidesData[0].id, 1);
+  assert.equal(slidesData[0].layout, 'cover');
+  assert.equal(slidesData[0].theme, 'light');
+  assert.ok(slidesData[0].title.includes('QUẢN TRỊ CHẤT LƯỢNG'));
+  assert.ok(slidesData[0].title.includes('KIDO'));
 
-test('slidesData follows exact FPT - Nhom 5 sequence across all 5 Câu with clean semantic headings (no 3.1-style prefixes)', () => {
-  const expectSequence = (chapterNumber: number, markers: string[], label: string) => {
-    const indices = markers.map((m) =>
-      slidesData.findIndex(
-        (s) => s.chapterNumber === chapterNumber && (s.kicker.includes(m) || s.title.includes(m))
-      )
-    );
-    indices.forEach((idx, i) => {
-      assert.ok(idx >= 0, `${label}: missing section ${markers[i]}`);
-      if (i > 0) {
-        assert.ok(
-          idx >= indices[i - 1],
-          `${label}: expected ${markers[i - 1]}(${indices[i - 1]}) <= ${markers[i]}(${idx})`
-        );
-      }
-    });
-  };
+  assert.equal(slidesData[1].id, 2);
+  assert.equal(slidesData[1].theme, 'light');
 
-  expectSequence(1, ['Giới thiệu doanh nghiệp', 'Nguồn số liệu', 'Bảng 1.1'], 'Câu 1');
-  expectSequence(2, ['Phân tích dọc', 'Phân tích ngang', 'Kết luận Câu 2'], 'Câu 2');
-  expectSequence(
-    3,
-    ['Khả năng thanh khoản', 'Cơ cấu nguồn vốn', 'Hiệu quả luân chuyển vốn', 'Khả năng sinh lời', 'Chất lượng dòng tiền', 'Phân tích DuPont', 'Đánh giá chung'],
-    'Câu 3'
-  );
-  expectSequence(
-    4,
-    ['Lợi thế ngành', 'Bảng 4.1', 'Đối thủ cạnh tranh', 'Bảng 4.6', 'Cập nhật năm 2026', 'Kết luận Câu 4'],
-    'Câu 4'
-  );
-  expectSequence(
-    5,
-    ['Rủi ro Chiến lược', 'Rủi ro tín dụng', 'Rủi ro tỷ giá', 'Rủi ro đầu tư dài hạn', 'Bảng 5.1', 'Bảng 5.2', 'Bảng 5.3'],
-    'Câu 5'
-  );
+  // Strict zero FPT / Nhóm 5 / Văn Lang / old duration copy leakage
+  const serialized = JSON.stringify(slidesData);
+  assert.equal(/\bFPT\b|Nhóm 5|Nhom 5|Văn Lang|Van Lang/i.test(serialized), false, 'Starter deck must not contain FPT/Nhóm 5/Văn Lang');
+  assert.equal(/durationMinutes|estimatedMinutes|90:00|phút\/slide|90 phút|1\.5 phút/i.test(serialized), false);
 
-  // Zero section-number prefixes (e.g., "3.1.", "4.1.1.", "Mục 1.1 – 1.3") in kickers, chapter topics, tab labels, or Slide 2 metrics
+  // Zero section-number prefixes (e.g., "3.1.", "4.1.1.") in kickers
   const sectionNumberPrefixRe = /(?:^|·\s*|&\s*)[1-5]\.\d+(?:\.\d+)?\.?|\bMục\s+[1-5]\.\d+/;
   for (const s of slidesData) {
-    assert.equal(
-      sectionNumberPrefixRe.test(s.kicker),
-      false,
-      `Slide ${s.id} kicker should not contain section numbering prefix: "${s.kicker}"`
-    );
-    for (const topic of s.sectionMeta?.topics ?? []) {
-      assert.equal(
-        sectionNumberPrefixRe.test(topic),
-        false,
-        `Slide ${s.id} chapter topic should not contain section numbering prefix: "${topic}"`
-      );
-    }
-    for (const tab of s.tabs ?? []) {
-      assert.equal(
-        sectionNumberPrefixRe.test(tab.label),
-        false,
-        `Slide ${s.id} tab label should not contain section numbering prefix: "${tab.label}"`
-      );
-    }
-    for (const step of s.timeline?.steps ?? []) {
-      assert.equal(
-        sectionNumberPrefixRe.test(step.metric ?? ''),
-        false,
-        `Slide ${s.id} timeline metric should not contain section numbering prefix: "${step.metric}"`
-      );
-    }
+    assert.equal(sectionNumberPrefixRe.test(s.kicker), false);
   }
-
-  // Slide IDs must be strictly sequential 1..56
-  slidesData.forEach((s, i) => {
-    assert.equal(s.id, i + 1, `Slide at index ${i} should have id ${i + 1}, got ${s.id}`);
-  });
-});
-
-test('slidesData contains zero presentation duration or timer strings', () => {
-  const serialized = JSON.stringify(slidesData);
-  assert.equal(/durationMinutes|estimatedMinutes|90:00|phút\/slide|90 phút|1\.5 phút/i.test(serialized), false);
-});
-
-test('slidesData preserves 100% faithful & strictly reconciled numbers from FPT - Nhom 5.docx', () => {
-  const fullJson = JSON.stringify(slidesData);
-
-  // Table 1.1 headline 2025 figures in triệu đồng
-  assert.ok(fullJson.includes('70.112.825'), 'Must include 2025 DTT 70.112.825 triệu đồng');
-  assert.ok(fullJson.includes('11.232.339'), 'Must include 2025 LNST 11.232.339 triệu đồng');
-
-  // Reconciled prose unit typos against source tables (triệu đồng)
-  assert.ok(fullJson.includes('12.032.915'), 'Must reconcile TSCĐ 2022 to 12.032.915 triệu đồng');
-  assert.ok(fullJson.includes('1.315.270'), 'Must reconcile TSDD dài hạn 2023 to 1.315.270 triệu đồng');
-  assert.ok(fullJson.includes('5.357.267'), 'Must reconcile VLĐ ròng 2021 to 5.357.267 triệu đồng');
-
-  // Reconciled Bảng 4.7 LNTT bridge 2024 -> 2025
-  assert.ok(fullJson.includes('480.197') || fullJson.includes('480197'), 'Must include reconciled +480.197');
-  assert.ok(fullJson.includes('1.180.905') || fullJson.includes('1180905'), 'Must include reconciled +1.180.905');
-  assert.ok(fullJson.includes('263.286') || fullJson.includes('263286'), 'Must include reconciled −263.286');
-  assert.ok(fullJson.includes('265.161') || fullJson.includes('265161'), 'Must include reconciled +265.161');
-  assert.ok(fullJson.includes('47.371') || fullJson.includes('47371'), 'Must include reconciled +47.371');
-
-  // Bảng 5.1 sensitivity & Bảng 5.2 liquidity & 10T/2026 actuals
-  assert.ok(fullJson.includes('701.128') || fullJson.includes('701128'), 'Must include Bảng 5.1 −701.128');
-  assert.ok(fullJson.includes('1.013.604') || fullJson.includes('1013604'), 'Must include Bảng 5.1 −1.013.604');
-  assert.ok(fullJson.includes('1.069.941') || fullJson.includes('1069941'), 'Must include Bảng 5.2 1.069.941');
-  assert.ok(fullJson.includes('44.959.000') || fullJson.includes('44959000'), 'Must include 10T/2026 DTT');
-  assert.ok(fullJson.includes('3.291.860') || fullJson.includes('3291860'), 'Must include 10T/2026 LNTT');
-
-  // Closing slide: all 17 references and all 8 Nhóm 5 members
-  const closingSlide = slidesData[slidesData.length - 1];
-  assert.equal(closingSlide.layout, 'closing-qa');
-  assert.equal(closingSlide.closing?.references.length, 17, 'Closing slide must include all 17 references');
-  assert.equal(closingSlide.closing?.teamMembers.length, 8, 'Closing slide must list all 8 Nhóm 5 members');
-  const refsText = (closingSlide.closing?.references ?? []).join(' ');
-  assert.ok(refsText.includes('Lê Phan Thanh Hòa') && refsText.includes('VCSC'), 'References must include textbook and VCSC');
 });
 
 test('parseAnimatedValue and formatAnimatedStep handle Vietnamese KPI numbers cleanly', () => {
@@ -173,18 +75,18 @@ test('parseAnimatedValue and formatAnimatedStep handle Vietnamese KPI numbers cl
 });
 
 test('mergeSlidesWithOverrides and parseDeckOverridesJson persist and validate slide edits', () => {
-  const editedSlide = { ...slidesData[6], title: 'Tiêu đề tùy chỉnh' };
+  const editedSlide = { ...slidesData[1], title: 'Tiêu đề tùy chỉnh' };
   const merged = mergeSlidesWithOverrides(slidesData, { [editedSlide.id]: editedSlide });
-  assert.equal(merged[6].title, 'Tiêu đề tùy chỉnh');
+  assert.equal(merged[1].title, 'Tiêu đề tùy chỉnh');
   assert.equal(merged[0].title, slidesData[0].title);
 
   const json = JSON.stringify({
-    7: editedSlide,
+    2: editedSlide,
     999: { id: 999, title: 'Out of bounds', layout: 'big-kpi' },
   });
   const parsed = parseDeckOverridesJson(json);
   assert.ok(parsed);
-  assert.equal(parsed[7]?.title, 'Tiêu đề tùy chỉnh');
+  assert.equal(parsed[2]?.title, 'Tiêu đề tùy chỉnh');
   assert.equal(parsed[999], undefined);
   assert.equal(parseDeckOverridesJson('not-json'), null);
 });
@@ -267,20 +169,24 @@ test('smartSlideEngine parses Word/Excel tables, analyzes trends, recommends cha
   assert.equal(waterfallRecs[0].kind, 'waterfall', 'Should recommend waterfall for profit bridge');
 
   // Matrix table direct analysis
-  const tableSlide = slidesData.find((s) => s.layout === 'ecosystem-matrix' && s.matrix?.table.rows.length);
-  assert.ok(tableSlide?.matrix);
-  const mxAnalysis = analyzeMatrixTable(tableSlide.matrix.table);
+  const mxAnalysis = analyzeMatrixTable(parsed.matrixTable);
   assert.ok(mxAnalysis.chartConfig && mxAnalysis.analysis);
 
   // Slide composition profiling & auto-balance layout
-  const chartSlide = slidesData.find((s) => s.layout === 'data-chart');
-  assert.ok(chartSlide);
-  assert.equal(analyzeSlideComposition(chartSlide).profile, 'data-visual');
+  const syntheticChartSlide = {
+    ...slidesData[1],
+    layout: 'data-chart' as const,
+    chart: {
+      config: parsed.chartConfig,
+      insights: [{ label: 'Chỉ số mẫu', value: '100%', text: 'Nhận định mẫu', accent: 'blue' as const }],
+    },
+  };
+  assert.equal(analyzeSlideComposition(syntheticChartSlide).profile, 'data-visual');
 
   const driftedSlide = {
-    ...tableSlide,
+    ...slidesData[1],
     blockTransforms: { 'table-box': { dx: 48, dy: 36 } },
-    textStyles: { title: { fontSize: 'xl' as const, color: '#F37021' } },
+    textStyles: { title: { fontSize: 'xl' as const, color: '#C8102E' } },
   };
   const { balancedSlide, summary } = autoBalanceSlideLayout(driftedSlide);
   assert.deepEqual(balancedSlide.blockTransforms, {});
@@ -288,11 +194,11 @@ test('smartSlideEngine parses Word/Excel tables, analyzes trends, recommends cha
   assert.ok(summary.includes('căn thẳng') || summary.includes('chuẩn hóa'));
 });
 
-test('buildPptxDeck generates a valid OOXML .pptx archive for all 56 slides', async () => {
+test('buildPptxDeck generates a valid OOXML .pptx archive for KIDO starter slides', async () => {
   const { buildPptxDeck, formatSpeakerNotes, sanitizeHex } = await import('./exportPptx');
 
-  assert.equal(sanitizeHex('#0066b3'), '0066B3');
-  assert.equal(sanitizeHex('invalid'), '0066B3');
+  assert.equal(sanitizeHex('#c8102e'), 'C8102E');
+  assert.equal(sanitizeHex('invalid'), 'C8102E');
   assert.ok(formatSpeakerNotes(slidesData[0]).includes('Slide 1'));
 
   let progressCalls = 0;
@@ -305,29 +211,28 @@ test('buildPptxDeck generates a valid OOXML .pptx archive for all 56 slides', as
   assert.equal(progressCalls, slidesData.length, `Should process all ${slidesData.length} slides`);
 
   const raw = (await pptx.write({ outputType: 'uint8array' })) as Uint8Array;
-  assert.ok(raw.byteLength > 40_000, `Expected substantial .pptx binary, got ${raw.byteLength} bytes`);
+  assert.ok(raw.byteLength > 20_000, `Expected substantial .pptx binary, got ${raw.byteLength} bytes`);
   // OOXML .pptx files are ZIP archives starting with magic bytes "PK" (0x50, 0x4B)
   assert.equal(raw[0], 0x50, 'PPTX archive must start with ZIP byte P');
   assert.equal(raw[1], 0x4b, 'PPTX archive must start with ZIP byte K');
 });
 
-test('curated FPT image assets exist and visual layouts have clean coverage', async () => {
+test('curated KIDO bakery QC image assets exist with zero FPT references', async () => {
   const { ALL_IMAGE_KEYS, DEFAULT_IMAGE_ASSETS, getSlideVisualImages } = await import(
     '../data/assets'
   );
-  assert.equal(ALL_IMAGE_KEYS.length, 8, 'Expected 8 curated FPT image assets');
+  assert.equal(ALL_IMAGE_KEYS.length, 8, 'Expected 8 mapped image asset keys for schema compatibility');
   for (const key of ALL_IMAGE_KEYS) {
-    assert.ok(DEFAULT_IMAGE_ASSETS[key].src.startsWith('./images/'));
+    const asset = DEFAULT_IMAGE_ASSETS[key];
+    assert.ok(asset.src.startsWith('./images/kido_'), `Asset ${key} should point to KIDO bakery imagery`);
+    assert.equal(/\bfpt\b/i.test(JSON.stringify(asset)), false, `Asset ${key} must not contain FPT strings`);
   }
 
   const withImages = slidesData.filter((s) => getSlideVisualImages(s).length > 0);
-  assert.ok(
-    withImages.length >= 15,
-    `Expected rich visual imagery across narrative/KPI slides, got ${withImages.length}/${slidesData.length}`
-  );
+  assert.ok(withImages.length >= 1, 'Sample content slide should have KIDO imagery attached');
 });
 
-test('editorHelpers supports lossless 10-layout switching, matrix<->chart conversion, slide CRUD, and JSON round-trip', async () => {
+test('editorHelpers supports lossless 11-layout switching, matrix<->chart conversion, slide CRUD, and JSON round-trip', async () => {
   const {
     convertSlideToLayout,
     createFreeformBlock,
@@ -346,8 +251,8 @@ test('editorHelpers supports lossless 10-layout switching, matrix<->chart conver
   assert.equal(snapToGrid(19, 12), 24);
   assert.equal(snapToGrid(5, 12), 0);
 
-  // Lossless switch across all 10 presets + ecosystem-matrix
-  const sample = slidesData[3];
+  // Lossless switch across all 11 presets
+  const sample = slidesData[1];
   for (const preset of LAYOUT_PRESETS) {
     const converted = convertSlideToLayout(sample, preset.layout, preset.imagePosition);
     assert.equal(converted.layout, preset.layout);
@@ -356,27 +261,27 @@ test('editorHelpers supports lossless 10-layout switching, matrix<->chart conver
   }
 
   // Lossless chart -> ecosystem-matrix and ecosystem-matrix -> data-chart
-  const chartSample = slidesData.find((s) => s.layout === 'data-chart')!;
+  const chartSample = convertSlideToLayout(sample, 'data-chart');
   const asMatrix = convertSlideToLayout(chartSample, 'ecosystem-matrix', undefined, true);
   assert.equal(asMatrix.layout, 'ecosystem-matrix');
   assert.equal(asMatrix.hideMediaStrip, true);
   assert.ok((asMatrix.matrix?.table.rows.length ?? 0) >= 1);
 
-  const matrixSample = slidesData.find((s) => s.layout === 'ecosystem-matrix')!;
-  const asChart = convertSlideToLayout({ ...matrixSample, chart: undefined }, 'data-chart');
+  const asChart = convertSlideToLayout({ ...asMatrix, chart: undefined }, 'data-chart');
   assert.equal(asChart.layout, 'data-chart');
   assert.ok((asChart.chart?.config.series.length ?? 0) >= 1);
 
-  // Reorder, duplicate, create, delete
-  const reordered = reorderSlides(slidesData, 0, 2);
-  assert.equal(reordered[2].id, slidesData[0].id);
-
+  // Reorder, duplicate, create, delete (also verify no FPT copy in newly created slides)
   const duped = duplicateSlideAt(slidesData, 1);
   assert.equal(duped.length, slidesData.length + 1);
   assert.ok(duped[2].title.includes('(Bản sao)'));
 
+  const reordered = reorderSlides(duped, 0, 2);
+  assert.equal(reordered[2].id, duped[0].id);
+
   const added = createNewSlideAfter(duped, 0);
   assert.equal(added.length, slidesData.length + 2);
+  assert.equal(/\bfpt\b/i.test(JSON.stringify(added[1])), false, 'Newly created slide must not contain FPT');
 
   const deleted = deleteSlideAt(added, 1);
   assert.equal(deleted.length, slidesData.length + 1);
@@ -388,10 +293,10 @@ test('editorHelpers supports lossless 10-layout switching, matrix<->chart conver
   assert.equal(blockChart.chartConfig?.kind, 'grouped-bar');
 
   const slideWithBlocks = {
-    ...convertSlideToLayout(slidesData[4], 'bento-gallery'),
+    ...convertSlideToLayout(slidesData[1], 'bento-gallery'),
     freeBlocks: [blockText, blockImg, blockChart],
   };
-  const photoSlide = convertSlideToLayout(slidesData[6], 'photo-showcase');
+  const photoSlide = convertSlideToLayout(slidesData[1], 'photo-showcase');
   const stacked100Slide = {
     ...chartSample,
     chart: chartSample.chart
@@ -405,13 +310,13 @@ test('editorHelpers supports lossless 10-layout switching, matrix<->chart conver
   const json = serializeProjectState({
     slides: [slideWithBlocks, photoSlide, stacked100Slide],
     customLogoUrl: 'data:image/png;base64,iVBORw0KGgo=',
-    customImages: { campus: 'https://example.com/fpt.jpg' },
+    customImages: { campus: 'https://example.com/kido-bakery.jpg' },
   });
   const parsed = parseProjectState(json, slidesData);
   assert.ok(parsed);
   assert.equal(parsed.slides.length, 3);
   assert.equal(parsed.slides[0].freeBlocks?.length, 3);
-  assert.equal(parsed.customImages.campus, 'https://example.com/fpt.jpg');
+  assert.equal(parsed.customImages.campus, 'https://example.com/kido-bakery.jpg');
 
   // Verify PPTX builds cleanly for bento-gallery, photo-showcase, and stacked-100 charts
   const pptx = buildPptxDeck([slideWithBlocks, photoSlide, stacked100Slide]);
@@ -645,16 +550,17 @@ test('Viewer export lockout blocks PDF and PPTX export functions when canEdit is
   assert.equal(mode1Raw[1], 0x4b);
 
   // Mode 2: Editable 16:9 PPTX with Icon + GIF freeform blocks and 2x chart PNG snapshot
+  const { convertSlideToLayout } = await import('./editorHelpers');
   const iconBlk = createIconFreeformBlock({
     iconKey: 'ai-chip',
-    iconColor: '#0066B3',
-    iconLabel: 'FPT AI Factory',
+    iconColor: '#C8102E',
+    iconLabel: 'Kiểm soát QC KIDO',
   });
   const gifBlk = createGifFreeformBlock({
     gifUrl: dummyPng,
     imageCaption: 'Demo GIF',
   });
-  const chartSlide = slidesData.find((s) => s.layout === 'data-chart')!;
+  const chartSlide = convertSlideToLayout(slidesData[1], 'data-chart');
   const enrichedSlide = {
     ...chartSlide,
     boxStyle: 'insight-callout' as const,
@@ -685,10 +591,11 @@ test('ExecutiveIcons semantic matcher and 5 Corporate Box styles work determinis
   } = await import('../components/BoxStyleHelpers');
 
   assert.equal(EXECUTIVE_ICON_CATALOG.length, 10, 'Should provide 10 built-in executive SVG icons');
-  assert.equal(pickSemanticIconForText('Cảnh báo rủi ro tỷ giá JPY/USD'), 'risk-alert');
-  assert.equal(pickSemanticIconForText('Đầu tư AI Factory & GPU Cloud'), 'ai-chip');
-  assert.equal(pickSemanticIconForText('Dòng tiền hoạt động CFO mạnh mẽ'), 'cash-flow');
-  assert.equal(pickSemanticIconForText('Tăng trưởng CAGR +18,4%/năm'), 'growth-trend');
+  assert.equal(pickSemanticIconForText('Cảnh báo rủi ro điểm kiểm soát CCP'), 'risk-alert');
+  assert.equal(pickSemanticIconForText('Dây chuyền tự động & cảm biến truy xuất nguồn gốc'), 'ai-chip');
+  assert.equal(pickSemanticIconForText('Luân chuyển tồn kho FEFO chuỗi cung ứng'), 'cash-flow');
+  assert.equal(pickSemanticIconForText('Chứng nhận an toàn thực phẩm ISO 22000 và HACCP'), 'shield-check');
+  assert.equal(pickSemanticIconForText('Tăng trưởng năng suất & hiệu quả sản xuất'), 'growth-trend');
 
   assert.equal(BOX_STYLE_OPTIONS.length, 5, 'Should expose exactly 5 corporate box styles');
   for (const opt of BOX_STYLE_OPTIONS) {
@@ -707,10 +614,10 @@ test('Live collaboration helpers assign stable colors, describe editing fields, 
     shouldAcceptRemoteSlideUpdate,
   } = await import('../firebase/rbac');
 
-  // Admin always receives FPT Blue; collaborators receive deterministic palette hex
-  assert.equal(pickCollaboratorColor('nhgb2605@gmail.com', 'admin'), '#0066B3');
-  const peerColorA = pickCollaboratorColor('nhom5_lan@fpt-deck.app', 'editor');
-  const peerColorB = pickCollaboratorColor('nhom5_lan@fpt-deck.app', 'editor');
+  // Admin always receives KIDO Crimson Red; collaborators receive deterministic palette hex
+  assert.equal(pickCollaboratorColor('nhgb2605@gmail.com', 'admin'), '#C8102E');
+  const peerColorA = pickCollaboratorColor('member_lan@fpt-deck.app', 'editor');
+  const peerColorB = pickCollaboratorColor('member_lan@fpt-deck.app', 'editor');
   assert.equal(peerColorA, peerColorB);
   assert.match(peerColorA, /^#[0-9A-Fa-f]{6}$/);
 
@@ -769,7 +676,7 @@ test('Undo/Redo history, blank slide, table/chart insertion, element hiding, and
 
   // 1. Undo/Redo history with rapid-edit coalescing & cap
   const baseSnap = {
-    slides: slidesData.slice(0, 3),
+    slides: slidesData.slice(0, 2),
     currentIndex: 0,
     customLogoUrl: null,
     customImages: {},
@@ -812,7 +719,7 @@ test('Undo/Redo history, blank slide, table/chart insertion, element hiding, and
   }
   assert.equal(capped.past.length, MAX_HISTORY_STEPS);
 
-  // 2. Blank slide creation + Table (Group 5 roster & blank) + 5 Chart presets
+  // 2. Blank slide creation + Editable Team Roster & Blank Table + 5 Chart presets
   const withBlank = createBlankSlideAfter(slidesData.slice(0, 2), 0);
   assert.equal(withBlank.length, 3);
   assert.equal(withBlank[1].layout, 'blank');
@@ -820,9 +727,8 @@ test('Undo/Redo history, blank slide, table/chart insertion, element hiding, and
 
   const rosterTable = createTableFreeformBlock('group-roster');
   assert.equal(rosterTable.kind, 'table');
-  assert.equal(rosterTable.tableData?.rows.length, 8, 'Group 5 roster must contain all 8 members');
-  assert.equal(rosterTable.tableData?.rows[0][1], 'Đặng Anh Thư (C)');
-  assert.equal(rosterTable.tableData?.rows[0][2], '2683401010082');
+  assert.equal(rosterTable.tableData?.rows.length, 4, 'Clean editable team roster template should have 4 placeholder rows');
+  assert.equal(/\bfpt\b|Đặng Anh Thư/i.test(JSON.stringify(rosterTable)), false);
 
   const blankTable = createTableFreeformBlock('blank');
   assert.equal(blankTable.kind, 'table');
@@ -833,10 +739,11 @@ test('Undo/Redo history, blank slide, table/chart insertion, element hiding, and
   chartBlocks.forEach((blk, idx) => {
     assert.equal(blk.kind, 'chart');
     assert.equal(blk.chartConfig?.kind, chartKinds[idx]);
+    assert.equal(/\bfpt\b/i.test(JSON.stringify(blk)), false);
   });
 
   // 3. Element hide / restore (idempotent)
-  const hiddenOnce = hideSlideElement(slidesData[3], 'split-media');
+  const hiddenOnce = hideSlideElement(slidesData[1], 'split-media');
   const hiddenTwice = hideSlideElement(hiddenOnce, 'split-media');
   assert.deepEqual(hiddenTwice.hiddenElements, ['split-media']);
   const restored = restoreHiddenElements(hiddenTwice);
@@ -844,19 +751,19 @@ test('Undo/Redo history, blank slide, table/chart insertion, element hiding, and
 
   // 4. Independent per-slot images (mutating slot A customUrl never leaks to slot B)
   const slideA = {
-    ...slidesData[3],
-    splitMedia: slidesData[3].splitMedia
-      ? { ...slidesData[3].splitMedia, customImageUrl: 'https://example.com/only-slide-a.jpg' }
+    ...slidesData[1],
+    splitMedia: slidesData[1].splitMedia
+      ? { ...slidesData[1].splitMedia, customImageUrl: 'https://example.com/only-slide-a.jpg' }
       : undefined,
   };
-  const slideB = { ...slidesData[3] };
+  const slideB = { ...slidesData[1] };
   assert.equal(slideA.splitMedia?.customImageUrl, 'https://example.com/only-slide-a.jpg');
   assert.equal(slideB.splitMedia?.customImageUrl, undefined);
 
   // 5. PPTX export supports blank slide + native table + chart freeform blocks
   const populatedBlank = {
     ...withBlank[1],
-    title: 'Danh sách Nhóm 5 & Biểu đồ minh họa',
+    title: 'Bảng phân công & Biểu đồ KIDO',
     freeBlocks: [rosterTable, chartBlocks[0]],
   };
   const pptx = buildPptxDeck([populatedBlank]);
@@ -866,15 +773,15 @@ test('Undo/Redo history, blank slide, table/chart insertion, element hiding, and
 
   // 6. Legacy Firestore cloud slide heading normalization strips 3.1-style prefixes while preserving table refs
   const { normalizeCloudSlideHeadings, stripSectionNumberPrefix } = await import('../firebase/rbac');
-  assert.equal(stripSectionNumberPrefix('3.1. Khả năng thanh khoản · Bảng 3.1'), 'Khả năng thanh khoản · Bảng 3.1');
-  assert.equal(stripSectionNumberPrefix('3.1 & 3.2. Cơ cấu nguồn vốn'), 'Cơ cấu nguồn vốn');
-  assert.equal(stripSectionNumberPrefix('4.5. Bảng 4.10 & 4.6. Kết luận Câu 4'), 'Bảng 4.10 & Kết luận Câu 4');
+  assert.equal(stripSectionNumberPrefix('3.1. Kiểm soát nguyên liệu · Bảng 3.1'), 'Kiểm soát nguyên liệu · Bảng 3.1');
+  assert.equal(stripSectionNumberPrefix('3.1 & 3.2. Kiểm định bao bì'), 'Kiểm định bao bì');
+  assert.equal(stripSectionNumberPrefix('4.5. Bảng 4.10 & 4.6. Kết luận'), 'Bảng 4.10 & Kết luận');
   assert.equal(stripSectionNumberPrefix('Mục 3.1 – 3.7'), '6 Nhóm Chỉ tiêu');
   const legacyCloudSlide = {
-    ...slidesData[23],
-    kicker: '3.1. Khả năng thanh khoản · Bảng 3.1',
+    ...slidesData[1],
+    kicker: '3.1. Kiểm soát nguyên liệu · Bảng 3.1',
   };
-  assert.equal(normalizeCloudSlideHeadings(legacyCloudSlide).kicker, 'Khả năng thanh khoản · Bảng 3.1');
+  assert.equal(normalizeCloudSlideHeadings(legacyCloudSlide).kicker, 'Kiểm soát nguyên liệu · Bảng 3.1');
 });
 
 test('Firestore slide codec losslessly encodes nested arrays (tables & matrices), sanitizes invalid fields, and stays within 1MB', async () => {
@@ -884,13 +791,14 @@ test('Firestore slide codec losslessly encodes nested arrays (tables & matrices)
     estimateFirestoreDocBytes,
     hasNestedArrays,
   } = await import('../firebase/rbac');
-  const { createBlankSlideAfter, createChartFreeformBlock, createTableFreeformBlock } = await import(
+  const { convertSlideToLayout, createBlankSlideAfter, createChartFreeformBlock, createTableFreeformBlock } = await import(
     './editorHelpers'
   );
 
-  // 1. Every single built-in slide (including all 18 ecosystem-matrix slides with rows: string[][]) must encode cleanly with zero nested arrays
+  // 1. Starter slides + converted matrix slide must encode cleanly with zero nested arrays
+  const slidesToVerify = [...slidesData, convertSlideToLayout(slidesData[1], 'ecosystem-matrix')];
   let matrixCount = 0;
-  for (const slide of slidesData) {
+  for (const slide of slidesToVerify) {
     if (slide.matrix?.table.rows?.length) {
       matrixCount += 1;
       assert.equal(
@@ -907,7 +815,7 @@ test('Firestore slide codec losslessly encodes nested arrays (tables & matrices)
     );
     assert.ok(
       estimateFirestoreDocBytes(encoded) < 200_000,
-      `Encoded built-in slide ${slide.id} should be well under 1MB`
+      `Encoded slide ${slide.id} should be well under 1MB`
     );
     const decoded = decodeSlideFromFirestore(encoded);
     assert.deepEqual(
@@ -916,16 +824,16 @@ test('Firestore slide codec losslessly encodes nested arrays (tables & matrices)
       `Slide ${slide.id} must round-trip losslessly through Firestore codec`
     );
   }
-  assert.ok(matrixCount >= 10, `Expected >= 10 matrix slides verified, got ${matrixCount}`);
+  assert.ok(matrixCount >= 1, `Expected >= 1 matrix slide verified, got ${matrixCount}`);
 
-  // 2. Blank slide with Group 5 Roster table + blank custom table + chart block
+  // 2. Blank slide with editable Team Roster table + blank custom table + chart block
   const blankDeck = createBlankSlideAfter(slidesData.slice(0, 1), 0);
   const rosterTable = createTableFreeformBlock('group-roster');
   const customTable = createTableFreeformBlock('blank');
   const chartBlock = createChartFreeformBlock('waterfall');
   const blankWithTables = {
     ...blankDeck[1],
-    title: 'Bảng phân công Nhóm 5 & Biểu đồ',
+    title: 'Bảng phân công & Biểu đồ KIDO',
     freeBlocks: [rosterTable, customTable, chartBlock],
   };
 
@@ -935,9 +843,7 @@ test('Firestore slide codec losslessly encodes nested arrays (tables & matrices)
 
   const decodedBlank = decodeSlideFromFirestore(encodedBlank);
   assert.equal(decodedBlank.freeBlocks?.length, 3);
-  assert.equal(decodedBlank.freeBlocks?.[0].tableData?.rows.length, 8);
-  assert.equal(decodedBlank.freeBlocks?.[0].tableData?.rows[0][1], 'Đặng Anh Thư (C)');
-  assert.equal(decodedBlank.freeBlocks?.[0].tableData?.rows[7][1], 'Huỳnh Công Thành');
+  assert.equal(decodedBlank.freeBlocks?.[0].tableData?.rows.length, 4);
   assert.equal(decodedBlank.freeBlocks?.[1].tableData?.rows.length, 3);
 
   // 3. Backward compatibility: legacy unencoded Firestore doc decodes untouched
@@ -952,9 +858,9 @@ test('Firestore slide codec losslessly encodes nested arrays (tables & matrices)
     chart: {
       config: {
         kind: 'line' as const,
-        labels: ['2025'],
+        labels: ['Quý 1'],
         yAxisUnit: '%',
-        series: [{ name: 'Test', color: '#0066B3', values: [Number.NaN, Number.POSITIVE_INFINITY, 42] }],
+        series: [{ name: 'Test', color: '#C8102E', values: [Number.NaN, Number.POSITIVE_INFINITY, 42] }],
       },
       insights: [],
     },
@@ -995,10 +901,10 @@ test('Viewer real-time sync accepts all Admin/Editor edits immediately, merges f
   assert.equal(shouldAcceptRemoteSlideUpdate('editor@fpt-deck.app', 'guest@example.com', 0, now), true);
 
   // Admin edits Slide 1 with freeform table + chart + text + hidden element, and adds a new Blank Slide after Slide 1
-  const baseThree = slidesData.slice(0, 3);
+  const baseTwo = slidesData.slice(0, 2);
   const editedSlide1 = hideSlideElement(
     {
-      ...baseThree[0],
+      ...baseTwo[0],
       title: 'Tiêu đề vừa sửa trực tiếp bởi Admin',
       freeBlocks: [
         createTableFreeformBlock('group-roster'),
@@ -1008,7 +914,7 @@ test('Viewer real-time sync accepts all Admin/Editor edits immediately, merges f
     },
     'cover-hero'
   );
-  const withBlank = createBlankSlideAfter([editedSlide1, baseThree[1], baseThree[2]], 0);
+  const withBlank = createBlankSlideAfter([editedSlide1, baseTwo[1]], 0);
   const newBlankSlide = {
     ...withBlank[1],
     title: 'Slide trắng mới đồng bộ trực tiếp',
@@ -1023,27 +929,26 @@ test('Viewer real-time sync accepts all Admin/Editor edits immediately, merges f
   const nextOrder = [
     String(editedSlide1.id),
     String(newBlankSlide.id),
-    String(baseThree[1].id),
-    String(baseThree[2].id),
+    String(baseTwo[1].id),
   ];
 
-  const viewerSlides = mergeCloudSlidesWithOrder(cloudMap, nextOrder, baseThree);
-  assert.equal(viewerSlides.length, 4);
+  const viewerSlides = mergeCloudSlidesWithOrder(cloudMap, nextOrder, baseTwo);
+  assert.equal(viewerSlides.length, 3);
   assert.equal(viewerSlides[0].title, 'Tiêu đề vừa sửa trực tiếp bởi Admin');
   assert.equal(viewerSlides[0].freeBlocks?.length, 3);
-  assert.equal(viewerSlides[0].freeBlocks?.[0].tableData?.rows.length, 8);
+  assert.equal(viewerSlides[0].freeBlocks?.[0].tableData?.rows.length, 4);
   assert.ok(viewerSlides[0].hiddenElements?.includes('cover-hero'));
   assert.equal(viewerSlides[1].layout, 'blank');
   assert.equal(viewerSlides[1].title, 'Slide trắng mới đồng bộ trực tiếp');
   assert.equal(viewerSlides[1].freeBlocks?.length, 1);
 
-  // Viewer was watching baseThree[1] (index 1). After Admin inserts newBlankSlide at index 1, Viewer stays on baseThree[1] (now index 2)!
-  const preservedIdx = resolvePreservedSlideIndex(baseThree, viewerSlides, 1);
+  // Viewer was watching baseTwo[1] (index 1). After Admin inserts newBlankSlide at index 1, Viewer stays on baseTwo[1] (now index 2)!
+  const preservedIdx = resolvePreservedSlideIndex(baseTwo, viewerSlides, 1);
   assert.equal(preservedIdx, 2);
-  assert.equal(viewerSlides[preservedIdx].id, baseThree[1].id);
+  assert.equal(viewerSlides[preservedIdx].id, baseTwo[1].id);
 
   // If the slide Viewer was watching gets deleted, index clamps safely within bounds
   const afterDelete = [viewerSlides[0], viewerSlides[1]];
-  assert.equal(resolvePreservedSlideIndex(viewerSlides, afterDelete, 3), 1);
+  assert.equal(resolvePreservedSlideIndex(viewerSlides, afterDelete, 2), 1);
   assert.equal(resolvePreservedSlideIndex(viewerSlides, [], 2), 0);
 });

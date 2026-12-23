@@ -10,29 +10,29 @@ import { EditableImageFrame } from '../EditableImageFrame';
 import { ExecutiveIcon, pickSemanticIconForText } from '../ExecutiveIcons';
 
 const ACCENT_TOP_BAR = {
-  blue: 'bg-[#0066B3]',
-  orange: 'bg-[#F37021]',
-  green: 'bg-[#0DB14B]',
-  navy: 'bg-[#061B3A]',
+  blue: 'bg-[#C8102E]',
+  orange: 'bg-[#D99B26]',
+  green: 'bg-[#15803D]',
+  navy: 'bg-[#5C3A21]',
 };
 
 const ACCENT_TEXT = {
-  blue: 'text-[#0066B3]',
-  orange: 'text-[#F37021]',
-  green: 'text-[#0DB14B]',
-  navy: 'text-[#061B3A]',
+  blue: 'text-[#C8102E]',
+  orange: 'text-[#B87D14]',
+  green: 'text-[#15803D]',
+  navy: 'text-[#5C3A21]',
 };
 
 const ACCENT_BG_ACTIVE = {
-  blue: 'bg-[#0066B3] text-white',
-  orange: 'bg-[#F37021] text-white',
-  green: 'bg-[#0DB14B] text-white',
+  blue: 'bg-[#C8102E] text-white',
+  orange: 'bg-[#D99B26] text-white',
+  green: 'bg-[#15803D] text-white',
 };
 
 const SUMMARY_CALLOUT_STYLES = [
-  'bg-blue-50/60 border-[#0066B3]/20 border-l-4 border-l-[#0066B3]',
-  'bg-orange-50/65 border-[#F37021]/25 border-l-4 border-l-[#F37021]',
-  'bg-emerald-50/65 border-[#0DB14B]/25 border-l-4 border-l-[#0DB14B]',
+  'bg-rose-50/60 border-[#C8102E]/20 border-l-4 border-l-[#C8102E]',
+  'bg-amber-50/65 border-[#D99B26]/28 border-l-4 border-l-[#D99B26]',
+  'bg-emerald-50/65 border-[#15803D]/25 border-l-4 border-l-[#15803D]',
 ] as const;
 
 interface InteractiveMediaProps {
@@ -65,14 +65,14 @@ export const InteractiveTabsLayout: React.FC<InteractiveMediaProps> = ({
           styleKey="kicker"
           value={slide.kicker}
           onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className="text-sm font-semibold text-[#0066B3] mb-1"
+          className="text-sm font-semibold text-[#C8102E] mb-1"
         />
         <EditableText
           as="h2"
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-extrabold text-3xl lg:text-[36px] leading-[1.16] text-[#061B3A]"
+          className="font-display font-extrabold text-3xl lg:text-[36px] leading-[1.16] text-[#1E293B]"
         />
         {slide.subtitle && (
           <EditableText
@@ -80,7 +80,7 @@ export const InteractiveTabsLayout: React.FC<InteractiveMediaProps> = ({
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className="mt-1.5 text-lg text-slate-600 leading-relaxed"
+            className="mt-1.5 text-lg text-[#475569] leading-relaxed"
           />
         )}
       </div>
@@ -89,7 +89,7 @@ export const InteractiveTabsLayout: React.FC<InteractiveMediaProps> = ({
       <div
         role="tablist"
         aria-label={slide.title}
-        className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-slate-200/75 w-fit stagger-2"
+        className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] w-fit stagger-2"
       >
         {tabs.map((tab) => {
           const isActive = tab.id === activeTab.id;
@@ -100,10 +100,10 @@ export const InteractiveTabsLayout: React.FC<InteractiveMediaProps> = ({
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveId(tab.id)}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] ${
+              className={`px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] ${
                 isActive
                   ? `${ACCENT_BG_ACTIVE[tab.accent]} shadow-sm`
-                  : 'text-slate-700 hover:text-[#061B3A] hover:bg-white/75'
+                  : 'text-[#475569] hover:text-[#1E293B] hover:bg-white/80'
               }`}
             >
               {tab.label}
@@ -121,7 +121,7 @@ export const InteractiveTabsLayout: React.FC<InteractiveMediaProps> = ({
         <div
           key={activeTab.id}
           role="tabpanel"
-          className="h-full rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_2px_10px_rgba(6,27,58,0.05)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 anim-fade"
+          className="h-full rounded-2xl bg-white border border-[#E8E1D9] shadow-[0_2px_10px_rgba(92,58,33,0.05)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 anim-fade"
         >
           <div
             className={`${
@@ -156,7 +156,7 @@ export const InteractiveTabsLayout: React.FC<InteractiveMediaProps> = ({
                   const nextTabs = tabs.map((t, i) => (i === activeIdx ? { ...t, summary } : t));
                   ctx?.onUpdateSlide({ ...slide, tabs: nextTabs });
                 }}
-                className="mt-4 text-lg font-medium text-[#061B3A] leading-relaxed"
+                className="mt-4 text-lg font-medium text-[#1E293B] leading-relaxed"
               />
             </div>
 
@@ -164,7 +164,7 @@ export const InteractiveTabsLayout: React.FC<InteractiveMediaProps> = ({
               {activeTab.bullets.map((bullet, idx) => (
                 <li
                   key={`${activeTab.id}-b-${idx}`}
-                  className="flex items-start gap-3 text-[16px] lg:text-[17px] text-slate-700 leading-relaxed tabular-nums"
+                  className="flex items-start gap-3 text-[16px] lg:text-[17px] text-[#334155] leading-relaxed tabular-nums"
                 >
                   <span className={`font-mono font-bold text-sm mt-1 shrink-0 ${ACCENT_TEXT[activeTab.accent]}`}>
                     0{idx + 1}.
@@ -188,7 +188,7 @@ export const InteractiveTabsLayout: React.FC<InteractiveMediaProps> = ({
           </div>
 
           {activeTab.imageKey && (
-            <div className="lg:col-span-5 p-4 bg-[#F4F6F9] border-t lg:border-t-0 lg:border-l border-[#E2E8F0]">
+            <div className="lg:col-span-5 p-4 bg-[#FAF6F0] border-t lg:border-t-0 lg:border-l border-[#E8E1D9]">
               <EditableImageFrame
                 imageKey={activeTab.imageKey}
                 customUrl={
@@ -249,14 +249,14 @@ export const DataChartLayout: React.FC<InteractiveMediaProps> = ({
           styleKey="kicker"
           value={slide.kicker}
           onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className="text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+          className="text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
         />
         <EditableText
           as="h2"
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-extrabold text-xl lg:text-[28px] leading-[1.14] text-[#061B3A]"
+          className="font-display font-extrabold text-xl lg:text-[28px] leading-[1.14] text-[#1E293B]"
         />
         {slide.subtitle && (
           <EditableText
@@ -264,7 +264,7 @@ export const DataChartLayout: React.FC<InteractiveMediaProps> = ({
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className="mt-0.5 text-xs lg:text-[14px] text-slate-600 leading-snug"
+            className="mt-0.5 text-xs lg:text-[14px] text-[#475569] leading-snug"
           />
         )}
       </div>
@@ -276,7 +276,7 @@ export const DataChartLayout: React.FC<InteractiveMediaProps> = ({
           label="Biểu đồ chính"
           className="lg:col-span-8 h-full min-h-0 stagger-2"
         >
-          <div className="h-full rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_2px_10px_rgba(6,27,58,0.05)] p-3 lg:p-3.5 flex flex-col justify-center min-h-0">
+          <div className="h-full rounded-2xl bg-white border border-[#E8E1D9] shadow-[0_2px_10px_rgba(92,58,33,0.05)] p-3 lg:p-3.5 flex flex-col justify-center min-h-0">
             <AnimatedChart
               config={chartData.config}
               isEditMode={Boolean(ctx?.isEditMode)}
@@ -431,14 +431,14 @@ export const ComparisonGridLayout: React.FC<InteractiveMediaProps> = ({
             styleKey="kicker"
             value={slide.kicker}
             onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-            className="text-xs lg:text-sm font-semibold text-[#0066B3] mb-0.5"
+            className="text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
           />
           <EditableText
             as="h2"
             styleKey="title"
             value={slide.title}
             onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-            className="font-display font-extrabold text-xl lg:text-[28px] leading-[1.14] text-[#061B3A]"
+            className="font-display font-extrabold text-xl lg:text-[28px] leading-[1.14] text-[#1E293B]"
           />
           {slide.subtitle && (
             <EditableText
@@ -446,7 +446,7 @@ export const ComparisonGridLayout: React.FC<InteractiveMediaProps> = ({
               styleKey="subtitle"
               value={slide.subtitle}
               onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-              className="mt-0.5 text-sm lg:text-[14.5px] text-slate-600 leading-snug"
+              className="mt-0.5 text-sm lg:text-[14.5px] text-[#475569] leading-snug"
             />
           )}
         </div>
@@ -619,12 +619,12 @@ export const ComparisonGridLayout: React.FC<InteractiveMediaProps> = ({
         })}
       </div>
 
-      <div className="rounded-2xl bg-[#061B3A] border-l-4 border-l-[#F37021] text-white px-4 py-2.5 text-xs lg:text-[14px] leading-snug stagger-3 shrink-0 flex items-center gap-2.5 shadow-sm">
+      <div className="rounded-2xl bg-[#5C3A21] border-l-4 border-l-[#D99B26] text-white px-4 py-2.5 text-xs lg:text-[14px] leading-snug stagger-3 shrink-0 flex items-center gap-2.5 shadow-sm">
         <span className="w-6 h-6 rounded-md bg-white/10 flex items-center justify-center shrink-0">
-          <ExecutiveIcon iconKey="target-goal" color="#FF9859" size={15} />
+          <ExecutiveIcon iconKey="target-goal" color="#FCD34D" size={15} />
         </span>
         <div>
-          <span className="font-semibold text-[#FF9859] mr-1.5">Hàm ý quản trị:</span>
+          <span className="font-semibold text-[#FCD34D] mr-1.5">Hàm ý quản trị:</span>
           <EditableText
             as="span"
             styleKey="comp-takeaway"
@@ -702,14 +702,14 @@ export const EcosystemMatrixLayout: React.FC<InteractiveMediaProps> = ({
             styleKey="kicker"
             value={slide.kicker}
             onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-            className="text-sm font-semibold text-[#0066B3] mb-0.5"
+            className="text-sm font-semibold text-[#C8102E] mb-0.5"
           />
           <EditableText
             as="h2"
             styleKey="title"
             value={slide.title}
             onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-            className="font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#061B3A]"
+            className="font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#1E293B]"
           />
           {slide.subtitle && (
             <EditableText
@@ -717,7 +717,7 @@ export const EcosystemMatrixLayout: React.FC<InteractiveMediaProps> = ({
               styleKey="subtitle"
               value={slide.subtitle}
               onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-              className="mt-1 text-sm lg:text-[15px] text-slate-600 leading-snug"
+              className="mt-1 text-sm lg:text-[15px] text-[#475569] leading-snug"
             />
           )}
         </div>
@@ -749,17 +749,17 @@ export const EcosystemMatrixLayout: React.FC<InteractiveMediaProps> = ({
         )}
       </div>
 
-      {/* Executive Financial Table Box (#0066B3 header, zebra striping, tabular-nums, focus col) */}
+      {/* Executive Data Table Box (#C8102E header, zebra striping, tabular-nums, focus col) */}
       <DraggableResizableBox
         blockId="matrix-table"
         label="Bảng số liệu"
         className="stagger-2 flex-1 min-h-0 flex flex-col justify-center"
       >
-        <div className="rounded-2xl bg-white border border-[#0066B3]/25 shadow-[0_4px_16px_rgba(6,27,58,0.06)] overflow-hidden flex flex-col max-h-full">
+        <div className="rounded-2xl bg-white border border-[#C8102E]/22 shadow-[0_4px_16px_rgba(92,58,33,0.06)] overflow-hidden flex flex-col max-h-full">
           <div className="overflow-x-auto overflow-y-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-[#0066B3] text-white">
+                <tr className="bg-[#C8102E] text-white">
                   {table.headers.map((header, hIdx) => {
                     const isNum = numericColSet.has(hIdx);
                     const isFocusCol = table.highlightCol === hIdx;
@@ -776,7 +776,7 @@ export const EcosystemMatrixLayout: React.FC<InteractiveMediaProps> = ({
                           isNum ? 'text-right font-mono tabular-nums' : 'text-left'
                         } ${
                           isFocusCol
-                            ? 'bg-[#061B3A] text-white border-b-2 border-b-[#F37021]'
+                            ? 'bg-[#5C3A21] text-white border-b-2 border-b-[#D99B26]'
                             : ''
                         }`}
                       >
@@ -798,7 +798,7 @@ export const EcosystemMatrixLayout: React.FC<InteractiveMediaProps> = ({
                 </tr>
               </thead>
               <tbody
-                className={`divide-y divide-slate-200/80 ${
+                className={`divide-y divide-[#E8E1D9]/80 ${
                   isUltraCompact
                     ? 'text-[11.5px] lg:text-[12.5px]'
                     : isCompact
@@ -813,10 +813,10 @@ export const EcosystemMatrixLayout: React.FC<InteractiveMediaProps> = ({
                       key={`${row[0]}-${rowIdx}`}
                       className={
                         isHighlightRow
-                          ? 'bg-[#0066B3]/[0.09] font-bold'
+                          ? 'bg-[#C8102E]/[0.08] font-bold'
                           : rowIdx % 2 === 0
-                            ? 'bg-white hover:bg-blue-50/40'
-                            : 'bg-[#F4F6F9]/85 hover:bg-blue-50/50'
+                            ? 'bg-white hover:bg-rose-50/35'
+                            : 'bg-[#FFFDF9] hover:bg-rose-50/45'
                       }
                     >
                       {row.map((cell, colIdx) => {
@@ -837,20 +837,20 @@ export const EcosystemMatrixLayout: React.FC<InteractiveMediaProps> = ({
                             } align-middle leading-snug ${
                               colIdx === 0
                                 ? isHighlightRow
-                                  ? 'font-bold text-[#061B3A]'
-                                  : 'font-semibold text-[#061B3A]'
+                                  ? 'font-bold text-[#1E293B]'
+                                  : 'font-semibold text-[#1E293B]'
                                 : isNum
                                   ? 'text-right font-mono tabular-nums whitespace-nowrap'
-                                  : 'text-slate-700'
+                                  : 'text-[#334155]'
                             } ${
                               isFocusCol
                                 ? isHighlightRow
-                                  ? 'bg-[#0066B3]/[0.16] text-[#0066B3] font-extrabold'
-                                  : 'bg-[#0066B3]/[0.06] text-[#0066B3] font-bold'
+                                  ? 'bg-[#C8102E]/[0.14] text-[#C8102E] font-extrabold'
+                                  : 'bg-[#C8102E]/[0.06] text-[#C8102E] font-bold'
                                 : isNeg
-                                  ? 'text-[#D9531E] font-semibold'
+                                  ? 'text-[#C8102E] font-semibold'
                                   : isPos
-                                    ? 'text-[#098A3A] font-semibold'
+                                    ? 'text-[#15803D] font-semibold'
                                     : ''
                             }`}
                           >
@@ -880,7 +880,7 @@ export const EcosystemMatrixLayout: React.FC<InteractiveMediaProps> = ({
             </table>
           </div>
           {table.footnote && (
-            <div className="px-4 py-1.5 bg-[#F4F6F9] border-t border-slate-200/80 text-[11px] text-slate-500 leading-snug">
+            <div className="px-4 py-1.5 bg-[#FAF6F0] border-t border-[#E8E1D9] text-[11px] text-[#475569] leading-snug">
               {table.footnote}
             </div>
           )}
@@ -897,11 +897,11 @@ export const EcosystemMatrixLayout: React.FC<InteractiveMediaProps> = ({
           {mat.summaryPoints.map((point, idx) => (
             <div
               key={`${idx}-${point.slice(0, 20)}`}
-              className={`rounded-xl border shadow-xs px-3.5 py-2.5 text-[13px] lg:text-[13.5px] text-slate-700 leading-snug tabular-nums ${
+              className={`rounded-xl border shadow-xs px-3.5 py-2.5 text-[13px] lg:text-[13.5px] text-[#334155] leading-snug tabular-nums ${
                 SUMMARY_CALLOUT_STYLES[idx % SUMMARY_CALLOUT_STYLES.length]
               }`}
             >
-              <span className="font-mono font-bold text-[#061B3A] mr-1.5">0{idx + 1}.</span>
+              <span className="font-mono font-bold text-[#1E293B] mr-1.5">0{idx + 1}.</span>
               <EditableText
                 as="span"
                 styleKey={`mat-sum-${idx}`}
@@ -934,7 +934,7 @@ export const AudienceQuizLayout: React.FC<{ slide: SlideData }> = ({ slide }) =>
     <div className="min-h-full flex flex-col justify-start gap-4 pb-2">
       <div className="flex flex-wrap items-start justify-between gap-4 stagger-1">
         <div className="max-w-4xl">
-          <p className="text-sm font-semibold text-[#F37021] mb-1 flex items-center gap-2">
+          <p className="text-sm font-semibold text-[#C8102E] mb-1 flex items-center gap-2">
             <HelpCircle className="w-4 h-4" />
             <span>{slide.kicker}</span>
           </p>
@@ -943,7 +943,7 @@ export const AudienceQuizLayout: React.FC<{ slide: SlideData }> = ({ slide }) =>
             styleKey="title"
             value={slide.title}
             onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-            className="font-display font-extrabold text-2xl lg:text-[34px] leading-[1.18] text-[#061B3A]"
+            className="font-display font-extrabold text-2xl lg:text-[34px] leading-[1.18] text-[#1E293B]"
           />
         </div>
 
@@ -951,7 +951,7 @@ export const AudienceQuizLayout: React.FC<{ slide: SlideData }> = ({ slide }) =>
           <button
             type="button"
             onClick={() => setSelectedId(null)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FAF6F0] hover:bg-[#F3EDE6] text-[#5C3A21] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-4 h-4" />
             Làm lại câu hỏi
@@ -960,7 +960,7 @@ export const AudienceQuizLayout: React.FC<{ slide: SlideData }> = ({ slide }) =>
       </div>
 
       {/* Question Prompt */}
-      <div className="rounded-2xl bg-[#061B3A] text-white px-6 py-5 stagger-2">
+      <div className="rounded-2xl bg-[#5C3A21] text-white px-6 py-5 stagger-2">
         <EditableText
           as="p"
           styleKey="quiz-prompt"
@@ -968,7 +968,7 @@ export const AudienceQuizLayout: React.FC<{ slide: SlideData }> = ({ slide }) =>
           onCommit={(prompt) => ctx?.onUpdateSlide({ ...slide, quiz: { ...quiz, prompt } })}
           className="font-display font-bold text-lg lg:text-[22px] leading-snug"
         />
-        <p className="mt-1.5 text-sm text-white/75">{quiz.context}</p>
+        <p className="mt-1.5 text-sm text-white/80">{quiz.context}</p>
       </div>
 
       {/* Options Grid */}
@@ -978,14 +978,14 @@ export const AudienceQuizLayout: React.FC<{ slide: SlideData }> = ({ slide }) =>
           const votes = opt.simulatedVotes + (isSelected ? 1 : 0);
           const pct = Math.round((votes / totalVotes) * 100);
 
-          let borderClass = 'border-[#E2E8F0] hover:border-[#0066B3] bg-white shadow-xs';
+          let borderClass = 'border-[#E8E1D9] hover:border-[#C8102E] bg-white shadow-xs';
           if (isAnswered) {
             if (opt.isCorrect) {
-              borderClass = 'border-[#0DB14B] bg-[#0DB14B]/[0.07]';
+              borderClass = 'border-[#15803D] bg-[#15803D]/[0.07]';
             } else if (isSelected && !opt.isCorrect) {
-              borderClass = 'border-[#F37021] bg-[#F37021]/[0.07]';
+              borderClass = 'border-[#C8102E] bg-[#C8102E]/[0.07]';
             } else {
-              borderClass = 'border-[#E2E8F0] bg-slate-50/70 opacity-75';
+              borderClass = 'border-[#E8E1D9] bg-[#FAF6F0]/70 opacity-75';
             }
           }
 
@@ -995,32 +995,32 @@ export const AudienceQuizLayout: React.FC<{ slide: SlideData }> = ({ slide }) =>
               type="button"
               onClick={() => setSelectedId(opt.id)}
               aria-pressed={isSelected}
-              className={`text-left rounded-2xl border-2 p-4 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] ${borderClass}`}
+              className={`text-left rounded-2xl border-2 p-4 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] ${borderClass}`}
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="font-semibold text-[16px] lg:text-[17px] text-[#061B3A] leading-snug">
+                <p className="font-semibold text-[16px] lg:text-[17px] text-[#1E293B] leading-snug">
                   {opt.label}
                 </p>
                 {isAnswered && opt.isCorrect && (
-                  <CheckCircle2 className="w-5 h-5 text-[#0DB14B] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#15803D] shrink-0 mt-0.5" />
                 )}
                 {isAnswered && isSelected && !opt.isCorrect && (
-                  <XCircle className="w-5 h-5 text-[#F37021] shrink-0 mt-0.5" />
+                  <XCircle className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
                 )}
               </div>
 
-              <p className="mt-1 text-sm text-slate-600 leading-snug">{opt.detail}</p>
+              <p className="mt-1 text-sm text-[#475569] leading-snug">{opt.detail}</p>
 
               {isAnswered && (
                 <div className="mt-2.5">
-                  <div className="flex items-center justify-between text-xs font-mono font-semibold text-slate-600 tabular-nums mb-1">
+                  <div className="flex items-center justify-between text-xs font-mono font-semibold text-[#475569] tabular-nums mb-1">
                     <span>Tỷ lệ bình chọn tham khảo</span>
                     <span>{pct}%</span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
-                        opt.isCorrect ? 'bg-[#0DB14B]' : 'bg-[#0066B3]/60'
+                        opt.isCorrect ? 'bg-[#15803D]' : 'bg-[#D99B26]/70'
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -1037,8 +1037,8 @@ export const AudienceQuizLayout: React.FC<{ slide: SlideData }> = ({ slide }) =>
         <div
           className={`rounded-2xl border px-5 py-3.5 text-[16px] leading-relaxed tabular-nums ${
             selectedOption?.isCorrect
-              ? 'bg-[#0DB14B]/10 border-[#0DB14B]/40 text-[#061B3A]'
-              : 'bg-[#F37021]/10 border-[#F37021]/40 text-[#061B3A]'
+              ? 'bg-[#15803D]/10 border-[#15803D]/40 text-[#1E293B]'
+              : 'bg-[#D99B26]/12 border-[#D99B26]/40 text-[#1E293B]'
           }`}
         >
           <span className="font-bold mr-2">

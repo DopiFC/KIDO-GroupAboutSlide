@@ -13,111 +13,113 @@ export interface ExecutiveIconMeta {
 export const EXECUTIVE_ICON_CATALOG: readonly ExecutiveIconMeta[] = [
   {
     key: 'growth-trend',
-    label: 'Tăng trưởng',
-    category: 'Tài chính',
-    defaultColor: '#0DB14B',
-    description: 'Biểu trưng tăng trưởng doanh thu, lợi nhuận và CAGR',
+    label: 'Tăng trưởng & Năng suất',
+    category: 'Hiệu quả',
+    defaultColor: '#15803D',
+    description: 'Biểu trưng cải tiến chất lượng, năng suất và tăng trưởng ổn định',
   },
   {
     key: 'bar-chart',
     label: 'Biểu đồ KPI',
-    category: 'Tài chính',
-    defaultColor: '#0066B3',
-    description: 'Phân tích hiệu suất kinh doanh đa giai đoạn',
+    category: 'Đo lường',
+    defaultColor: '#C8102E',
+    description: 'Phân tích chỉ số chất lượng, tỷ lệ đạt chuẩn và hiệu suất chuỗi cung ứng',
   },
   {
     key: 'risk-alert',
     label: 'Cảnh báo rủi ro',
-    category: 'Quản trị',
-    defaultColor: '#F37021',
-    description: 'Cảnh báo độ nhạy tỷ giá, lãi suất, biên lợi nhuận',
+    category: 'Kiểm soát',
+    defaultColor: '#D99B26',
+    description: 'Điểm kiểm soát tới hạn CCP, lỗi quy trình và cảnh báo tồn kho',
   },
   {
     key: 'ai-chip',
-    label: 'AI & Bán dẫn',
-    category: 'Công nghệ',
-    defaultColor: '#0066B3',
-    description: 'FPT AI Factory, GPU Cloud & công nghệ lõi',
+    label: 'Công nghệ & Tự động hóa',
+    category: 'Vận hành',
+    defaultColor: '#C8102E',
+    description: 'Dây chuyền sản xuất bánh tự động, cảm biến nhiệt độ & truy xuất nguồn gốc',
   },
   {
     key: 'globe-network',
-    label: 'Toàn cầu hóa',
-    category: 'Chiến lược',
-    defaultColor: '#0066B3',
-    description: 'Xuất khẩu phần mềm toàn cầu (Nhật, Mỹ, EU, APAC)',
+    label: 'Mạng lưới cung ứng',
+    category: 'Chuỗi cung ứng',
+    defaultColor: '#5C3A21',
+    description: 'Kết nối nhà cung cấp nguyên liệu, kho lạnh và hệ thống phân phối',
   },
   {
     key: 'shield-check',
-    label: 'An toàn & Kỷ luật',
-    category: 'Quản trị',
-    defaultColor: '#0DB14B',
-    description: 'Cấu trúc vốn an toàn, kiểm soát rủi ro và thanh khoản',
+    label: 'An toàn & Chuẩn QC',
+    category: 'Chất lượng',
+    defaultColor: '#15803D',
+    description: 'Chứng nhận ISO 22000, HACCP, vệ sinh an toàn thực phẩm và kiểm định',
   },
   {
     key: 'cash-flow',
-    label: 'Dòng tiền CFO',
-    category: 'Tài chính',
-    defaultColor: '#0DB14B',
-    description: 'Dòng tiền hoạt động kinh doanh và dòng tiền tự do FCF',
+    label: 'Luân chuyển & Tồn kho',
+    category: 'Chuỗi cung ứng',
+    defaultColor: '#D99B26',
+    description: 'Vòng quay nguyên liệu, tồn kho FEFO/FIFO và tối ưu chi phí chất lượng',
   },
   {
     key: 'target-goal',
-    label: 'Mục tiêu 2026',
+    label: 'Mục tiêu & Giải pháp',
     category: 'Chiến lược',
-    defaultColor: '#F37021',
-    description: 'Kế hoạch chiến lược, KPI trọng tâm và hàm ý quản trị',
+    defaultColor: '#C8102E',
+    description: 'KPI trọng tâm, chuẩn hóa quy trình và giải pháp cải tiến liên tục',
   },
   {
     key: 'building-corp',
-    label: 'Tập đoàn FPT',
+    label: 'Tập đoàn KIDO',
     category: 'Doanh nghiệp',
-    defaultColor: '#061B3A',
-    description: 'Hệ sinh thái Công nghệ – Viễn thông – Giáo dục',
+    defaultColor: '#5C3A21',
+    description: 'Hệ thống nhà máy, trung tâm phân phối và vận hành ngành hàng bánh',
   },
   {
     key: 'award-star',
-    label: 'Dẫn đầu thị phần',
+    label: 'Chuẩn mực thương hiệu',
     category: 'Điểm nhấn',
-    defaultColor: '#F37021',
-    description: 'Thành tựu nổi bật, định vị thương hiệu và cổ tức bền vững',
+    defaultColor: '#D99B26',
+    description: 'Uy tín thương hiệu thực phẩm, chất lượng sản phẩm và sự hài lòng khách hàng',
   },
 ] as const;
 
 export const FPT_ICON_COLORS = [
-  { label: 'FPT Blue', hex: '#0066B3' },
-  { label: 'FPT Orange', hex: '#F37021' },
-  { label: 'FPT Green', hex: '#0DB14B' },
-  { label: 'FPT Navy', hex: '#061B3A' },
+  { label: 'Đỏ KIDO', hex: '#C8102E' },
+  { label: 'Vàng Bánh Nướng', hex: '#D99B26' },
+  { label: 'Nâu Cacao', hex: '#5C3A21' },
+  { label: 'Xanh Đạt Chuẩn', hex: '#15803D' },
 ] as const;
 
-/** Auto-pick the most relevant executive icon based on Vietnamese financial/tech keywords */
+export const KIDO_ICON_COLORS = FPT_ICON_COLORS;
+
+/** Auto-pick the most relevant executive icon based on Vietnamese supply chain & quality keywords */
 export function pickSemanticIconForText(text: string): ExecutiveIconKey {
   const lower = text.toLowerCase();
-  if (/rủi ro|cảnh báo|áp lực|suy giảm|thách thức|nợ xấu|độ nhạy|nhạy cảm|biến động|giảm/.test(lower)) {
+  if (/rủi ro|cảnh báo|áp lực|suy giảm|thách thức|lỗi|hỏng|\bccp\b|hết hạn|biến động|giảm/.test(lower)) {
     return 'risk-alert';
   }
-  if (/\bai\b|gpu|chip|bán dẫn|cloud|factory|công nghệ|chuyển đổi số|dx|phần mềm|kỹ thuật số/.test(lower)) {
+  if (/dây chuyền|tự động|công nghệ|cảm biến|truy xuất|mã qr|số hóa|erp|thiết bị/.test(lower)) {
     return 'ai-chip';
   }
-  if (/dòng tiền|cfo|cfi|cff|fcf|tiền mặt|tiền gửi|thanh khoản|cổ tức/.test(lower)) {
+  if (/tồn kho|luân chuyển|fifo|fefo|chi phí|vòng quay|dòng chảy|vận chuyển/.test(lower)) {
     return 'cash-flow';
   }
-  if (/toàn cầu|quốc tế|nhật bản|châu âu|hoa kỳ|mỹ|apac|xuất khẩu|nước ngoài/.test(lower)) {
+  if (/chuỗi cung ứng|phân phối|nhà cung cấp|logistics|mạng lưới|đại lý|xuất khẩu/.test(lower)) {
     return 'globe-network';
   }
-  if (/an toàn|bảo vệ|ổn định|vững chắc|phòng thủ|kỷ luật|bảo mật|thanh toán/.test(lower)) {
+  if (/an toàn|chất lượng|haccp|iso|qc|qa|kiểm định|kiểm soát|vệ sinh|đạt chuẩn|bảo quản/.test(lower)) {
     return 'shield-check';
   }
-  if (/mục tiêu|kế hoạch|dự báo|2026|khuyến nghị|giải pháp|hàm ý|chiến lược|kịch bản/.test(lower)) {
+  if (/mục tiêu|kế hoạch|khuyến nghị|giải pháp|cải tiến|chiến lược|đề xuất/.test(lower)) {
     return 'target-goal';
   }
-  if (/tăng trưởng|cagr|bứt phá|đột phá|vượt|biên|roe|roa|ros|lợi nhuận|doanh thu/.test(lower)) {
+  if (/tăng trưởng|năng suất|hiệu suất|vượt|tỷ lệ|hiệu quả|doanh thu/.test(lower)) {
     return 'growth-trend';
   }
-  if (/hệ sinh thái|tập đoàn|viễn thông|giáo dục|cơ cấu|tài sản|nguồn vốn|vốn chủ/.test(lower)) {
+  if (/nhà máy|tập đoàn|kido|cơ cấu|hệ thống|vận hành|ngành hàng bánh/.test(lower)) {
     return 'building-corp';
   }
-  if (/dẫn đầu|vị thế|uy tín|thành tựu|top|nhóm 5|kết luận/.test(lower)) {
+  if (/dẫn đầu|vị thế|uy tín|thành tựu|thương hiệu|kết luận|khách hàng/.test(lower)) {
     return 'award-star';
   }
   return 'bar-chart';

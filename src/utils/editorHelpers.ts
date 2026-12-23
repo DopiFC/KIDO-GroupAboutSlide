@@ -12,7 +12,7 @@ import type {
 import { formatViNumber, parseDeckOverridesJson, mergeSlidesWithOverrides } from './presentation';
 import { analyzeMatrixTable } from './smartSlideEngine';
 
-export const PROJECT_STORAGE_KEY = 'fpt_presentation_visual_project_v3';
+export const PROJECT_STORAGE_KEY = 'kido_bakery_qc_project_v1';
 export const GRID_SNAP_PX = 12;
 
 export interface LayoutPresetOption {
@@ -35,14 +35,14 @@ export const LAYOUT_PRESETS: readonly LayoutPresetOption[] = [
   {
     id: 'split-right',
     label: 'Chữ trái – Ảnh phải',
-    shortDesc: 'Nội dung phân tích bên trái, ảnh FPT bên phải',
+    shortDesc: 'Nội dung phân tích bên trái, ảnh minh họa bên phải',
     layout: 'split-image',
     imagePosition: 'right',
   },
   {
     id: 'big-kpi',
     label: 'Lưới KPI + Ảnh',
-    shortDesc: '4 thẻ số liệu nổi bật kèm dải ảnh FPT',
+    shortDesc: '4 thẻ số liệu nổi bật kèm dải ảnh minh họa',
     layout: 'big-kpi',
   },
   {
@@ -78,7 +78,7 @@ export const LAYOUT_PRESETS: readonly LayoutPresetOption[] = [
   {
     id: 'photo-showcase',
     label: 'Bộ sưu tập 4 ảnh',
-    shortDesc: '4 khung ảnh chủ đề FPT kèm tóm tắt súc tích',
+    shortDesc: '4 khung ảnh minh họa kèm tóm tắt súc tích',
     layout: 'photo-showcase',
   },
   {
@@ -266,27 +266,27 @@ export function createNewSlideAfter(slides: SlideData[], index: number): SlideDa
     chapterTitle: refSlide?.chapterTitle ?? 'Nội dung bổ sung',
     layout: 'split-image',
     theme: 'light',
-    kicker: `Slide bổ sung · Câu ${refSlide?.chapterNumber ?? 1}`,
+    kicker: `Slide bổ sung · Phần ${refSlide?.chapterNumber || 1}`,
     title: 'Tiêu đề Slide mới — Nhấp trực tiếp để chỉnh sửa',
-    subtitle: 'Tóm tắt luận điểm chính từ Báo cáo Tài chính Tập đoàn FPT.',
+    subtitle: 'Tóm tắt luận điểm quản trị chất lượng trong chuỗi cung ứng ngành hàng bánh KIDO.',
     splitMedia: {
       imageKey: 'campus',
-      imageCaption: 'Tổ hợp Văn phòng Công nghệ Tập đoàn FPT — Nhấp ảnh để thay ảnh thực tế',
+      imageCaption: 'Phòng Kiểm định Chất lượng (QC Lab) — Nhấp ảnh để thay ảnh thực tế',
       imagePosition: 'right',
       imageFit: 'cover',
       bullets: [
         {
           heading: 'Luận điểm trọng tâm 01',
-          text: 'Nhấp trực tiếp vào ô này ở Chế độ Chỉnh sửa để nhập số liệu hoặc nhận định của bạn.',
+          text: 'Nhấp trực tiếp vào ô này ở Chế độ Chỉnh sửa để nhập nội dung hoặc tiêu chuẩn kiểm soát của bạn.',
         },
         {
           heading: 'Luận điểm trọng tâm 02',
-          text: 'Bạn có thể đổi sang các bố cục mẫu chuẩn FPT, cân bằng bố cục tự động hoặc dán bảng số liệu.',
+          text: 'Bạn có thể đổi sang các bố cục mẫu chuẩn KIDO, cân bằng bố cục tự động hoặc dán bảng số liệu.',
         },
       ],
       callout: {
         label: 'Thông điệp chính',
-        value: 'FPT Corporate Clean',
+        value: 'Chuẩn Chất lượng KIDO',
         accent: 'orange',
       },
     },
@@ -398,18 +398,22 @@ function extractGenericItems(slide: SlideData): { heading: string; value: string
   return [
     {
       heading: 'Tổng quan nội dung',
-      value: 'FPT',
+      value: 'KIDO',
       text: slide.subtitle ?? slide.speakerNotes[0] ?? slide.title,
     },
     {
-      heading: 'Phân tích chuyên sâu',
-      value: '2021–2025',
-      text: slide.speakerNotes[1] ?? 'Dữ liệu trích xuất từ Báo cáo Tài chính hợp nhất Tập đoàn FPT.',
+      heading: 'Kiểm soát chất lượng',
+      value: 'Chuỗi cung ứng',
+      text:
+        slide.speakerNotes[1] ??
+        'Nhấp trực tiếp để bổ sung tiêu chuẩn, quy trình và dữ liệu thực tế cho ngành hàng bánh KIDO.',
     },
     {
       heading: 'Hàm ý quản trị',
       value: 'Trọng tâm',
-      text: slide.speakerNotes[2] ?? 'Gắn tăng trưởng quy mô với kỷ luật biên lợi nhuận và dòng tiền.',
+      text:
+        slide.speakerNotes[2] ??
+        'Đảm bảo đồng nhất chất lượng từ nguyên liệu đầu vào, sản xuất đến phân phối.',
     },
   ];
 }
@@ -431,11 +435,9 @@ export function convertSlideToLayout(
     layout: targetLayout,
     ...(hideMediaStrip !== undefined ? { hideMediaStrip } : {}),
     theme:
-      targetLayout === 'cover' || targetLayout === 'section-divider' || targetLayout === 'closing-qa'
+      targetLayout === 'section-divider' || targetLayout === 'closing-qa'
         ? 'dark'
-        : slide.theme === 'dark'
-          ? 'light'
-          : slide.theme,
+        : 'light',
   };
 
   switch (targetLayout) {
@@ -455,7 +457,7 @@ export function convertSlideToLayout(
             : items.slice(0, 3).map((it) => ({ heading: it.heading, text: it.text })),
         callout: slide.splitMedia?.callout ?? {
           label: items[0]?.heading ?? 'Chỉ số trọng tâm',
-          value: items[0]?.value ?? 'FPT 2021–2025',
+          value: items[0]?.value ?? '[Nhập chỉ số]',
           accent: 'orange',
         },
       };
@@ -467,8 +469,8 @@ export function convertSlideToLayout(
         while (padded.length < 4) {
           padded.push({
             heading: `Chỉ số 0${padded.length + 1}`,
-            value: 'FPT',
-            text: slide.subtitle ?? 'Bổ sung số liệu từ BCTC hợp nhất Tập đoàn FPT.',
+            value: '[Nhập số liệu]',
+            text: slide.subtitle ?? 'Nhấp trực tiếp để bổ sung thông tin và số liệu kiểm định chất lượng.',
           });
         }
         next.kpis = padded.slice(0, 4).map((it, idx) => ({
@@ -564,7 +566,7 @@ export function convertSlideToLayout(
               ...extractedFromMatrix.chartConfig,
               footnote:
                 slide.matrix?.table.footnote ??
-                'Nguồn: Dữ liệu chuyển đổi trực tiếp từ bảng số liệu BCTC hợp nhất FPT.',
+                'Nguồn: Dữ liệu chuyển đổi trực tiếp từ bảng số liệu của slide.',
             },
             insights:
               generatedInsights.length > 0
@@ -584,24 +586,24 @@ export function convertSlideToLayout(
         } else {
           const defaultChart: ChartConfig = {
             kind: 'grouped-bar',
-            labels: ['2021', '2022', '2023', '2024', '2025'],
-            yAxisUnit: 'triệu đồng',
-            decimals: 0,
+            labels: ['Kỳ 1', 'Kỳ 2', 'Kỳ 3', 'Kỳ 4'],
+            yAxisUnit: '%',
+            decimals: 1,
             series: [
               {
-                name: 'Doanh thu thuần',
-                color: '#0066B3',
-                values: [35657263, 44009528, 52617901, 62848794, 70112825],
-                unit: 'triệu đồng',
+                name: 'Chỉ tiêu mẫu A (nhấp để sửa)',
+                color: '#C8102E',
+                values: [80, 85, 90, 95],
+                unit: '%',
               },
               {
-                name: 'Lợi nhuận sau thuế',
-                color: '#F37021',
-                values: [5349301, 6491343, 7788050, 9427423, 11232339],
-                unit: 'triệu đồng',
+                name: 'Chỉ tiêu mẫu B (nhấp để sửa)',
+                color: '#D99B26',
+                values: [75, 80, 84, 88],
+                unit: '%',
               },
             ],
-            footnote: 'Nguồn: BCTC hợp nhất Tập đoàn FPT giai đoạn 2021–2025.',
+            footnote: 'Dữ liệu mẫu minh họa — Nhấp Số liệu để nhập dữ liệu thực tế.',
           };
           next.chart = {
             config: defaultChart,
@@ -677,7 +679,10 @@ export function convertSlideToLayout(
               })),
             },
           ],
-          keyTakeaway: slide.subtitle ?? items[0]?.text ?? 'Tổng hợp hàm ý quản trị từ BCTC FPT.',
+          keyTakeaway:
+            slide.subtitle ??
+            items[0]?.text ??
+            'Tổng hợp hàm ý quản trị chất lượng trong chuỗi cung ứng ngành hàng bánh KIDO.',
         };
       }
       break;
@@ -689,7 +694,7 @@ export function convertSlideToLayout(
           padded.push({
             heading: `Bước 0${padded.length + 1}`,
             value: `0${padded.length + 1}`,
-            text: 'Chi tiết triển khai theo lộ trình tài chính FPT.',
+            text: 'Chi tiết triển khai theo quy trình quản trị chất lượng KIDO.',
           });
         }
         next.timeline = {
@@ -723,7 +728,7 @@ export function convertSlideToLayout(
       if (!next.quote) {
         next.quote = {
           statement: slide.subtitle || items[0]?.text || slide.title,
-          attribution: 'Phân tích Báo cáo Tài chính Tập đoàn FPT · Nhóm 5, Đại học Văn Lang',
+          attribution: 'Quản trị Chất lượng Chuỗi Cung ứng Ngành hàng Bánh · Tập đoàn KIDO',
           pillars: items.slice(0, 3).map((it, idx) => ({
             title: it.heading,
             detail: it.text,
@@ -755,9 +760,9 @@ export function createIconFreeformBlock(options?: {
     width: 180,
     height: 144,
     iconKey: options?.iconKey ?? 'growth-trend',
-    iconColor: options?.iconColor ?? '#0066B3',
+    iconColor: options?.iconColor ?? '#C8102E',
     iconAnimated: options?.iconAnimated ?? true,
-    iconLabel: options?.iconLabel ?? 'Tăng trưởng FPT',
+    iconLabel: options?.iconLabel ?? 'Tiêu chuẩn Chất lượng',
   };
 }
 
@@ -790,19 +795,15 @@ export function createTableFreeformBlock(
       x: 48,
       y: 48,
       width: 820,
-      height: 396,
+      height: 360,
       tableData: {
-        title: 'DANH SÁCH NHÓM 5 — PHÂN TÍCH BCTC FPT',
+        title: 'DANH SÁCH NHÓM THỰC HIỆN',
         headers: ['STT', 'Họ và tên', 'MSSV', 'Nhiệm vụ', 'Tỷ lệ hoàn thành'],
         rows: [
-          ['1', 'Đặng Anh Thư (C)', '2683401010082', 'Lên kế hoạch, triển khai nhiệm vụ nhóm.', ''],
-          ['2', 'Nguyễn Cát Triều Giang', '2683401010050', '', ''],
-          ['3', 'Mai Thanh Hoàng', '2683401010057', '', ''],
-          ['4', 'Nguyễn Ngọc Khánh Linh', '2683401010064', '', ''],
-          ['5', 'Nguyễn Hồ Gia Bảo', '2683401010047', '', ''],
-          ['6', 'Phạm Thị Thắm', '2683401010085', '', ''],
-          ['7', 'Huỳnh Quang Thành', '2683401010078', '', ''],
-          ['8', 'Huỳnh Công Thành', '2683401010080', '', ''],
+          ['1', '[Họ và tên thành viên 1]', '[MSSV]', '[Phân công nhiệm vụ]', '100%'],
+          ['2', '[Họ và tên thành viên 2]', '[MSSV]', '[Phân công nhiệm vụ]', '100%'],
+          ['3', '[Họ và tên thành viên 3]', '[MSSV]', '[Phân công nhiệm vụ]', '100%'],
+          ['4', '[Họ và tên thành viên 4]', '[MSSV]', '[Phân công nhiệm vụ]', '100%'],
         ],
       },
     };
@@ -838,14 +839,14 @@ export function createChartFreeformBlock(kind: ChartKind = 'grouped-bar'): Freef
       height: 312,
       chartConfig: {
         kind: 'donut',
-        labels: ['Công nghệ', 'Viễn thông', 'Giáo dục & Khác'],
+        labels: ['Hạng mục A', 'Hạng mục B', 'Hạng mục C'],
         yAxisUnit: '%',
         decimals: 1,
         series: [
           {
-            name: 'Cơ cấu Doanh thu 2025',
-            color: '#0066B3',
-            values: [63.4, 27.8, 8.8],
+            name: 'Cơ cấu tỷ trọng (mẫu)',
+            color: '#C8102E',
+            values: [50, 30, 20],
             unit: '%',
           },
         ],
@@ -862,20 +863,20 @@ export function createChartFreeformBlock(kind: ChartKind = 'grouped-bar'): Freef
       height: 312,
       chartConfig: {
         kind: 'line',
-        labels: ['2021', '2022', '2023', '2024', '2025'],
+        labels: ['Kỳ 1', 'Kỳ 2', 'Kỳ 3', 'Kỳ 4'],
         yAxisUnit: '%',
-        decimals: 2,
+        decimals: 1,
         series: [
           {
-            name: 'Biên LN gộp',
-            color: '#0066B3',
-            values: [38.23, 39.01, 38.62, 37.71, 36.92],
+            name: 'Chỉ tiêu mẫu A',
+            color: '#C8102E',
+            values: [82, 86, 91, 95],
             unit: '%',
           },
           {
-            name: 'Biên LNST (ROS)',
-            color: '#F37021',
-            values: [15.0, 14.75, 14.8, 15.0, 16.02],
+            name: 'Chỉ tiêu mẫu B',
+            color: '#D99B26',
+            values: [74, 78, 83, 88],
             unit: '%',
           },
         ],
@@ -892,15 +893,15 @@ export function createChartFreeformBlock(kind: ChartKind = 'grouped-bar'): Freef
       height: 312,
       chartConfig: {
         kind: 'horizontal-bar',
-        labels: ['Công nghệ', 'Viễn thông', 'Giáo dục & Khác'],
-        yAxisUnit: 'tỷ đồng',
+        labels: ['Hạng mục A', 'Hạng mục B', 'Hạng mục C'],
+        yAxisUnit: 'điểm',
         decimals: 0,
         series: [
           {
-            name: 'Doanh thu 2025',
-            color: '#0066B3',
-            values: [44475, 19507, 6132],
-            unit: 'tỷ đồng',
+            name: 'So sánh mẫu',
+            color: '#C8102E',
+            values: [90, 75, 60],
+            unit: 'điểm',
           },
         ],
       },
@@ -916,15 +917,15 @@ export function createChartFreeformBlock(kind: ChartKind = 'grouped-bar'): Freef
       height: 312,
       chartConfig: {
         kind: 'waterfall',
-        labels: ['LNTT 2024', 'LN cốt lõi', 'Tài chính', 'CTLK & Khác', 'LNTT 2025'],
-        yAxisUnit: 'tỷ đồng',
+        labels: ['Đầu kỳ', 'Yếu tố +1', 'Yếu tố +2', 'Giảm trừ', 'Cuối kỳ'],
+        yAxisUnit: 'đơn vị',
         decimals: 0,
         series: [
           {
-            name: 'Cầu nối LNTT',
-            color: '#0066B3',
-            values: [11070, 480, 1181, 313, 13044],
-            unit: 'tỷ đồng',
+            name: 'Biểu đồ cầu nối (mẫu)',
+            color: '#C8102E',
+            values: [100, 25, 15, -10, 130],
+            unit: 'đơn vị',
           },
         ],
       },
@@ -939,21 +940,21 @@ export function createChartFreeformBlock(kind: ChartKind = 'grouped-bar'): Freef
     height: 312,
     chartConfig: {
       kind: 'grouped-bar',
-      labels: ['2021', '2022', '2023', '2024', '2025'],
-      yAxisUnit: 'tỷ đồng',
+      labels: ['Kỳ 1', 'Kỳ 2', 'Kỳ 3', 'Kỳ 4'],
+      yAxisUnit: 'đơn vị',
       decimals: 0,
       series: [
         {
-          name: 'Doanh thu thuần',
-          color: '#0066B3',
-          values: [35657, 44010, 52618, 62849, 70113],
-          unit: 'tỷ đồng',
+          name: 'Chỉ tiêu mẫu A',
+          color: '#C8102E',
+          values: [80, 92, 105, 120],
+          unit: 'đơn vị',
         },
         {
-          name: 'Lợi nhuận sau thuế',
-          color: '#F37021',
-          values: [5349, 6491, 7788, 9427, 11232],
-          unit: 'tỷ đồng',
+          name: 'Chỉ tiêu mẫu B',
+          color: '#D99B26',
+          values: [65, 74, 86, 98],
+          unit: 'đơn vị',
         },
       ],
     },
@@ -985,7 +986,7 @@ export function createFreeformBlock(
       width: 340,
       height: 120,
       text: 'Ghi chú nổi bật — Nhấp trực tiếp để gõ nội dung mới',
-      textStyle: { fontSize: 'md', bold: true, color: '#061B3A', align: 'left' },
+      textStyle: { fontSize: 'md', bold: true, color: '#1E293B', align: 'left' },
     };
   }
   return {
@@ -996,7 +997,7 @@ export function createFreeformBlock(
     width: 360,
     height: 240,
     imageKey: 'boardroom',
-    imageCaption: 'Khung ảnh FPT mới — Nhấp để tải ảnh hoặc dán link',
+    imageCaption: 'Khung ảnh mới — Nhấp để tải ảnh hoặc dán link',
     imageFit: 'cover',
   };
 }

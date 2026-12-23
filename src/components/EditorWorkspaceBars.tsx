@@ -109,11 +109,11 @@ interface EditorWorkspaceBarsProps {
 }
 
 const FPT_TEXT_COLORS = [
-  { label: 'Xanh đậm FPT', hex: '#061B3A' },
-  { label: 'FPT Blue', hex: '#0066B3' },
-  { label: 'FPT Orange', hex: '#F37021' },
-  { label: 'FPT Green', hex: '#0DB14B' },
-  { label: 'Xám trung tính', hex: '#475569' },
+  { label: 'Xám than KIDO', hex: '#1E293B' },
+  { label: 'Đỏ KIDO', hex: '#C8102E' },
+  { label: 'Vàng Bánh Nướng', hex: '#D99B26' },
+  { label: 'Nâu Cacao', hex: '#5C3A21' },
+  { label: 'Xanh Đạt Chuẩn', hex: '#15803D' },
 ] as const;
 
 export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
@@ -303,14 +303,14 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
     role === 'admin' ? 'Admin' : role === 'editor' ? 'Cộng tác viên' : 'Chỉ xem';
 
   return (
-    <div className="shrink-0 z-30 bg-white text-slate-900 border-b border-[#E2E8F0]">
+    <div className="shrink-0 z-30 bg-white text-[#1E293B] border-b border-[#E8E1D9]">
       {/* Local Demo Mode Banner — only visible if Firebase config is missing/placeholder */}
       {isLocalDemoMode && (
         <div
           data-testid="local-demo-banner"
-          className="px-4 lg:px-6 py-1.5 bg-[#F37021]/10 border-b border-[#F37021]/25 flex flex-wrap items-center justify-between gap-2 text-xs"
+          className="px-4 lg:px-6 py-1.5 bg-[#D99B26]/12 border-b border-[#D99B26]/30 flex flex-wrap items-center justify-between gap-2 text-xs"
         >
-          <span className="font-medium text-[#061B3A]">
+          <span className="font-medium text-[#1E293B]">
             Chế độ Demo Nội bộ (chưa cấu hình Firebase Cloud) — Chuyển nhanh vai trò để xem thử:
           </span>
           <div className="flex items-center gap-1">
@@ -321,8 +321,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 onClick={() => onChangeDemoRole(r)}
                 className={`px-2 py-0.5 rounded-md text-[11px] font-semibold cursor-pointer ${
                   demoRole === r
-                    ? 'bg-[#061B3A] text-white'
-                    : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'
+                    ? 'bg-[#5C3A21] text-white'
+                    : 'bg-white border border-[#E8E1D9] text-[#475569] hover:bg-[#FAF6F0]'
                 }`}
               >
                 {r === 'viewer' ? 'Khách xem' : r === 'editor' ? 'Editor' : 'Admin'}
@@ -337,9 +337,9 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
         {/* Left: Brand + Active Slide Breadcrumb + Subtle Cloud Sync Status */}
         <div className="flex items-center gap-3 min-w-0">
           <FptLogo customLogoUrl={customLogoUrl} size="sm" onDark={false} />
-          <span className="hidden md:inline-block h-4 w-px bg-[#E2E8F0]" aria-hidden="true" />
-          <div className="hidden md:flex items-center gap-2 text-xs text-slate-600 min-w-0">
-            <span className="font-mono font-bold text-[#061B3A] tabular-nums whitespace-nowrap">
+          <span className="hidden md:inline-block h-4 w-px bg-[#E8E1D9]" aria-hidden="true" />
+          <div className="hidden md:flex items-center gap-2 text-xs text-[#475569] min-w-0">
+            <span className="font-mono font-bold text-[#1E293B] tabular-nums whitespace-nowrap">
               Slide {slideIndex + 1}/{totalSlides}
             </span>
             <span className="text-slate-300" aria-hidden="true">
@@ -347,7 +347,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
             </span>
             <span className="truncate font-medium">
               {slide.chapterNumber > 0
-                ? `Câu ${slide.chapterNumber}: ${slide.chapterTitle}`
+                ? `Phần ${slide.chapterNumber}: ${slide.chapterTitle}`
                 : slide.chapterTitle}
             </span>
           </div>
@@ -355,7 +355,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
           {statusMessage ? (
             <span
               data-testid="workspace-status"
-              className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#0DB14B] whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#15803D] whitespace-nowrap"
             >
               <Check className="w-3.5 h-3.5" />
               {statusMessage}
@@ -364,18 +364,18 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
             <span
               data-testid="viewer-live-sync-indicator"
               title="Tự động cập nhật thời gian thực ngay khi bài trình chiếu được chỉnh sửa"
-              className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0DB14B] whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#15803D] whitespace-nowrap"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0DB14B] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#15803D] animate-pulse" />
               <span>Trực tiếp</span>
             </span>
           ) : canEdit && !isLocalDemoMode && syncState === 'syncing' ? (
-            <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#0066B3] whitespace-nowrap">
+            <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#C8102E] whitespace-nowrap">
               <Loader2 className="w-3 h-3 animate-spin" />
               Đang đồng bộ...
             </span>
           ) : canEdit && !isLocalDemoMode && syncState === 'saved' ? (
-            <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#0DB14B] whitespace-nowrap">
+            <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#15803D] whitespace-nowrap">
               <Cloud className="w-3.5 h-3.5" />
               Đã lưu Cloud
             </span>
@@ -383,7 +383,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
             <span
               data-testid="sync-error-indicator"
               title={syncErrorDetail || 'Không thể đồng bộ lên Cloud'}
-              className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#D95B10] whitespace-nowrap"
+              className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#C8102E] whitespace-nowrap"
             >
               <CloudOff className="w-3.5 h-3.5 shrink-0" />
               <span>Lỗi đồng bộ</span>
@@ -392,7 +392,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   type="button"
                   data-testid="retry-sync-btn"
                   onClick={onRetrySync}
-                  className="px-1.5 py-0.5 rounded bg-[#F37021]/12 hover:bg-[#F37021] hover:text-white text-[#C84E0E] text-[10px] font-bold transition-colors cursor-pointer"
+                  className="px-1.5 py-0.5 rounded bg-[#C8102E]/10 hover:bg-[#C8102E] hover:text-white text-[#C8102E] text-[10px] font-bold transition-colors cursor-pointer"
                 >
                   Thử lại
                 </button>
@@ -406,7 +406,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
           <div
             role="group"
             aria-label="Chế độ làm việc"
-            className="flex items-center p-1 rounded-xl bg-[#F4F6F9] border border-[#E2E8F0] shrink-0"
+            className="flex items-center p-1 rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] shrink-0"
           >
             <button
               type="button"
@@ -415,8 +415,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               aria-pressed={!isEditMode}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 !isEditMode
-                  ? 'bg-[#0066B3] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-[#061B3A]'
+                  ? 'bg-[#5C3A21] text-white shadow-xs'
+                  : 'text-[#475569] hover:text-[#1E293B]'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -429,8 +429,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               aria-pressed={isEditMode}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isEditMode
-                  ? 'bg-[#F37021] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-[#061B3A]'
+                  ? 'bg-[#C8102E] text-white shadow-xs'
+                  : 'text-[#475569] hover:text-[#1E293B]'
               }`}
             >
               <Pencil className="w-3.5 h-3.5" />
@@ -453,8 +453,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 title="Xem ai đang ở slide nào và đang chỉnh sửa gì"
                 className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border transition-colors cursor-pointer ${
                   presenceMenuOpen
-                    ? 'border-[#0066B3] bg-[#0066B3]/5'
-                    : 'border-[#E2E8F0] bg-white hover:bg-[#F4F6F9]'
+                    ? 'border-[#C8102E] bg-[#C8102E]/5'
+                    : 'border-[#E8E1D9] bg-white hover:bg-[#FAF6F0]'
                 }`}
               >
                 <div className="flex items-center -space-x-1.5">
@@ -491,10 +491,10 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                     </span>
                   )}
                 </div>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#061B3A] tabular-nums">
+                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E293B] tabular-nums">
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      otherPeers.length > 0 ? 'bg-[#0DB14B] animate-pulse' : 'bg-slate-400'
+                      otherPeers.length > 0 ? 'bg-[#15803D] animate-pulse' : 'bg-slate-400'
                     }`}
                   />
                   <span>{presenceList.length}</span>
@@ -504,20 +504,20 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               {presenceMenuOpen && (
                 <div
                   data-testid="presence-popover"
-                  className="fixed right-4 lg:right-6 top-[54px] z-50 w-[330px] rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-3"
+                  className="fixed right-4 lg:right-6 top-[54px] z-50 w-[330px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-3"
                 >
-                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E8E1D9]/60">
                     <div className="flex items-center gap-1.5">
-                      <Users className="w-4 h-4 text-[#0066B3]" />
-                      <p className="text-xs font-bold text-[#061B3A]">
+                      <Users className="w-4 h-4 text-[#C8102E]" />
+                      <p className="text-xs font-bold text-[#1E293B]">
                         Đang cộng tác trực tiếp ({presenceList.length})
                       </p>
                     </div>
-                    <span className="text-[10px] font-semibold text-[#0DB14B]">Realtime</span>
+                    <span className="text-[10px] font-semibold text-[#15803D]">Realtime</span>
                   </div>
 
                   {otherPeers.length === 0 ? (
-                    <p className="text-xs text-slate-500 leading-relaxed py-2">
+                    <p className="text-xs text-[#475569] leading-relaxed py-2">
                       Chưa có cộng tác viên nào khác đang mở bài trình chiếu. Khi có người vào chỉnh sửa, bạn sẽ thấy ngay vị trí slide, con trỏ và mục họ đang sửa tại đây.
                     </p>
                   ) : (
@@ -537,7 +537,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                         return (
                           <div
                             key={peer.uid}
-                            className="flex items-center justify-between gap-2 p-2 rounded-xl border border-slate-100 hover:border-slate-200 bg-[#F8FAFC]"
+                            className="flex items-center justify-between gap-2 p-2 rounded-xl border border-[#E8E1D9]/80 hover:border-[#D99B26]/50 bg-[#FFFDF9]"
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <span
@@ -557,7 +557,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                               </span>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-xs font-bold text-[#061B3A] truncate">
+                                  <span className="text-xs font-bold text-[#1E293B] truncate">
                                     {peer.displayName}
                                   </span>
                                   <span className="text-[10px] font-semibold text-slate-500 shrink-0">
@@ -580,7 +580,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                                 onJumpToSlideId(peer.currentSlideId);
                                 setPresenceMenuOpen(false);
                               }}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                             >
                               <span>Đi tới</span>
                               <ArrowRight className="w-3 h-3" />
@@ -592,11 +592,11 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   )}
 
                   {userProfile && (
-                    <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="mt-2 pt-2 border-t border-[#E8E1D9]/60 flex items-center justify-between text-[11px] text-[#475569]">
                       <span className="truncate">
                         Bạn ({userProfile.displayName}) · Slide {slideIndex + 1}
                       </span>
-                      <span className="font-semibold text-[#0066B3] shrink-0">
+                      <span className="font-semibold text-[#C8102E] shrink-0">
                         {isEditMode ? 'Đang sửa' : 'Đang xem'}
                       </span>
                     </div>
@@ -612,23 +612,23 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               type="button"
               data-testid="open-share-modal-btn"
               onClick={onOpenShareModal}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F37021] hover:bg-[#dc6117] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Chia sẻ & Phân quyền</span>
             </button>
           )}
 
-          {/* Replace FPT Logo — Editors & Admin ONLY */}
+          {/* Replace KIDO Logo — Editors & Admin ONLY */}
           {canEdit && (
             <button
               type="button"
               data-testid="top-logo-upload-btn"
               onClick={() => logoInputRef.current?.click()}
-              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F4F6F9] text-xs font-semibold text-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E8E1D9] bg-white hover:bg-[#FAF6F0] text-xs font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Upload className="w-3.5 h-3.5 text-[#F37021]" />
-              <span>Thay Logo FPT</span>
+              <Upload className="w-3.5 h-3.5 text-[#D99B26]" />
+              <span>Thay Logo KIDO</span>
             </button>
           )}
 
@@ -636,9 +636,9 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
             <button
               type="button"
               onClick={onResetLogo}
-              title="Khôi phục Logo FPT chuẩn"
-              aria-label="Khôi phục Logo FPT chuẩn"
-              className="hidden xl:inline-flex items-center p-1.5 rounded-lg border border-[#E2E8F0] text-slate-500 hover:text-slate-800 hover:bg-[#F4F6F9] cursor-pointer"
+              title="Khôi phục Logo KIDO chuẩn"
+              aria-label="Khôi phục Logo KIDO chuẩn"
+              className="hidden xl:inline-flex items-center p-1.5 rounded-lg border border-[#E8E1D9] text-slate-500 hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -650,7 +650,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               type="button"
               data-testid="top-export-btn"
               onClick={onToggleExport}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0066B3] hover:bg-[#005291] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Tải PPTX / PDF</span>
@@ -659,15 +659,15 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
 
           {/* Compact Email/Password Auth Control */}
           {userProfile ? (
-            <div className="flex items-center gap-1.5 pl-1 border-l border-[#E2E8F0]">
+            <div className="flex items-center gap-1.5 pl-1 border-l border-[#E8E1D9]">
               <div
                 title={`${userProfile.displayName} (${userProfile.email}) · ${roleBadgeLabel}`}
-                className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#F4F6F9] border border-[#E2E8F0]"
+                className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#FAF6F0] border border-[#E8E1D9]"
               >
-                <span className="w-5 h-5 rounded-full bg-[#061B3A] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-[#5C3A21] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
                   {(userProfile.displayName || userProfile.email).slice(0, 1).toUpperCase()}
                 </span>
-                <span className="hidden md:inline text-[11px] font-semibold text-[#061B3A] max-w-[110px] truncate">
+                <span className="hidden md:inline text-[11px] font-semibold text-[#1E293B] max-w-[110px] truncate">
                   {roleBadgeLabel}
                 </span>
               </div>
@@ -677,7 +677,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 onClick={onSignOut}
                 title="Đăng xuất tài khoản"
                 aria-label="Đăng xuất tài khoản"
-                className="p-1.5 rounded-lg border border-[#E2E8F0] text-slate-600 hover:text-slate-900 hover:bg-[#F4F6F9] cursor-pointer"
+                className="p-1.5 rounded-lg border border-[#E8E1D9] text-[#475569] hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
               </button>
@@ -689,12 +689,12 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               disabled={isSigningIn}
               onClick={onSignIn}
               title="Đăng nhập bằng Email & Mật khẩu (Admin / Cộng tác viên)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F4F6F9] text-xs font-semibold text-[#061B3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E8E1D9] bg-white hover:bg-[#FAF6F0] text-xs font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
               {isSigningIn ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0066B3]" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
               ) : (
-                <LogIn className="w-3.5 h-3.5 text-[#0066B3]" />
+                <LogIn className="w-3.5 h-3.5 text-[#C8102E]" />
               )}
               <span>Đăng nhập</span>
             </button>
@@ -733,11 +733,11 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
       {canEdit && isEditMode && (
         <div
           data-testid="edit-mode-toolbar"
-          className="px-4 lg:px-6 h-10 bg-[#F4F6F9] border-t border-[#E2E8F0] flex items-center justify-between gap-2 overflow-x-auto"
+          className="px-4 lg:px-6 h-10 bg-[#FAF6F0] border-t border-[#E8E1D9] flex items-center justify-between gap-2 overflow-x-auto"
         >
           {/* Group 1: Undo/Redo + Blank Slide + Insert Freeform Blocks + Icon/GIF + Layout + Box Styles */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <div className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white overflow-hidden shrink-0">
+            <div className="inline-flex items-center rounded-lg border border-[#E8E1D9] bg-white overflow-hidden shrink-0">
               <button
                 type="button"
                 data-testid="undo-btn"
@@ -745,12 +745,12 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 onClick={onUndo}
                 title="Hoàn tác chỉnh sửa trước đó (Ctrl + Z)"
                 aria-label="Hoàn tác (Ctrl+Z)"
-                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#061B3A] hover:bg-[#F4F6F9] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#FAF6F0] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
-                <Undo2 className="w-3.5 h-3.5 text-[#0066B3]" />
+                <Undo2 className="w-3.5 h-3.5 text-[#C8102E]" />
                 <span className="hidden xl:inline">Hoàn tác</span>
               </button>
-              <span className="h-4 w-px bg-[#E2E8F0]" aria-hidden="true" />
+              <span className="h-4 w-px bg-[#E8E1D9]" aria-hidden="true" />
               <button
                 type="button"
                 data-testid="redo-btn"
@@ -758,9 +758,9 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 onClick={onRedo}
                 title="Làm lại chỉnh sửa vừa hoàn tác (Ctrl + Y)"
                 aria-label="Làm lại (Ctrl+Y)"
-                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#061B3A] hover:bg-[#F4F6F9] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#FAF6F0] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
-                <Redo2 className="w-3.5 h-3.5 text-[#0066B3]" />
+                <Redo2 className="w-3.5 h-3.5 text-[#C8102E]" />
               </button>
             </div>
 
@@ -769,25 +769,25 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               data-testid="toolbar-add-blank-slide-btn"
               onClick={onAddBlankSlide}
               title="Tạo ngay 1 slide trắng mới sau slide hiện tại"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#F37021]/45 hover:bg-[#F37021] hover:text-white text-[11px] font-semibold text-[#061B3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#C8102E]/40 hover:bg-[#C8102E] hover:text-white text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <FilePlus2 className="w-3.5 h-3.5 text-[#F37021]" />
+              <FilePlus2 className="w-3.5 h-3.5 text-[#C8102E]" />
               <span>+ Slide trắng</span>
             </button>
 
-            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+            <span className="h-4 w-px bg-[#D9CFC2] mx-0.5" aria-hidden="true" />
 
             <button
               type="button"
               data-testid="insert-text-btn"
               onClick={() => onInsertBlock('text')}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0066B3] text-[11px] font-semibold text-[#061B3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Type className="w-3.5 h-3.5 text-[#0066B3]" />
+              <Type className="w-3.5 h-3.5 text-[#C8102E]" />
               <span>+ Văn bản</span>
             </button>
 
-            {/* + Bảng Dropdown (Danh sách Nhóm 5 / Bảng trống) */}
+            {/* + Bảng Dropdown (Danh sách Nhóm / Bảng trống) */}
             <div ref={tableMenuRef} className="relative">
               <button
                 type="button"
@@ -801,8 +801,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 aria-expanded={tableMenuOpen}
                 className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   tableMenuOpen
-                    ? 'bg-[#0066B3] text-white border-[#0066B3]'
-                    : 'bg-white border-[#E2E8F0] hover:border-[#0066B3] text-[#061B3A]'
+                    ? 'bg-[#C8102E] text-white border-[#C8102E]'
+                    : 'bg-white border-[#E8E1D9] hover:border-[#C8102E] text-[#1E293B]'
                 }`}
               >
                 <Table2 className="w-3.5 h-3.5" />
@@ -812,7 +812,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               {tableMenuOpen && (
                 <div
                   data-testid="insert-table-menu"
-                  className="fixed left-4 sm:left-72 top-[92px] z-50 w-[264px] rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-2 space-y-1"
+                  className="fixed left-4 sm:left-72 top-[92px] z-50 w-[264px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-2 space-y-1"
                 >
                   <button
                     type="button"
@@ -821,11 +821,11 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                       onInsertTable('group-roster');
                       setTableMenuOpen(false);
                     }}
-                    className="w-full text-left p-2.5 rounded-xl hover:bg-[#0066B3]/8 border border-transparent hover:border-[#0066B3]/30 cursor-pointer"
+                    className="w-full text-left p-2.5 rounded-xl hover:bg-[#C8102E]/6 border border-transparent hover:border-[#C8102E]/30 cursor-pointer"
                   >
-                    <p className="text-xs font-bold text-[#061B3A]">Bảng Danh sách Nhóm 5</p>
-                    <p className="text-[10.5px] text-slate-500 mt-0.5">
-                      Điền sẵn 8 thành viên & MSSV, sửa trực tiếp nhiệm vụ
+                    <p className="text-xs font-bold text-[#1E293B]">Bảng Danh sách Nhóm</p>
+                    <p className="text-[10.5px] text-[#475569] mt-0.5">
+                      Khung danh sách thành viên & phân công, chỉnh sửa trực tiếp trên slide
                     </p>
                   </button>
                   <button
@@ -835,10 +835,10 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                       onInsertTable('blank');
                       setTableMenuOpen(false);
                     }}
-                    className="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 cursor-pointer"
+                    className="w-full text-left p-2.5 rounded-xl hover:bg-[#FAF6F0] border border-transparent hover:border-[#E8E1D9] cursor-pointer"
                   >
-                    <p className="text-xs font-bold text-[#061B3A]">Bảng trống tùy chỉnh</p>
-                    <p className="text-[10.5px] text-slate-500 mt-0.5">
+                    <p className="text-xs font-bold text-[#1E293B]">Bảng trống tùy chỉnh</p>
+                    <p className="text-[10.5px] text-[#475569] mt-0.5">
                       4 cột × 3 hàng, thêm/xóa hàng & cột ngay trên slide
                     </p>
                   </button>
@@ -850,9 +850,9 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               type="button"
               data-testid="insert-image-btn"
               onClick={() => onInsertBlock('image')}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#F37021] text-[11px] font-semibold text-[#061B3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#D99B26] text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <ImagePlus className="w-3.5 h-3.5 text-[#F37021]" />
+              <ImagePlus className="w-3.5 h-3.5 text-[#D99B26]" />
               <span>+ Ảnh</span>
             </button>
 
@@ -870,8 +870,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 aria-expanded={chartMenuOpen}
                 className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   chartMenuOpen
-                    ? 'bg-[#0DB14B] text-white border-[#0DB14B]'
-                    : 'bg-white border-[#E2E8F0] hover:border-[#0DB14B] text-[#061B3A]'
+                    ? 'bg-[#15803D] text-white border-[#15803D]'
+                    : 'bg-white border-[#E8E1D9] hover:border-[#15803D] text-[#1E293B]'
                 }`}
               >
                 <BarChart3 className="w-3.5 h-3.5" />
@@ -881,15 +881,15 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               {chartMenuOpen && (
                 <div
                   data-testid="insert-chart-menu"
-                  className="fixed left-4 sm:left-96 top-[92px] z-50 w-[240px] rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-2 space-y-1"
+                  className="fixed left-4 sm:left-96 top-[92px] z-50 w-[240px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-2 space-y-1"
                 >
                   {(
                     [
-                      { kind: 'grouped-bar', label: 'Biểu đồ Cột nhóm', desc: 'So sánh nhiều chuỗi theo năm' },
-                      { kind: 'line', label: 'Biểu đồ Đường xu hướng', desc: 'Theo dõi biên LN, tỷ suất' },
-                      { kind: 'donut', label: 'Biểu đồ Donut tỷ trọng', desc: 'Cơ cấu phần trăm từng mảng' },
-                      { kind: 'horizontal-bar', label: 'Biểu đồ Cột ngang', desc: 'Xếp hạng doanh thu/chỉ tiêu' },
-                      { kind: 'waterfall', label: 'Biểu đồ Thác nước', desc: 'Cầu nối biến động LNTT' },
+                      { kind: 'grouped-bar', label: 'Biểu đồ Cột nhóm', desc: 'So sánh nhiều chỉ số theo giai đoạn' },
+                      { kind: 'line', label: 'Biểu đồ Đường xu hướng', desc: 'Theo dõi tỷ lệ đạt chuẩn, KPI chất lượng' },
+                      { kind: 'donut', label: 'Biểu đồ Donut tỷ trọng', desc: 'Cơ cấu phần trăm nhóm nguyên nhân/sản phẩm' },
+                      { kind: 'horizontal-bar', label: 'Biểu đồ Cột ngang', desc: 'Xếp hạng nhóm chỉ tiêu hoặc điểm kiểm soát' },
+                      { kind: 'waterfall', label: 'Biểu đồ Thác nước', desc: 'Cầu nối biến động chi phí hoặc tỷ lệ lỗi' },
                     ] as const
                   ).map((item) => (
                     <button
@@ -900,10 +900,10 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                         onInsertChartPreset(item.kind);
                         setChartMenuOpen(false);
                       }}
-                      className="w-full text-left px-2.5 py-2 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-[#0DB14B]/30 cursor-pointer"
+                      className="w-full text-left px-2.5 py-2 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-[#15803D]/30 cursor-pointer"
                     >
-                      <p className="text-xs font-bold text-[#061B3A]">{item.label}</p>
-                      <p className="text-[10px] text-slate-500">{item.desc}</p>
+                      <p className="text-xs font-bold text-[#1E293B]">{item.label}</p>
+                      <p className="text-[10px] text-[#475569]">{item.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -914,16 +914,16 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               type="button"
               data-testid="insert-icon-gif-btn"
               onClick={onOpenIconGifPicker}
-              title="Chèn Icon động SVG FPT hoặc ảnh động GIF / WebP"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#F37021]/45 hover:bg-[#F37021] hover:text-white text-[11px] font-semibold text-[#C84E0E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              title="Chèn Icon động SVG KIDO hoặc ảnh động GIF / WebP"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#D99B26]/50 hover:bg-[#D99B26] hover:text-white text-[11px] font-semibold text-[#9A6708] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>+ Icon / GIF</span>
             </button>
 
-            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+            <span className="h-4 w-px bg-[#D9CFC2] mx-0.5" aria-hidden="true" />
 
-            {/* 1-Click 10-Layout Switcher Popover */}
+            {/* 1-Click 11-Layout Switcher Popover */}
             <div ref={layoutMenuRef} className="relative">
               <button
                 type="button"
@@ -935,8 +935,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 aria-expanded={layoutMenuOpen}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   layoutMenuOpen
-                    ? 'bg-[#0066B3] text-white border-[#0066B3]'
-                    : 'bg-white text-[#061B3A] border-[#E2E8F0] hover:border-[#0066B3]'
+                    ? 'bg-[#C8102E] text-white border-[#C8102E]'
+                    : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]'
                 }`}
               >
                 <LayoutTemplate className="w-3.5 h-3.5" />
@@ -946,16 +946,16 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               {layoutMenuOpen && (
                 <div
                   data-testid="layout-switcher-menu"
-                  className="fixed left-4 sm:left-64 top-[92px] z-50 w-[370px] sm:w-[460px] max-h-[78vh] overflow-y-auto rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-3 space-y-3"
+                  className="fixed left-4 sm:left-64 top-[92px] z-50 w-[370px] sm:w-[460px] max-h-[78vh] overflow-y-auto rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-3 space-y-3"
                 >
                   {/* Smart Composition-Based Recommendations */}
-                  <div className="rounded-xl bg-[#F4F6F9] border border-[#0066B3]/20 p-2.5">
+                  <div className="rounded-xl bg-[#FAF6F0] border border-[#C8102E]/20 p-2.5">
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0066B3]">
-                        <Sparkles className="w-3.5 h-3.5 text-[#F37021]" />
-                        Đề xuất bố cục cân đối (Mẫu 1)
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C8102E]">
+                        <Sparkles className="w-3.5 h-3.5 text-[#D99B26]" />
+                        Đề xuất bố cục cân đối
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-[10px] font-semibold text-[#061B3A]">
+                      <span className="px-2 py-0.5 rounded-full bg-white border border-[#E8E1D9] text-[10px] font-semibold text-[#1E293B]">
                         {composition.profileLabel}
                       </span>
                     </div>
@@ -978,19 +978,19 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                             }}
                             className={`text-left p-2 rounded-lg border transition-colors cursor-pointer ${
                               isRecActive
-                                ? 'border-[#0066B3] bg-[#0066B3]/10'
-                                : 'border-[#E2E8F0] bg-white hover:border-[#0066B3]/60'
+                                ? 'border-[#C8102E] bg-[#C8102E]/8'
+                                : 'border-[#E8E1D9] bg-white hover:border-[#C8102E]/60'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[11px] font-bold text-[#061B3A] truncate">
+                              <span className="text-[11px] font-bold text-[#1E293B] truncate">
                                 {rec.label}
                               </span>
-                              <span className="px-1.5 py-0.5 rounded bg-[#F37021]/15 text-[#D95B10] text-[9px] font-bold shrink-0">
+                              <span className="px-1.5 py-0.5 rounded bg-[#D99B26]/15 text-[#9A6708] text-[9px] font-bold shrink-0">
                                 {rec.badge}
                               </span>
                             </div>
-                            <p className="text-[10px] text-slate-600 line-clamp-2 mt-0.5 leading-snug">
+                            <p className="text-[10px] text-[#475569] line-clamp-2 mt-0.5 leading-snug">
                               {rec.reason}
                             </p>
                           </button>
@@ -1001,11 +1001,11 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
 
                   {/* Full 11 Corporate Clean Presets */}
                   <div>
-                    <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-slate-100">
-                      <p className="text-xs font-bold text-[#061B3A]">
-                        Tất cả 11 mẫu bố cục Corporate Clean
+                    <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[#E8E1D9]/60">
+                      <p className="text-xs font-bold text-[#1E293B]">
+                        Tất cả 11 mẫu bố cục chuẩn KIDO
                       </p>
-                      <span className="text-[11px] text-slate-500">Giữ nguyên nội dung</span>
+                      <span className="text-[11px] text-[#475569]">Giữ nguyên nội dung</span>
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
                       {LAYOUT_PRESETS.map((preset) => {
@@ -1024,17 +1024,17 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                             }}
                             className={`text-left p-2 rounded-xl border transition-colors cursor-pointer ${
                               isActive
-                                ? 'border-[#0066B3] bg-[#0066B3]/5'
-                                : 'border-[#E2E8F0] hover:border-[#0066B3]/50 hover:bg-slate-50'
+                                ? 'border-[#C8102E] bg-[#C8102E]/5'
+                                : 'border-[#E8E1D9] hover:border-[#C8102E]/50 hover:bg-[#FAF6F0]'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-xs font-bold text-[#061B3A] truncate">
+                              <span className="text-xs font-bold text-[#1E293B] truncate">
                                 {preset.label}
                               </span>
-                              {isActive && <Check className="w-3.5 h-3.5 text-[#0066B3] shrink-0" />}
+                              {isActive && <Check className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />}
                             </div>
-                            <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                            <p className="text-[11px] text-[#475569] line-clamp-1 mt-0.5">
                               {preset.shortDesc}
                             </p>
                           </button>
@@ -1056,14 +1056,14 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   setBoxStyleMenuOpen((o) => !o);
                 }}
                 aria-expanded={boxStyleMenuOpen}
-                title="Đổi 1 trong 5 kiểu Box nội dung chuẩn doanh nghiệp FPT"
+                title="Đổi 1 trong 5 kiểu Box nội dung chuẩn doanh nghiệp KIDO"
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   boxStyleMenuOpen || slide.boxStyle
-                    ? 'bg-[#061B3A] text-white border-[#061B3A]'
-                    : 'bg-white text-[#061B3A] border-[#E2E8F0] hover:border-[#0066B3]'
+                    ? 'bg-[#5C3A21] text-white border-[#5C3A21]'
+                    : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]'
                 }`}
               >
-                <Layers className="w-3.5 h-3.5 text-[#FF9859]" />
+                <Layers className="w-3.5 h-3.5 text-[#F3C669]" />
                 <span>
                   {slide.boxStyle
                     ? BOX_STYLE_OPTIONS.find((b) => b.id === slide.boxStyle)?.label.split(' ')[0] ??
@@ -1075,10 +1075,10 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               {boxStyleMenuOpen && (
                 <div
                   data-testid="box-style-menu"
-                  className="fixed left-6 sm:left-96 top-[92px] z-50 w-[330px] rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-3 space-y-2"
+                  className="fixed left-6 sm:left-96 top-[92px] z-50 w-[330px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-3 space-y-2"
                 >
-                  <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
-                    <p className="text-xs font-bold text-[#061B3A]">
+                  <div className="flex items-center justify-between pb-1.5 border-b border-[#E8E1D9]/60">
+                    <p className="text-xs font-bold text-[#1E293B]">
                       5 kiểu Box nội dung doanh nghiệp
                     </p>
                     {slide.boxStyle && (
@@ -1088,7 +1088,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                           onUpdateSlide({ ...slide, boxStyle: undefined });
                           setBoxStyleMenuOpen(false);
                         }}
-                        className="text-[10px] font-semibold text-[#0066B3] hover:underline cursor-pointer"
+                        className="text-[10px] font-semibold text-[#C8102E] hover:underline cursor-pointer"
                       >
                         Mặc định
                       </button>
@@ -1111,21 +1111,21 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                           }}
                           className={`w-full text-left p-2 rounded-xl border transition-colors cursor-pointer ${
                             active
-                              ? 'border-[#0066B3] bg-[#0066B3]/8'
-                              : 'border-[#E2E8F0] hover:border-[#0066B3]/50 hover:bg-[#F4F6F9]/60'
+                              ? 'border-[#C8102E] bg-[#C8102E]/6'
+                              : 'border-[#E8E1D9] hover:border-[#C8102E]/50 hover:bg-[#FAF6F0]/70'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#061B3A]">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E293B]">
                               <span
                                 className="w-2.5 h-2.5 rounded-full shrink-0"
                                 style={{ backgroundColor: opt.previewAccent }}
                               />
                               {opt.label}
                             </span>
-                            {active && <Check className="w-3.5 h-3.5 text-[#0066B3] shrink-0" />}
+                            {active && <Check className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />}
                           </div>
-                          <p className="text-[10.5px] text-slate-500 mt-0.5 leading-snug">
+                          <p className="text-[10.5px] text-[#475569] mt-0.5 leading-snug">
                             {opt.shortDesc}
                           </p>
                         </button>
@@ -1141,18 +1141,18 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               type="button"
               data-testid="auto-balance-btn"
               onClick={onAutoBalanceSlide}
-              title="Tự động căn đều kích thước các ô, chuẩn hóa tỷ lệ ảnh không méo và đồng bộ cỡ chữ Mẫu 1"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0DB14B]/10 border border-[#0DB14B]/40 hover:bg-[#0DB14B] hover:text-white text-[11px] font-semibold text-[#067A33] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              title="Tự động căn đều kích thước các ô, chuẩn hóa tỷ lệ ảnh không méo và đồng bộ cỡ chữ"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#15803D]/10 border border-[#15803D]/40 hover:bg-[#15803D] hover:text-white text-[11px] font-semibold text-[#15803D] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Cân bằng bố cục</span>
             </button>
           </div>
 
-          {/* Group 2: Quick Inline Text Formatting (Size, Bold, FPT Color, Align) */}
+          {/* Group 2: Quick Inline Text Formatting (Size, Bold, KIDO Color, Align) */}
           <div
             aria-label="Định dạng chữ nhanh"
-            className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-[#E2E8F0] shrink-0"
+            className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-[#E8E1D9] shrink-0"
           >
             <div className="flex items-center gap-0.5">
               {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
@@ -1163,8 +1163,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   title={`Cỡ chữ ${sz.toUpperCase()}`}
                   className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase cursor-pointer ${
                     currentStyle.fontSize === sz
-                      ? 'bg-[#0066B3] text-white'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      ? 'bg-[#C8102E] text-white'
+                      : 'text-[#475569] hover:bg-[#FAF6F0]'
                   }`}
                 >
                   {sz === 'sm' ? 'S' : sz === 'md' ? 'M' : sz === 'lg' ? 'L' : 'XL'}
@@ -1172,7 +1172,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               ))}
             </div>
 
-            <span className="h-3.5 w-px bg-slate-200" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-[#E8E1D9]" aria-hidden="true" />
 
             <button
               type="button"
@@ -1181,14 +1181,14 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               title="In đậm"
               className={`p-1 rounded cursor-pointer ${
                 currentStyle.bold
-                  ? 'bg-[#061B3A] text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-[#5C3A21] text-white'
+                  : 'text-[#475569] hover:bg-[#FAF6F0]'
               }`}
             >
               <Bold className="w-3 h-3" />
             </button>
 
-            <span className="h-3.5 w-px bg-slate-200" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-[#E8E1D9]" aria-hidden="true" />
 
             <div className="flex items-center gap-1">
               {FPT_TEXT_COLORS.map((c) => (
@@ -1200,7 +1200,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   onClick={() => patchTextStyle({ color: c.hex })}
                   className={`w-3.5 h-3.5 rounded-full cursor-pointer transition-transform ${
                     currentStyle.color === c.hex
-                      ? 'ring-2 ring-offset-1 ring-[#F37021] scale-110'
+                      ? 'ring-2 ring-offset-1 ring-[#D99B26] scale-110'
                       : 'hover:scale-110'
                   }`}
                   style={{ backgroundColor: c.hex }}
@@ -1208,7 +1208,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               ))}
             </div>
 
-            <span className="h-3.5 w-px bg-slate-200" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-[#E8E1D9]" aria-hidden="true" />
 
             <div className="flex items-center gap-0.5">
               {(
@@ -1226,8 +1226,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   onClick={() => patchTextStyle({ align })}
                   className={`p-1 rounded cursor-pointer ${
                     currentStyle.align === align
-                      ? 'bg-[#0066B3] text-white'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      ? 'bg-[#C8102E] text-white'
+                      : 'text-[#475569] hover:bg-[#FAF6F0]'
                   }`}
                 >
                   <Icon className="w-3 h-3" />
@@ -1247,12 +1247,12 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               title={isPositionsLocked ? 'Mở khóa kéo thả vị trí' : 'Khóa vị trí các khối'}
               className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isPositionsLocked
-                  ? 'bg-[#061B3A] text-white border-[#061B3A]'
-                  : 'bg-white text-slate-700 border-[#E2E8F0] hover:bg-slate-50'
+                  ? 'bg-[#5C3A21] text-white border-[#5C3A21]'
+                  : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:bg-[#FAF6F0]'
               }`}
             >
               {isPositionsLocked ? (
-                <Lock className="w-3 h-3 text-[#FF9859]" />
+                <Lock className="w-3 h-3 text-[#F3C669]" />
               ) : (
                 <Unlock className="w-3 h-3 text-slate-500" />
               )}
@@ -1265,7 +1265,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 data-testid="restore-hidden-elements-btn"
                 onClick={onRestoreHiddenElements}
                 title="Khôi phục tất cả phần tử đã xóa trên slide này"
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-orange-50 border border-[#F37021]/40 hover:bg-[#F37021] hover:text-white text-[11px] font-semibold text-[#C84E0E] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#D99B26]/10 border border-[#D99B26]/45 hover:bg-[#D99B26] hover:text-white text-[11px] font-semibold text-[#9A6708] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Hiện lại ({hiddenElementsCount})</span>
@@ -1277,9 +1277,9 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 type="button"
                 onClick={() => onUpdateSlide({ ...slide, blockTransforms: {} })}
                 title="Đưa tất cả các khối về vị trí lưới chuẩn"
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0066B3] text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Move className="w-3 h-3 text-[#0066B3]" />
+                <Move className="w-3 h-3 text-[#C8102E]" />
                 <span>Đặt lại</span>
               </button>
             )}
@@ -1291,8 +1291,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               aria-pressed={isEditorDrawerOpen}
               className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isEditorDrawerOpen
-                  ? 'bg-[#0066B3] text-white border-[#0066B3]'
-                  : 'bg-white text-slate-700 border-[#E2E8F0] hover:border-[#0066B3]'
+                  ? 'bg-[#C8102E] text-white border-[#C8102E]'
+                  : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]'
               }`}
             >
               <SlidersHorizontal className="w-3 h-3" />
@@ -1304,9 +1304,9 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               data-testid="export-json-btn"
               onClick={onExportProjectJson}
               title="Xuất toàn bộ dự án (slides, bố cục, ảnh, vị trí) ra file JSON"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0DB14B] text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#15803D] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <FileJson className="w-3 h-3 text-[#0DB14B]" />
+              <FileJson className="w-3 h-3 text-[#15803D]" />
               <span>Xuất JSON</span>
             </button>
 
@@ -1315,9 +1315,9 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               data-testid="import-json-btn"
               onClick={() => jsonInputRef.current?.click()}
               title="Nhập lại file dự án JSON đã lưu"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0066B3] text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Upload className="w-3 h-3 text-[#0066B3]" />
+              <Upload className="w-3 h-3 text-[#C8102E]" />
               <span>Nhập</span>
             </button>
 
@@ -1325,22 +1325,22 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                title="Khôi phục toàn bộ slide gốc theo báo cáo FPT - Nhóm 5"
-                className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg border border-transparent hover:border-slate-300 text-[11px] font-medium text-slate-500 hover:text-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+                title="Khôi phục toàn bộ slide về mẫu khởi tạo KIDO"
+                className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg border border-transparent hover:border-[#E8E1D9] text-[11px] font-medium text-[#475569] hover:text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Gốc</span>
               </button>
             ) : (
-              <div className="inline-flex items-center gap-1 bg-white border border-[#F37021] rounded-lg px-2 py-0.5">
-                <span className="text-[11px] font-semibold text-[#F37021]">Gốc?</span>
+              <div className="inline-flex items-center gap-1 bg-white border border-[#C8102E] rounded-lg px-2 py-0.5">
+                <span className="text-[11px] font-semibold text-[#C8102E]">Gốc?</span>
                 <button
                   type="button"
                   onClick={() => {
                     onResetAllProject();
                     setConfirmReset(false);
                   }}
-                  className="px-1.5 py-0.5 rounded bg-[#F37021] text-white text-[10px] font-bold cursor-pointer"
+                  className="px-1.5 py-0.5 rounded bg-[#C8102E] text-white text-[10px] font-bold cursor-pointer"
                 >
                   OK
                 </button>

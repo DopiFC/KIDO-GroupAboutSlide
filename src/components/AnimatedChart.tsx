@@ -48,7 +48,7 @@ function buildDeltaInfo(
   return {};
 }
 
-const FPT_CHART_COLORS = ['#0066B3', '#F37021', '#0DB14B', '#061B3A', '#64748B'] as const;
+const FPT_CHART_COLORS = ['#C8102E', '#D99B26', '#5C3A21', '#15803D', '#64748B'] as const;
 
 const CHART_KIND_OPTIONS: { kind: ChartKind; label: string }[] = [
   { kind: 'grouped-bar', label: 'Cột nhóm' },
@@ -179,13 +179,13 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                 title={isRec ? 'Đề xuất phù hợp nhất cho bộ số liệu này' : undefined}
                 className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0066B3] text-white'
+                    ? 'bg-[#C8102E] text-white'
                     : isRec
-                      ? 'bg-[#0066B3]/10 text-[#0066B3] hover:bg-[#0066B3]/20 ring-1 ring-[#0066B3]/30'
+                      ? 'bg-[#C8102E]/10 text-[#C8102E] hover:bg-[#C8102E]/20 ring-1 ring-[#C8102E]/30'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
-                {isRec && !active && <Sparkles className="w-2.5 h-2.5 text-[#F37021]" />}
+                {isRec && !active && <Sparkles className="w-2.5 h-2.5 text-[#D99B26]" />}
                 <span>{opt.label}</span>
               </button>
             );
@@ -209,7 +209,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                     onUpdateConfig({ ...config, series: nextSeries });
                   }}
                   className={`w-3.5 h-3.5 rounded-full cursor-pointer border-2 transition-transform hover:scale-110 ${
-                    s.color.toUpperCase() === hex ? 'border-[#061B3A] scale-110' : 'border-white'
+                    s.color.toUpperCase() === hex ? 'border-[#5C3A21] scale-110' : 'border-white'
                   }`}
                   style={{ backgroundColor: hex }}
                 />
@@ -258,7 +258,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
               type="button"
               onClick={() => setReplayKey((k) => k + 1)}
               aria-label="Chạy lại hiệu ứng biểu đồ"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#0066B3] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#C8102E] hover:bg-[#FAF6F0] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Chạy lại</span>
@@ -342,7 +342,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                 x={cx}
                 y={cy + 16}
                 textAnchor="middle"
-                className="fill-[#061B3A] text-[20px] font-mono font-extrabold tabular-nums"
+                className="fill-[#1E293B] text-[20px] font-mono font-extrabold tabular-nums"
               >
                 {activeSlice
                   ? `${formatViNumber(activeSlice.share * 100, 1)}%`
@@ -373,18 +373,18 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                   onMouseLeave={() => setHoveredIdx(null)}
                   className={`w-full text-left px-3 py-2 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${
                     isActive
-                      ? 'border-[#0066B3] bg-[#0066B3]/5 shadow-xs'
-                      : 'border-slate-200/80 bg-slate-50/60 hover:bg-white'
+                      ? 'border-[#C8102E] bg-[#C8102E]/5 shadow-xs'
+                      : 'border-[#E8E1D9] bg-[#FFFDF9] hover:bg-white'
                   }`}
                 >
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 truncate">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#1E293B] truncate">
                     <span
                       className="w-3 h-3 rounded-[3px] shrink-0"
                       style={{ backgroundColor: sl.color }}
                     />
                     <span className="truncate">{sl.label}</span>
                   </span>
-                  <span className="font-mono text-xs font-bold tabular-nums text-[#061B3A] shrink-0">
+                  <span className="font-mono text-xs font-bold tabular-nums text-[#1E293B] shrink-0">
                     {formatViNumber(sl.value * countUp, decimals)} ({formatViNumber(sl.share * 100, 1)}%)
                   </span>
                 </button>
@@ -436,7 +436,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
               type="button"
               onClick={() => setReplayKey((k) => k + 1)}
               aria-label="Chạy lại hiệu ứng biểu đồ"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#0066B3] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#C8102E] hover:bg-[#FAF6F0] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Chạy lại</span>
@@ -490,10 +490,10 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
             const rectW = Math.max(4, Math.abs(valX - zeroX));
             const fill =
               val >= 0
-                ? '#0DB14B'
+                ? '#15803D'
                 : val <= severeNegThreshold
-                  ? '#F37021'
-                  : '#0066B3';
+                  ? '#C8102E'
+                  : '#D99B26';
             const isActive = hoveredIdx === idx;
             const formattedVal =
               val > 0
@@ -532,7 +532,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                   width={plotW}
                   height={Math.max(1, rowStep - 4)}
                   rx={6}
-                  fill={isActive ? '#0066B3' : 'transparent'}
+                  fill={isActive ? '#C8102E' : 'transparent'}
                   fillOpacity={isActive ? 0.06 : 0}
                 />
 
@@ -541,7 +541,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                   y={yCenter + 4}
                   textAnchor="end"
                   className={`text-[12.5px] transition-colors ${
-                    isActive ? 'fill-[#061B3A] font-bold' : 'fill-slate-700 font-medium'
+                    isActive ? 'fill-[#1E293B] font-bold' : 'fill-slate-700 font-medium'
                   }`}
                 >
                   {label}
@@ -666,15 +666,15 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
           ) : (
             <div className="flex flex-wrap items-center gap-4">
               <div className="inline-flex items-center gap-1.5 text-xs lg:text-sm text-slate-700 font-medium">
-                <span className="inline-block w-3 h-3 rounded-[3px] bg-[#0066B3]" />
+                <span className="inline-block w-3 h-3 rounded-[3px] bg-[#5C3A21]" />
                 <span>Mốc đầu / cuối</span>
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs lg:text-sm text-slate-700 font-medium">
-                <span className="inline-block w-3 h-3 rounded-[3px] bg-[#0DB14B]" />
+                <span className="inline-block w-3 h-3 rounded-[3px] bg-[#15803D]" />
                 <span>Tác động tăng (+)</span>
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs lg:text-sm text-slate-700 font-medium">
-                <span className="inline-block w-3 h-3 rounded-[3px] bg-[#F37021]" />
+                <span className="inline-block w-3 h-3 rounded-[3px] bg-[#C8102E]" />
                 <span>Tác động giảm (−)</span>
               </div>
             </div>
@@ -689,7 +689,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
             type="button"
             onClick={() => setReplayKey((k) => k + 1)}
             aria-label="Chạy lại hiệu ứng biểu đồ"
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#0066B3] hover:bg-slate-100 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-[#C8102E] hover:bg-[#FAF6F0] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Chạy lại</span>
@@ -771,7 +771,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
             width={Math.max(8, slotW - 8)}
             height={plotH}
             rx={8}
-            fill="#0066B3"
+            fill="#C8102E"
             fillOpacity={0.055}
             className="pointer-events-none"
           />
@@ -788,7 +788,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
               y={padT + plotH + (hasNegValues ? 36 : 24)}
               textAnchor="middle"
               className={`text-[12px] transition-colors ${
-                isActive ? 'fill-[#0066B3] font-extrabold' : 'fill-slate-700 font-semibold'
+                isActive ? 'fill-[#C8102E] font-extrabold' : 'fill-slate-700 font-semibold'
               }`}
             >
               {label}
@@ -907,7 +907,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                               : 'text-[9px]'
                             : 'text-[11px]'
                         } font-mono tabular-nums ${
-                          isColActive ? 'fill-[#061B3A] font-extrabold' : 'fill-slate-800 font-semibold'
+                          isColActive ? 'fill-[#1E293B] font-extrabold' : 'fill-slate-800 font-semibold'
                         }`}
                       >
                         {formatViNumber(animVal, decimals > 1 ? 1 : decimals)}
@@ -1100,7 +1100,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                                 visibleSeries.length >= 4 ? 'text-[9.5px]' : 'text-[10.5px]'
                               } font-mono tabular-nums ${
                                 isPointActive
-                                  ? 'fill-[#061B3A] font-extrabold'
+                                  ? 'fill-[#1E293B] font-extrabold'
                                   : 'fill-slate-800 font-semibold'
                               }`}
                             >
@@ -1177,7 +1177,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
               const yTop = toY(Math.max(startVal, endVal));
               const yBottom = toY(Math.min(startVal, endVal));
               const h = Math.max(4, yBottom - yTop);
-              const fill = isEndpoint ? '#0066B3' : val >= 0 ? '#0DB14B' : '#F37021';
+              const fill = isEndpoint ? '#5C3A21' : val >= 0 ? '#15803D' : '#C8102E';
               const connectorY = toY(endVal);
 
               return { label, idx, val, isEndpoint, x, yTop, h, fill, connectorY };
@@ -1279,14 +1279,14 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
 
 const ChartTooltip: React.FC<{ tooltip: TooltipState }> = ({ tooltip }) => (
   <div
-    className="pointer-events-none absolute z-20 min-w-[230px] rounded-xl bg-[#061B3A]/95 backdrop-blur-xs text-white px-3.5 py-2.5 shadow-2xl border border-white/15 transition-all duration-150"
+    className="pointer-events-none absolute z-20 min-w-[230px] rounded-xl bg-[#2A1810]/95 backdrop-blur-xs text-white px-3.5 py-2.5 shadow-2xl border border-[#F3C669]/25 transition-all duration-150"
     style={{
       left: `${tooltip.xPercent}%`,
       top: `${tooltip.yPercent}%`,
       transform: 'translate(-50%, 0)',
     }}
   >
-    <p className="text-xs font-bold text-[#60B4FF] mb-1.5 border-b border-white/15 pb-1">
+    <p className="text-xs font-bold text-[#F3C669] mb-1.5 border-b border-white/15 pb-1">
       {tooltip.title}
     </p>
     <div className="space-y-1.5">
@@ -1305,9 +1305,9 @@ const ChartTooltip: React.FC<{ tooltip: TooltipState }> = ({ tooltip }) => (
               <span
                 className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold tabular-nums ${
                   item.deltaTone === 'up'
-                    ? 'bg-[#0DB14B]/25 text-[#4ADE80]'
+                    ? 'bg-[#15803D]/30 text-[#4ADE80]'
                     : item.deltaTone === 'down'
-                      ? 'bg-[#F37021]/25 text-[#FF9859]'
+                      ? 'bg-[#C8102E]/35 text-[#FDA4AF]'
                       : 'bg-white/10 text-white/80'
                 }`}
               >

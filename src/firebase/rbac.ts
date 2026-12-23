@@ -31,16 +31,16 @@ export interface CollaboratorPresenceRecord {
 }
 
 const COLLABORATOR_PALETTE = [
-  '#F37021', // FPT Orange
-  '#0DB14B', // FPT Green
+  '#D99B26', // KIDO Golden Crust
+  '#15803D', // QC Pass Green
+  '#5C3A21', // Bakery Warm Brown
   '#7C3AED', // Violet
-  '#E11D48', // Rose
   '#0891B2', // Cyan
-  '#D97706', // Amber
+  '#EA580C', // Warm Amber
 ] as const;
 
 export function pickCollaboratorColor(seed: string, role?: 'admin' | 'editor'): string {
-  if (role === 'admin') return '#0066B3'; // FPT Blue for Admin
+  if (role === 'admin') return '#C8102E'; // KIDO Crimson Red for Admin
   let hash = 0;
   for (let i = 0; i < seed.length; i += 1) {
     hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
@@ -108,8 +108,8 @@ export function isValidEmailAddress(raw: string): boolean {
 }
 
 /**
- * Chấp nhận cả tên đăng nhập ngắn (vd: nhom5_lan) lẫn email đầy đủ (vd: lan@gmail.com).
- * Tên đăng nhập ngắn tự quy đổi thành `<user>@fpt-deck.app` để xác thực an toàn qua Firebase Auth.
+ * Chấp nhận cả tên đăng nhập ngắn (vd: kido_lan) lẫn email đầy đủ (vd: lan@gmail.com).
+ * Tên đăng nhập ngắn tự quy đổi thành `<user>@fpt-deck.app` để tương thích với tài khoản Firebase Auth hiện có.
  */
 export function resolveLoginIdentifierToEmail(
   rawInput: string

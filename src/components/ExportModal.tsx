@@ -175,15 +175,15 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         aria-modal="true"
         aria-labelledby="export-modal-title"
         data-testid="export-modal"
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#061B3A]/75 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2A1810]/60 backdrop-blur-sm"
       >
-        <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+        <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-[#E8E1D9] overflow-hidden max-h-[92vh] flex flex-col">
           {/* Header */}
-          <div className="bg-[#061B3A] px-6 py-5 flex items-start justify-between gap-4 text-white shrink-0">
+          <div className="bg-[#FFFDF9] border-b border-[#E8E1D9] px-6 py-5 flex items-start justify-between gap-4 text-[#1E293B] shrink-0">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#FF9859]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#C8102E]">
                 <Download className="w-3.5 h-3.5" />
-                <span>Xuất bài trình chiếu FPT (Admin &amp; Editor)</span>
+                <span>Xuất bài trình chiếu KIDO (Admin &amp; Editor)</span>
               </div>
               <h2
                 id="export-modal-title"
@@ -191,7 +191,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               >
                 Tải file PowerPoint (.pptx) &amp; PDF (.pdf) chuẩn 16:9
               </h2>
-              <p className="mt-1 text-xs text-white/75">
+              <p className="mt-1 text-xs text-slate-500">
                 Dựng trên khung chuẩn 1280×720 @2x, đồng bộ 100% phông tiếng Việt, biểu đồ, Icon động/GIF
                 {editedCount > 0 ? ` và ${editedCount} slide đã tùy chỉnh` : ''}.
               </p>
@@ -201,7 +201,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               onClick={onClose}
               disabled={isExporting}
               aria-label="Đóng hộp thoại tải file"
-              className="p-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 transition-colors cursor-pointer"
+              className="p-2 rounded-lg bg-[#FAF6F0] hover:bg-[#F3ECE2] text-slate-600 disabled:opacity-40 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -223,15 +223,15 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   data-testid="export-scope-all"
                   className={`text-left px-4 py-3 rounded-xl border transition-all cursor-pointer ${
                     scope === 'all'
-                      ? 'border-[#0066B3] bg-[#0066B3]/5 ring-2 ring-[#0066B3]/20'
-                      : 'border-slate-200 hover:border-slate-300 bg-white'
+                      ? 'border-[#C8102E] bg-[#C8102E]/[0.04] ring-2 ring-[#C8102E]/20'
+                      : 'border-[#E8E1D9] hover:border-slate-300 bg-white'
                   }`}
                 >
-                  <div className="text-sm font-bold text-[#061B3A]">
+                  <div className="text-sm font-bold text-[#1E293B]">
                     Toàn bộ {slides.length} slides
                   </div>
                   <div className="text-xs text-slate-500 mt-0.5">
-                    Đầy đủ 5 câu phân tích, bảng số liệu, biểu đồ và ghi chú diễn giả
+                    Đầy đủ các phần nội dung, bảng số liệu, biểu đồ và ghi chú diễn giả
                   </div>
                 </button>
 
@@ -243,11 +243,11 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   data-testid="export-scope-current"
                   className={`text-left px-4 py-3 rounded-xl border transition-all cursor-pointer ${
                     scope === 'current'
-                      ? 'border-[#0066B3] bg-[#0066B3]/5 ring-2 ring-[#0066B3]/20'
-                      : 'border-slate-200 hover:border-slate-300 bg-white'
+                      ? 'border-[#C8102E] bg-[#C8102E]/[0.04] ring-2 ring-[#C8102E]/20'
+                      : 'border-[#E8E1D9] hover:border-slate-300 bg-white'
                   }`}
                 >
-                  <div className="text-sm font-bold text-[#061B3A]">
+                  <div className="text-sm font-bold text-[#1E293B]">
                     Chỉ Slide hiện tại (Slide {slides[currentIndex]?.id})
                   </div>
                   <div className="text-xs text-slate-500 mt-0.5 truncate">
@@ -260,14 +260,14 @@ export const ExportModal: React.FC<ExportModalProps> = ({
             {/* Two Format Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* PowerPoint Card (2 Modes) */}
-              <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 flex flex-col justify-between gap-3.5">
+              <div className="rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] p-4 flex flex-col justify-between gap-3.5">
                 <div className="space-y-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-lg bg-[#F37021] text-white flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#C8102E] text-white flex items-center justify-center shrink-0">
                       <Presentation className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#061B3A]">
+                      <h3 className="text-sm font-extrabold text-[#1E293B]">
                         PowerPoint (.pptx · 16:9)
                       </h3>
                       <p className="text-xs text-slate-500">Chọn 1 trong 2 chế độ xuất chuẩn</p>
@@ -283,16 +283,16 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                       onClick={() => setPptxMode('visual-fidelity')}
                       className={`w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${
                         pptxMode === 'visual-fidelity'
-                          ? 'border-[#F37021] bg-[#F37021]/[0.07] ring-1 ring-[#F37021]/30'
-                          : 'border-slate-200 bg-white hover:border-slate-300'
+                          ? 'border-[#C8102E] bg-[#C8102E]/[0.05] ring-1 ring-[#C8102E]/25'
+                          : 'border-[#E8E1D9] bg-white hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#061B3A]">
-                          <Sparkles className="w-3.5 h-3.5 text-[#F37021]" />
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#1E293B]">
+                          <Sparkles className="w-3.5 h-3.5 text-[#C8102E]" />
                           Chế độ 1: Chuẩn giao diện tuyệt đối
                         </span>
-                        <span className="px-1.5 py-0.5 rounded bg-[#0DB14B]/15 text-[#067A33] text-[9px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded bg-[#15803D]/15 text-[#15803D] text-[9px] font-bold">
                           Khuyên dùng
                         </span>
                       </div>
@@ -308,12 +308,12 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                       onClick={() => setPptxMode('editable')}
                       className={`w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${
                         pptxMode === 'editable'
-                          ? 'border-[#F37021] bg-[#F37021]/[0.07] ring-1 ring-[#F37021]/30'
-                          : 'border-slate-200 bg-white hover:border-slate-300'
+                          ? 'border-[#C8102E] bg-[#C8102E]/[0.05] ring-1 ring-[#C8102E]/25'
+                          : 'border-[#E8E1D9] bg-white hover:border-slate-300'
                       }`}
                     >
-                      <div className="flex items-center gap-1 text-xs font-bold text-[#061B3A]">
-                        <Pencil className="w-3.5 h-3.5 text-[#0066B3]" />
+                      <div className="flex items-center gap-1 text-xs font-bold text-[#1E293B]">
+                        <Pencil className="w-3.5 h-3.5 text-[#D99B26]" />
                         Chế độ 2: Chỉnh sửa được (Editable)
                       </div>
                       <p className="text-[11px] text-slate-600 mt-1 leading-snug">
@@ -328,7 +328,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   data-testid="export-pptx-btn"
                   disabled={isExporting}
                   onClick={handleExportPptx}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F37021] hover:bg-[#dc6117] disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A60D26] disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer"
                 >
                   {activeFormat === 'pptx' ? (
                     <>
@@ -345,14 +345,14 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               </div>
 
               {/* PDF Card */}
-              <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 flex flex-col justify-between gap-4">
+              <div className="rounded-xl border border-[#E8E1D9] bg-[#FFFDF9] p-4 flex flex-col justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-lg bg-[#0066B3] text-white flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#5C3A21] text-white flex items-center justify-center shrink-0">
                       <FileText className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#061B3A]">
+                      <h3 className="text-sm font-extrabold text-[#1E293B]">
                         Tài liệu PDF (.pdf · 16:9)
                       </h3>
                       <p className="text-xs text-slate-500">Khung chuẩn 1280×720 @2x sắc nét</p>
@@ -360,19 +360,19 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   </div>
                   <ul className="mt-3.5 space-y-2 text-xs text-slate-600 leading-relaxed">
                     <li className="flex items-start gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0DB14B] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" />
                       <span>
                         Chờ nạp đủ font <strong>Be Vietnam Pro / Plus Jakarta Sans</strong> (0% lỗi dấu tiếng Việt)
                       </span>
                     </li>
                     <li className="flex items-start gap-1.5">
-                      <Layers className="w-3.5 h-3.5 text-[#0066B3] shrink-0 mt-0.5" />
+                      <Layers className="w-3.5 h-3.5 text-[#D99B26] shrink-0 mt-0.5" />
                       <span>
                         Tắt toàn bộ độ trễ hiệu ứng để mọi cột biểu đồ, KPI &amp; Icon/GIF hiện đầy đủ 100%
                       </span>
                     </li>
                     <li className="flex items-start gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0DB14B] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" />
                       <span>
                         Tự xử lý ảnh/GIF qua Canvas chống lỗi CORS để không mất ảnh khi nộp báo cáo
                       </span>
@@ -385,7 +385,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   data-testid="export-pdf-btn"
                   disabled={isExporting}
                   onClick={handleExportPdf}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0066B3] hover:bg-[#005291] disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#5C3A21] hover:bg-[#472C19] disabled:opacity-50 text-white text-sm font-bold transition-colors cursor-pointer"
                 >
                   {activeFormat === 'pdf' ? (
                     <>
@@ -406,16 +406,16 @@ export const ExportModal: React.FC<ExportModalProps> = ({
             {isExporting && (
               <div
                 data-testid="export-progress"
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2"
+                className="rounded-xl border border-[#E8E1D9] bg-[#FAF6F0] p-4 space-y-2"
               >
-                <div className="flex items-center justify-between text-xs font-semibold text-[#061B3A]">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#1E293B]">
                   <span>
                     {activeFormat === 'pdf'
                       ? `Đang xuất slide PDF: ${progress.current} / ${progress.total}...`
                       : `Đang xuất slide PowerPoint: ${progress.current} / ${progress.total}...`}
                   </span>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono tabular-nums text-[#0066B3]">{progressPct}%</span>
+                    <span className="font-mono tabular-nums text-[#C8102E]">{progressPct}%</span>
                     <button
                       type="button"
                       onClick={handleCancel}
@@ -425,12 +425,12 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                     </button>
                   </div>
                 </div>
-                <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-[#E8E1D9] overflow-hidden">
                   <div
                     className="h-full transition-all duration-150"
                     style={{
                       width: `${progressPct}%`,
-                      background: 'linear-gradient(90deg, #0066B3 0%, #F37021 55%, #0DB14B 100%)',
+                      background: 'linear-gradient(90deg, #C8102E 0%, #D99B26 60%, #5C3A21 100%)',
                     }}
                   />
                 </div>
@@ -442,9 +442,9 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               <div
                 data-testid="export-success"
                 role="status"
-                className="flex items-center gap-2.5 rounded-xl border border-[#0DB14B]/30 bg-[#0DB14B]/10 px-4 py-3 text-xs font-semibold text-[#065F46]"
+                className="flex items-center gap-2.5 rounded-xl border border-[#15803D]/30 bg-[#15803D]/10 px-4 py-3 text-xs font-semibold text-[#15803D]"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#0DB14B] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" />
                 <span>{statusMessage}</span>
               </div>
             )}

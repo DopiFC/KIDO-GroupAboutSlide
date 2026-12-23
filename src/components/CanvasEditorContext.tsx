@@ -305,11 +305,11 @@ export const DraggableResizableBox: React.FC<DraggableResizableBoxProps> = ({
       style={wrapperStyle}
       className={`relative group/block ${
         isEditMode && !isLocked
-          ? 'hover:ring-2 hover:ring-[#0066B3]/45 hover:ring-offset-1 rounded-2xl transition-shadow'
+          ? 'hover:ring-2 hover:ring-[#C8102E]/45 hover:ring-offset-1 rounded-2xl transition-shadow'
           : editingPeer
             ? 'rounded-2xl transition-shadow'
             : ''
-      } ${liveTransform ? 'ring-2 ring-[#F37021] shadow-lg' : ''} ${className}`}
+      } ${liveTransform ? 'ring-2 ring-[#D99B26] shadow-lg' : ''} ${className}`}
     >
       {editingPeer && (
         <span
@@ -348,7 +348,7 @@ export const DraggableResizableBox: React.FC<DraggableResizableBoxProps> = ({
             aria-label={`Kéo di chuyển ${label}`}
             title={`Kéo để di chuyển ${label} (tự động căn lưới)`}
             data-testid={`drag-handle-${blockId}`}
-            className="absolute -top-2.5 left-2 z-20 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-[#0066B3] text-white text-[10px] font-bold shadow-sm opacity-0 group-hover/block:opacity-100 focus:opacity-100 cursor-grab active:cursor-grabbing transition-opacity"
+            className="absolute -top-2.5 left-2 z-20 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-[#C8102E] text-white text-[10px] font-bold shadow-sm opacity-0 group-hover/block:opacity-100 focus:opacity-100 cursor-grab active:cursor-grabbing transition-opacity"
           >
             <GripVertical className="w-3 h-3" />
             <span>Kéo</span>
@@ -360,13 +360,13 @@ export const DraggableResizableBox: React.FC<DraggableResizableBoxProps> = ({
             aria-label={`Thay đổi kích thước ${label}`}
             title={`Kéo góc để phóng to / thu nhỏ ${label}`}
             data-testid={`resize-handle-${blockId}`}
-            className="absolute -bottom-2 -right-2 z-20 w-5 h-5 rounded-md bg-[#F37021] text-white flex items-center justify-center shadow-sm opacity-0 group-hover/block:opacity-100 focus:opacity-100 cursor-nwse-resize transition-opacity"
+            className="absolute -bottom-2 -right-2 z-20 w-5 h-5 rounded-md bg-[#D99B26] text-white flex items-center justify-center shadow-sm opacity-0 group-hover/block:opacity-100 focus:opacity-100 cursor-nwse-resize transition-opacity"
           >
             <Maximize2 className="w-3 h-3" />
           </button>
 
           {(hasMove || hasResize) && (
-            <span className="pointer-events-none absolute -top-2.5 right-16 z-20 px-1.5 py-0.5 rounded bg-[#061B3A]/85 text-white font-mono text-[10px] opacity-0 group-hover/block:opacity-100">
+            <span className="pointer-events-none absolute -top-2.5 right-16 z-20 px-1.5 py-0.5 rounded bg-[#1E293B]/85 text-white font-mono text-[10px] opacity-0 group-hover/block:opacity-100">
               {activeTransform.dx},{activeTransform.dy}
             </span>
           )}
