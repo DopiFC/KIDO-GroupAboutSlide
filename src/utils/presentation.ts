@@ -1,4 +1,10 @@
 import type { SlideData, SlideLayout } from '../types/presentation';
+export {
+  RAW_SOURCE_REFERENCE_REGEX,
+  sanitizeDeck,
+  sanitizeSlideData,
+  sanitizeSlideText,
+} from './textSanitizer';
 
 export const SLIDES_STORAGE_KEY = 'kido_bakery_qc_slides_v2';
 

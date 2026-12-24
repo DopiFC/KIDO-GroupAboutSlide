@@ -68,14 +68,14 @@ export const SlideSorterSidebar: React.FC<SlideSorterSidebarProps> = ({
     <aside
       aria-label="Danh sách và sắp xếp thứ tự slide"
       data-testid="slide-sorter-sidebar"
-      className="w-[236px] shrink-0 bg-white border-r border-[#E8E1D9] flex flex-col h-full overflow-hidden"
+      className="w-[236px] shrink-0 bg-white border-r border-[#E9E2E3] flex flex-col h-full overflow-hidden"
     >
       {/* Sidebar Header */}
-      <div className="px-3 py-2.5 border-b border-[#E8E1D9] bg-[#FAF6F0] space-y-2 shrink-0">
+      <div className="px-3 py-2.5 border-b border-[#E9E2E3] bg-[#F8F7F7] space-y-2 shrink-0">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <p className="text-xs font-bold text-[#1E293B]">Danh sách Slide</p>
-            <p className="text-[11px] font-mono text-slate-500 tabular-nums">
+            <p className="text-xs font-bold text-[#241D1E]">Danh sách Slide</p>
+            <p className="text-[11px] font-mono text-[#71676A] tabular-nums">
               {slides.length} slides · Kéo để sắp xếp
             </p>
           </div>
@@ -85,7 +85,7 @@ export const SlideSorterSidebar: React.FC<SlideSorterSidebarProps> = ({
             type="button"
             data-testid="add-slide-btn"
             onClick={() => onAddSlideAfter(currentIndex)}
-            className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#680B18] text-white text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Slide mẫu</span>
@@ -95,9 +95,9 @@ export const SlideSorterSidebar: React.FC<SlideSorterSidebarProps> = ({
             data-testid="add-blank-slide-btn"
             onClick={() => onAddBlankSlideAfter(currentIndex)}
             title="Tạo slide trắng tự do để tự thêm bảng, biểu đồ, ảnh..."
-            className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white hover:bg-[#D99B26] text-[#5C3A21] hover:text-white border border-[#D99B26]/50 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white hover:bg-[#D9A441] text-[#241D1E] hover:text-white border border-[#D9A441]/50 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
           >
-            <FilePlus2 className="w-3.5 h-3.5 text-[#D99B26]" />
+            <FilePlus2 className="w-3.5 h-3.5 text-[#D9A441]" />
             <span>Slide trắng</span>
           </button>
         </div>
@@ -150,12 +150,12 @@ export const SlideSorterSidebar: React.FC<SlideSorterSidebarProps> = ({
                 setDragIndex(null);
                 setDropTargetIndex(null);
               }}
-              className={`group rounded-xl border transition-all select-none ${
+              className={`group rounded-lg border transition-all select-none ${
                 isDropTarget
-                  ? 'border-[#D99B26] ring-2 ring-[#D99B26]/35'
+                  ? 'border-[#D9A441] ring-2 ring-[#D9A441]/35'
                   : isActive
-                    ? 'border-[#C8102E] bg-[#C8102E]/[0.04] ring-1 ring-[#C8102E]/30'
-                    : 'border-[#E8E1D9] bg-white hover:border-[#D99B26]/60'
+                    ? 'border-[#C8102E] bg-[#C8102E]/[0.04] ring-1 ring-[#C8102E]/25'
+                    : 'border-[#E9E2E3] bg-white hover:border-[#D9A441]/70'
               } ${dragIndex === idx ? 'opacity-50' : 'opacity-100'}`}
             >
               {/* Clickable Mini Slide Preview */}
@@ -165,11 +165,11 @@ export const SlideSorterSidebar: React.FC<SlideSorterSidebarProps> = ({
                 className="w-full text-left p-2 cursor-pointer"
               >
                 <div className="flex items-start gap-2">
-                  <div className="flex flex-col items-center gap-1 pt-0.5 shrink-0 text-slate-400">
+                  <div className="flex flex-col items-center gap-1 pt-0.5 shrink-0 text-[#786862]">
                     <GripVertical className="w-3.5 h-3.5 cursor-grab" />
                     <span
                       className={`font-mono text-[11px] font-bold tabular-nums ${
-                        isActive ? 'text-[#C8102E]' : 'text-slate-500'
+                        isActive ? 'text-[#C8102E]' : 'text-[#71676A]'
                       }`}
                     >
                       {String(idx + 1).padStart(2, '0')}
@@ -178,29 +178,29 @@ export const SlideSorterSidebar: React.FC<SlideSorterSidebarProps> = ({
 
                   {/* Mini 16:9 visual card preview */}
                   <div
-                    className={`flex-1 min-w-0 rounded-lg border overflow-hidden ${
+                    className={`flex-1 min-w-0 rounded-md border overflow-hidden ${
                       isDark
-                        ? 'bg-[#2A1810] border-[#5C3A21] text-white'
+                        ? 'bg-[#C8102E] border-[#680B18] text-white'
                         : s.theme === 'muted'
-                          ? 'bg-[#FAF6F0] border-[#E8E1D9] text-[#1E293B]'
-                          : 'bg-white border-[#E8E1D9] text-[#1E293B]'
+                          ? 'bg-[#F8F7F7] border-[#E9E2E3] text-[#241D1E]'
+                          : 'bg-white border-[#E9E2E3] text-[#241D1E]'
                     }`}
                   >
                     <div
-                      className="h-1 w-full"
+                      className="h-0.5 w-full"
                       style={{
                         background:
                           s.chapterNumber % 3 === 1
                             ? '#C8102E'
                             : s.chapterNumber % 3 === 2
-                              ? '#D99B26'
-                              : '#5C3A21',
+                              ? '#D9A441'
+                              : '#C8102E',
                       }}
                     />
                     <div className="p-2">
                       <p
                         className={`text-[11px] font-bold leading-snug line-clamp-2 ${
-                          isDark ? 'text-white' : 'text-[#1E293B]'
+                          isDark ? 'text-white' : 'text-[#241D1E]'
                         }`}
                       >
                         {s.title}
@@ -208,7 +208,7 @@ export const SlideSorterSidebar: React.FC<SlideSorterSidebarProps> = ({
                       <div className="mt-1.5 flex items-center justify-between gap-1 text-[10px]">
                         <span
                           className={`font-semibold truncate ${
-                            isDark ? 'text-[#F3C669]' : 'text-[#C8102E]'
+                            isDark ? 'text-[#E8C680]' : 'text-[#C8102E]'
                           }`}
                         >
                           {LAYOUT_SHORT_LABELS[s.layout]}
@@ -216,7 +216,7 @@ export const SlideSorterSidebar: React.FC<SlideSorterSidebarProps> = ({
                         {imageCount > 0 && (
                           <span
                             className={`inline-flex items-center gap-0.5 font-mono shrink-0 ${
-                              isDark ? 'text-white/60' : 'text-slate-400'
+                              isDark ? 'text-white/65' : 'text-[#786862]'
                             }`}
                           >
                             <ImageIcon className="w-2.5 h-2.5" />

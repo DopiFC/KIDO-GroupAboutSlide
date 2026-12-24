@@ -98,9 +98,9 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl rounded-2xl bg-white border border-[#E8E1D9] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-2xl rounded-2xl bg-white border border-[#E9E2E3] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-6 py-4 bg-[#FFFDF9] border-b border-[#E8E1D9] text-[#1E293B] flex items-center justify-between gap-4">
+        <div className="px-6 py-4 bg-[#FFFFFF] border-b border-[#E9E2E3] text-[#1E293B] flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-[#C8102E]/10 border border-[#C8102E]/25 flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-[#C8102E]" />
@@ -116,14 +116,14 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng cửa sổ chèn Icon và GIF"
-            className="p-2 rounded-lg text-slate-500 hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer"
+            className="p-2 rounded-lg text-slate-500 hover:text-[#1E293B] hover:bg-[#F8F7F7] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* 2 Tabs */}
-        <div className="px-6 pt-4 pb-0 border-b border-[#E8E1D9] flex items-center gap-2 bg-[#FAF6F0]">
+        <div className="px-6 pt-4 pb-0 border-b border-[#E9E2E3] flex items-center gap-2 bg-[#F8F7F7]">
           <button
             type="button"
             data-testid="tab-executive-icons"
@@ -143,7 +143,7 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
             onClick={() => setActiveTab('gif')}
             className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'gif'
-                ? 'border-[#D99B26] text-[#B87D14] bg-white rounded-t-xl'
+                ? 'border-[#D9A441] text-[#B87D14] bg-white rounded-t-xl'
                 : 'border-transparent text-slate-600 hover:text-[#1E293B]'
             }`}
           >
@@ -172,10 +172,10 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
                       className={`p-3 rounded-xl border text-center flex flex-col items-center gap-2 transition-all cursor-pointer ${
                         isActive
                           ? 'border-[#C8102E] bg-[#C8102E]/[0.06] ring-2 ring-[#C8102E]/20'
-                          : 'border-[#E8E1D9] bg-white hover:border-[#D99B26]/60 hover:bg-[#FAF6F0]/60'
+                          : 'border-[#E9E2E3] bg-white hover:border-[#D9A441]/60 hover:bg-[#F8F7F7]/60'
                       }`}
                     >
-                      <div className="w-10 h-10 rounded-xl bg-[#FAF6F0] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-xl bg-[#F8F7F7] flex items-center justify-center">
                         <ExecutiveIcon
                           iconKey={item.key}
                           color={isActive ? selectedColor : item.defaultColor}
@@ -192,7 +192,7 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
               </div>
 
               {/* Customization Bar */}
-              <div className="rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+              <div className="rounded-xl bg-[#F8F7F7] border border-[#E9E2E3] p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
                 <div className="sm:col-span-4">
                   <p className="text-[11px] font-bold text-slate-600 mb-2">Màu thương hiệu KIDO</p>
                   <div className="flex items-center gap-2">
@@ -204,7 +204,7 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
                         title={c.label}
                         className={`w-7 h-7 rounded-full cursor-pointer transition-transform ${
                           selectedColor === c.hex
-                            ? 'ring-2 ring-offset-2 ring-[#D99B26] scale-110'
+                            ? 'ring-2 ring-offset-2 ring-[#D9A441] scale-110'
                             : 'hover:scale-105'
                         }`}
                         style={{ backgroundColor: c.hex }}
@@ -261,8 +261,8 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Upload local GIF / WebP */}
-                <div className="rounded-xl border-2 border-dashed border-[#C8102E]/35 bg-[#FAF6F0]/70 p-4 flex flex-col items-center justify-center text-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E8E1D9] flex items-center justify-center">
+                <div className="rounded-xl border-2 border-dashed border-[#C8102E]/35 bg-[#F8F7F7]/70 p-4 flex flex-col items-center justify-center text-center gap-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E9E2E3] flex items-center justify-center">
                     <Upload className="w-5 h-5 text-[#C8102E]" />
                   </div>
                   <div>
@@ -288,7 +288,7 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
                 </div>
 
                 {/* Paste GIF URL */}
-                <div className="rounded-xl border border-[#E8E1D9] bg-white p-4 space-y-3">
+                <div className="rounded-xl border border-[#E9E2E3] bg-white p-4 space-y-3">
                   <div>
                     <label className="flex items-center gap-1.5 text-xs font-bold text-[#1E293B] mb-1.5">
                       <Link2 className="w-3.5 h-3.5 text-[#C8102E]" />
@@ -323,7 +323,7 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
 
               {/* Preview */}
               {gifUrl && (
-                <div className="rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] p-3 flex items-center gap-4">
+                <div className="rounded-xl bg-[#F8F7F7] border border-[#E9E2E3] p-3 flex items-center gap-4">
                   <div className="w-24 h-20 rounded-lg bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
                     <img
                       src={gifUrl}
@@ -358,7 +358,7 @@ export const IconGifPickerModal: React.FC<IconGifPickerModalProps> = ({
                   type="button"
                   data-testid="confirm-insert-gif-btn"
                   onClick={handleInsertGif}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D99B26] hover:bg-[#B87D14] text-white text-xs font-bold shadow-xs cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D9A441] hover:bg-[#B87D14] text-white text-xs font-bold shadow-xs cursor-pointer shrink-0"
                 >
                   <Film className="w-4 h-4" />
                   <span>Chèn GIF vào Slide</span>

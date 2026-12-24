@@ -85,7 +85,7 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
       <div
         className={`relative flex-1 min-h-0 ${
           compact ? 'min-h-[92px]' : 'min-h-[180px]'
-        } rounded-2xl overflow-hidden bg-[#FAF6F0] border border-[#E8E1D9] shadow-xs group`}
+        } rounded-2xl overflow-hidden bg-[#F8F7F7] border border-[#E9E2E3] shadow-xs group`}
       >
         {canEditImage ? (
           <button
@@ -101,11 +101,11 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
                 className={`absolute inset-0 w-full h-full ${
-                  effectiveFit === 'contain' ? 'object-contain bg-[#FFFDF9] p-1.5' : 'object-cover'
+                  effectiveFit === 'contain' ? 'object-contain bg-[#FFFFFF] p-1.5' : 'object-cover'
                 } transition-transform duration-300 ease-out group-hover:scale-[1.02]`}
               />
             ) : (
-              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#5C3A21] via-[#C8102E] to-[#D99B26] text-white">
+              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#8F1026] via-[#C8102E] to-[#D9A441] text-white">
                 <ImagePlus className="w-8 h-8 mb-2 opacity-85" />
                 <p className="font-display font-semibold text-sm">{defaultAsset.title}</p>
                 <p className="text-xs text-white/80 mt-1">Nhấp để chọn ảnh hoặc dán link</p>
@@ -136,11 +136,11 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
                 className={`absolute inset-0 w-full h-full pointer-events-none select-none ${
-                  effectiveFit === 'contain' ? 'object-contain bg-[#FFFDF9] p-1.5' : 'object-cover'
+                  effectiveFit === 'contain' ? 'object-contain bg-[#FFFFFF] p-1.5' : 'object-cover'
                 }`}
               />
             ) : (
-              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#5C3A21] via-[#C8102E] to-[#D99B26] text-white">
+              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#8F1026] via-[#C8102E] to-[#D9A441] text-white">
                 <p className="font-display font-semibold text-sm">{defaultAsset.title}</p>
               </div>
             )}
@@ -153,7 +153,7 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
             role="dialog"
             aria-label="Tùy chọn khung hình ảnh"
             onClick={(e) => e.stopPropagation()}
-            className="absolute inset-2 z-20 rounded-xl bg-white/98 backdrop-blur-md border border-[#E8E1D9] shadow-xl p-3 flex flex-col justify-between gap-2 overflow-y-auto text-slate-800"
+            className="absolute inset-2 z-20 rounded-xl bg-white/98 backdrop-blur-md border border-[#E9E2E3] shadow-xl p-3 flex flex-col justify-between gap-2 overflow-y-auto text-slate-800"
           >
             <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
               <span className="text-xs font-bold text-[#1E293B] truncate">
@@ -182,7 +182,7 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
               <button
                 type="button"
                 onClick={toggleFit}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FAF6F0] hover:bg-[#F3ECE2] text-[#5C3A21] text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F8F7F7] hover:bg-[#F3ECE2] text-[#8F1026] text-xs font-semibold cursor-pointer"
               >
                 {effectiveFit === 'cover' ? (
                   <Minimize className="w-3.5 h-3.5" />
@@ -237,7 +237,7 @@ export const EditableImageFrame: React.FC<EditableImageFrameProps> = ({
               </div>
               <button
                 type="submit"
-                className="px-2.5 py-1.5 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] text-white text-xs font-semibold shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-[#D9A441] hover:bg-[#B87D14] text-white text-xs font-semibold shrink-0 cursor-pointer"
               >
                 Áp dụng
               </button>

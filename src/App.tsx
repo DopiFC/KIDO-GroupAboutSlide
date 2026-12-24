@@ -36,6 +36,7 @@ import {
 } from './utils/editorHelpers';
 import { triggerBlobDownload } from './utils/exportPptx';
 import { autoBalanceSlideLayout } from './utils/smartSlideEngine';
+import { sanitizeDeck } from './utils/textSanitizer';
 import { resolvePreservedSlideIndex } from './firebase/rbac';
 import { useCollaborativeDeck } from './firebase/useCollaborativeDeck';
 import { SlideRenderer } from './components/SlideRenderer';
@@ -97,7 +98,7 @@ export default function App() {
     getInitialSlideIndex(initialProject.slides.length)
   );
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
-  const [transitionMode, setTransitionMode] = useState<TransitionMode>('slide');
+  const [transitionMode, setTransitionMode] = useState<TransitionMode>('flip');
 
   // Visual Edit Mode vs Present Mode + Drawers/Modals
   const [isEditMode, setIsEditMode] = useState(false);
@@ -684,6 +685,20 @@ export default function App() {
     }
   }, [canEdit, isAdmin, recordUndoPoint, collab, flashStatus]);
 
+  const handleSanitizeAllSlides = useCallback(() => {
+    if (!isAdmin) return;
+    const { slides: cleanedSlides, totalRemoved, affectedSlides } = sanitizeDeck(slidesRef.current);
+    if (totalRemoved === 0) {
+      flashStatus('Tất cả slide đã sạch ký hiệu tài liệu thừa');
+      return;
+    }
+    recordUndoPoint();
+    slidesRef.current = cleanedSlides;
+    setSlides(cleanedSlides);
+    void collab.seedSlidesToCloud(cleanedSlides, logoRef.current, imagesRef.current);
+    flashStatus(`Đã dọn ${totalRemoved} ký hiệu thừa trên ${affectedSlides} slide`);
+  }, [isAdmin, recordUndoPoint, collab, flashStatus]);
+
   const handleReorderSlides = useCallback(
     (fromIndex: number, toIndex: number) => {
       if (!canEdit) return;
@@ -982,8 +997,8 @@ export default function App() {
   const effectiveEditMode = canEdit && isEditMode;
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#FAF6F0]">
-      {/* Top Corporate Light Mode Bar (RBAC-Gated) + Contextual Visual Edit Strip */}
+    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#F8F7F7]">
+      {/* Top Corporate Modern Red Navigation Bar (RBAC-Gated) + Contextual Visual Edit Strip */}
       <EditorWorkspaceBars
         slide={currentSlide}
         slides={slides}
@@ -1023,6 +1038,8 @@ export default function App() {
         }}
         onChangeDemoRole={collab.setDemoRole}
         onJumpToSlideId={handleJumpToSlideId}
+        onGoHome={() => goToSlide(0)}
+        onSelectSlideIndex={goToSlide}
         onUploadLogo={handleUploadLogo}
         onResetLogo={handleResetLogo}
         canUndo={history.past.length > 0}
@@ -1043,6 +1060,7 @@ export default function App() {
         onExportProjectJson={handleExportProjectJson}
         onImportProjectJson={handleImportProjectJson}
         onResetAllProject={handleResetAllSlides}
+        onSanitizeAllSlides={isAdmin ? handleSanitizeAllSlides : undefined}
       />
 
       {/* Primary Stage: Optional Left Slide Sorter + Slide Canvas + Optional Right Drawers */}

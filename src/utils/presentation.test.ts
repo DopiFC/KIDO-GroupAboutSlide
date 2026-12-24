@@ -819,7 +819,7 @@ test('Undo/Redo history, blank slide, table/chart insertion, element hiding, and
     ...slidesData[1],
     kicker: '3.1. Kiểm soát nguyên liệu · Bảng 3.1',
   };
-  assert.equal(normalizeCloudSlideHeadings(legacyCloudSlide).kicker, 'Kiểm soát nguyên liệu · Bảng 3.1');
+  assert.equal(normalizeCloudSlideHeadings(legacyCloudSlide).kicker, 'Kiểm soát nguyên liệu');
 });
 
 test('Firestore slide codec losslessly encodes nested arrays (tables & matrices), sanitizes invalid fields, and stays within 1MB', async () => {
@@ -990,3 +990,64 @@ test('Viewer real-time sync accepts all Admin/Editor edits immediately, merges f
   assert.equal(resolvePreservedSlideIndex(viewerSlides, afterDelete, 2), 1);
   assert.equal(resolvePreservedSlideIndex(viewerSlides, [], 2), 0);
 });
+
+test('FMCG Tinh Hoa text sanitizer strips 100% of raw PDF/table/figure references across all 42 slides while preserving verified KIDO figures', async () => {
+  const { INITIAL_DECK_SANITIZE_STATS } = await import('../data/slidesData');
+  const {
+    RAW_SOURCE_REFERENCE_REGEX,
+    sanitizeDeck,
+    sanitizeSlideText,
+  } = await import('./textSanitizer');
+
+  // 1. Unit checks on representative raw source-document reference strings
+  assert.equal(
+    sanitizeSlideText('LỊCH SỬ TẬP ĐOÀN KIDO (TR. 8 PDF)').text,
+    'LỊCH SỬ TẬP ĐOÀN KIDO'
+  );
+  assert.equal(
+    sanitizeSlideText('Cơ cấu tổ chức (Hình 2.1, tr. 9 PDF)').text,
+    'Cơ cấu tổ chức'
+  );
+  assert.equal(
+    sanitizeSlideText('Nguồn: Bảng 3.4 & Sơ đồ 2.2 — trang 34 PDF').text,
+    ''
+  );
+  assert.equal(
+    sanitizeSlideText('Kiểm soát nguyên liệu · Mục 3.1 · slide 41').text,
+    'Kiểm soát nguyên liệu'
+  );
+  assert.equal(
+    sanitizeSlideText('Giữ nguyên 19.044 nhân sự và tỷ lệ đạt 14/16 tiêu chí (101% kế hoạch)').text,
+    'Giữ nguyên 19.044 nhân sự và tỷ lệ đạt 14/16 tiêu chí (101% kế hoạch)'
+  );
+
+  // 2. Startup sanitization stats confirm substantial cleanup across the 42-slide KIDO deck
+  assert.equal(slidesData.length, 42);
+  assert.ok(
+    INITIAL_DECK_SANITIZE_STATS.totalRemoved >= 300,
+    `Expected >= 300 cleaned tokens, got ${INITIAL_DECK_SANITIZE_STATS.totalRemoved}`
+  );
+  assert.ok(
+    INITIAL_DECK_SANITIZE_STATS.affectedSlides >= 35,
+    `Expected >= 35 affected slides, got ${INITIAL_DECK_SANITIZE_STATS.affectedSlides}`
+  );
+
+  // 3. Re-sanitizing the exported slidesData must be idempotent with 0 remaining leaks
+  const recheck = sanitizeDeck(slidesData);
+  assert.equal(recheck.totalRemoved, 0, 'Exported slidesData must have 0 remaining reference leaks');
+
+  const fullDeckText = JSON.stringify(slidesData);
+  RAW_SOURCE_REFERENCE_REGEX.lastIndex = 0;
+  assert.equal(
+    RAW_SOURCE_REFERENCE_REGEX.test(fullDeckText),
+    false,
+    'No raw PDF/Bảng/Hình/Sơ đồ source-reference pattern may remain in slidesData'
+  );
+  assert.equal(fullDeckText.includes('$1'), false, 'Sanitizer must never emit literal regex tokens');
+
+  // 4. Verified KIDO metrics remain 100% intact after sanitization
+  for (const metric of ['19.044', '9.054', '101%', '14/16', '0/2', '90 ngày', '84 vụ', '1,77 tỷ USD']) {
+    assert.ok(fullDeckText.includes(metric), `Verified KIDO figure "${metric}" must be preserved`);
+  }
+});
+

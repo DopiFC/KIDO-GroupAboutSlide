@@ -1,18 +1,42 @@
 @import "tailwindcss";
 
+:root {
+  --kido-red: #C8102E;
+  --kido-red-dark: #8F1026;
+  --kido-red-soft: #FCE8EC;
+  --bg-canvas: #F8F7F7;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #241D1E;
+  --ink-secondary: #71676A;
+  --border-hairline: #E9E2E3;
+  --accent-gold: #D9A441;
+
+  /* Compatibility aliases */
+  --bg-porcelain: #F8F7F7;
+  --bg-card: #FFFFFF;
+  --brand-wine: #8F1026;
+  --brand-red: #C8102E;
+  --ink-espresso: #241D1E;
+  --ink-taupe: #71676A;
+  --border-cream: #E9E2E3;
+}
+
 @theme {
-  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif;
-  --font-sans: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
+  --color-kido-wine: #8F1026;
   --color-kido-red: #C8102E;
-  --color-kido-crimson: #D71920;
-  --color-kido-gold: #D99B26;
-  --color-kido-brown: #5C3A21;
+  --color-kido-crimson: #8F1026;
+  --color-kido-soft: #FCE8EC;
+  --color-kido-gold: #D9A441;
+  --color-kido-brown: #71676A;
   --color-kido-green: #15803D;
-  --color-kido-cream: #FFFDF9;
-  --color-kido-surface: #F8F9FA;
-  --color-kido-ink: #1E293B;
+  --color-kido-cream: #F8F7F7;
+  --color-kido-surface: #FFFFFF;
+  --color-kido-ink: #241D1E;
+  --color-kido-hairline: #E9E2E3;
 }
 
 @layer base {
@@ -21,6 +45,7 @@
   #root {
     height: 100%;
     font-family: var(--font-sans);
+    color: var(--ink-primary);
   }
 
   h1,
@@ -34,6 +59,171 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================================
+   3D Magazine Page Flip ("Lật trang tạp chí") — Default Editorial Transition
+   Strictly disabled inside .edit-mode-flat, .export-static-mode & reduced-motion
+   ============================================================================ */
+.magazine-stage {
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+}
+
+.magazine-flip-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: left center;
+  will-change: transform, opacity;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.magazine-flip-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+@keyframes magazineFlipLeaveNext {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+    box-shadow: 0 18px 42px -18px rgba(35, 25, 23, 0.16);
+  }
+  58% {
+    transform: rotateY(-58deg);
+    opacity: 0.98;
+    box-shadow: 24px 20px 54px -10px rgba(35, 25, 23, 0.28);
+  }
+  100% {
+    transform: rotateY(-90deg);
+    opacity: 0;
+    box-shadow: 36px 24px 64px -12px rgba(35, 25, 23, 0.34);
+  }
+}
+
+@keyframes magazineSpineShadowNext {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes magazineFlipEnterPrev {
+  0% {
+    transform: rotateY(-90deg);
+    opacity: 0.12;
+    box-shadow: 34px 22px 58px -10px rgba(35, 25, 23, 0.32);
+  }
+  40% {
+    transform: rotateY(-52deg);
+    opacity: 0.98;
+    box-shadow: 22px 18px 48px -12px rgba(35, 25, 23, 0.24);
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(35, 25, 23, 0);
+  }
+}
+
+@keyframes magazineSpineShadowPrev {
+  0% {
+    opacity: 0.82;
+  }
+  55% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes magazineUnderlayReveal {
+  0% {
+    opacity: 0.9;
+    filter: brightness(0.95);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+.magazine-flip-next {
+  animation: magazineFlipLeaveNext 650ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.magazine-flip-next::after {
+  background: linear-gradient(
+    90deg,
+    rgba(35, 25, 23, 0.22) 0%,
+    rgba(35, 25, 23, 0.06) 14%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(35, 25, 23, 0.22) 100%
+  );
+  animation: magazineSpineShadowNext 650ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.magazine-flip-prev {
+  animation: magazineFlipEnterPrev 650ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.magazine-flip-prev::after {
+  background: linear-gradient(
+    90deg,
+    rgba(35, 25, 23, 0.2) 0%,
+    rgba(35, 25, 23, 0.05) 18%,
+    rgba(255, 255, 255, 0.06) 55%,
+    rgba(35, 25, 23, 0.18) 100%
+  );
+  animation: magazineSpineShadowPrev 650ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.magazine-underlay-reveal {
+  animation: magazineUnderlayReveal 650ms cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+/* Strict flat 2D guard for Visual Edit Mode & PPTX/PDF Export */
+.edit-mode-flat,
+.edit-mode-flat *,
+.export-static-mode,
+.export-static-mode * {
+  perspective: none !important;
+  transform-style: flat !important;
+  will-change: auto !important;
+}
+
+.edit-mode-flat .magazine-flip-sheet,
+.export-static-mode .magazine-flip-sheet {
+  display: none !important;
+}
+
+.edit-mode-flat .magazine-underlay-reveal,
+.export-static-mode .magazine-underlay-reveal {
+  animation: none !important;
+  filter: none !important;
+  opacity: 1 !important;
 }
 
 /* Smooth slide entrance animations (compositor-only properties) */
@@ -82,7 +272,7 @@
 @keyframes staggerUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -107,16 +297,16 @@
 }
 
 .stagger-1 {
-  animation: staggerUp 340ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+  animation: staggerUp 320ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
 }
 .stagger-2 {
-  animation: staggerUp 340ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+  animation: staggerUp 320ms cubic-bezier(0.16, 1, 0.3, 1) 95ms both;
 }
 .stagger-3 {
-  animation: staggerUp 340ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+  animation: staggerUp 320ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
 }
 .stagger-4 {
-  animation: staggerUp 340ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+  animation: staggerUp 320ms cubic-bezier(0.16, 1, 0.3, 1) 205ms both;
 }
 
 @keyframes chartBarGrowY {
@@ -215,6 +405,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .magazine-stage {
+    perspective: none !important;
+  }
+  .magazine-flip-sheet {
+    display: none !important;
+  }
+  .magazine-underlay-reveal,
   .anim-slide-next,
   .anim-slide-prev,
   .anim-fade,
@@ -338,15 +535,26 @@
   animation: iconBarWave 2.4s ease-in-out 0.5s infinite;
 }
 
-/* Subtle warm executive dot-grid textures for KIDO Light Mode slides */
+/* KIDO Corporate Modern Red clean slide surfaces */
+.slide-editorial-paper {
+  background-color: var(--bg-surface);
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #FDFBFB 100%);
+}
+
+.slide-editorial-wine {
+  background-color: var(--kido-red-dark);
+  background-image: linear-gradient(135deg, #A31029 0%, #7A0C20 100%);
+}
+
+/* Clean class aliases */
 .slide-dot-grid-light {
-  background-image: radial-gradient(rgba(92, 58, 33, 0.06) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-color: var(--bg-surface);
+  background-image: none;
 }
 
 .slide-dot-grid-dark {
-  background-image: radial-gradient(rgba(255, 253, 249, 0.085) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: var(--kido-red-dark);
+  background-image: none;
 }
 
 @keyframes chartDonutSweep {
@@ -368,8 +576,8 @@
 
 .edit-snap-grid {
   background-image:
-    linear-gradient(to right, rgba(200, 16, 46, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(200, 16, 46, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(200, 16, 46, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 16, 46, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -388,7 +596,7 @@
 
 [data-peer-editor] {
   position: relative;
-  outline: 2px solid var(--peer-color, #D99B26);
+  outline: 2px solid var(--peer-color, #D9A441);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -401,7 +609,7 @@
   z-index: 35;
   pointer-events: none;
   user-select: none;
-  background-color: var(--peer-color, #D99B26);
+  background-color: var(--peer-color, #D9A441);
   color: #ffffff;
   font-family: var(--font-sans);
   font-size: 10px;
@@ -411,7 +619,7 @@
   padding: 4px 7px;
   border-radius: 5px;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(30, 41, 59, 0.22);
+  box-shadow: 0 2px 6px rgba(36, 29, 30, 0.22);
 }
 
 /* Viewer anti-download, anti-drag & print protection (not applied for Admin/Editor) */
@@ -444,7 +652,7 @@
     font-family: var(--font-sans);
     font-size: 20px;
     font-weight: 700;
-    color: #1E293B;
+    color: #241D1E;
     background: #ffffff;
   }
 }

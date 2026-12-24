@@ -16,7 +16,7 @@ export const FptLogo: React.FC<FptLogoProps> = ({
   className = '',
 }) => {
   const heightClass =
-    size === 'lg' ? 'h-16' : size === 'sm' ? 'h-8' : 'h-10';
+    size === 'lg' ? 'h-14 lg:h-16' : size === 'sm' ? 'h-8' : 'h-10';
 
   if (customLogoUrl) {
     return (
@@ -33,30 +33,30 @@ export const FptLogo: React.FC<FptLogoProps> = ({
 
   const badgeSizeClass =
     size === 'lg'
-      ? 'w-16 h-16 lg:w-[74px] lg:h-[74px] p-1'
+      ? 'w-14 h-14 lg:w-16 lg:h-16 p-1'
       : size === 'sm'
-        ? 'w-8 h-8 p-0.5'
-        : 'w-11 h-11 p-0.5';
+        ? 'w-9 h-9 p-0.5'
+        : 'w-10 h-10 p-0.5';
 
   const brandTitleClass =
     size === 'lg'
-      ? 'text-lg lg:text-xl font-extrabold tracking-tight'
+      ? 'text-lg lg:text-[21px] font-extrabold tracking-tight'
       : size === 'sm'
         ? 'text-[13px] font-extrabold tracking-tight'
-        : 'text-sm font-extrabold tracking-tight';
+        : 'text-[15px] font-extrabold tracking-tight';
 
   const subLabelClass =
     size === 'lg'
-      ? 'text-[11px] lg:text-xs font-semibold tracking-wide'
-      : 'text-[10px] font-semibold tracking-wide';
+      ? 'text-[11px] lg:text-xs font-semibold tracking-[0.01em]'
+      : 'text-[11px] font-medium tracking-[0.01em]';
 
   return (
     <div className={`inline-flex items-center gap-2.5 shrink-0 select-none ${className}`}>
       <div
         className={`${badgeSizeClass} rounded-full bg-white flex items-center justify-center shrink-0 ${
           onDark
-            ? 'ring-2 ring-white/25 shadow-[0_4px_14px_rgba(0,0,0,0.28)]'
-            : 'ring-1 ring-[#E8E1D9] shadow-xs'
+            ? 'ring-2 ring-[#D9A441]/60 shadow-[0_6px_18px_rgba(36,29,30,0.32)]'
+            : 'ring-1.5 ring-[#C8102E]/45 shadow-xs'
         }`}
       >
         <img
@@ -69,15 +69,15 @@ export const FptLogo: React.FC<FptLogoProps> = ({
 
       <div className="flex flex-col leading-none">
         <span
-          className={`font-display ${brandTitleClass} ${
+          className={`${brandTitleClass} ${
             onDark ? 'text-white' : 'text-[#C8102E]'
           }`}
         >
           KIDO GROUP
         </span>
         <span
-          className={`mt-0.5 ${subLabelClass} ${
-            onDark ? 'text-[#FCD34D]' : 'text-[#5C3A21]'
+          className={`mt-1 ${subLabelClass} ${
+            onDark ? 'text-[#FCE8EC]' : 'text-[#241D1E]'
           }`}
         >
           {size === 'lg' ? "KIDO's Bakery · Nhà máy Tân Thới Hiệp" : "KIDO's Bakery"}

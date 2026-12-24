@@ -5,14 +5,18 @@ import {
   AlignRight,
   ArrowRight,
   BarChart3,
+  Bell,
   Bold,
+  BookOpen,
   Check,
+  ChevronDown,
   Cloud,
   CloudOff,
   Download,
   Eye,
   FileJson,
   FilePlus2,
+  Home,
   ImagePlus,
   Layers,
   LayoutTemplate,
@@ -20,10 +24,12 @@ import {
   Lock,
   LogIn,
   LogOut,
+  Menu,
   Move,
   Pencil,
   Redo2,
   RotateCcw,
+  Search,
   Share2,
   SlidersHorizontal,
   Sparkles,
@@ -33,6 +39,7 @@ import {
   Unlock,
   Upload,
   Users,
+  X,
 } from 'lucide-react';
 import type {
   BoxStyleVariant,
@@ -48,6 +55,7 @@ import {
   LAYOUT_PRESETS,
 } from '../utils/editorHelpers';
 import { analyzeSlideComposition } from '../utils/smartSlideEngine';
+import { sanitizeSlideText } from '../utils/textSanitizer';
 import { BOX_STYLE_OPTIONS } from './BoxStyleHelpers';
 import { FptLogo } from './FptLogo';
 
@@ -84,6 +92,8 @@ interface EditorWorkspaceBarsProps {
   onOpenShareModal: () => void;
   onChangeDemoRole: (role: UserRole) => void;
   onJumpToSlideId: (slideId: number) => void;
+  onGoHome?: () => void;
+  onSelectSlideIndex?: (index: number) => void;
   onUploadLogo: (dataUrl: string) => void;
   onResetLogo: () => void;
   canUndo: boolean;
@@ -106,15 +116,26 @@ interface EditorWorkspaceBarsProps {
   onExportProjectJson: () => void;
   onImportProjectJson: (rawJson: string) => void;
   onResetAllProject: () => void;
+  onSanitizeAllSlides?: () => void;
 }
 
 const FPT_TEXT_COLORS = [
-  { label: 'Xám than KIDO', hex: '#1E293B' },
+  { label: 'Đen Chuẩn KIDO', hex: '#241D1E' },
+  { label: 'Đỏ Đậm KIDO', hex: '#8F1026' },
   { label: 'Đỏ KIDO', hex: '#C8102E' },
-  { label: 'Vàng Bánh Nướng', hex: '#D99B26' },
-  { label: 'Nâu Cacao', hex: '#5C3A21' },
+  { label: 'Vàng Ánh Kim', hex: '#D9A441' },
   { label: 'Xanh Đạt Chuẩn', hex: '#15803D' },
 ] as const;
+
+function normalizeVietnameseSearch(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .trim();
+}
 
 export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
   slide,
@@ -149,6 +170,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
   onOpenShareModal,
   onChangeDemoRole,
   onJumpToSlideId,
+  onGoHome,
+  onSelectSlideIndex,
   onUploadLogo,
   onResetLogo,
   canUndo,
@@ -167,13 +190,20 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
   onExportProjectJson,
   onImportProjectJson,
   onResetAllProject,
+  onSanitizeAllSlides,
 }) => {
   const [layoutMenuOpen, setLayoutMenuOpen] = useState(false);
   const [boxStyleMenuOpen, setBoxStyleMenuOpen] = useState(false);
   const [tableMenuOpen, setTableMenuOpen] = useState(false);
   const [chartMenuOpen, setChartMenuOpen] = useState(false);
   const [presenceMenuOpen, setPresenceMenuOpen] = useState(false);
+  const [chapterMenuOpen, setChapterMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+
   const logoInputRef = useRef<HTMLInputElement>(null);
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const layoutMenuRef = useRef<HTMLDivElement>(null);
@@ -181,8 +211,76 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
   const tableMenuRef = useRef<HTMLDivElement>(null);
   const chartMenuRef = useRef<HTMLDivElement>(null);
   const presenceMenuRef = useRef<HTMLDivElement>(null);
+  const chapterMenuRef = useRef<HTMLDivElement>(null);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
 
   const composition = useMemo(() => analyzeSlideComposition(slide), [slide]);
+
+  // Dynamic chapter index derived directly from live slides array
+  const chapterGroups = useMemo(() => {
+    const groups: Array<{
+      chapterNumber: number;
+      chapterTitle: string;
+      firstIndex: number;
+      lastIndex: number;
+      count: number;
+    }> = [];
+    slides.forEach((s, idx) => {
+      const existing = groups.find((g) => g.chapterNumber === s.chapterNumber);
+      if (existing) {
+        existing.lastIndex = idx;
+        existing.count += 1;
+      } else {
+        groups.push({
+          chapterNumber: s.chapterNumber,
+          chapterTitle: sanitizeSlideText(s.chapterTitle).text,
+          firstIndex: idx,
+          lastIndex: idx,
+          count: 1,
+        });
+      }
+    });
+    return groups;
+  }, [slides]);
+
+  // Real-time search across slide titles, kickers, chapters, subtitles, and slide numbers
+  const searchResults = useMemo(() => {
+    const q = normalizeVietnameseSearch(searchQuery);
+    if (!q) return [];
+    const results: Array<{ index: number; slide: SlideData; cleanTitle: string; cleanChapter: string }> = [];
+    for (let i = 0; i < slides.length; i += 1) {
+      const s = slides[i];
+      const cleanTitle = sanitizeSlideText(s.title).text;
+      const cleanChapter = sanitizeSlideText(s.chapterTitle).text;
+      const haystack = normalizeVietnameseSearch(
+        `slide ${i + 1} chuong ${s.chapterNumber} ${cleanTitle} ${s.subtitle ?? ''} ${s.kicker ?? ''} ${cleanChapter}`
+      );
+      if (haystack.includes(q)) {
+        results.push({ index: i, slide: s, cleanTitle, cleanChapter });
+        if (results.length >= 8) break;
+      }
+    }
+    return results;
+  }, [slides, searchQuery]);
+
+  const jumpToIndex = (idx: number) => {
+    if (onSelectSlideIndex) {
+      onSelectSlideIndex(idx);
+    } else if (slides[idx]) {
+      onJumpToSlideId(slides[idx].id);
+    }
+  };
+
+  const handleGoHomeClick = () => {
+    if (onGoHome) {
+      onGoHome();
+    } else {
+      jumpToIndex(0);
+    }
+    setChapterMenuOpen(false);
+    setMobileNavOpen(false);
+  };
 
   useEffect(() => {
     if (!layoutMenuOpen) return;
@@ -240,10 +338,45 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
   }, [presenceMenuOpen]);
 
   useEffect(() => {
+    if (!chapterMenuOpen) return;
+    const onOutside = (e: MouseEvent) => {
+      if (chapterMenuRef.current && !chapterMenuRef.current.contains(e.target as Node)) {
+        setChapterMenuOpen(false);
+      }
+    };
+    window.addEventListener('mousedown', onOutside);
+    return () => window.removeEventListener('mousedown', onOutside);
+  }, [chapterMenuOpen]);
+
+  useEffect(() => {
+    if (!accountMenuOpen) return;
+    const onOutside = (e: MouseEvent) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
+        setAccountMenuOpen(false);
+      }
+    };
+    window.addEventListener('mousedown', onOutside);
+    return () => window.removeEventListener('mousedown', onOutside);
+  }, [accountMenuOpen]);
+
+  useEffect(() => {
+    if (!searchFocused) return;
+    const onOutside = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setSearchFocused(false);
+      }
+    };
+    window.addEventListener('mousedown', onOutside);
+    return () => window.removeEventListener('mousedown', onOutside);
+  }, [searchFocused]);
+
+  useEffect(() => {
     setConfirmReset(false);
     setBoxStyleMenuOpen(false);
     setTableMenuOpen(false);
     setChartMenuOpen(false);
+    setChapterMenuOpen(false);
+    setMobileNavOpen(false);
   }, [slide.id, isEditMode]);
 
   const targetStyleKey = activeStyleKey || 'title';
@@ -302,15 +435,24 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
   const roleBadgeLabel =
     role === 'admin' ? 'Admin' : role === 'editor' ? 'Cộng tác viên' : 'Chỉ xem';
 
+  const shortUserName = userProfile
+    ? (userProfile.displayName || userProfile.email.split('@')[0]).trim().split(/\s+/).slice(-2).join(' ')
+    : '';
+
+  const activityBadgeCount =
+    (syncState === 'error' ? 1 : 0) +
+    (canEdit ? otherPeers.length : 0) +
+    (statusMessage ? 1 : 0);
+
   return (
-    <div className="shrink-0 z-30 bg-white text-[#1E293B] border-b border-[#E8E1D9]">
+    <div className="shrink-0 z-30 bg-white text-[#241D1E] border-b-2 border-[#C8102E] shadow-[0_1px_12px_rgba(36,29,30,0.04)]">
       {/* Local Demo Mode Banner — only visible if Firebase config is missing/placeholder */}
       {isLocalDemoMode && (
         <div
           data-testid="local-demo-banner"
-          className="px-4 lg:px-6 py-1.5 bg-[#D99B26]/12 border-b border-[#D99B26]/30 flex flex-wrap items-center justify-between gap-2 text-xs"
+          className="px-4 lg:px-6 py-1.5 bg-[#FCE8EC]/70 border-b border-[#E9E2E3] flex flex-wrap items-center justify-between gap-2 text-xs"
         >
-          <span className="font-medium text-[#1E293B]">
+          <span className="font-medium text-[#241D1E]">
             Chế độ Demo Nội bộ (chưa cấu hình Firebase Cloud) — Chuyển nhanh vai trò để xem thử:
           </span>
           <div className="flex items-center gap-1">
@@ -319,10 +461,10 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 key={r}
                 type="button"
                 onClick={() => onChangeDemoRole(r)}
-                className={`px-2 py-0.5 rounded-md text-[11px] font-semibold cursor-pointer ${
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
                   demoRole === r
-                    ? 'bg-[#5C3A21] text-white'
-                    : 'bg-white border border-[#E8E1D9] text-[#475569] hover:bg-[#FAF6F0]'
+                    ? 'bg-[#C8102E] text-white'
+                    : 'bg-white border border-[#E9E2E3] text-[#71676A] hover:text-[#241D1E]'
                 }`}
               >
                 {r === 'viewer' ? 'Khách xem' : r === 'editor' ? 'Editor' : 'Admin'}
@@ -332,58 +474,279 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
         </div>
       )}
 
-      {/* Primary Single-Row Corporate Clean Workspace Header */}
-      <div className="h-12 px-4 lg:px-6 flex items-center justify-between gap-3">
-        {/* Left: Brand + Active Slide Breadcrumb + Subtle Cloud Sync Status */}
-        <div className="flex items-center gap-3 min-w-0">
-          <FptLogo customLogoUrl={customLogoUrl} size="sm" onDark={false} />
-          <span className="hidden md:inline-block h-4 w-px bg-[#E8E1D9]" aria-hidden="true" />
-          <div className="hidden md:flex items-center gap-2 text-xs text-[#475569] min-w-0">
-            <span className="font-mono font-bold text-[#1E293B] tabular-nums whitespace-nowrap">
-              Slide {slideIndex + 1}/{totalSlides}
-            </span>
-            <span className="text-slate-300" aria-hidden="true">
-              ·
-            </span>
-            <span className="truncate font-medium">
-              {slide.chapterNumber > 0
-                ? `Chương ${slide.chapterNumber}: ${slide.chapterTitle}`
-                : slide.chapterTitle}
-            </span>
+      {/* Primary Single-Row KIDO Corporate Modern Red Header */}
+      <div className="h-14 px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-3">
+        {/* Left: KIDO Brand + Trang chủ + Khóa đào tạo (Real Chapter Menu) */}
+        <div className="flex items-center gap-2 lg:gap-3 min-w-0 shrink-0">
+          <button
+            type="button"
+            onClick={handleGoHomeClick}
+            title="Về trang bìa bài thuyết trình KIDO GROUP"
+            className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] rounded-full cursor-pointer"
+          >
+            <FptLogo customLogoUrl={customLogoUrl} size="sm" onDark={false} />
+          </button>
+
+          {/* Desktop Primary Nav: Trang chủ & Khóa đào tạo */}
+          <nav aria-label="Điều hướng chính" className="hidden md:flex items-center gap-1.5 ml-1">
+            <button
+              type="button"
+              data-testid="nav-home-btn"
+              onClick={handleGoHomeClick}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                slideIndex === 0
+                  ? 'bg-[#FCE8EC] text-[#C8102E]'
+                  : 'bg-[#F8F7F7] text-[#241D1E] hover:bg-[#FCE8EC]/70 hover:text-[#C8102E]'
+              }`}
+            >
+              <Home className="w-3.5 h-3.5" />
+              <span>Trang chủ</span>
+            </button>
+
+            <span className="h-4 w-px bg-[#E9E2E3] mx-0.5" aria-hidden="true" />
+
+            {/* Real Chapter Selector Dropdown */}
+            <div ref={chapterMenuRef} className="relative">
+              <button
+                type="button"
+                data-testid="nav-chapters-btn"
+                onClick={() => {
+                  setPresenceMenuOpen(false);
+                  setAccountMenuOpen(false);
+                  setChapterMenuOpen((o) => !o);
+                }}
+                aria-expanded={chapterMenuOpen}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  chapterMenuOpen
+                    ? 'bg-[#C8102E] text-white'
+                    : 'bg-[#F8F7F7] text-[#241D1E] hover:bg-[#FCE8EC]/70 hover:text-[#C8102E]'
+                }`}
+              >
+                <span>Khóa đào tạo</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform ${chapterMenuOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {chapterMenuOpen && (
+                <div
+                  data-testid="chapter-nav-menu"
+                  className="fixed left-4 sm:left-52 top-[60px] z-50 w-[330px] rounded-2xl bg-white border border-[#E9E2E3] shadow-[0_18px_40px_-14px_rgba(36,29,30,0.2)] p-2.5 space-y-1"
+                >
+                  <div className="px-2.5 py-1.5 border-b border-[#E9E2E3] flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#C8102E]">
+                      Mục lục chuyên đề KIDO
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-[#71676A] tabular-nums">
+                      {totalSlides} slides
+                    </span>
+                  </div>
+                  <div className="max-h-72 overflow-y-auto space-y-1 pt-1">
+                    {chapterGroups.map((ch) => {
+                      const isCurrentChapter = slide.chapterNumber === ch.chapterNumber;
+                      const numBadge =
+                        ch.chapterNumber > 0
+                          ? String(ch.chapterNumber).padStart(2, '0')
+                          : '00';
+                      return (
+                        <button
+                          key={ch.chapterNumber}
+                          type="button"
+                          data-testid={`chapter-jump-${ch.chapterNumber}`}
+                          onClick={() => {
+                            jumpToIndex(ch.firstIndex);
+                            setChapterMenuOpen(false);
+                          }}
+                          className={`w-full text-left flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl transition-colors cursor-pointer ${
+                            isCurrentChapter
+                              ? 'bg-[#FCE8EC] text-[#C8102E]'
+                              : 'hover:bg-[#F8F7F7] text-[#241D1E]'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              className={`w-7 h-7 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums ${
+                                isCurrentChapter
+                                  ? 'bg-[#C8102E] text-white'
+                                  : 'bg-[#FCE8EC] text-[#C8102E]'
+                              }`}
+                            >
+                              {numBadge}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold truncate">
+                                {ch.chapterNumber > 0
+                                  ? `Chương ${ch.chapterNumber}: ${ch.chapterTitle}`
+                                  : ch.chapterTitle}
+                              </p>
+                              <p className="text-[10.5px] text-[#71676A] font-mono tabular-nums">
+                                {ch.lastIndex - ch.firstIndex + 1 === ch.count
+                                  ? `Slide ${ch.firstIndex + 1}${ch.lastIndex > ch.firstIndex ? `–${ch.lastIndex + 1}` : ''} (${ch.count})`
+                                  : `${ch.count} slides (Mở đầu & Tổng kết)`}
+                              </p>
+                            </div>
+                          </div>
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-60" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          </nav>
+        </div>
+
+        {/* Center: Live Slide Search Bar (Desktop/Tablet) + Present/Edit Mode Toggle when canEdit */}
+        <div className="flex-1 flex items-center justify-center gap-2.5 min-w-0 max-w-[540px]">
+          <div ref={searchBoxRef} className="hidden md:block relative flex-1 min-w-[180px] max-w-[340px]">
+            <div
+              className={`flex items-center gap-2 h-9 px-3.5 rounded-full border transition-colors ${
+                searchFocused
+                  ? 'bg-white border-[#C8102E] ring-2 ring-[#C8102E]/15'
+                  : 'bg-[#F8F7F7] border-[#E9E2E3] hover:border-[#C8102E]/40'
+              }`}
+            >
+              <Search className="w-3.5 h-3.5 text-[#71676A] shrink-0" />
+              <input
+                type="text"
+                data-testid="header-slide-search"
+                value={searchQuery}
+                onFocus={() => setSearchFocused(true)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSearchFocused(true);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    setSearchFocused(false);
+                    (e.target as HTMLInputElement).blur();
+                  } else if (e.key === 'Enter' && searchResults.length > 0) {
+                    e.preventDefault();
+                    jumpToIndex(searchResults[0].index);
+                    setSearchQuery('');
+                    setSearchFocused(false);
+                    (e.target as HTMLInputElement).blur();
+                  }
+                }}
+                placeholder="Tìm kiếm slide, chủ đề..."
+                aria-label="Tìm kiếm slide, chủ đề"
+                className="w-full bg-transparent text-xs text-[#241D1E] placeholder:text-[#71676A] focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  className="text-[#71676A] hover:text-[#241D1E] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {searchFocused && searchQuery.trim().length > 0 && (
+              <div
+                data-testid="header-search-results"
+                className="absolute left-0 right-0 top-[42px] z-50 rounded-2xl bg-white border border-[#E9E2E3] shadow-[0_18px_40px_-14px_rgba(36,29,30,0.2)] p-2 space-y-1 max-h-80 overflow-y-auto"
+              >
+                {searchResults.length === 0 ? (
+                  <p className="px-3 py-3 text-xs text-[#71676A] text-center">
+                    Không tìm thấy slide phù hợp với “{searchQuery}”
+                  </p>
+                ) : (
+                  searchResults.map((item) => (
+                    <button
+                      key={item.slide.id}
+                      type="button"
+                      data-testid={`search-result-${item.index}`}
+                      onClick={() => {
+                        jumpToIndex(item.index);
+                        setSearchQuery('');
+                        setSearchFocused(false);
+                      }}
+                      className="w-full text-left flex items-start gap-2.5 px-2.5 py-2 rounded-xl hover:bg-[#FCE8EC]/70 transition-colors cursor-pointer"
+                    >
+                      <span className="mt-0.5 px-2 py-0.5 rounded-md bg-[#FCE8EC] text-[#C8102E] font-mono text-[10.5px] font-bold tabular-nums shrink-0">
+                        {String(item.index + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-bold text-[#241D1E] line-clamp-1">
+                          {item.cleanTitle}
+                        </p>
+                        <p className="text-[10.5px] text-[#71676A] truncate mt-0.5">
+                          {item.slide.chapterNumber > 0
+                            ? `Chương ${item.slide.chapterNumber} · ${item.cleanChapter}`
+                            : item.cleanChapter}
+                        </p>
+                      </div>
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
           </div>
 
+          {/* Present vs Edit Mode Toggle — STRICTLY HIDDEN FOR VIEWERS/GUESTS */}
+          {canEdit && (
+            <div
+              role="group"
+              aria-label="Chế độ làm việc"
+              className="flex items-center p-0.5 rounded-full bg-[#F8F7F7] border border-[#E9E2E3] shrink-0"
+            >
+              <button
+                type="button"
+                data-testid="mode-present-btn"
+                onClick={() => onSetEditMode(false)}
+                aria-pressed={!isEditMode}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  !isEditMode
+                    ? 'bg-[#241D1E] text-white shadow-xs'
+                    : 'text-[#71676A] hover:text-[#241D1E]'
+                }`}
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Trình chiếu</span>
+              </button>
+              <button
+                type="button"
+                data-testid="mode-edit-btn"
+                onClick={() => onSetEditMode(true)}
+                aria-pressed={isEditMode}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isEditMode
+                    ? 'bg-[#C8102E] text-white shadow-xs'
+                    : 'text-[#71676A] hover:text-[#241D1E]'
+                }`}
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Chỉnh sửa</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Right: Realtime Status / Notification Bell + Admin Share + Editor Export + Account / Login */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Compact Status Badge (Desktop xl) */}
           {statusMessage ? (
             <span
               data-testid="workspace-status"
-              className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#15803D] whitespace-nowrap"
+              className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-[#15803D] whitespace-nowrap"
             >
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-3 h-3" />
               {statusMessage}
             </span>
-          ) : !canEdit && !isLocalDemoMode && isRealtimeConnected ? (
-            <span
-              data-testid="viewer-live-sync-indicator"
-              title="Tự động cập nhật thời gian thực ngay khi bài trình chiếu được chỉnh sửa"
-              className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#15803D] whitespace-nowrap"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#15803D] animate-pulse" />
-              <span>Trực tiếp</span>
-            </span>
           ) : canEdit && !isLocalDemoMode && syncState === 'syncing' ? (
-            <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#C8102E] whitespace-nowrap">
+            <span className="hidden xl:inline-flex items-center gap-1 text-[11px] font-medium text-[#C8102E] whitespace-nowrap">
               <Loader2 className="w-3 h-3 animate-spin" />
               Đang đồng bộ...
-            </span>
-          ) : canEdit && !isLocalDemoMode && syncState === 'saved' ? (
-            <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-[#15803D] whitespace-nowrap">
-              <Cloud className="w-3.5 h-3.5" />
-              Đã lưu Cloud
             </span>
           ) : canEdit && syncState === 'error' ? (
             <span
               data-testid="sync-error-indicator"
               title={syncErrorDetail || 'Không thể đồng bộ lên Cloud'}
-              className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#C8102E] whitespace-nowrap"
+              className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#C8102E] whitespace-nowrap"
             >
               <CloudOff className="w-3.5 h-3.5 shrink-0" />
               <span>Lỗi đồng bộ</span>
@@ -392,136 +755,140 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   type="button"
                   data-testid="retry-sync-btn"
                   onClick={onRetrySync}
-                  className="px-1.5 py-0.5 rounded bg-[#C8102E]/10 hover:bg-[#C8102E] hover:text-white text-[#C8102E] text-[10px] font-bold transition-colors cursor-pointer"
+                  className="px-2 py-0.5 rounded-full bg-[#FCE8EC] hover:bg-[#C8102E] hover:text-white text-[#C8102E] text-[10px] font-bold transition-colors cursor-pointer"
                 >
                   Thử lại
                 </button>
               )}
             </span>
           ) : null}
-        </div>
 
-        {/* Center: Present vs Edit Mode Toggle — STRICTLY HIDDEN FOR VIEWERS/GUESTS */}
-        {canEdit && (
-          <div
-            role="group"
-            aria-label="Chế độ làm việc"
-            className="flex items-center p-1 rounded-xl bg-[#FAF6F0] border border-[#E8E1D9] shrink-0"
-          >
+          {/* Admin-only Share & Permissions Button */}
+          {isAdmin && (
             <button
               type="button"
-              data-testid="mode-present-btn"
-              onClick={() => onSetEditMode(false)}
-              aria-pressed={!isEditMode}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                !isEditMode
-                  ? 'bg-[#5C3A21] text-white shadow-xs'
-                  : 'text-[#475569] hover:text-[#1E293B]'
-              }`}
+              data-testid="open-share-modal-btn"
+              onClick={onOpenShareModal}
+              title="Chia sẻ & Phân quyền"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D9A441] hover:bg-[#C28F32] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Eye className="w-3.5 h-3.5" />
-              <span>Trình chiếu</span>
+              <Share2 className="w-3.5 h-3.5" />
+              <span>Phân quyền</span>
             </button>
+          )}
+
+          {/* PowerPoint / PDF Download — STRICTLY HIDDEN FOR VIEWERS */}
+          {canEdit && (
             <button
               type="button"
-              data-testid="mode-edit-btn"
-              onClick={() => onSetEditMode(true)}
-              aria-pressed={isEditMode}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                isEditMode
-                  ? 'bg-[#C8102E] text-white shadow-xs'
-                  : 'text-[#475569] hover:text-[#1E293B]'
+              data-testid="top-export-btn"
+              onClick={onToggleExport}
+              title="Tải xuống PowerPoint (.pptx) hoặc PDF"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#C8102E] hover:bg-[#8F1026] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Tải PPTX / PDF</span>
+            </button>
+          )}
+
+          {/* Real Notification / Live Sync & Collaborator Presence Bell */}
+          <div ref={presenceMenuRef} className="relative">
+            <button
+              type="button"
+              data-testid={canEdit && presenceList.length > 0 ? 'presence-avatars' : 'header-activity-btn'}
+              onClick={() => {
+                setChapterMenuOpen(false);
+                setAccountMenuOpen(false);
+                setPresenceMenuOpen((o) => !o);
+              }}
+              aria-expanded={presenceMenuOpen}
+              aria-label="Thông báo đồng bộ và cộng tác trực tuyến"
+              title="Trạng thái đồng bộ Cloud và cộng tác viên trực tuyến"
+              className={`relative w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                presenceMenuOpen
+                  ? 'border-[#C8102E] bg-[#FCE8EC] text-[#C8102E]'
+                  : 'border-[#E9E2E3] bg-white text-[#241D1E] hover:border-[#C8102E]/45 hover:bg-[#F8F7F7]'
               }`}
             >
-              <Pencil className="w-3.5 h-3.5" />
-              <span>Chỉnh sửa</span>
+              <Bell className="w-4 h-4" />
+              {activityBadgeCount > 0 ? (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#C8102E] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white tabular-nums">
+                  {activityBadgeCount}
+                </span>
+              ) : !canEdit && !isLocalDemoMode && isRealtimeConnected ? (
+                <span
+                  data-testid="viewer-live-sync-indicator"
+                  className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#15803D] ring-2 ring-white"
+                  title="Đang đồng bộ trực tiếp"
+                />
+              ) : null}
             </button>
-          </div>
-        )}
 
-        {/* Right: Presence Avatars + Admin Share + Editor Logo + Export + Auth */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Canva-style Clickable Online Collaborators Stack + Jump-to-Slide Popover (Editors & Admin only) */}
-          {canEdit && presenceList.length > 0 && (
-            <div ref={presenceMenuRef} className="relative">
-              <button
-                type="button"
-                data-testid="presence-avatars"
-                onClick={() => setPresenceMenuOpen((o) => !o)}
-                aria-expanded={presenceMenuOpen}
-                aria-label="Cộng tác viên đang trực tuyến"
-                title="Xem ai đang ở slide nào và đang chỉnh sửa gì"
-                className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border transition-colors cursor-pointer ${
-                  presenceMenuOpen
-                    ? 'border-[#C8102E] bg-[#C8102E]/5'
-                    : 'border-[#E8E1D9] bg-white hover:bg-[#FAF6F0]'
-                }`}
+            {presenceMenuOpen && (
+              <div
+                data-testid="presence-popover"
+                className="fixed right-3 sm:right-6 top-[60px] z-50 w-[330px] max-w-[calc(100vw-24px)] rounded-2xl bg-white border border-[#E9E2E3] shadow-[0_18px_40px_-14px_rgba(36,29,30,0.22)] p-3.5"
               >
-                <div className="flex items-center -space-x-1.5">
-                  {(otherPeers.length > 0 ? otherPeers : presenceList).slice(0, 4).map((peer) => {
-                    const initials = (peer.displayName || peer.email || 'U')
-                      .trim()
-                      .slice(0, 2)
-                      .toUpperCase();
-                    return (
-                      <span
-                        key={peer.uid}
-                        style={{
-                          backgroundColor: peer.accentColor,
-                          boxShadow: '0 0 0 2px #FFFFFF',
-                        }}
-                        className="w-6 h-6 rounded-full text-white text-[10px] font-bold flex items-center justify-center overflow-hidden shrink-0"
-                      >
-                        {peer.photoURL ? (
-                          <img
-                            src={peer.photoURL}
-                            alt={peer.displayName}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <span>{initials}</span>
-                        )}
-                      </span>
-                    );
-                  })}
-                  {presenceList.length > 4 && (
-                    <span className="w-6 h-6 rounded-full border-2 border-white bg-slate-200 text-slate-700 text-[10px] font-bold flex items-center justify-center">
-                      +{presenceList.length - 4}
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#E9E2E3]">
+                  <div className="flex items-center gap-2">
+                    <Users className="w-4 h-4 text-[#C8102E]" />
+                    <p className="text-xs font-bold text-[#241D1E]">
+                      {canEdit
+                        ? `Cộng tác trực tuyến (${presenceList.length})`
+                        : 'Trạng thái bài trình chiếu'}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-[10px] font-bold text-[#15803D]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#15803D] animate-pulse" />
+                    {isLocalDemoMode ? 'Demo' : isRealtimeConnected || syncState === 'saved' ? 'Realtime' : 'Online'}
+                  </span>
+                </div>
+
+                {/* Live Sync Status Summary */}
+                <div className="mb-2.5 p-2.5 rounded-xl bg-[#F8F7F7] border border-[#E9E2E3] text-xs space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#71676A] font-medium">Vị trí hiện tại</span>
+                    <span className="font-mono font-bold text-[#241D1E] tabular-nums">
+                      Slide {slideIndex + 1} / {totalSlides}
                     </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#71676A] font-medium">Đồng bộ Cloud</span>
+                    {syncState === 'error' ? (
+                      <span className="text-[#C8102E] font-bold">Cần thử lại</span>
+                    ) : syncState === 'syncing' ? (
+                      <span className="text-[#C8102E] font-semibold">Đang cập nhật...</span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 text-[#15803D] font-semibold">
+                        <Cloud className="w-3.5 h-3.5" />
+                        {canEdit ? 'Đã đồng bộ' : 'Cập nhật trực tiếp'}
+                      </span>
+                    )}
+                  </div>
+                  {statusMessage && (
+                    <p className="pt-1 border-t border-[#E9E2E3] text-[11px] font-semibold text-[#15803D]">
+                      {statusMessage}
+                    </p>
+                  )}
+                  {canEdit && syncState === 'error' && onRetrySync && (
+                    <button
+                      type="button"
+                      onClick={onRetrySync}
+                      className="mt-1 w-full py-1.5 rounded-lg bg-[#C8102E] text-white text-[11px] font-bold hover:bg-[#8F1026] cursor-pointer"
+                    >
+                      Thử đồng bộ lại ngay
+                    </button>
                   )}
                 </div>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E293B] tabular-nums">
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      otherPeers.length > 0 ? 'bg-[#15803D] animate-pulse' : 'bg-slate-400'
-                    }`}
-                  />
-                  <span>{presenceList.length}</span>
-                </span>
-              </button>
 
-              {presenceMenuOpen && (
-                <div
-                  data-testid="presence-popover"
-                  className="fixed right-4 lg:right-6 top-[54px] z-50 w-[330px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-3"
-                >
-                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E8E1D9]/60">
-                    <div className="flex items-center gap-1.5">
-                      <Users className="w-4 h-4 text-[#C8102E]" />
-                      <p className="text-xs font-bold text-[#1E293B]">
-                        Đang cộng tác trực tiếp ({presenceList.length})
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-semibold text-[#15803D]">Realtime</span>
-                  </div>
-
-                  {otherPeers.length === 0 ? (
-                    <p className="text-xs text-[#475569] leading-relaxed py-2">
-                      Chưa có cộng tác viên nào khác đang mở bài trình chiếu. Khi có người vào chỉnh sửa, bạn sẽ thấy ngay vị trí slide, con trỏ và mục họ đang sửa tại đây.
+                {/* Collaborators List (Editors/Admin) */}
+                {canEdit ? (
+                  otherPeers.length === 0 ? (
+                    <p className="text-xs text-[#71676A] leading-relaxed py-1">
+                      Chưa có cộng tác viên nào khác đang mở bài trình chiếu. Khi có người vào chỉnh sửa, vị trí slide và con trỏ của họ sẽ hiển thị trực tiếp tại đây.
                     </p>
                   ) : (
-                    <div className="space-y-1.5 max-h-64 overflow-y-auto pr-0.5">
+                    <div className="space-y-1.5 max-h-56 overflow-y-auto pr-0.5">
                       {otherPeers.map((peer) => {
                         const peerSlidePos = slides.findIndex((s) => s.id === peer.currentSlideId);
                         const slideDisplayNum =
@@ -537,7 +904,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                         return (
                           <div
                             key={peer.uid}
-                            className="flex items-center justify-between gap-2 p-2 rounded-xl border border-[#E8E1D9]/80 hover:border-[#D99B26]/50 bg-[#FFFDF9]"
+                            className="flex items-center justify-between gap-2 p-2 rounded-xl border border-[#E9E2E3] hover:border-[#C8102E]/40 bg-white"
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <span
@@ -557,10 +924,10 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                               </span>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-xs font-bold text-[#1E293B] truncate">
+                                  <span className="text-xs font-bold text-[#241D1E] truncate">
                                     {peer.displayName}
                                   </span>
-                                  <span className="text-[10px] font-semibold text-slate-500 shrink-0">
+                                  <span className="text-[10px] font-semibold text-[#71676A] shrink-0">
                                     {peer.role === 'admin' ? 'Admin' : 'Editor'}
                                   </span>
                                 </div>
@@ -580,7 +947,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                                 onJumpToSlideId(peer.currentSlideId);
                                 setPresenceMenuOpen(false);
                               }}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#C8102E] hover:bg-[#8F1026] text-white text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                             >
                               <span>Đi tới</span>
                               <ArrowRight className="w-3 h-3" />
@@ -589,98 +956,151 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                         );
                       })}
                     </div>
-                  )}
+                  )
+                ) : (
+                  <p className="text-xs text-[#71676A] leading-relaxed">
+                    Mọi cập nhật nội dung từ quản trị viên và nhóm biên soạn sẽ tự động đồng bộ trực tiếp lên màn hình của bạn.
+                  </p>
+                )}
 
-                  {userProfile && (
-                    <div className="mt-2 pt-2 border-t border-[#E8E1D9]/60 flex items-center justify-between text-[11px] text-[#475569]">
-                      <span className="truncate">
-                        Bạn ({userProfile.displayName}) · Slide {slideIndex + 1}
-                      </span>
-                      <span className="font-semibold text-[#C8102E] shrink-0">
-                        {isEditMode ? 'Đang sửa' : 'Đang xem'}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Admin-only Share & Permissions Button */}
-          {isAdmin && (
-            <button
-              type="button"
-              data-testid="open-share-modal-btn"
-              onClick={onOpenShareModal}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#D99B26] hover:bg-[#B87D14] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Share2 className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Chia sẻ & Phân quyền</span>
-            </button>
-          )}
-
-          {/* Replace KIDO Logo — Editors & Admin ONLY */}
-          {canEdit && (
-            <button
-              type="button"
-              data-testid="top-logo-upload-btn"
-              onClick={() => logoInputRef.current?.click()}
-              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E8E1D9] bg-white hover:bg-[#FAF6F0] text-xs font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Upload className="w-3.5 h-3.5 text-[#D99B26]" />
-              <span>Thay Logo KIDO</span>
-            </button>
-          )}
-
-          {canEdit && hasCustomLogo && (
-            <button
-              type="button"
-              onClick={onResetLogo}
-              title="Khôi phục Logo KIDO chuẩn"
-              aria-label="Khôi phục Logo KIDO chuẩn"
-              className="hidden xl:inline-flex items-center p-1.5 rounded-lg border border-[#E8E1D9] text-slate-500 hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-          )}
-
-          {/* PowerPoint / PDF Download — STRICTLY HIDDEN FOR VIEWERS */}
-          {canEdit && (
-            <button
-              type="button"
-              data-testid="top-export-btn"
-              onClick={onToggleExport}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Tải PPTX / PDF</span>
-            </button>
-          )}
-
-          {/* Compact Email/Password Auth Control */}
-          {userProfile ? (
-            <div className="flex items-center gap-1.5 pl-1 border-l border-[#E8E1D9]">
-              <div
-                title={`${userProfile.displayName} (${userProfile.email}) · ${roleBadgeLabel}`}
-                className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#FAF6F0] border border-[#E8E1D9]"
-              >
-                <span className="w-5 h-5 rounded-full bg-[#5C3A21] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
-                  {(userProfile.displayName || userProfile.email).slice(0, 1).toUpperCase()}
-                </span>
-                <span className="hidden md:inline text-[11px] font-semibold text-[#1E293B] max-w-[110px] truncate">
-                  {roleBadgeLabel}
-                </span>
+                {userProfile && (
+                  <div className="mt-2.5 pt-2 border-t border-[#E9E2E3] flex items-center justify-between text-[11px] text-[#71676A]">
+                    <span className="truncate">
+                      Bạn ({userProfile.displayName}) · {roleBadgeLabel}
+                    </span>
+                    <span className="font-semibold text-[#C8102E] shrink-0">
+                      {isEditMode ? 'Đang sửa' : 'Đang xem'}
+                    </span>
+                  </div>
+                )}
               </div>
+            )}
+          </div>
+
+          {/* Account Pill ("Xin chào, <Name> ▾") or Clean Corporate Login Pill */}
+          {userProfile ? (
+            <div ref={accountMenuRef} className="relative">
               <button
                 type="button"
-                data-testid="signout-btn"
-                onClick={onSignOut}
-                title="Đăng xuất tài khoản"
-                aria-label="Đăng xuất tài khoản"
-                className="p-1.5 rounded-lg border border-[#E8E1D9] text-[#475569] hover:text-[#1E293B] hover:bg-[#FAF6F0] cursor-pointer"
+                data-testid="account-menu-btn"
+                onClick={() => {
+                  setChapterMenuOpen(false);
+                  setPresenceMenuOpen(false);
+                  setAccountMenuOpen((o) => !o);
+                }}
+                aria-expanded={accountMenuOpen}
+                className="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#F8F7F7] hover:bg-[#FCE8EC]/70 border border-[#E9E2E3] transition-colors cursor-pointer"
               >
-                <LogOut className="w-3.5 h-3.5" />
+                <span className="w-7 h-7 rounded-full bg-[#C8102E] text-white text-[11px] font-bold flex items-center justify-center shrink-0 overflow-hidden">
+                  {userProfile.photoURL ? (
+                    <img
+                      src={userProfile.photoURL}
+                      alt={userProfile.displayName}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    (userProfile.displayName || userProfile.email).slice(0, 1).toUpperCase()
+                  )}
+                </span>
+                <span className="hidden sm:inline text-xs font-semibold text-[#241D1E] max-w-[130px] truncate">
+                  Xin chào, {shortUserName}
+                </span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-[#71676A] transition-transform ${
+                    accountMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
+
+              {accountMenuOpen && (
+                <div
+                  data-testid="account-dropdown-menu"
+                  className="fixed right-3 sm:right-6 top-[60px] z-50 w-[264px] rounded-2xl bg-white border border-[#E9E2E3] shadow-[0_18px_40px_-14px_rgba(36,29,30,0.22)] p-2.5 space-y-1"
+                >
+                  <div className="px-2.5 py-2 border-b border-[#E9E2E3]">
+                    <p className="text-xs font-bold text-[#241D1E] truncate">
+                      {userProfile.displayName}
+                    </p>
+                    <p className="text-[11px] text-[#71676A] truncate">{userProfile.email}</p>
+                    <span className="inline-flex mt-1.5 px-2 py-0.5 rounded-full bg-[#FCE8EC] text-[#C8102E] text-[10px] font-bold">
+                      {roleBadgeLabel}
+                    </span>
+                  </div>
+
+                  {isAdmin && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        onOpenShareModal();
+                      }}
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#241D1E] hover:bg-[#F8F7F7] cursor-pointer"
+                    >
+                      <Share2 className="w-3.5 h-3.5 text-[#D9A441]" />
+                      <span>Chia sẻ & Phân quyền</span>
+                    </button>
+                  )}
+
+                  {canEdit && (
+                    <>
+                      <button
+                        type="button"
+                        data-testid="top-logo-upload-btn"
+                        onClick={() => {
+                          setAccountMenuOpen(false);
+                          logoInputRef.current?.click();
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#241D1E] hover:bg-[#F8F7F7] cursor-pointer"
+                      >
+                        <Upload className="w-3.5 h-3.5 text-[#C8102E]" />
+                        <span>Thay Logo KIDO</span>
+                      </button>
+
+                      {hasCustomLogo && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAccountMenuOpen(false);
+                            onResetLogo();
+                          }}
+                          className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#71676A] hover:bg-[#F8F7F7] cursor-pointer"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span>Khôi phục Logo KIDO chuẩn</span>
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAccountMenuOpen(false);
+                          onToggleExport();
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#241D1E] hover:bg-[#F8F7F7] cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5 text-[#C8102E]" />
+                        <span>Tải PPTX / PDF</span>
+                      </button>
+                    </>
+                  )}
+
+                  <div className="pt-1 border-t border-[#E9E2E3]">
+                    <button
+                      type="button"
+                      data-testid="signout-btn"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        onSignOut();
+                      }}
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#C8102E] hover:bg-[#FCE8EC]/70 cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Đăng xuất tài khoản</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <button
@@ -689,7 +1109,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               disabled={isSigningIn}
               onClick={onSignIn}
               title="Đăng nhập bằng Email & Mật khẩu (Admin / Cộng tác viên)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E8E1D9] bg-white hover:bg-[#FAF6F0] text-xs font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#E9E2E3] bg-[#F8F7F7] hover:bg-[#FCE8EC] hover:border-[#C8102E]/40 text-xs font-semibold text-[#241D1E] hover:text-[#C8102E] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
               {isSigningIn ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C8102E]" />
@@ -699,6 +1119,18 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               <span>Đăng nhập</span>
             </button>
           )}
+
+          {/* Mobile Compact Menu Button (<md) */}
+          <button
+            type="button"
+            data-testid="mobile-nav-toggle"
+            onClick={() => setMobileNavOpen((o) => !o)}
+            aria-label="Mở tìm kiếm và mục lục chương"
+            aria-expanded={mobileNavOpen}
+            className="md:hidden w-9 h-9 rounded-full border border-[#E9E2E3] bg-white flex items-center justify-center text-[#241D1E] hover:bg-[#F8F7F7] cursor-pointer"
+          >
+            {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
 
           <input
             ref={logoInputRef}
@@ -719,11 +1151,110 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
         </div>
       </div>
 
+      {/* Mobile Collapsible Search & Chapters Drawer (<md) */}
+      {mobileNavOpen && (
+        <div
+          data-testid="mobile-nav-drawer"
+          className="md:hidden px-3 pb-3 pt-2 bg-white border-t border-[#E9E2E3] space-y-2.5"
+        >
+          <div className="flex items-center gap-2 h-9 px-3 rounded-full bg-[#F8F7F7] border border-[#E9E2E3] focus-within:border-[#C8102E]">
+            <Search className="w-3.5 h-3.5 text-[#71676A] shrink-0" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Tìm kiếm slide, chủ đề..."
+              className="w-full bg-transparent text-xs text-[#241D1E] placeholder:text-[#71676A] focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="text-[#71676A]"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {searchQuery.trim().length > 0 ? (
+            <div className="max-h-48 overflow-y-auto space-y-1">
+              {searchResults.length === 0 ? (
+                <p className="text-xs text-[#71676A] py-2 text-center">Không tìm thấy kết quả</p>
+              ) : (
+                searchResults.map((item) => (
+                  <button
+                    key={item.slide.id}
+                    type="button"
+                    onClick={() => {
+                      jumpToIndex(item.index);
+                      setSearchQuery('');
+                      setMobileNavOpen(false);
+                    }}
+                    className="w-full text-left flex items-center gap-2 px-2.5 py-2 rounded-xl bg-[#F8F7F7] text-xs"
+                  >
+                    <span className="font-mono font-bold text-[#C8102E] shrink-0">
+                      {String(item.index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-semibold text-[#241D1E] truncate">{item.cleanTitle}</span>
+                  </button>
+                ))
+              )}
+            </div>
+          ) : (
+            <div className="space-y-1">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#71676A]">
+                  Mục lục chương
+                </span>
+                <button
+                  type="button"
+                  onClick={handleGoHomeClick}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#C8102E]"
+                >
+                  <Home className="w-3 h-3" />
+                  Trang chủ
+                </button>
+              </div>
+              <div className="grid grid-cols-1 gap-1 max-h-48 overflow-y-auto">
+                {chapterGroups.map((ch) => (
+                  <button
+                    key={ch.chapterNumber}
+                    type="button"
+                    onClick={() => {
+                      jumpToIndex(ch.firstIndex);
+                      setMobileNavOpen(false);
+                    }}
+                    className={`w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold ${
+                      slide.chapterNumber === ch.chapterNumber
+                        ? 'bg-[#FCE8EC] text-[#C8102E]'
+                        : 'bg-[#F8F7F7] text-[#241D1E]'
+                    }`}
+                  >
+                    <span className="truncate flex items-center gap-2">
+                      <BookOpen className="w-3.5 h-3.5 shrink-0 text-[#C8102E]" />
+                      {ch.chapterNumber > 0
+                        ? `Chương ${ch.chapterNumber}: ${ch.chapterTitle}`
+                        : ch.chapterTitle}
+                    </span>
+                    <span className="font-mono text-[10.5px] text-[#71676A] shrink-0">
+                      {ch.lastIndex - ch.firstIndex + 1 === ch.count
+                        ? `${ch.firstIndex + 1}–${ch.lastIndex + 1}`
+                        : `${ch.count} slides`}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Inline Auth Error */}
       {authError && (
         <div
           role="alert"
-          className="px-4 lg:px-6 py-1.5 bg-red-50 border-t border-red-200 text-xs font-medium text-red-700"
+          className="px-4 lg:px-6 py-1.5 bg-[#FCE8EC] border-t border-[#C8102E]/25 text-xs font-medium text-[#C8102E]"
         >
           {authError}
         </div>
@@ -733,11 +1264,11 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
       {canEdit && isEditMode && (
         <div
           data-testid="edit-mode-toolbar"
-          className="px-4 lg:px-6 h-10 bg-[#FAF6F0] border-t border-[#E8E1D9] flex items-center justify-between gap-2 overflow-x-auto"
+          className="px-4 lg:px-6 h-10 bg-[#F8F7F7] border-t border-[#E9E2E3] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar"
         >
           {/* Group 1: Undo/Redo + Blank Slide + Insert Freeform Blocks + Icon/GIF + Layout + Box Styles */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <div className="inline-flex items-center rounded-lg border border-[#E8E1D9] bg-white overflow-hidden shrink-0">
+            <div className="inline-flex items-center rounded-lg border border-[#E9E2E3] bg-white overflow-hidden shrink-0">
               <button
                 type="button"
                 data-testid="undo-btn"
@@ -745,12 +1276,12 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 onClick={onUndo}
                 title="Hoàn tác chỉnh sửa trước đó (Ctrl + Z)"
                 aria-label="Hoàn tác (Ctrl+Z)"
-                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#FAF6F0] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#F8F7F7] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Undo2 className="w-3.5 h-3.5 text-[#C8102E]" />
                 <span className="hidden xl:inline">Hoàn tác</span>
               </button>
-              <span className="h-4 w-px bg-[#E8E1D9]" aria-hidden="true" />
+              <span className="h-4 w-px bg-[#E9E2E3]" aria-hidden="true" />
               <button
                 type="button"
                 data-testid="redo-btn"
@@ -758,7 +1289,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 onClick={onRedo}
                 title="Làm lại chỉnh sửa vừa hoàn tác (Ctrl + Y)"
                 aria-label="Làm lại (Ctrl+Y)"
-                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#FAF6F0] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#F8F7F7] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Redo2 className="w-3.5 h-3.5 text-[#C8102E]" />
               </button>
@@ -775,13 +1306,13 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               <span>+ Slide trắng</span>
             </button>
 
-            <span className="h-4 w-px bg-[#D9CFC2] mx-0.5" aria-hidden="true" />
+            <span className="h-4 w-px bg-[#E9E2E3] mx-0.5" aria-hidden="true" />
 
             <button
               type="button"
               data-testid="insert-text-btn"
               onClick={() => onInsertBlock('text')}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E9E2E3] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Type className="w-3.5 h-3.5 text-[#C8102E]" />
               <span>+ Văn bản</span>
@@ -802,7 +1333,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   tableMenuOpen
                     ? 'bg-[#C8102E] text-white border-[#C8102E]'
-                    : 'bg-white border-[#E8E1D9] hover:border-[#C8102E] text-[#1E293B]'
+                    : 'bg-white border-[#E9E2E3] hover:border-[#C8102E] text-[#1E293B]'
                 }`}
               >
                 <Table2 className="w-3.5 h-3.5" />
@@ -812,7 +1343,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               {tableMenuOpen && (
                 <div
                   data-testid="insert-table-menu"
-                  className="fixed left-4 sm:left-72 top-[92px] z-50 w-[264px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-2 space-y-1"
+                  className="fixed left-4 sm:left-72 top-[92px] z-50 w-[264px] rounded-2xl bg-white border border-[#E9E2E3] shadow-xl p-2 space-y-1"
                 >
                   <button
                     type="button"
@@ -835,7 +1366,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                       onInsertTable('blank');
                       setTableMenuOpen(false);
                     }}
-                    className="w-full text-left p-2.5 rounded-xl hover:bg-[#FAF6F0] border border-transparent hover:border-[#E8E1D9] cursor-pointer"
+                    className="w-full text-left p-2.5 rounded-xl hover:bg-[#F8F7F7] border border-transparent hover:border-[#E9E2E3] cursor-pointer"
                   >
                     <p className="text-xs font-bold text-[#1E293B]">Bảng trống tùy chỉnh</p>
                     <p className="text-[10.5px] text-[#475569] mt-0.5">
@@ -850,9 +1381,9 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               type="button"
               data-testid="insert-image-btn"
               onClick={() => onInsertBlock('image')}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#D99B26] text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E9E2E3] hover:border-[#D9A441] text-[11px] font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <ImagePlus className="w-3.5 h-3.5 text-[#D99B26]" />
+              <ImagePlus className="w-3.5 h-3.5 text-[#D9A441]" />
               <span>+ Ảnh</span>
             </button>
 
@@ -871,7 +1402,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   chartMenuOpen
                     ? 'bg-[#15803D] text-white border-[#15803D]'
-                    : 'bg-white border-[#E8E1D9] hover:border-[#15803D] text-[#1E293B]'
+                    : 'bg-white border-[#E9E2E3] hover:border-[#15803D] text-[#1E293B]'
                 }`}
               >
                 <BarChart3 className="w-3.5 h-3.5" />
@@ -881,7 +1412,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               {chartMenuOpen && (
                 <div
                   data-testid="insert-chart-menu"
-                  className="fixed left-4 sm:left-96 top-[92px] z-50 w-[240px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-2 space-y-1"
+                  className="fixed left-4 sm:left-96 top-[92px] z-50 w-[240px] rounded-2xl bg-white border border-[#E9E2E3] shadow-xl p-2 space-y-1"
                 >
                   {(
                     [
@@ -915,13 +1446,13 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               data-testid="insert-icon-gif-btn"
               onClick={onOpenIconGifPicker}
               title="Chèn Icon động SVG KIDO hoặc ảnh động GIF / WebP"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#D99B26]/50 hover:bg-[#D99B26] hover:text-white text-[11px] font-semibold text-[#9A6708] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#D9A441]/50 hover:bg-[#D9A441] hover:text-white text-[11px] font-semibold text-[#9A6708] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>+ Icon / GIF</span>
             </button>
 
-            <span className="h-4 w-px bg-[#D9CFC2] mx-0.5" aria-hidden="true" />
+            <span className="h-4 w-px bg-[#E9E2E3] mx-0.5" aria-hidden="true" />
 
             {/* 1-Click 11-Layout Switcher Popover */}
             <div ref={layoutMenuRef} className="relative">
@@ -936,7 +1467,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   layoutMenuOpen
                     ? 'bg-[#C8102E] text-white border-[#C8102E]'
-                    : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]'
+                    : 'bg-white text-[#1E293B] border-[#E9E2E3] hover:border-[#C8102E]'
                 }`}
               >
                 <LayoutTemplate className="w-3.5 h-3.5" />
@@ -946,16 +1477,16 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               {layoutMenuOpen && (
                 <div
                   data-testid="layout-switcher-menu"
-                  className="fixed left-4 sm:left-64 top-[92px] z-50 w-[370px] sm:w-[460px] max-h-[78vh] overflow-y-auto rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-3 space-y-3"
+                  className="fixed left-4 sm:left-64 top-[92px] z-50 w-[370px] sm:w-[460px] max-h-[78vh] overflow-y-auto rounded-2xl bg-white border border-[#E9E2E3] shadow-xl p-3 space-y-3"
                 >
                   {/* Smart Composition-Based Recommendations */}
-                  <div className="rounded-xl bg-[#FAF6F0] border border-[#C8102E]/20 p-2.5">
+                  <div className="rounded-xl bg-[#F8F7F7] border border-[#C8102E]/20 p-2.5">
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C8102E]">
-                        <Sparkles className="w-3.5 h-3.5 text-[#D99B26]" />
+                        <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
                         Đề xuất bố cục cân đối
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-white border border-[#E8E1D9] text-[10px] font-semibold text-[#1E293B]">
+                      <span className="px-2 py-0.5 rounded-full bg-white border border-[#E9E2E3] text-[10px] font-semibold text-[#1E293B]">
                         {composition.profileLabel}
                       </span>
                     </div>
@@ -979,14 +1510,14 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                             className={`text-left p-2 rounded-lg border transition-colors cursor-pointer ${
                               isRecActive
                                 ? 'border-[#C8102E] bg-[#C8102E]/8'
-                                : 'border-[#E8E1D9] bg-white hover:border-[#C8102E]/60'
+                                : 'border-[#E9E2E3] bg-white hover:border-[#C8102E]/60'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
                               <span className="text-[11px] font-bold text-[#1E293B] truncate">
                                 {rec.label}
                               </span>
-                              <span className="px-1.5 py-0.5 rounded bg-[#D99B26]/15 text-[#9A6708] text-[9px] font-bold shrink-0">
+                              <span className="px-1.5 py-0.5 rounded bg-[#D9A441]/15 text-[#9A6708] text-[9px] font-bold shrink-0">
                                 {rec.badge}
                               </span>
                             </div>
@@ -1001,7 +1532,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
 
                   {/* Full 11 Corporate Clean Presets */}
                   <div>
-                    <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[#E8E1D9]/60">
+                    <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[#E9E2E3]/60">
                       <p className="text-xs font-bold text-[#1E293B]">
                         Tất cả 11 mẫu bố cục chuẩn KIDO
                       </p>
@@ -1025,7 +1556,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                             className={`text-left p-2 rounded-xl border transition-colors cursor-pointer ${
                               isActive
                                 ? 'border-[#C8102E] bg-[#C8102E]/5'
-                                : 'border-[#E8E1D9] hover:border-[#C8102E]/50 hover:bg-[#FAF6F0]'
+                                : 'border-[#E9E2E3] hover:border-[#C8102E]/50 hover:bg-[#F8F7F7]'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
@@ -1059,8 +1590,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 title="Đổi 1 trong 5 kiểu Box nội dung chuẩn doanh nghiệp KIDO"
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   boxStyleMenuOpen || slide.boxStyle
-                    ? 'bg-[#5C3A21] text-white border-[#5C3A21]'
-                    : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]'
+                    ? 'bg-[#8F1026] text-white border-[#8F1026]'
+                    : 'bg-white text-[#1E293B] border-[#E9E2E3] hover:border-[#C8102E]'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5 text-[#F3C669]" />
@@ -1075,9 +1606,9 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               {boxStyleMenuOpen && (
                 <div
                   data-testid="box-style-menu"
-                  className="fixed left-6 sm:left-96 top-[92px] z-50 w-[330px] rounded-2xl bg-white border border-[#E8E1D9] shadow-xl p-3 space-y-2"
+                  className="fixed left-6 sm:left-96 top-[92px] z-50 w-[330px] rounded-2xl bg-white border border-[#E9E2E3] shadow-xl p-3 space-y-2"
                 >
-                  <div className="flex items-center justify-between pb-1.5 border-b border-[#E8E1D9]/60">
+                  <div className="flex items-center justify-between pb-1.5 border-b border-[#E9E2E3]/60">
                     <p className="text-xs font-bold text-[#1E293B]">
                       5 kiểu Box nội dung doanh nghiệp
                     </p>
@@ -1112,7 +1643,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                           className={`w-full text-left p-2 rounded-xl border transition-colors cursor-pointer ${
                             active
                               ? 'border-[#C8102E] bg-[#C8102E]/6'
-                              : 'border-[#E8E1D9] hover:border-[#C8102E]/50 hover:bg-[#FAF6F0]/70'
+                              : 'border-[#E9E2E3] hover:border-[#C8102E]/50 hover:bg-[#F8F7F7]/70'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -1152,7 +1683,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
           {/* Group 2: Quick Inline Text Formatting (Size, Bold, KIDO Color, Align) */}
           <div
             aria-label="Định dạng chữ nhanh"
-            className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-[#E8E1D9] shrink-0"
+            className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-[#E9E2E3] shrink-0"
           >
             <div className="flex items-center gap-0.5">
               {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
@@ -1164,7 +1695,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase cursor-pointer ${
                     currentStyle.fontSize === sz
                       ? 'bg-[#C8102E] text-white'
-                      : 'text-[#475569] hover:bg-[#FAF6F0]'
+                      : 'text-[#475569] hover:bg-[#F8F7F7]'
                   }`}
                 >
                   {sz === 'sm' ? 'S' : sz === 'md' ? 'M' : sz === 'lg' ? 'L' : 'XL'}
@@ -1172,7 +1703,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               ))}
             </div>
 
-            <span className="h-3.5 w-px bg-[#E8E1D9]" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-[#E9E2E3]" aria-hidden="true" />
 
             <button
               type="button"
@@ -1181,14 +1712,14 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               title="In đậm"
               className={`p-1 rounded cursor-pointer ${
                 currentStyle.bold
-                  ? 'bg-[#5C3A21] text-white'
-                  : 'text-[#475569] hover:bg-[#FAF6F0]'
+                  ? 'bg-[#8F1026] text-white'
+                  : 'text-[#475569] hover:bg-[#F8F7F7]'
               }`}
             >
               <Bold className="w-3 h-3" />
             </button>
 
-            <span className="h-3.5 w-px bg-[#E8E1D9]" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-[#E9E2E3]" aria-hidden="true" />
 
             <div className="flex items-center gap-1">
               {FPT_TEXT_COLORS.map((c) => (
@@ -1200,7 +1731,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   onClick={() => patchTextStyle({ color: c.hex })}
                   className={`w-3.5 h-3.5 rounded-full cursor-pointer transition-transform ${
                     currentStyle.color === c.hex
-                      ? 'ring-2 ring-offset-1 ring-[#D99B26] scale-110'
+                      ? 'ring-2 ring-offset-1 ring-[#D9A441] scale-110'
                       : 'hover:scale-110'
                   }`}
                   style={{ backgroundColor: c.hex }}
@@ -1208,7 +1739,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               ))}
             </div>
 
-            <span className="h-3.5 w-px bg-[#E8E1D9]" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-[#E9E2E3]" aria-hidden="true" />
 
             <div className="flex items-center gap-0.5">
               {(
@@ -1227,7 +1758,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                   className={`p-1 rounded cursor-pointer ${
                     currentStyle.align === align
                       ? 'bg-[#C8102E] text-white'
-                      : 'text-[#475569] hover:bg-[#FAF6F0]'
+                      : 'text-[#475569] hover:bg-[#F8F7F7]'
                   }`}
                 >
                   <Icon className="w-3 h-3" />
@@ -1247,8 +1778,8 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               title={isPositionsLocked ? 'Mở khóa kéo thả vị trí' : 'Khóa vị trí các khối'}
               className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isPositionsLocked
-                  ? 'bg-[#5C3A21] text-white border-[#5C3A21]'
-                  : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:bg-[#FAF6F0]'
+                  ? 'bg-[#8F1026] text-white border-[#8F1026]'
+                  : 'bg-white text-[#1E293B] border-[#E9E2E3] hover:bg-[#F8F7F7]'
               }`}
             >
               {isPositionsLocked ? (
@@ -1265,7 +1796,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 data-testid="restore-hidden-elements-btn"
                 onClick={onRestoreHiddenElements}
                 title="Khôi phục tất cả phần tử đã xóa trên slide này"
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#D99B26]/10 border border-[#D99B26]/45 hover:bg-[#D99B26] hover:text-white text-[11px] font-semibold text-[#9A6708] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#D9A441]/10 border border-[#D9A441]/45 hover:bg-[#D9A441] hover:text-white text-[11px] font-semibold text-[#9A6708] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Hiện lại ({hiddenElementsCount})</span>
@@ -1277,7 +1808,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
                 type="button"
                 onClick={() => onUpdateSlide({ ...slide, blockTransforms: {} })}
                 title="Đưa tất cả các khối về vị trí lưới chuẩn"
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E9E2E3] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Move className="w-3 h-3 text-[#C8102E]" />
                 <span>Đặt lại</span>
@@ -1292,7 +1823,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isEditorDrawerOpen
                   ? 'bg-[#C8102E] text-white border-[#C8102E]'
-                  : 'bg-white text-[#1E293B] border-[#E8E1D9] hover:border-[#C8102E]'
+                  : 'bg-white text-[#1E293B] border-[#E9E2E3] hover:border-[#C8102E]'
               }`}
             >
               <SlidersHorizontal className="w-3 h-3" />
@@ -1304,7 +1835,7 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               data-testid="export-json-btn"
               onClick={onExportProjectJson}
               title="Xuất toàn bộ dự án (slides, bố cục, ảnh, vị trí) ra file JSON"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#15803D] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E9E2E3] hover:border-[#15803D] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <FileJson className="w-3 h-3 text-[#15803D]" />
               <span>Xuất JSON</span>
@@ -1315,18 +1846,31 @@ export const EditorWorkspaceBars: React.FC<EditorWorkspaceBarsProps> = ({
               data-testid="import-json-btn"
               onClick={() => jsonInputRef.current?.click()}
               title="Nhập lại file dự án JSON đã lưu"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E8E1D9] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-[#E9E2E3] hover:border-[#C8102E] text-[11px] font-semibold text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Upload className="w-3 h-3 text-[#C8102E]" />
               <span>Nhập</span>
             </button>
+
+            {isAdmin && onSanitizeAllSlides && (
+              <button
+                type="button"
+                data-testid="admin-sanitize-slides-btn"
+                onClick={onSanitizeAllSlides}
+                title="Quét và lược bỏ toàn bộ ký hiệu tài liệu thừa (TR. PDF, Bảng X.Y, Hình X.Y...) trên tất cả slide và đồng bộ Cloud"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#D9A441]/12 border border-[#D9A441]/45 hover:bg-[#D9A441] hover:text-white text-[11px] font-semibold text-[#8B621F] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Sparkles className="w-3 h-3" />
+                <span>Dọn ký hiệu thừa</span>
+              </button>
+            )}
 
             {!confirmReset ? (
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
                 title="Khôi phục toàn bộ slide về mẫu khởi tạo KIDO"
-                className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg border border-transparent hover:border-[#E8E1D9] text-[11px] font-medium text-[#475569] hover:text-[#1E293B] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg border border-transparent hover:border-[#E9E2E3] text-[11px] font-medium text-[#71676A] hover:text-[#241D1E] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Gốc</span>

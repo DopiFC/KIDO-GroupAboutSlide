@@ -1,15 +1,19 @@
 import React, { useRef } from 'react';
 import {
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Download,
   FileText,
+  Image as ImageIcon,
   LayoutGrid,
   Maximize2,
   Minimize2,
+  MoveHorizontal,
   Pencil,
   RotateCcw,
-  Upload,
+  Sparkles,
+  ZoomIn,
 } from 'lucide-react';
 import type { TransitionMode } from '../types/presentation';
 import { compressImageFileToDataUrl } from '../utils/editorHelpers';
@@ -76,11 +80,22 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
     e.target.value = '';
   };
 
+  const TRANSITION_OPTIONS: {
+    mode: TransitionMode;
+    label: string;
+    Icon: React.FC<{ className?: string }>;
+  }[] = [
+    { mode: 'flip', label: 'Lật trang', Icon: BookOpen },
+    { mode: 'slide', label: 'Trượt', Icon: MoveHorizontal },
+    { mode: 'fade', label: 'Mờ dần', Icon: Sparkles },
+    { mode: 'zoom', label: 'Thu phóng', Icon: ZoomIn },
+  ];
+
   return (
-    <footer className="relative z-30 shrink-0 bg-white/95 backdrop-blur-sm text-[#1E293B] border-t border-[#E8E1D9]">
-      {/* KIDO Crimson -> Golden Crust Progress Bar */}
+    <footer className="relative z-30 shrink-0 bg-white text-[#241D1E] border-t border-[#E9E2E3] shadow-[0_-2px_14px_rgba(36,29,30,0.04)]">
+      {/* Slim KIDO Modern Red -> Gold Deck Progress Track */}
       <div
-        className="w-full h-1 bg-[#F3EDE6] overflow-hidden"
+        className="w-full h-[3px] bg-[#F8F7F7] overflow-hidden"
         role="progressbar"
         aria-label="Tiến độ bài thuyết trình"
         aria-valuenow={currentIndex + 1}
@@ -91,28 +106,28 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
           className="h-full transition-all duration-300 ease-out"
           style={{
             width: `${progressPercent}%`,
-            background: 'linear-gradient(90deg, #C8102E 0%, #D99B26 70%, #5C3A21 100%)',
+            background: 'linear-gradient(90deg, #C8102E 0%, #8F1026 65%, #D9A441 100%)',
           }}
         />
       </div>
 
-      {/* Main Control Row */}
-      <div className="px-4 lg:px-8 h-14 flex items-center justify-between gap-3">
-        {/* Left: Navigation & Slide Counter */}
-        <div className="flex items-center gap-2 shrink-0">
+      {/* Main Bottom Control Bar — Clean White Rounded Capsules Matching Mockup */}
+      <div className="px-3 sm:px-5 lg:px-7 h-14 flex items-center justify-between gap-2 sm:gap-3 overflow-x-auto no-scrollbar">
+        {/* Left: Circular Prev | Slide X / Y | Circular Next Pill Capsule */}
+        <div className="flex items-center gap-1.5 px-1.5 py-1 rounded-full bg-white border border-[#E9E2E3] shadow-2xs shrink-0">
           <button
             type="button"
             onClick={onPrev}
             disabled={currentIndex === 0}
             aria-label="Slide trước"
-            className="p-2 rounded-lg bg-[#F8F9FA] hover:bg-[#F3EDE6] border border-[#E8E1D9] text-[#1E293B] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#F8F7F7] hover:bg-[#FCE8EC] hover:text-[#C8102E] text-[#241D1E] flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
           <span
             data-testid="slide-counter"
-            className="px-2.5 font-mono text-sm font-semibold tabular-nums text-[#1E293B] whitespace-nowrap"
+            className="px-2 sm:px-2.5 font-mono text-xs sm:text-[13px] font-bold tabular-nums text-[#241D1E] whitespace-nowrap"
           >
             Slide {currentIndex + 1} / {totalSlides}
           </span>
@@ -122,39 +137,50 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
             onClick={onNext}
             disabled={currentIndex === totalSlides - 1}
             aria-label="Slide tiếp theo"
-            className="p-2 rounded-lg bg-[#C8102E] hover:bg-[#A60D26] text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs"
+            className="w-8 h-8 rounded-full bg-[#F8F7F7] hover:bg-[#C8102E] hover:text-white text-[#241D1E] flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Center: Transition Selector */}
-        <div className="hidden md:flex items-center gap-4 shrink-0">
+        {/* Center: Pill Transition Mode Selector (4 Modes Preserved) */}
+        <div className="hidden md:flex items-center shrink-0">
           <div
             role="group"
+            data-testid="transition-selector"
             aria-label="Kiểu hiệu ứng chuyển slide"
-            className="flex items-center gap-1 p-1 rounded-lg bg-[#FAF6F0] border border-[#E8E1D9]"
+            className="flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
-            {(['slide', 'fade', 'zoom'] as TransitionMode[]).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => onChangeTransition(mode)}
-                aria-pressed={transitionMode === mode}
-                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  transitionMode === mode
-                    ? 'bg-[#C8102E] text-white shadow-xs'
-                    : 'text-[#475569] hover:text-[#1E293B]'
-                }`}
-              >
-                {mode === 'slide' ? 'Trượt' : mode === 'fade' ? 'Mờ dần' : 'Thu phóng'}
-              </button>
-            ))}
+            {TRANSITION_OPTIONS.map(({ mode, label, Icon }) => {
+              const isActive = transitionMode === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  data-testid={`transition-btn-${mode}`}
+                  onClick={() => onChangeTransition(mode)}
+                  aria-pressed={isActive}
+                  aria-label={label}
+                  title={`Hiệu ứng: ${label}`}
+                  className={`inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#C8102E] border-[#C8102E] text-white shadow-[0_4px_12px_rgba(200,16,46,0.25)]'
+                      : 'bg-white border-[#E9E2E3] text-[#241D1E] hover:border-[#C8102E]/45 hover:bg-[#FCE8EC]/40 hover:text-[#C8102E]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span className="hidden lg:inline">{label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Right: Presenter Tools (Edit/Logo/Export hidden for Viewers) */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        {/* Subtle Divider on Large Screens */}
+        <span className="hidden xl:inline-block h-6 w-px bg-[#E9E2E3] shrink-0" aria-hidden="true" />
+
+        {/* Right: Presenter Controls (Edit / Notes / Grid / Export / Logo / Fullscreen) */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {canEdit && (
             <button
               type="button"
@@ -162,10 +188,10 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
               onClick={onToggleEditor}
               aria-pressed={isEditorOpen}
               aria-label="Sửa nội dung slide hiện tại (phím E)"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isEditorOpen
-                  ? 'bg-[#D99B26] border-[#D99B26] text-white shadow-xs'
-                  : 'bg-[#FFFDF9] border-[#E8E1D9] text-[#1E293B] hover:border-[#C8102E]/40 hover:text-[#C8102E]'
+                  ? 'bg-[#C8102E] border-[#C8102E] text-white shadow-xs'
+                  : 'bg-white border-[#E9E2E3] text-[#241D1E] hover:border-[#C8102E]/50 hover:text-[#C8102E]'
               }`}
             >
               <Pencil className="w-3.5 h-3.5" />
@@ -180,10 +206,10 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
             onClick={onToggleNotes}
             aria-pressed={isNotesOpen}
             aria-label="Mở hoặc đóng ghi chú diễn giả (phím S)"
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               isNotesOpen
-                ? 'bg-[#5C3A21] border-[#5C3A21] text-white shadow-xs'
-                : 'bg-[#FFFDF9] border-[#E8E1D9] text-[#1E293B] hover:border-[#5C3A21]/40 hover:text-[#5C3A21]'
+                ? 'bg-[#C8102E] border-[#C8102E] text-white shadow-xs'
+                : 'bg-white border-[#E9E2E3] text-[#241D1E] hover:border-[#C8102E]/50 hover:text-[#C8102E]'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -195,10 +221,10 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
             onClick={onToggleGrid}
             aria-pressed={isGridOpen}
             aria-label={`Mở tổng quan ${totalSlides} slides (phím G)`}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               isGridOpen
                 ? 'bg-[#C8102E] border-[#C8102E] text-white shadow-xs'
-                : 'bg-[#FFFDF9] border-[#E8E1D9] text-[#1E293B] hover:border-[#C8102E]/40 hover:text-[#C8102E]'
+                : 'bg-white border-[#E9E2E3] text-[#241D1E] hover:border-[#C8102E]/50 hover:text-[#C8102E]'
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -212,10 +238,10 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
               onClick={onToggleExport}
               aria-pressed={isExportOpen}
               aria-label="Tải bài trình chiếu PowerPoint hoặc PDF (phím D)"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_4px_12px_rgba(200,16,46,0.22)] ${
                 isExportOpen
                   ? 'bg-[#15803D] text-white'
-                  : 'bg-[#C8102E] text-white hover:bg-[#A60D26]'
+                  : 'bg-[#C8102E] text-white hover:bg-[#8F1026]'
               }`}
             >
               <Download className="w-3.5 h-3.5" />
@@ -229,9 +255,9 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
               data-testid="bottom-logo-btn"
               onClick={() => logoInputRef.current?.click()}
               aria-label="Upload Logo KIDO tùy chỉnh (.png hoặc .svg)"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFDF9] hover:bg-[#FAF6F0] border border-[#E8E1D9] text-[#5C3A21] hover:border-[#D99B26] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FCE8EC]/50 border border-[#E9E2E3] text-[#241D1E] hover:border-[#C8102E]/45 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Upload className="w-3.5 h-3.5 text-[#D99B26]" />
+              <ImageIcon className="w-3.5 h-3.5 text-[#71676A]" />
               <span>Logo KIDO</span>
             </button>
           )}
@@ -241,8 +267,8 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
               type="button"
               onClick={onResetLogo}
               aria-label="Khôi phục Logo KIDO mặc định"
-              className="hidden lg:inline-flex items-center px-2 py-1.5 rounded-lg bg-[#FAF6F0] hover:bg-[#F3EDE6] border border-[#E8E1D9] text-xs text-[#5C3A21] cursor-pointer"
-              title="Khôi phục Logo KIDO vector mặc định"
+              className="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-full bg-white hover:bg-[#F8F7F7] border border-[#E9E2E3] text-xs text-[#71676A] hover:text-[#241D1E] cursor-pointer"
+              title="Khôi phục Logo KIDO chuẩn mặc định"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -252,7 +278,7 @@ export const PresenterToolbar: React.FC<PresenterToolbarProps> = ({
             type="button"
             onClick={onToggleFullscreen}
             aria-label={isFullscreen ? 'Thoát toàn màn hình (phím F)' : 'Toàn màn hình (phím F)'}
-            className="p-2 rounded-lg bg-[#F8F9FA] hover:bg-[#F3EDE6] border border-[#E8E1D9] text-[#1E293B] transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full bg-white hover:bg-[#FCE8EC]/60 border border-[#E9E2E3] hover:border-[#C8102E]/45 text-[#241D1E] hover:text-[#C8102E] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
           >
             {isFullscreen ? (
               <Minimize2 className="w-4 h-4" />

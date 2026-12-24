@@ -8,13 +8,13 @@ import { ExecutiveIcon, pickSemanticIconForText } from '../ExecutiveIcons';
 
 const ACCENT_TOP_BAR = {
   blue: 'bg-[#C8102E]',
-  orange: 'bg-[#D99B26]',
+  orange: 'bg-[#D9A441]',
   green: 'bg-[#15803D]',
 };
 
 const ACCENT_TEXT = {
   blue: 'text-[#C8102E]',
-  orange: 'text-[#B87D14]',
+  orange: 'text-[#9F7124]',
   green: 'text-[#15803D]',
 };
 
@@ -42,19 +42,22 @@ export const BentoGalleryLayout: React.FC<GalleryLayoutProps> = ({
   return (
     <div className="h-full flex flex-col justify-between gap-3 min-h-0 overflow-hidden">
       <div className="stagger-1 shrink-0">
-        <EditableText
-          as="p"
-          styleKey="kicker"
-          value={slide.kicker}
-          onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className="text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
-        />
+        <div className="inline-flex items-center gap-2 mb-0.5">
+          <span className="h-[1.5px] w-5 bg-[#D9A441] shrink-0" aria-hidden="true" />
+          <EditableText
+            as="p"
+            styleKey="kicker"
+            value={slide.kicker}
+            onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
+            className="text-[11px] lg:text-xs font-semibold uppercase tracking-[0.14em] text-[#C8102E]"
+          />
+        </div>
         <EditableText
           as="h2"
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#1E293B]"
+          className="font-display font-bold text-2xl lg:text-[31px] leading-[1.15] text-[#241D1E]"
         />
         {slide.subtitle && (
           <EditableText
@@ -62,7 +65,7 @@ export const BentoGalleryLayout: React.FC<GalleryLayoutProps> = ({
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className="mt-1 text-sm lg:text-[15px] text-[#475569] leading-snug"
+            className="mt-1 text-sm lg:text-[15px] text-[#71676A] leading-snug"
           />
         )}
       </div>
@@ -183,7 +186,7 @@ export const BentoGalleryLayout: React.FC<GalleryLayoutProps> = ({
                         const cards = bento.cards.map((c, i) => (i === idx ? { ...c, text } : c));
                         ctx?.onUpdateSlide({ ...slide, bento: { ...bento, cards } });
                       }}
-                      className="text-[12.5px] lg:text-[13.5px] text-slate-600 leading-snug line-clamp-4 tabular-nums"
+                      className="text-[12.5px] lg:text-[13.5px] text-[#71676A] leading-snug line-clamp-4 tabular-nums"
                     />
                   </div>
                 </div>
@@ -213,19 +216,22 @@ export const PhotoShowcaseLayout: React.FC<GalleryLayoutProps> = ({
   return (
     <div className="h-full flex flex-col justify-between gap-3.5 min-h-0 overflow-hidden">
       <div className="stagger-1 shrink-0">
-        <EditableText
-          as="p"
-          styleKey="kicker"
-          value={slide.kicker}
-          onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-          className="text-xs lg:text-sm font-semibold text-[#C8102E] mb-0.5"
-        />
+        <div className="inline-flex items-center gap-2 mb-0.5">
+          <span className="h-[1.5px] w-5 bg-[#D9A441] shrink-0" aria-hidden="true" />
+          <EditableText
+            as="p"
+            styleKey="kicker"
+            value={slide.kicker}
+            onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
+            className="text-[11px] lg:text-xs font-semibold uppercase tracking-[0.14em] text-[#C8102E]"
+          />
+        </div>
         <EditableText
           as="h2"
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-extrabold text-2xl lg:text-[31px] leading-[1.15] text-[#1E293B]"
+          className="font-display font-bold text-2xl lg:text-[31px] leading-[1.15] text-[#241D1E]"
         />
         {slide.subtitle && (
           <EditableText
@@ -233,7 +239,7 @@ export const PhotoShowcaseLayout: React.FC<GalleryLayoutProps> = ({
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className="mt-1 text-sm lg:text-[15.5px] text-[#475569] leading-snug"
+            className="mt-1 text-sm lg:text-[15.5px] text-[#71676A] leading-snug"
           />
         )}
       </div>
@@ -302,7 +308,7 @@ export const PhotoShowcaseLayout: React.FC<GalleryLayoutProps> = ({
                     );
                     ctx?.onUpdateSlide({ ...slide, photoShowcase: { ...showcase, highlights } });
                   }}
-                  className="mt-1 text-xs lg:text-[13.5px] text-slate-600 leading-snug"
+                  className="mt-1 text-xs lg:text-[13.5px] text-[#71676A] leading-snug"
                 />
               </div>
             </div>

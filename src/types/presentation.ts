@@ -19,7 +19,7 @@ export type SlideLayout =
 
 export type SlideTheme = 'light' | 'muted' | 'dark';
 
-export type TransitionMode = 'slide' | 'fade' | 'zoom';
+export type TransitionMode = 'flip' | 'slide' | 'fade' | 'zoom';
 
 export type ChartKind =
   | 'grouped-bar'

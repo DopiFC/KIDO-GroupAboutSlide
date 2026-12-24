@@ -1,8 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { ChartKind, ImageAssetKey, SlideData, TransitionMode } from '../types/presentation';
 import type { CollaboratorPresenceRecord } from '../firebase/rbac';
 import { CanvasEditorContext } from './CanvasEditorContext';
-import { FptLogo } from './FptLogo';
 import { FreeformBlocksLayer } from './FreeformBlocksLayer';
 import {
   BlankCanvasLayout,
@@ -51,6 +50,15 @@ interface SlideRendererProps {
   onReportPointer?: (xPct: number, yPct: number) => void;
 }
 
+interface MagazineFlipState {
+  fromSlide: SlideData;
+  fromDisplayNumber: number;
+  direction: 'next' | 'prev';
+  key: number;
+}
+
+const FLIP_DURATION_MS = 650;
+
 export const SlideRenderer: React.FC<SlideRendererProps> = ({
   slide,
   slideIndex,
@@ -76,29 +84,93 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   onReportPointer,
 }) => {
   const [isDraggingBlock, setIsDraggingBlock] = useState(false);
+  const [flipState, setFlipState] = useState<MagazineFlipState | null>(null);
+
   const articleRef = useRef<HTMLElement>(null);
+  const flipTimerRef = useRef<number | null>(null);
+  const flipKeyRef = useRef(0);
+  const displayNumber = slideIndex !== undefined ? slideIndex + 1 : slide.id;
+  const prevSlideRef = useRef<{ slide: SlideData; displayNumber: number }>({
+    slide,
+    displayNumber,
+  });
 
   const effectiveEditMode = canEdit && isEditMode;
+  const isFlipMode = transitionMode === 'flip' && !effectiveEditMode;
+
+  // Trigger 3D Magazine Page Flip only when slide changes in Present Mode with 'flip' selected
+  useEffect(() => {
+    const previous = prevSlideRef.current;
+
+    if (previous.slide.id !== slide.id) {
+      if (flipTimerRef.current !== null) {
+        window.clearTimeout(flipTimerRef.current);
+        flipTimerRef.current = null;
+      }
+
+      if (isFlipMode) {
+        flipKeyRef.current += 1;
+        setFlipState({
+          fromSlide: previous.slide,
+          fromDisplayNumber: previous.displayNumber,
+          direction,
+          key: flipKeyRef.current,
+        });
+        flipTimerRef.current = window.setTimeout(() => {
+          setFlipState(null);
+          flipTimerRef.current = null;
+        }, FLIP_DURATION_MS);
+      } else {
+        setFlipState(null);
+      }
+    }
+
+    prevSlideRef.current = { slide, displayNumber };
+  }, [slide, displayNumber, direction, isFlipMode]);
+
+  // Immediately clear any in-flight 3D flip when entering Edit Mode or switching transition mode
+  useEffect(() => {
+    if (!isFlipMode) {
+      if (flipTimerRef.current !== null) {
+        window.clearTimeout(flipTimerRef.current);
+        flipTimerRef.current = null;
+      }
+      setFlipState(null);
+    }
+  }, [isFlipMode]);
+
+  useEffect(() => {
+    return () => {
+      if (flipTimerRef.current !== null) {
+        window.clearTimeout(flipTimerRef.current);
+      }
+    };
+  }, []);
+
   const isDark = slide.theme === 'dark';
   const isCover = slide.layout === 'cover';
-  const displayNumber = slideIndex !== undefined ? slideIndex + 1 : slide.id;
 
-  const bgClass =
-    slide.theme === 'dark'
-      ? 'bg-[#2A1810] text-white'
-      : slide.theme === 'muted'
-        ? 'bg-[#FFFDF9] text-[#1E293B]'
-        : 'bg-white text-[#1E293B]';
+  const getSlideBgClass = (target: SlideData) => {
+    if (target.theme === 'dark') return 'bg-[#8F1026] text-white';
+    if (target.theme === 'muted') return 'bg-[#F8F7F7] text-[#241D1E]';
+    return 'bg-white text-[#241D1E]';
+  };
 
   const animClass = effectiveEditMode
     ? ''
-    : transitionMode === 'fade'
-      ? 'anim-fade'
-      : transitionMode === 'zoom'
-        ? 'anim-zoom'
-        : direction === 'next'
-          ? 'anim-slide-next'
-          : 'anim-slide-prev';
+    : transitionMode === 'flip'
+      ? flipState
+        ? flipState.direction === 'next'
+          ? 'magazine-underlay-reveal'
+          : 'magazine-flip-prev'
+        : ''
+      : transitionMode === 'fade'
+        ? 'anim-fade'
+        : transitionMode === 'zoom'
+          ? 'anim-zoom'
+          : direction === 'next'
+            ? 'anim-slide-next'
+            : 'anim-slide-prev';
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!canEdit || !onReportPointer) return;
@@ -114,7 +186,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
     onReportPointer(-1, -1);
   };
 
-  const renderPeerStatusBadges = () => {
+  const renderPeerStatusBadges = (darkSurface: boolean) => {
     if (!canEdit || activeSlidePeers.length === 0) return null;
     return (
       <div
@@ -130,10 +202,10 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
               key={peer.uid}
               style={{
                 borderColor: `${peer.accentColor}55`,
-                backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : `${peer.accentColor}12`,
+                backgroundColor: darkSurface ? 'rgba(255,255,255,0.12)' : `${peer.accentColor}12`,
               }}
               className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${
-                isDark ? 'text-white' : 'text-[#1E293B]'
+                darkSurface ? 'text-white' : 'text-[#231917]'
               }`}
             >
               <span
@@ -141,7 +213,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                 className="w-2 h-2 rounded-full shrink-0 animate-pulse"
               />
               <span className="max-w-[110px] truncate">{peer.displayName}</span>
-              <span className={isDark ? 'text-white/75' : 'text-slate-600'}>
+              <span className={darkSurface ? 'text-white/75' : 'text-[#5C4D47]'}>
                 · {activityText}
               </span>
             </div>
@@ -150,7 +222,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
         {activeSlidePeers.length > 3 && (
           <span
             className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
-              isDark ? 'bg-white/15 text-white' : 'bg-slate-200 text-slate-700'
+              darkSurface ? 'bg-white/15 text-white' : 'bg-[#EADFD5] text-[#231917]'
             }`}
           >
             +{activeSlidePeers.length - 3}
@@ -160,12 +232,17 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
     );
   };
 
-  const renderBody = () => {
-    switch (slide.layout) {
+  const renderBodyForSlide = (targetSlide: SlideData, isGhost: boolean) => {
+    const noopReplace = () => {};
+    const noopReset = () => {};
+    const replaceFn = isGhost ? noopReplace : onReplaceImage;
+    const resetFn = isGhost ? noopReset : onResetImage;
+
+    switch (targetSlide.layout) {
       case 'cover':
         return (
           <CoverLayout
-            slide={slide}
+            slide={targetSlide}
             customLogoUrl={customLogoUrl}
             customImages={customImages}
           />
@@ -173,111 +250,113 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
       case 'section-divider':
         return (
           <SectionDividerLayout
-            slide={slide}
+            slide={targetSlide}
             customLogoUrl={customLogoUrl}
             customImages={customImages}
+            slideNumber={displayNumber}
+            totalSlides={totalSlides}
           />
         );
       case 'big-kpi':
         return (
           <BigKpiLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'split-image':
         return (
           <SplitImageLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'interactive-tabs':
         return (
           <InteractiveTabsLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'process-timeline':
         return (
           <ProcessTimelineLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'data-chart':
         return (
           <DataChartLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'comparison-grid':
         return (
           <ComparisonGridLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'ecosystem-matrix':
         return (
           <EcosystemMatrixLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'audience-quiz':
-        return <AudienceQuizLayout slide={slide} />;
+        return <AudienceQuizLayout slide={targetSlide} />;
       case 'quote':
         return (
           <QuoteLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'bento-gallery':
         return (
           <BentoGalleryLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'photo-showcase':
         return (
           <PhotoShowcaseLayout
-            slide={slide}
+            slide={targetSlide}
             customImages={customImages}
-            onReplaceImage={onReplaceImage}
-            onResetImage={onResetImage}
+            onReplaceImage={replaceFn}
+            onResetImage={resetFn}
           />
         );
       case 'diagram-showcase':
-        return <DiagramShowcaseLayout slide={slide} />;
+        return <DiagramShowcaseLayout slide={targetSlide} />;
       case 'ishikawa-fishbone':
-        return <IshikawaFishboneLayout slide={slide} />;
+        return <IshikawaFishboneLayout slide={targetSlide} />;
       case 'closing-qa':
         return (
           <ClosingQaLayout
-            slide={slide}
+            slide={targetSlide}
             customLogoUrl={customLogoUrl}
             customImages={customImages}
           />
@@ -285,129 +364,101 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
       case 'blank':
         return (
           <BlankCanvasLayout
-            slide={slide}
-            onInsertBlock={onInsertBlock}
-            onInsertTable={onInsertTable}
-            onInsertChartPreset={onInsertChartPreset}
-            onOpenIconGifPicker={onOpenIconGifPicker}
+            slide={targetSlide}
+            onInsertBlock={isGhost ? undefined : onInsertBlock}
+            onInsertTable={isGhost ? undefined : onInsertTable}
+            onInsertChartPreset={isGhost ? undefined : onInsertChartPreset}
+            onOpenIconGifPicker={isGhost ? undefined : onOpenIconGifPicker}
           />
         );
     }
   };
 
-  const peersWithCursors = canEdit
-    ? activeSlidePeers.filter((p) => p.cursorX >= 0 && p.cursorY >= 0)
-    : [];
+  const renderSlideInterior = (
+    targetSlide: SlideData,
+    targetDisplayNumber: number,
+    isGhost: boolean
+  ) => {
+    const targetDark = targetSlide.theme === 'dark';
+    const targetCover = targetSlide.layout === 'cover';
+    const targetSection = targetSlide.layout === 'section-divider';
 
-  return (
-    <CanvasEditorContext.Provider
-      value={{
-        canEdit,
-        isEditMode: effectiveEditMode,
-        isLocked: !canEdit || isLocked,
-        slide,
-        activeStyleKey,
-        activeSlidePeers: canEdit ? activeSlidePeers : [],
-        setActiveStyleKey: (k) => {
-          if (canEdit) onSelectStyleKey?.(k);
-        },
-        onUpdateSlide: (updated) => {
-          if (canEdit) onUpdateSlide?.(updated);
-        },
-        onDraggingChange: setIsDraggingBlock,
-        onReportActivity: canEdit ? onReportActivity : undefined,
-      }}
-    >
-      <article
-        ref={articleRef}
-        key={slide.id}
-        data-testid="active-slide"
-        data-slide-id={slide.id}
-        data-layout={slide.layout}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-        onContextMenu={(e) => {
-          if (!canEdit) e.preventDefault();
-        }}
-        onDragStart={(e) => {
-          if (!canEdit) e.preventDefault();
-        }}
-        className={`relative w-full h-full flex flex-col overflow-hidden ${bgClass} ${
-          !isCover ? (isDark ? 'slide-dot-grid-dark' : 'slide-dot-grid-light') : ''
-        } ${animClass} ${effectiveEditMode && isDraggingBlock ? 'edit-snap-grid' : ''} ${
-          !canEdit ? 'viewer-protected-canvas select-none' : ''
-        }`}
-      >
-        {/* Cover Slide Live Collaborator Presence Strip (Editors & Admin only) */}
-        {isCover && canEdit && activeSlidePeers.length > 0 && (
-          <div className="absolute top-4 right-6 z-30">{renderPeerStatusBadges()}</div>
+    return (
+      <>
+        {/* Full-Bleed Cover & Section Divider Live Collaborator Presence Strip (Editors & Admin only) */}
+        {!isGhost && (targetCover || targetSection) && canEdit && activeSlidePeers.length > 0 && (
+          <div className="absolute top-4 right-6 z-30">{renderPeerStatusBadges(targetDark)}</div>
         )}
 
-        {/* Persistent Corporate Clean KIDO Brand Header on all inner slides */}
-        {!isCover && (
+        {/* Crisp KIDO Corporate Modern Red Masthead Header on content slides */}
+        {!targetCover && !targetSection && (
           <header
-            className={`relative z-10 flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-8 lg:px-10 pt-3 pb-2.5 shrink-0 ${
-              isDark ? 'bg-[#2A1810]/85 backdrop-blur-xs' : 'bg-[#FFFDF9]/95 backdrop-blur-xs'
+            className={`relative z-10 flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-8 lg:px-10 pt-2.5 pb-2 shrink-0 border-b ${
+              targetDark
+                ? 'bg-[#7A0C20]/92 border-[#D9A441]/35 backdrop-blur-xs'
+                : 'bg-white/95 border-[#E9E2E3] backdrop-blur-xs'
             }`}
           >
-            <FptLogo customLogoUrl={customLogoUrl} size="sm" onDark={isDark} />
-
-            <div className="hidden sm:flex items-center gap-2 min-w-0">
-              {slide.chapterNumber > 0 ? (
+            <div className="flex items-center gap-2.5 min-w-0">
+              {targetSlide.chapterNumber > 0 ? (
                 <>
                   <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wide shrink-0 ${
-                      isDark
-                        ? 'bg-[#D99B26]/20 text-[#FDE68A] border border-[#D99B26]/35'
-                        : 'bg-[#C8102E]/10 text-[#C8102E] border border-[#C8102E]/20'
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-[0.08em] shrink-0 ${
+                      targetDark
+                        ? 'bg-[#D9A441]/20 text-[#FCE8EC] border border-[#D9A441]/45'
+                        : 'bg-[#FCE8EC] text-[#C8102E]'
                     }`}
                   >
-                    Chương {slide.chapterNumber}
+                    Chương {String(targetSlide.chapterNumber).padStart(2, '0')}
                   </span>
                   <span
+                    className={`h-3 w-px shrink-0 ${
+                      targetDark ? 'bg-[#D9A441]/40' : 'bg-[#E9E2E3]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span
                     className={`text-xs font-semibold truncate ${
-                      isDark ? 'text-white/85' : 'text-[#475569]'
+                      targetDark ? 'text-white/90' : 'text-[#241D1E]'
                     }`}
                   >
-                    {slide.chapterTitle}
+                    {targetSlide.chapterTitle}
                   </span>
                 </>
               ) : (
                 <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold truncate ${
-                    isDark
-                      ? 'bg-white/10 text-white/85 border border-white/15'
-                      : 'bg-[#FAF6F0] text-[#5C3A21] border border-[#E8E1D9]'
+                  className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em] truncate ${
+                    targetDark ? 'text-[#FCE8EC]' : 'text-[#C8102E]'
                   }`}
                 >
-                  {slide.chapterTitle}
+                  <span className="h-[2px] w-4 rounded-full bg-[#D9A441] shrink-0" aria-hidden="true" />
+                  <span className="truncate">{targetSlide.chapterTitle}</span>
                 </span>
               )}
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              <div className="hidden md:flex">{renderPeerStatusBadges()}</div>
+              {!isGhost && <div className="hidden md:flex">{renderPeerStatusBadges(targetDark)}</div>}
 
               <div
-                className={`px-2.5 py-0.5 rounded-md font-mono text-[11px] font-bold tabular-nums shrink-0 ${
-                  isDark
-                    ? 'bg-white/10 text-white/90 border border-white/15'
-                    : 'bg-[#FAF6F0] text-[#5C3A21] border border-[#E8E1D9]'
+                className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold tabular-nums shrink-0 ${
+                  targetDark
+                    ? 'bg-white/10 text-white border border-white/25'
+                    : 'bg-[#F8F7F7] text-[#C8102E] border border-[#E9E2E3]'
                 }`}
               >
-                {String(displayNumber).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+                {String(targetDisplayNumber).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
               </div>
             </div>
 
-            {/* Thin 2px Corporate KIDO Crimson -> Golden Crust Accent Line */}
+            {/* Subtle 1.5px Modern Red -> Gold Hairline Accent */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px]"
+              className="pointer-events-none absolute bottom-0 inset-x-0 h-[1.5px]"
               style={{
-                background: isDark
-                  ? 'linear-gradient(90deg, rgba(200,16,46,0.9) 0%, rgba(217,155,38,0.92) 60%, rgba(92,58,33,0.75) 100%)'
-                  : 'linear-gradient(90deg, #C8102E 0%, #D99B26 65%, #5C3A21 100%)',
-                opacity: isDark ? 0.9 : 0.8,
+                background: targetDark
+                  ? 'linear-gradient(90deg, rgba(217,164,65,0.85) 0%, rgba(252,232,236,0.35) 55%, transparent 100%)'
+                  : 'linear-gradient(90deg, #C8102E 0%, #D9A441 42%, rgba(233,226,227,0.5) 100%)',
               }}
             />
           </header>
@@ -416,74 +467,192 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
         {/* Main Slide Content Canvas + User Freeform Draggable/Resizable Blocks */}
         <div
           className={`relative flex-1 min-h-0 overflow-y-auto ${
-            isCover ? '' : 'px-4 sm:px-8 lg:px-10 py-3 lg:py-4'
+            targetCover || targetSection ? '' : 'px-4 sm:px-8 lg:px-10 py-3 lg:py-4'
           }`}
         >
-          <div className="relative min-h-full lg:h-full max-w-[1340px] mx-auto">
-            {renderBody()}
+          <div
+            className={`relative min-h-full lg:h-full ${
+              targetCover || targetSection ? 'w-full h-full' : 'max-w-[1340px] mx-auto'
+            }`}
+          >
+            {renderBodyForSlide(targetSlide, isGhost)}
             <FreeformBlocksLayer
-              slide={slide}
-              isEditMode={effectiveEditMode}
-              isLocked={!canEdit || isLocked || Boolean(slide.positionsLocked)}
-              canEdit={canEdit}
-              activeSlidePeers={activeSlidePeers}
+              slide={targetSlide}
+              isEditMode={isGhost ? false : effectiveEditMode}
+              isLocked={isGhost || !canEdit || isLocked || Boolean(targetSlide.positionsLocked)}
+              canEdit={isGhost ? false : canEdit}
+              activeSlidePeers={isGhost ? [] : activeSlidePeers}
               customImages={customImages}
-              onUpdateSlide={onUpdateSlide}
-              onReplaceImage={onReplaceImage}
-              onResetImage={onResetImage}
-              onDraggingChange={setIsDraggingBlock}
-              onReportActivity={onReportActivity}
+              onUpdateSlide={isGhost ? undefined : onUpdateSlide}
+              onReplaceImage={isGhost ? () => {} : onReplaceImage}
+              onResetImage={isGhost ? () => {} : onResetImage}
+              onDraggingChange={isGhost ? undefined : setIsDraggingBlock}
+              onReportActivity={isGhost ? undefined : onReportActivity}
             />
           </div>
         </div>
+      </>
+    );
+  };
 
-        {/* Canva-Style Live Collaborator Cursors Overlay (Strictly Admin & Collaborators) */}
-        {peersWithCursors.length > 0 && (
+  const peersWithCursors = canEdit
+    ? activeSlidePeers.filter((p) => p.cursorX >= 0 && p.cursorY >= 0)
+    : [];
+
+  const stageClass = effectiveEditMode
+    ? 'relative w-full h-full overflow-hidden edit-mode-flat'
+    : isFlipMode
+      ? 'relative w-full h-full overflow-hidden magazine-stage'
+      : 'relative w-full h-full overflow-hidden';
+
+  const isPrevFlipping = Boolean(flipState && flipState.direction === 'prev' && isFlipMode);
+
+  return (
+    <div className={stageClass} data-transition-mode={effectiveEditMode ? 'flat-edit' : transitionMode}>
+      {/* Backward Magazine Flip Underlay: static snapshot of outgoing slide while previous page flips back over */}
+      {isPrevFlipping && flipState && (
+        <CanvasEditorContext.Provider
+          value={{
+            canEdit: false,
+            isEditMode: false,
+            isLocked: true,
+            slide: flipState.fromSlide,
+            activeStyleKey: null,
+            activeSlidePeers: [],
+            setActiveStyleKey: () => {},
+            onUpdateSlide: () => {},
+          }}
+        >
           <div
-            data-testid="live-cursors-layer"
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-40 overflow-hidden"
+            data-testid="magazine-flip-underlay"
+            className={`pointer-events-none absolute inset-0 z-0 flex flex-col overflow-hidden ${getSlideBgClass(
+              flipState.fromSlide
+            )}`}
           >
-            {peersWithCursors.map((peer) => (
-              <div
-                key={peer.uid}
-                data-testid={`live-cursor-${peer.uid}`}
-                style={{
-                  left: `${peer.cursorX}%`,
-                  top: `${peer.cursorY}%`,
-                }}
-                className="absolute -translate-x-0.5 -translate-y-0.5 transition-all duration-200 ease-out"
-              >
-                <svg
-                  width="18"
-                  height="22"
-                  viewBox="0 0 18 22"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="drop-shadow-md"
-                >
-                  <path
-                    d="M1.5 1.5L16.2 10.2L9.4 12.1L6.6 19.5L1.5 1.5Z"
-                    fill={peer.accentColor}
-                    stroke="#FFFFFF"
-                    strokeWidth="1.5"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <div
-                  style={{ backgroundColor: peer.accentColor }}
-                  className="ml-3 -mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold text-white shadow-md whitespace-nowrap"
-                >
-                  <span>{peer.displayName}</span>
-                  {peer.activeLabel && (
-                    <span className="opacity-90 font-medium">· {peer.activeLabel}</span>
-                  )}
-                </div>
-              </div>
-            ))}
+            {renderSlideInterior(flipState.fromSlide, flipState.fromDisplayNumber, true)}
           </div>
-        )}
-      </article>
-    </CanvasEditorContext.Provider>
+        </CanvasEditorContext.Provider>
+      )}
+
+      {/* Active Interactive Slide Surface */}
+      <CanvasEditorContext.Provider
+        value={{
+          canEdit,
+          isEditMode: effectiveEditMode,
+          isLocked: !canEdit || isLocked,
+          slide,
+          activeStyleKey,
+          activeSlidePeers: canEdit ? activeSlidePeers : [],
+          setActiveStyleKey: (k) => {
+            if (canEdit) onSelectStyleKey?.(k);
+          },
+          onUpdateSlide: (updated) => {
+            if (canEdit) onUpdateSlide?.(updated);
+          },
+          onDraggingChange: setIsDraggingBlock,
+          onReportActivity: canEdit ? onReportActivity : undefined,
+        }}
+      >
+        <article
+          ref={articleRef}
+          key={transitionMode === 'flip' ? `slide-flip-${slide.id}` : slide.id}
+          data-testid="active-slide"
+          data-slide-id={slide.id}
+          data-layout={slide.layout}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          onContextMenu={(e) => {
+            if (!canEdit) e.preventDefault();
+          }}
+          onDragStart={(e) => {
+            if (!canEdit) e.preventDefault();
+          }}
+          className={`relative z-10 w-full h-full flex flex-col overflow-hidden ${getSlideBgClass(
+            slide
+          )} ${!isCover ? (isDark ? 'slide-editorial-wine' : 'slide-editorial-paper') : ''} ${animClass} ${
+            isPrevFlipping ? 'origin-left [backface-visibility:hidden]' : ''
+          } ${effectiveEditMode && isDraggingBlock ? 'edit-snap-grid' : ''} ${
+            !canEdit ? 'viewer-protected-canvas select-none' : ''
+          }`}
+        >
+          {renderSlideInterior(slide, displayNumber, false)}
+
+          {/* Canva-Style Live Collaborator Cursors Overlay (Strictly Admin & Collaborators) */}
+          {peersWithCursors.length > 0 && (
+            <div
+              data-testid="live-cursors-layer"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-40 overflow-hidden"
+            >
+              {peersWithCursors.map((peer) => (
+                <div
+                  key={peer.uid}
+                  data-testid={`live-cursor-${peer.uid}`}
+                  style={{
+                    left: `${peer.cursorX}%`,
+                    top: `${peer.cursorY}%`,
+                  }}
+                  className="absolute -translate-x-0.5 -translate-y-0.5 transition-all duration-200 ease-out"
+                >
+                  <svg
+                    width="18"
+                    height="22"
+                    viewBox="0 0 18 22"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="drop-shadow-md"
+                  >
+                    <path
+                      d="M1.5 1.5L16.2 10.2L9.4 12.1L6.6 19.5L1.5 1.5Z"
+                      fill={peer.accentColor}
+                      stroke="#FFFFFF"
+                      strokeWidth="1.5"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <div
+                    style={{ backgroundColor: peer.accentColor }}
+                    className="ml-3 -mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold text-white shadow-md whitespace-nowrap"
+                  >
+                    <span>{peer.displayName}</span>
+                    {peer.activeLabel && (
+                      <span className="opacity-90 font-medium">· {peer.activeLabel}</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </article>
+      </CanvasEditorContext.Provider>
+
+      {/* Forward Magazine Page Flip Sheet: outgoing slide turns cleanly left around spine */}
+      {isFlipMode && flipState && flipState.direction === 'next' && (
+        <CanvasEditorContext.Provider
+          value={{
+            canEdit: false,
+            isEditMode: false,
+            isLocked: true,
+            slide: flipState.fromSlide,
+            activeStyleKey: null,
+            activeSlidePeers: [],
+            setActiveStyleKey: () => {},
+            onUpdateSlide: () => {},
+          }}
+        >
+          <div
+            key={`flip-sheet-${flipState.key}`}
+            aria-hidden="true"
+            data-testid="magazine-flip-overlay"
+            className={`magazine-flip-sheet magazine-flip-next flex flex-col ${getSlideBgClass(
+              flipState.fromSlide
+            )}`}
+          >
+            {renderSlideInterior(flipState.fromSlide, flipState.fromDisplayNumber, true)}
+          </div>
+        </CanvasEditorContext.Provider>
+      )}
+    </div>
   );
 };

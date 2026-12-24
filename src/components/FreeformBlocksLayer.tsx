@@ -35,7 +35,7 @@ const CHART_KIND_OPTIONS: { kind: ChartKind; label: string }[] = [
   { kind: 'waterfall', label: 'Thác nước' },
 ];
 
-const SERIES_COLORS = ['#C8102E', '#D99B26', '#15803D', '#5C3A21'] as const;
+const SERIES_COLORS = ['#C8102E', '#D9A441', '#15803D', '#8F1026'] as const;
 
 export const FreeformBlocksLayer: React.FC<FreeformBlocksLayerProps> = ({
   slide,
@@ -210,7 +210,7 @@ export const FreeformBlocksLayer: React.FC<FreeformBlocksLayerProps> = ({
             className={`pointer-events-auto absolute rounded-2xl bg-white/97 backdrop-blur-xs border shadow-md flex flex-col ${
               isEditMode
                 ? 'border-[#C8102E]/55 ring-2 ring-[#C8102E]/15'
-                : 'border-[#E8E1D9]'
+                : 'border-[#E9E2E3]'
             }`}
           >
             {editingPeer && (
@@ -226,7 +226,7 @@ export const FreeformBlocksLayer: React.FC<FreeformBlocksLayerProps> = ({
             )}
 
             {isEditMode && (
-              <div className="flex items-center justify-between gap-2 px-2.5 py-1 bg-[#5C3A21] text-white rounded-t-2xl text-[11px] shrink-0">
+              <div className="flex items-center justify-between gap-2 px-2.5 py-1 bg-[#8F1026] text-white rounded-t-2xl text-[11px] shrink-0">
                 <button
                   type="button"
                   disabled={isLocked}
@@ -318,7 +318,7 @@ export const FreeformBlocksLayer: React.FC<FreeformBlocksLayerProps> = ({
                     }
                     className={`ml-auto mr-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold cursor-pointer ${
                       isEditingThisChart
-                        ? 'bg-[#D99B26] text-white'
+                        ? 'bg-[#D9A441] text-white'
                         : 'bg-white/15 hover:bg-white/25 text-white'
                     }`}
                   >
@@ -508,7 +508,7 @@ export const FreeformBlocksLayer: React.FC<FreeformBlocksLayerProps> = ({
                         {block.tableData.rows.map((row, rowIdx) => (
                           <tr
                             key={`tr-${rowIdx}`}
-                            className={rowIdx % 2 === 0 ? 'bg-white' : 'bg-[#FAF6F0]/90'}
+                            className={rowIdx % 2 === 0 ? 'bg-white' : 'bg-[#F8F7F7]/90'}
                           >
                             {block.tableData!.headers.map((_, colIdx) => {
                               const cellVal = row[colIdx] ?? '';
@@ -528,7 +528,7 @@ export const FreeformBlocksLayer: React.FC<FreeformBlocksLayerProps> = ({
                               return (
                                 <td
                                   key={`td-${rowIdx}-${colIdx}`}
-                                  className={`px-2.5 py-1.5 border-r border-[#E8E1D9]/80 last:border-r-0 align-top text-slate-800 ${
+                                  className={`px-2.5 py-1.5 border-r border-[#E9E2E3]/80 last:border-r-0 align-top text-slate-800 ${
                                     colIdx === 0 ? 'font-mono font-semibold text-[#1E293B] w-10' : ''
                                   } ${colIdx === 2 ? 'font-mono tabular-nums' : ''}`}
                                 >
@@ -665,7 +665,7 @@ export const FreeformBlocksLayer: React.FC<FreeformBlocksLayerProps> = ({
                     <div className="overflow-auto rounded-lg border border-slate-200">
                       <table className="w-full border-collapse text-[11px]">
                         <thead>
-                          <tr className="bg-[#FAF6F0] text-[#1E293B]">
+                          <tr className="bg-[#F8F7F7] text-[#1E293B]">
                             <th className="p-1.5 text-left font-bold border-r border-slate-200">
                               Chuỗi dữ liệu
                             </th>
@@ -803,7 +803,7 @@ export const FreeformBlocksLayer: React.FC<FreeformBlocksLayerProps> = ({
                       className="w-full flex-1 min-h-0 object-contain rounded-xl select-none"
                     />
                   ) : (
-                    <div className="w-full flex-1 rounded-xl bg-[#FAF6F0] border border-dashed border-[#E8E1D9] flex items-center justify-center text-xs text-slate-500">
+                    <div className="w-full flex-1 rounded-xl bg-[#F8F7F7] border border-dashed border-[#E9E2E3] flex items-center justify-center text-xs text-slate-500">
                       Chưa có URL GIF
                     </div>
                   )}
@@ -821,7 +821,7 @@ export const FreeformBlocksLayer: React.FC<FreeformBlocksLayerProps> = ({
                 type="button"
                 onPointerDown={(e) => startResize(block, e)}
                 aria-label="Kéo thay đổi kích thước khối"
-                className="absolute -bottom-2 -right-2 w-5 h-5 rounded-md bg-[#D99B26] text-white flex items-center justify-center shadow-sm cursor-nwse-resize"
+                className="absolute -bottom-2 -right-2 w-5 h-5 rounded-md bg-[#D9A441] text-white flex items-center justify-center shadow-sm cursor-nwse-resize"
               >
                 <Maximize2 className="w-3 h-3" />
               </button>

@@ -1,4 +1,5 @@
 import type { SlideData } from '../types/presentation';
+import { sanitizeSlideData } from '../utils/textSanitizer';
 
 export const FIXED_ADMIN_EMAIL = 'nhgb2605@gmail.com';
 export const PROVISIONED_USER_DOMAIN = 'fpt-deck.app';
@@ -368,22 +369,24 @@ export function stripSectionNumberPrefix(raw: string): string {
 }
 
 export function normalizeCloudSlideHeadings(slide: SlideData): SlideData {
-  let changed = false;
-  const nextKicker = slide.kicker ? stripSectionNumberPrefix(slide.kicker) : slide.kicker;
-  if (nextKicker !== slide.kicker) changed = true;
+  const { slide: sanitized } = sanitizeSlideData(slide);
+  let changed = sanitized !== slide;
+  const base = sanitized;
+  const nextKicker = base.kicker ? stripSectionNumberPrefix(base.kicker) : base.kicker;
+  if (nextKicker !== base.kicker) changed = true;
 
-  let nextSectionMeta = slide.sectionMeta;
-  if (slide.sectionMeta?.topics?.length) {
-    const cleanedTopics = slide.sectionMeta.topics.map((t) => stripSectionNumberPrefix(t));
-    if (cleanedTopics.some((t, i) => t !== slide.sectionMeta!.topics[i])) {
-      nextSectionMeta = { ...slide.sectionMeta, topics: cleanedTopics };
+  let nextSectionMeta = base.sectionMeta;
+  if (base.sectionMeta?.topics?.length) {
+    const cleanedTopics = base.sectionMeta.topics.map((t) => stripSectionNumberPrefix(t));
+    if (cleanedTopics.some((t, i) => t !== base.sectionMeta!.topics[i])) {
+      nextSectionMeta = { ...base.sectionMeta, topics: cleanedTopics };
       changed = true;
     }
   }
 
-  let nextTabs = slide.tabs;
-  if (slide.tabs?.length) {
-    const cleanedTabs = slide.tabs.map((tab) => {
+  let nextTabs = base.tabs;
+  if (base.tabs?.length) {
+    const cleanedTabs = base.tabs.map((tab) => {
       const cleanedLabel = stripSectionNumberPrefix(tab.label);
       const cleanedBullets = tab.bullets.map((b) => b.replace(/\bĐ đặc thù\b/g, 'Đặc thù'));
       const tabChanged =
@@ -396,10 +399,10 @@ export function normalizeCloudSlideHeadings(slide: SlideData): SlideData {
     if (changed) nextTabs = cleanedTabs;
   }
 
-  let nextTimeline = slide.timeline;
-  if (slide.timeline?.steps?.length) {
+  let nextTimeline = base.timeline;
+  if (base.timeline?.steps?.length) {
     let stepsChanged = false;
-    const cleanedSteps = slide.timeline.steps.map((st) => {
+    const cleanedSteps = base.timeline.steps.map((st) => {
       if (!st.metric) return st;
       const cleanedMetric = stripSectionNumberPrefix(st.metric);
       if (cleanedMetric === st.metric) return st;
@@ -407,14 +410,14 @@ export function normalizeCloudSlideHeadings(slide: SlideData): SlideData {
       return { ...st, metric: cleanedMetric };
     });
     if (stepsChanged) {
-      nextTimeline = { ...slide.timeline, steps: cleanedSteps };
+      nextTimeline = { ...base.timeline, steps: cleanedSteps };
       changed = true;
     }
   }
 
   if (!changed) return slide;
   return {
-    ...slide,
+    ...base,
     kicker: nextKicker,
     ...(nextSectionMeta ? { sectionMeta: nextSectionMeta } : {}),
     ...(nextTabs ? { tabs: nextTabs } : {}),

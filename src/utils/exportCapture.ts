@@ -9,23 +9,23 @@ const FALLBACK_PLACEHOLDER_SVG = `data:image/svg+xml;charset=utf-8,${encodeURICo
   `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
     <defs>
       <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#2A1810"/>
-        <stop offset="55%" stop-color="#C8102E"/>
-        <stop offset="100%" stop-color="#D99B26"/>
+        <stop offset="0%" stop-color="#8B1122"/>
+        <stop offset="60%" stop-color="#680B18"/>
+        <stop offset="100%" stop-color="#4A0711"/>
       </linearGradient>
     </defs>
     <rect width="800" height="500" fill="url(#g)"/>
-    <rect x="330" y="198" width="140" height="54" rx="12" fill="#C8102E"/>
-    <rect x="330" y="258" width="140" height="6" rx="3" fill="#D99B26"/>
-    <text x="400" y="233" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="3" text-anchor="middle">KIDO</text>
-    <text x="400" y="295" fill="#FFFDF9" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">TẬP ĐOÀN KIDO · NGÀNH HÀNG BÁNH</text>
+    <rect x="330" y="198" width="140" height="54" rx="10" fill="#C8102E"/>
+    <rect x="330" y="258" width="140" height="4" rx="2" fill="#C6923A"/>
+    <text x="400" y="233" fill="#FFFFFF" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="3" text-anchor="middle">KIDO</text>
+    <text x="400" y="295" fill="#FDFBF8" font-family="Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="2" text-anchor="middle">TẬP ĐOÀN KIDO · NGÀNH HÀNG BÁNH</text>
   </svg>`
 )}`;
 
 export function getSlideExportBackground(theme: SlideTheme): string {
-  if (theme === 'dark') return '#2A1810';
-  if (theme === 'muted') return '#FAF6F0';
-  return '#FFFFFF';
+  if (theme === 'dark') return '#8B1122';
+  if (theme === 'muted') return '#FDFBF8';
+  return '#FDFBF8';
 }
 
 /**

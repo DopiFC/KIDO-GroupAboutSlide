@@ -10,18 +10,20 @@ import {
   getSlideExportBackground,
 } from './exportCapture';
 
-const FPT_BLUE = 'C8102E';     // KIDO Crimson Red (Primary)
-const FPT_ORANGE = 'D99B26';   // KIDO Golden Crust (Accent)
+import { sanitizeSlideData } from './textSanitizer';
+
+const FPT_BLUE = 'C8102E';     // KIDO Crimson Red (Primary Accent)
+const FPT_ORANGE = 'C6923A';   // Editorial Bakery Gold (Accent)
 const FPT_GREEN = '15803D';    // Quality Pass Green
-const FPT_NAVY = '5C3A21';     // Bakery Warm Brown (Deep Accent)
-const KIDO_DARK = '2A1810';    // Rich Dark Cocoa (Dark Slides)
-const KIDO_IVORY = 'FFFDF9';   // Warm Bakery Ivory (Light Cover)
-const FPT_SURFACE = 'FAF6F0';  // Soft Cream Surface
-const SLATE_900 = '1E293B';
-const SLATE_700 = '334155';
-const SLATE_600 = '475569';
-const SLATE_500 = '64748B';
-const SLATE_200 = 'E8E1D9';
+const FPT_NAVY = '8B1122';     // KIDO Wine Crimson (Deep Brand)
+const KIDO_DARK = '8B1122';    // Editorial Wine Crimson (Dark Slides)
+const KIDO_IVORY = 'FDFBF8';   // Warm Porcelain Ivory (Light Cover)
+const FPT_SURFACE = 'FDFBF8';  // Warm Porcelain Surface
+const SLATE_900 = '231917';
+const SLATE_700 = '3A2E2B';
+const SLATE_600 = '5C4D47';
+const SLATE_500 = '786862';
+const SLATE_200 = 'EADFD5';
 const WHITE = 'FFFFFF';
 
 /** Cross-platform Unicode Vietnamese-safe font available on all Windows & macOS systems */
@@ -2162,7 +2164,8 @@ export function buildPptxDeck(
     options.customLogoUrl ?? resolvedUrlImages[DEFAULT_KIDO_LOGO_URL] ?? null;
   const totalSlides = slides.length;
 
-  slides.forEach((slide, index) => {
+  slides.forEach((rawSlideInput, index) => {
+    const slide = sanitizeSlideData(rawSlideInput).slide;
     const rawSlide = pptx.addSlide();
     const pptxSlide = createScaled16x9Slide(rawSlide);
 
@@ -2435,7 +2438,9 @@ export function buildPptxDeck(
                 sizing: { type: 'contain', w: iw - 0.16, h: imgAreaH - 0.5 },
               });
             }
-            pptxSlide.addText(`${item.caption} (${item.sourcePage})`, {
+            pptxSlide.addText(
+              item.sourcePage ? `${item.caption} (${item.sourcePage})` : item.caption,
+              {
               x: ix + 0.12,
               y: contentY + imgAreaH - 0.38,
               w: iw - 0.24,
