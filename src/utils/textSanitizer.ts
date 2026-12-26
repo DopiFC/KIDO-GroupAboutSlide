@@ -73,7 +73,7 @@ const EXACT_TITLE_MAP: Record<string, string> = {
  * (số trang PDF, mã Hình/Bảng/Sơ đồ) còn sót trong nội dung slide.
  */
 export const RAW_SOURCE_REFERENCE_REGEX =
-  /\(\s*(?:TR\.?|Tr\.?|Trang|trang)\s*[\d–\-,\s]+(?:PDF)?\s*\)|\b(?:TR\.?|Tr\.?|Trang|trang)\s*\d+(?:\s*[–-]\s*\d+)?\s+PDF\b|\(\s*(?:Xem\s+)?(?:Bảng|Hình|Sơ đồ)\s+[A-Z0-9]+(?:\.[A-Z0-9]+)?[^)]*\)|\b(?:Bảng|Hình|Sơ đồ)\s+(?:M|[A-Z]|\d)\.\d+\b/u;
+  /\bPDF\b|\(\s*(?:TR\.?|Tr\.?|Trang|trang)\s*[\d–\-,\s]+(?:PDF)?\s*\)|\b(?:TR\.|Tr\.)\s*\d+|\b(?:Trang|trang)\s+\d+|\(\s*(?:Xem\s+)?(?:Bảng|Hình|Sơ đồ)\s+[A-Z0-9]+(?:\.[A-Z0-9]+)?[^)]*\)|\b(?:Bảng|Hình|Sơ đồ)\s+(?:M|[A-Z]|\d)\.\d+\b|\bPhụ\s*lục\b|\bmục\s*[1-5]\.\d+\b|\btrang\s*chiếu\b|DESIGNED\s*BY/iu;
 
 /**
  * Lược bỏ sạch các ký hiệu tham chiếu tài liệu nguồn (VD: "(TR. 11–19 PDF)", "Trang 6 – 10 PDF",
@@ -187,8 +187,9 @@ export function sanitizeSlideText(raw: string): SanitizeTextResult {
   );
 
   // 11. Strip numbered sub-section prefixes in kickers/headings & prose: "1.1. ", "2.3. ", "Mục 1.3 ", "theo mục 4.2"
+  //     Exclude 3-digit Vietnamese thousands numbers like "2.301 người mắc" via \d{1,2}(?!\d)
   replaceCounted(
-    /^\s*(?:[1-5]\.\d+(?:\.\d+)?(?:\s*(?:&|–|-)\s*[1-5]\.\d+(?:\.\d+)?)?\.?\s+)/u,
+    /^\s*(?:[1-5]\.\d{1,2}(?!\d)(?:\.\d{1,2}(?!\d))?(?:\s*(?:&|–|-)\s*[1-5]\.\d{1,2}(?!\d)(?:\.\d{1,2}(?!\d))?)?\.?\s+)/u,
     ''
   );
   replaceCounted(/([&·]\s*)[1-5]\.\d+(?:\.\d+)?\.\s+/gu, (_m, g1) => g1);
@@ -308,6 +309,19 @@ export function sanitizeSlideData(slide: SlideData): SanitizeSlideResult {
     }));
   }
 
+  if (slide.executiveBrief) {
+    nextSlide.executiveBrief = {
+      decisions: slide.executiveBrief.decisions.map((d) => clean(d)),
+      methodNote: clean(slide.executiveBrief.methodNote),
+      chapters: slide.executiveBrief.chapters.map((ch) => ({
+        ...ch,
+        index: clean(ch.index),
+        title: clean(ch.title),
+        scope: clean(ch.scope),
+      })),
+    };
+  }
+
   if (slide.timeline) {
     nextSlide.timeline = {
       ...slide.timeline,
@@ -318,6 +332,16 @@ export function sanitizeSlideData(slide: SlideData): SanitizeSlideResult {
         subtitle: clean(st.subtitle),
         metric: cleanOpt(st.metric),
       })),
+      ...(slide.timeline.formsSummary
+        ? {
+            formsSummary: slide.timeline.formsSummary.map((f) => ({
+              ...f,
+              title: clean(f.title),
+              badge: clean(f.badge),
+              text: clean(f.text),
+            })),
+          }
+        : {}),
     };
   }
 
@@ -422,6 +446,21 @@ export function sanitizeSlideData(slide: SlideData): SanitizeSlideResult {
         label: clean(h.label),
         text: clean(h.text),
       })),
+      ...(slide.diagram.compactTable
+        ? {
+            compactTable: {
+              ...slide.diagram.compactTable,
+              title: clean(slide.diagram.compactTable.title),
+              summary: cleanOpt(slide.diagram.compactTable.summary),
+              rows: slide.diagram.compactTable.rows.map((r) => ({
+                ...r,
+                label: clean(r.label),
+                detail: clean(r.detail),
+                value: clean(r.value),
+              })),
+            },
+          }
+        : {}),
     };
   }
 
@@ -439,6 +478,16 @@ export function sanitizeSlideData(slide: SlideData): SanitizeSlideResult {
         ...b,
         causes: b.causes.map((c) => clean(c)),
       })),
+      ...(slide.ishikawa.sideNotes
+        ? {
+            sideNotes: slide.ishikawa.sideNotes.map((n) => ({
+              ...n,
+              label: clean(n.label),
+              badge: cleanOpt(n.badge),
+              text: clean(n.text),
+            })),
+          }
+        : {}),
     };
   }
 

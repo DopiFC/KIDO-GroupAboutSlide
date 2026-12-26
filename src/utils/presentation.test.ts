@@ -21,31 +21,40 @@ import {
 } from './smartSlideEngine';
 import { slidesData } from '../data/slidesData';
 
-test('slidesData provides the complete 42-slide KIDO Nhóm 6 presentation matching the 37-page PDF with zero FPT leakage', () => {
+test('slidesData provides the complete 18-slide KIDO Nhóm 6 presentation for 17 minutes matching the PDF with zero FPT or raw-reference leakage', () => {
   const report = validateDeckIntegrity(slidesData);
-  assert.equal(report.totalSlides, 42, 'Full KIDO Nhóm 6 deck should contain 42 well-paced slides');
-  assert.equal(report.darkSlideCount, 5, 'Expected 5 dark slides (4 chapter dividers + closing)');
-  assert.ok(report.lightRatio >= 0.85, 'Expected >= 85% light slides for KIDO Corporate Clean design');
+  assert.equal(report.totalSlides, 18, 'Refined KIDO Nhóm 6 deck must contain exactly 18 slides');
+  assert.equal(report.darkSlideCount, 1, 'Expected 1 dark slide (closing slide)');
+  assert.ok(report.lightRatio >= 0.9, 'Expected >= 90% light slides for KIDO FMCG Tinh Hoa design');
   assert.deepEqual(report.chaptersPresent, [1, 2, 3, 4], 'All 4 chapters from PDF must be present');
   assert.equal(report.isValid, true, `Validation errors: ${report.errors.join('; ')}`);
 
-  // Cover slide metadata (Page 1 PDF)
+  // Slide 1 — Cover metadata
   assert.equal(slidesData[0].id, 1);
   assert.equal(slidesData[0].layout, 'cover');
   assert.equal(slidesData[0].theme, 'light');
-  assert.ok(slidesData[0].title.includes('Quản trị Chất lượng'));
+  assert.ok(slidesData[0].title.toUpperCase().includes('QUẢN TRỊ CHẤT LƯỢNG'));
   assert.ok(slidesData[0].title.includes('KIDO'));
   assert.ok(slidesData[0].coverMeta?.university.includes('VĂN LANG'));
-  assert.equal(slidesData[0].coverMeta?.instructor, 'TS Nguyễn Lan Hương');
+  assert.equal(slidesData[0].coverMeta?.instructor, 'TS. Nguyễn Lan Hương');
+  assert.equal(slidesData[0].coverMeta?.members?.length, 6, 'Cover must list all 6 Nhóm 6 members');
 
-  // Verify Ishikawa Fishbone diagram slide (Hình 3.1, Page 21 PDF)
-  const ishikawaSlide = slidesData.find((s) => s.layout === 'ishikawa-fishbone');
-  assert.ok(ishikawaSlide?.ishikawa, 'Must include dedicated Ishikawa Fishbone slide (Hình 3.1)');
+  // Slide 5 — Interactive horizontal bar chart (46 / 38 / 9 / 8, total 101%)
+  const chartSlide = slidesData[4];
+  assert.equal(chartSlide.layout, 'data-chart');
+  assert.equal(chartSlide.chart?.config.kind, 'horizontal-bar');
+  assert.deepEqual(chartSlide.chart?.config.series[0]?.values, [46, 38, 9, 8]);
+
+  // Slide 11 — Ishikawa Fishbone diagram (6 branches) + sideNotes
+  const ishikawaSlide = slidesData[10];
+  assert.equal(ishikawaSlide.layout, 'ishikawa-fishbone');
+  assert.ok(ishikawaSlide.ishikawa, 'Must include dedicated Ishikawa Fishbone slide');
   assert.equal(ishikawaSlide.ishikawa.topBranches.length, 3);
   assert.equal(ishikawaSlide.ishikawa.bottomBranches.length, 3);
   assert.equal(ishikawaSlide.ishikawa.effectTitle, 'Sai lệch khối lượng bánh');
+  assert.equal(ishikawaSlide.ishikawa.originalImageUrl, './images/kido_pdf/hinh_3_1_ishikawa.png');
 
-  // Verify all key PDF diagrams are included via diagram-showcase slides
+  // Verify all mandatory PDF diagrams & 5S/ATTP photos are included
   const diagramUrls = slidesData.flatMap((s) => s.diagram?.items.map((i) => i.imageUrl) ?? []);
   for (const requiredImg of [
     './images/kido_pdf/hinh_1_1_pdca.png',
@@ -66,24 +75,59 @@ test('slidesData provides the complete 42-slide KIDO Nhóm 6 presentation matchi
     assert.ok(diagramUrls.includes(requiredImg), `Missing required PDF figure: ${requiredImg}`);
   }
 
-  // Verify Closing slide has all 15 references (Page 34 PDF) and all 6 Nhóm 6 members
-  const closingSlide = slidesData[slidesData.length - 1];
+  // Slide 17 — 90-Day Pilot Timeline + 2 operational forms
+  const pilotSlide = slidesData[16];
+  assert.equal(pilotSlide.layout, 'process-timeline');
+  assert.equal(pilotSlide.timeline?.steps.length, 4);
+  assert.equal(pilotSlide.timeline?.formsSummary?.length, 2);
+
+  // Slide 18 — Closing slide with 4 management lessons and 6 Nhóm 6 members
+  const closingSlide = slidesData[17];
   assert.equal(closingSlide.layout, 'closing-qa');
-  assert.equal(closingSlide.closing?.references.length, 15);
+  assert.equal(closingSlide.closing?.actionPillars.length, 4);
   assert.equal(closingSlide.closing?.teamMembers.length, 6);
 
-  // Verify exact PDF figures and strict zero FPT / Nhóm 5 / presentation-timer leakage
+  // Verify exact PDF figures and strict zero FPT / Nhóm 5 leakage
   const serialized = JSON.stringify(slidesData);
-  for (const keyFact of ['19.044', '9.054', '101%', '14/16', '0/2', '90 ngày', '84 vụ', '1,77 tỷ USD']) {
+  for (const keyFact of [
+    '19.044',
+    '9.054',
+    '101%',
+    '14/16',
+    '0/2',
+    '90 ngày',
+    '84 vụ',
+    '2.301',
+    '36 vụ',
+    '6,21%',
+    '1,77 tỷ USD',
+    '6,81%',
+    '300 tấn',
+    '450.000',
+  ]) {
     assert.ok(serialized.includes(keyFact), `Missing verified PDF figure: ${keyFact}`);
   }
-  assert.equal(/\bFPT\b|Nhóm 5|Nhom 5/i.test(serialized), false, 'Deck must not contain FPT or Nhóm 5');
-  assert.equal(/durationMinutes|estimatedMinutes|90:00|phút\/slide|90 phút|1\.5 phút/i.test(serialized), false);
+  assert.equal(/\bFPT\b|Nhóm 5\b|Nhom 5\b/i.test(serialized), false, 'Deck must not contain FPT or Nhóm 5');
 
-  // Every slide must have non-empty speakerNotes for SpeakerNotesDrawer
+  // Verify zero on-slide duration timestamps (excluding speakerNotes and KIDO's "5 phút làm 3S" program name)
+  const visibleWithoutNotes = slidesData.map(({ speakerNotes: _notes, ...rest }) => rest);
+  const visibleSerialized = JSON.stringify(visibleWithoutNotes).replace(/5\s*phút\s*làm\s*3S/giu, '');
+  assert.equal(
+    /\b\d+[.,]?\d*\s*phút\b|phút\s*\d+/iu.test(visibleSerialized),
+    false,
+    'Slide surfaces must never display duration timestamps (keep timing cues in speakerNotes only)'
+  );
+
+  // Verify speakerNotes word budget for 17-minute presentation (2,200 - 2,500 Vietnamese words)
+  let totalNoteWords = 0;
   for (const s of slidesData) {
-    assert.ok(s.speakerNotes.length >= 2, `Slide ${s.id} should include detailed speakerNotes`);
+    assert.ok(s.speakerNotes.length >= 2, `Slide ${s.id} should include structured speakerNotes`);
+    totalNoteWords += s.speakerNotes.join(' ').trim().split(/\s+/).filter(Boolean).length;
   }
+  assert.ok(
+    totalNoteWords >= 2200 && totalNoteWords <= 2500,
+    `Total speakerNotes words should be 2200-2500 for 17-min pacing, got ${totalNoteWords}`
+  );
 });
 
 test('parseAnimatedValue and formatAnimatedStep handle Vietnamese KPI numbers cleanly', () => {
@@ -991,7 +1035,7 @@ test('Viewer real-time sync accepts all Admin/Editor edits immediately, merges f
   assert.equal(resolvePreservedSlideIndex(viewerSlides, [], 2), 0);
 });
 
-test('FMCG Tinh Hoa text sanitizer strips 100% of raw PDF/table/figure references across all 42 slides while preserving verified KIDO figures', async () => {
+test('FMCG Tinh Hoa text sanitizer strips 100% of raw PDF/table/figure references across all 18 slides while preserving verified KIDO figures', async () => {
   const { INITIAL_DECK_SANITIZE_STATS } = await import('../data/slidesData');
   const {
     RAW_SOURCE_REFERENCE_REGEX,
@@ -1021,15 +1065,12 @@ test('FMCG Tinh Hoa text sanitizer strips 100% of raw PDF/table/figure reference
     'Giữ nguyên 19.044 nhân sự và tỷ lệ đạt 14/16 tiêu chí (101% kế hoạch)'
   );
 
-  // 2. Startup sanitization stats confirm substantial cleanup across the 42-slide KIDO deck
-  assert.equal(slidesData.length, 42);
-  assert.ok(
-    INITIAL_DECK_SANITIZE_STATS.totalRemoved >= 300,
-    `Expected >= 300 cleaned tokens, got ${INITIAL_DECK_SANITIZE_STATS.totalRemoved}`
-  );
-  assert.ok(
-    INITIAL_DECK_SANITIZE_STATS.affectedSlides >= 35,
-    `Expected >= 35 affected slides, got ${INITIAL_DECK_SANITIZE_STATS.affectedSlides}`
+  // 2. Clean 18-slide seed deck starts with 0 raw reference tokens
+  assert.equal(slidesData.length, 18);
+  assert.equal(
+    INITIAL_DECK_SANITIZE_STATS.totalRemoved,
+    0,
+    `18-slide seed must be authored 100% clean, got ${INITIAL_DECK_SANITIZE_STATS.totalRemoved} removed`
   );
 
   // 3. Re-sanitizing the exported slidesData must be idempotent with 0 remaining leaks
@@ -1041,7 +1082,7 @@ test('FMCG Tinh Hoa text sanitizer strips 100% of raw PDF/table/figure reference
   assert.equal(
     RAW_SOURCE_REFERENCE_REGEX.test(fullDeckText),
     false,
-    'No raw PDF/Bảng/Hình/Sơ đồ source-reference pattern may remain in slidesData'
+    'No raw PDF/Bảng/Hình/Sơ đồ/Phụ lục/mục/trang chiếu source-reference pattern may remain in slidesData'
   );
   assert.equal(fullDeckText.includes('$1'), false, 'Sanitizer must never emit literal regex tokens');
 

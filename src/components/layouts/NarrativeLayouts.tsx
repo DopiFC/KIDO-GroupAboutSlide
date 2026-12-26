@@ -66,17 +66,20 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
 }) => {
   const ctx = useCanvasEditor();
   const kpis = slide.kpis ?? [];
+  const brief = slide.executiveBrief;
   const { slots, updateSlot, removeSlot } = useVisualStripUpdater(slide);
   const hiddenSet = new Set(slide.hiddenElements ?? []);
-  const visibleMediaSlots = slots
-    .slice(0, 2)
-    .map((slot, idx) => ({ slot, idx }))
-    .filter(({ idx }) => !hiddenSet.has(`kpi-media-${idx}`));
+  const visibleMediaSlots = brief
+    ? []
+    : slots
+        .slice(0, 2)
+        .map((slot, idx) => ({ slot, idx }))
+        .filter(({ idx }) => !hiddenSet.has(`kpi-media-${idx}`));
 
   return (
-    <div className="h-full flex flex-col gap-3.5 min-h-0">
-      <div className="stagger-1 shrink-0 pb-2.5 border-b border-[#E9E2E3]">
-        <div className="flex items-center gap-2 mb-1">
+    <div className={`h-full flex flex-col ${brief ? 'gap-2.5' : 'gap-3.5'} min-h-0`}>
+      <div className={`stagger-1 shrink-0 ${brief ? 'pb-1.5' : 'pb-2.5'} border-b border-[#E9E2E3]`}>
+        <div className="flex items-center gap-2 mb-0.5">
           <span className="w-5 h-[1.5px] bg-[#D9A441]" aria-hidden="true" />
           <EditableText
             as="p"
@@ -91,7 +94,9 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
           styleKey="title"
           value={slide.title}
           onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-          className="font-display font-bold text-2xl lg:text-[32px] leading-[1.16] text-[#241D1E]"
+          className={`font-display font-bold ${
+            brief ? 'text-xl lg:text-[26px]' : 'text-2xl lg:text-[32px]'
+          } leading-[1.15] text-[#241D1E]`}
         />
         {slide.subtitle && (
           <EditableText
@@ -99,16 +104,16 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
             styleKey="subtitle"
             value={slide.subtitle}
             onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-            className="mt-1 text-sm lg:text-[15px] text-[#71676A] max-w-4xl leading-snug"
+            className={`mt-0.5 ${brief ? 'text-xs lg:text-[13px]' : 'text-sm lg:text-[15px]'} text-[#71676A] max-w-4xl leading-snug`}
           />
         )}
       </div>
 
       {/* 4 Editorial KPI Cards */}
       <div
-        className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 flex-1 min-h-0 stagger-2 ${
-          visibleMediaSlots.length === 0 ? 'max-h-[420px] mt-1' : ''
-        }`}
+        className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 ${
+          brief ? 'gap-2.5 shrink-0' : 'gap-3.5 flex-1 min-h-0'
+        } stagger-2 ${!brief && visibleMediaSlots.length === 0 ? 'max-h-[420px] mt-1' : ''}`}
       >
         {kpis.map((kpi, idx) => {
           const chrome = getExecutiveBoxChrome(slide.boxStyle, kpi.accent, 'kpi-highlight');
@@ -129,7 +134,11 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
                     style={{ animationDelay: `${idx * 90}ms` }}
                   />
                 )}
-                <div className="p-4 flex flex-col flex-1 justify-between min-h-0">
+                <div
+                  className={`${
+                    brief ? 'p-3' : 'p-4'
+                  } flex flex-col flex-1 justify-between min-h-0`}
+                >
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <EditableText
@@ -140,20 +149,26 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
                           const nextKpis = kpis.map((k, i) => (i === idx ? { ...k, label } : k));
                           ctx?.onUpdateSlide({ ...slide, kpis: nextKpis });
                         }}
-                        className="text-xs font-semibold text-[#71676A] leading-snug"
+                        className={`${brief ? 'text-[11px]' : 'text-xs'} font-semibold text-[#71676A] leading-snug`}
                       />
                       <span
-                        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${chrome.iconBadgeClass}`}
+                        className={`${
+                          brief ? 'w-6 h-6' : 'w-7 h-7'
+                        } rounded-lg flex items-center justify-center shrink-0 ${chrome.iconBadgeClass}`}
                       >
                         <ExecutiveIcon
                           iconKey={iconKey}
                           color={ACCENT_HEX[kpi.accent]}
-                          size={15}
+                          size={brief ? 13 : 15}
                         />
                       </span>
                     </div>
                     <div
-                      className={`mt-2 font-display font-bold text-2xl xl:text-[28px] leading-tight tracking-tight tabular-nums ${ACCENT_TEXT[kpi.accent]}`}
+                      className={`${
+                        brief
+                          ? 'mt-1 font-display font-bold text-xl xl:text-[22px]'
+                          : 'mt-2 font-display font-bold text-2xl xl:text-[28px]'
+                      } leading-tight tracking-tight tabular-nums ${ACCENT_TEXT[kpi.accent]}`}
                     >
                       {ctx?.isEditMode ? (
                         <EditableText
@@ -170,7 +185,7 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
                       )}
                     </div>
                     {kpi.delta && (
-                      <div className="mt-2">
+                      <div className={brief ? 'mt-1' : 'mt-2'}>
                         {ctx?.isEditMode ? (
                           <TrendDeltaBadge text={kpi.delta}>
                             <EditableText
@@ -205,7 +220,11 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
                       const nextKpis = kpis.map((k, i) => (i === idx ? { ...k, detail } : k));
                       ctx?.onUpdateSlide({ ...slide, kpis: nextKpis });
                     }}
-                    className="mt-3 pt-2.5 border-t border-[#E9E2E3] text-[13.5px] lg:text-[14px] text-[#71676A] leading-relaxed"
+                    className={`${
+                      brief
+                        ? 'mt-1.5 pt-1.5 text-[11.5px] leading-snug'
+                        : 'mt-3 pt-2.5 text-[13.5px] lg:text-[14px] leading-relaxed'
+                    } border-t border-[#E9E2E3] text-[#71676A]`}
                   />
                 </div>
               </div>
@@ -213,6 +232,137 @@ export const BigKpiLayout: React.FC<MediaCapableProps> = ({
           );
         })}
       </div>
+
+      {/* Executive Decisions + 2-Way Method + 4-Chapter Horizontal Structure (Slide 2) */}
+      {brief && (
+        <div className="flex-1 min-h-0 flex flex-col justify-between gap-3 stagger-3">
+          {/* 3 Core Decisions & 2-Way Comparison Method */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 min-h-0">
+            <DraggableResizableBox
+              blockId="brief-decisions"
+              label="3 quyết định quản trị"
+              className="lg:col-span-8 h-full min-h-0"
+            >
+              <div className="h-full rounded-xl bg-white border border-[#E9E2E3] border-t-2 border-t-[#C8102E] px-4 py-3 flex flex-col justify-between gap-2 shadow-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.11em] text-[#C8102E]">
+                    3 Quyết định quản trị cốt lõi
+                  </p>
+                  <span className="text-[10.5px] font-mono text-[#71676A]">
+                    Trọng tâm nghiên cứu KIDO
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
+                  {brief.decisions.map((decision, idx) => (
+                    <div
+                      key={`dec-${idx}`}
+                      className="rounded-lg bg-[#FDFBF8] border border-[#E9E2E3] px-3 py-2.5 flex flex-col justify-center gap-1"
+                    >
+                      <span className="font-display italic font-bold text-base text-[#D9A441] leading-none">
+                        0{idx + 1}.
+                      </span>
+                      <EditableText
+                        as="p"
+                        styleKey={`brief-dec-${idx}`}
+                        value={decision}
+                        onCommit={(val) => {
+                          const decisions = brief.decisions.map((d, i) => (i === idx ? val : d));
+                          ctx?.onUpdateSlide({
+                            ...slide,
+                            executiveBrief: { ...brief, decisions },
+                          });
+                        }}
+                        className="text-[12.5px] text-[#241D1E] font-medium leading-snug"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </DraggableResizableBox>
+
+            <DraggableResizableBox
+              blockId="brief-method"
+              label="Phương pháp đối chiếu 2 chiều"
+              className="lg:col-span-4 h-full min-h-0"
+            >
+              <div className="h-full rounded-xl bg-[#8B1122] border-t-2 border-t-[#D9A441] text-white px-4 py-3.5 flex flex-col justify-center shadow-xs">
+                <p className="text-[11px] font-bold uppercase tracking-[0.11em] text-[#F3D28B]">
+                  Phương pháp đối chiếu 2 chiều
+                </p>
+                <EditableText
+                  as="p"
+                  styleKey="brief-method-note"
+                  value={brief.methodNote}
+                  onCommit={(methodNote) =>
+                    ctx?.onUpdateSlide({
+                      ...slide,
+                      executiveBrief: { ...brief, methodNote },
+                    })
+                  }
+                  className="mt-2 text-[13px] text-white/95 leading-relaxed"
+                />
+              </div>
+            </DraggableResizableBox>
+          </div>
+
+          {/* 4 Horizontal Research Chapter Cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 shrink-0">
+            {brief.chapters.map((ch, idx) => (
+              <DraggableResizableBox
+                key={`${ch.index}-${idx}`}
+                blockId={`brief-ch-${idx}`}
+                label={`Thẻ ${ch.index}`}
+              >
+                <div className="h-full rounded-xl bg-white border border-[#E9E2E3] overflow-hidden shadow-xs flex flex-col">
+                  <div className={`h-[2.5px] w-full ${ACCENT_TOP_BAR[ch.accent]}`} />
+                  <div className="px-3.5 py-2.5 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-[10.5px] font-bold uppercase tracking-[0.09em] ${ACCENT_TEXT[ch.accent]}`}
+                      >
+                        {ch.index}
+                      </span>
+                      <span className="font-display italic text-xs font-bold text-[#D9A441]">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <EditableText
+                      as="p"
+                      styleKey={`brief-ch-t-${idx}`}
+                      value={ch.title}
+                      onCommit={(title) => {
+                        const chapters = brief.chapters.map((c, i) =>
+                          i === idx ? { ...c, title } : c
+                        );
+                        ctx?.onUpdateSlide({
+                          ...slide,
+                          executiveBrief: { ...brief, chapters },
+                        });
+                      }}
+                      className="mt-1 font-display font-bold text-[13.5px] text-[#241D1E] leading-snug"
+                    />
+                    <EditableText
+                      as="p"
+                      styleKey={`brief-ch-s-${idx}`}
+                      value={ch.scope}
+                      onCommit={(scope) => {
+                        const chapters = brief.chapters.map((c, i) =>
+                          i === idx ? { ...c, scope } : c
+                        );
+                        ctx?.onUpdateSlide({
+                          ...slide,
+                          executiveBrief: { ...brief, chapters },
+                        });
+                      }}
+                      className="mt-1 text-[11.5px] text-[#71676A] leading-snug"
+                    />
+                  </div>
+                </div>
+              </DraggableResizableBox>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Curated KIDO Visual Photo Strip */}
       {visibleMediaSlots.length > 0 && (
@@ -499,12 +649,13 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
       <div
         className={`${
           tl.teamList ? 'my-auto py-2' : 'flex-1 min-h-0'
-        } grid grid-cols-1 gap-4 stagger-2 ${
+        } grid grid-cols-1 gap-3.5 stagger-2 ${
           tl.steps.length === 5 ? 'md:grid-cols-5' : 'md:grid-cols-4'
         }`}
       >
         {tl.steps.map((step, idx) => {
           const chrome = getExecutiveBoxChrome(slide.boxStyle, step.accent, 'structured-card');
+          const hasForms = Boolean(tl.formsSummary && tl.formsSummary.length > 0);
           return (
             <DraggableResizableBox
               key={`${step.marker}-${idx}`}
@@ -523,19 +674,27 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                     style={{ animationDelay: `${idx * 85}ms` }}
                   />
                 )}
-                <div className={`px-4 pt-4 pb-2.5 flex items-baseline justify-between gap-2 ${chrome.headerBgClass}`}>
+                <div
+                  className={`${
+                    hasForms ? 'px-3.5 pt-3 pb-2' : 'px-4 pt-4 pb-2.5'
+                  } flex items-baseline justify-between gap-2 ${chrome.headerBgClass}`}
+                >
                   <div className="flex items-baseline gap-2">
-                    <span className="font-display italic font-bold text-2xl lg:text-[28px] leading-none text-[#D9A441] tabular-nums">
+                    <span
+                      className={`font-display italic font-bold ${
+                        hasForms ? 'text-xl lg:text-2xl' : 'text-2xl lg:text-[28px]'
+                      } leading-none text-[#D9A441] tabular-nums`}
+                    >
                       0{idx + 1}
                     </span>
                     <span
-                      className={`text-[11px] font-bold uppercase tracking-[0.08em] ${ACCENT_TEXT[step.accent]}`}
+                      className={`text-[10.5px] font-bold uppercase tracking-[0.07em] ${ACCENT_TEXT[step.accent]}`}
                     >
                       {step.marker}
                     </span>
                   </div>
                   {step.metric ? (
-                    <span className="text-[10.5px] font-semibold text-[#71676A] bg-[#F8F7F7] border border-[#E9E2E3] px-2 py-0.5 rounded-md tabular-nums shrink-0">
+                    <span className="text-[10px] font-semibold text-[#71676A] bg-[#F8F7F7] border border-[#E9E2E3] px-2 py-0.5 rounded-md tabular-nums shrink-0">
                       <AnimatedNumber
                         value={step.metric}
                         delayMs={idx * 85 + 100}
@@ -550,7 +709,11 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                     />
                   )}
                 </div>
-                <div className="p-4 pt-3 flex flex-col flex-1 justify-between">
+                <div
+                  className={`${
+                    hasForms ? 'p-3.5 pt-2' : 'p-4 pt-3'
+                  } flex flex-col flex-1 justify-between`}
+                >
                   <div>
                     <EditableText
                       as="h3"
@@ -560,9 +723,14 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                         const steps = tl.steps.map((s, i) => (i === idx ? { ...s, title } : s));
                         ctx?.onUpdateSlide({ ...slide, timeline: { ...tl, steps } });
                       }}
-                      className="font-display font-bold text-[17px] lg:text-[19px] text-[#241D1E] leading-snug"
+                      className={`font-display font-bold ${
+                        hasForms ? 'text-[15.5px] lg:text-[17px]' : 'text-[17px] lg:text-[19px]'
+                      } text-[#241D1E] leading-snug`}
                     />
-                    <div className="my-3 h-px w-10 bg-[#D9A441]/65" aria-hidden="true" />
+                    <div
+                      className={`${hasForms ? 'my-2' : 'my-3'} h-px w-10 bg-[#D9A441]/65`}
+                      aria-hidden="true"
+                    />
                     <EditableText
                       as="p"
                       styleKey={`tl-sub-${idx}`}
@@ -573,12 +741,18 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
                         );
                         ctx?.onUpdateSlide({ ...slide, timeline: { ...tl, steps } });
                       }}
-                      className="text-[14px] lg:text-[15px] text-[#71676A] leading-relaxed tabular-nums"
+                      className={`${
+                        hasForms ? 'text-[12.5px] lg:text-[13.5px] leading-snug' : 'text-[14px] lg:text-[15px] leading-relaxed'
+                      } text-[#71676A] tabular-nums`}
                     />
                   </div>
-                  <div className="pt-3 mt-4 border-t border-[#E9E2E3]/80 flex items-center justify-between text-[10.5px] font-mono text-[#71676A]/80">
-                    <span>PHẦN 0{idx + 1}</span>
-                    <span className="text-[#D9A441]">KIDO QC</span>
+                  <div
+                    className={`${
+                      hasForms ? 'pt-2 mt-2.5' : 'pt-3 mt-4'
+                    } border-t border-[#E9E2E3]/80 flex items-center justify-between text-[10px] font-mono text-[#71676A]/80`}
+                  >
+                    <span>GIAI ĐOẠN 0{idx + 1}</span>
+                    <span className="text-[#D9A441]">PDCA · 90 NGÀY</span>
                   </div>
                 </div>
               </div>
@@ -587,7 +761,7 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
         })}
       </div>
 
-      {/* Team Roster OR Editorial Insight Footer */}
+      {/* Team Roster OR Operational Verification Forms OR Editorial Insight Footer */}
       {tl.teamList ? (
         <div className="rounded-xl bg-white border border-[#E9E2E3] shadow-xs px-5 py-4 stagger-3 shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-[#E9E2E3]">
@@ -620,6 +794,85 @@ export const ProcessTimelineLayout: React.FC<MediaCapableProps> = ({
               </div>
             ))}
           </div>
+        </div>
+      ) : tl.formsSummary && tl.formsSummary.length > 0 ? (
+        <div className="flex flex-col gap-2.5 stagger-3 shrink-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {tl.formsSummary.map((form, fIdx) => {
+              const chrome = getExecutiveBoxChrome(slide.boxStyle, form.accent, 'insight-callout');
+              const iconKey = pickSemanticIconForText(`${form.title} ${form.text}`);
+              return (
+                <DraggableResizableBox
+                  key={`${form.title}-${fIdx}`}
+                  blockId={`tl-form-${fIdx}`}
+                  label={`Biểu mẫu vận hành ${fIdx + 1}`}
+                >
+                  <div className={`h-full overflow-hidden flex flex-col ${chrome.containerClass}`}>
+                    {chrome.showTopBar && (
+                      <div className={`h-[2.5px] w-full shrink-0 ${ACCENT_TOP_BAR[form.accent]}`} />
+                    )}
+                    <div className="px-4 py-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${chrome.iconBadgeClass}`}
+                          >
+                            <ExecutiveIcon
+                              iconKey={iconKey}
+                              color={ACCENT_HEX[form.accent]}
+                              size={14}
+                            />
+                          </span>
+                          <EditableText
+                            as="h3"
+                            styleKey={`tl-form-t-${fIdx}`}
+                            value={form.title}
+                            onCommit={(title) => {
+                              const formsSummary = tl.formsSummary!.map((f, i) =>
+                                i === fIdx ? { ...f, title } : f
+                              );
+                              ctx?.onUpdateSlide({ ...slide, timeline: { ...tl, formsSummary } });
+                            }}
+                            className="font-display font-bold text-[13.5px] lg:text-[14.5px] text-[#241D1E] leading-snug"
+                          />
+                        </div>
+                        <span
+                          className={`px-2 py-0.5 rounded-full bg-[#FDFBF8] border border-[#E9E2E3] font-mono text-[10px] font-bold shrink-0 ${ACCENT_TEXT[form.accent]}`}
+                        >
+                          {form.badge}
+                        </span>
+                      </div>
+                      <EditableText
+                        as="p"
+                        styleKey={`tl-form-txt-${fIdx}`}
+                        value={form.text}
+                        onCommit={(text) => {
+                          const formsSummary = tl.formsSummary!.map((f, i) =>
+                            i === fIdx ? { ...f, text } : f
+                          );
+                          ctx?.onUpdateSlide({ ...slide, timeline: { ...tl, formsSummary } });
+                        }}
+                        className="mt-1.5 text-[12px] lg:text-[12.5px] text-[#71676A] leading-snug tabular-nums"
+                      />
+                    </div>
+                  </div>
+                </DraggableResizableBox>
+              );
+            })}
+          </div>
+          {tl.footerNote && (
+            <div className="rounded-xl bg-[#8B1122] border-t-2 border-t-[#D9A441] text-white px-4 py-2 text-[12px] lg:text-[12.5px] leading-snug flex items-center gap-2.5 shadow-xs">
+              <ExecutiveIcon iconKey="shield-check" color="#F3D28B" size={15} />
+              <EditableText
+                as="span"
+                styleKey="tl-footer"
+                value={tl.footerNote}
+                onCommit={(footerNote) =>
+                  ctx?.onUpdateSlide({ ...slide, timeline: { ...tl, footerNote } })
+                }
+              />
+            </div>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch stagger-3 shrink-0">

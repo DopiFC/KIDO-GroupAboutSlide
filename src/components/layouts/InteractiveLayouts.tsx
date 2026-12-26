@@ -487,7 +487,11 @@ export const ComparisonGridLayout: React.FC<InteractiveMediaProps> = ({
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 flex-1 min-h-0 stagger-2">
+      <div
+        className={`grid grid-cols-1 ${
+          comp.columns.length >= 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
+        } gap-3.5 flex-1 min-h-0 stagger-2`}
+      >
         {comp.columns.map((col, colIdx) => {
           const chrome = getExecutiveBoxChrome(slide.boxStyle, col.accent, 'comparison-risk');
           const iconKey = pickSemanticIconForText(`${col.heading} ${col.subheading ?? ''}`);

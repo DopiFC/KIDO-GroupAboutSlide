@@ -120,7 +120,7 @@ export function getSlideVisualImages(slide: SlideData): SlideImageSlot[] {
         id: `cover-bg-${slide.id}`,
         imageKey: 'aiFactory',
         customUrl: './images/kido_pdf/kido_cover_products.jpg',
-        caption: "Bộ sản phẩm bánh tươi KIDO's Bakery (Trang bìa PDF)",
+        caption: "Bộ sản phẩm bánh tươi KIDO's Bakery",
         fit: 'cover',
       },
     ];

@@ -112,28 +112,77 @@ const CurvedHeroVisualPanel: React.FC<{
   caption: string;
 }> = ({ imageUrl, alt, caption }) => {
   const resolvedUrl = imageUrl || DEFAULT_IMAGE_ASSETS.aiFactory.src;
+  const isProductLineup = resolvedUrl.includes('kido_cover_products');
   return (
-    <div className="relative h-full w-full min-h-[240px] lg:min-h-0 overflow-hidden select-none">
-      {/* Main High-Res Bakery Photograph */}
-      <img
-        src={resolvedUrl}
-        alt={alt}
-        referrerPolicy="no-referrer"
-        className="w-full h-full object-cover object-center"
-      />
+    <div
+      className={`relative h-full w-full min-h-[240px] lg:min-h-0 overflow-hidden select-none ${
+        isProductLineup
+          ? 'bg-gradient-to-br from-[#FBF5EE] via-[#FDFBF8] to-[#FCE8EC] flex flex-col items-center justify-center pl-6 pr-6 lg:pl-24 lg:pr-7 py-8'
+          : ''
+      }`}
+    >
+      {isProductLineup ? (
+        <>
+          {/* Soft warm radial glow behind KIDO product studio lineup */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -right-16 w-72 h-72 rounded-full bg-[#D9A441]/15 blur-2xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 right-8 w-80 h-80 rounded-full bg-[#C8102E]/10 blur-2xl"
+          />
+          {/* Full Uncropped KIDO's Bakery Studio Product Showcase */}
+          <div className="relative z-20 w-full max-w-[460px] rounded-2xl bg-white p-2.5 border border-[#E9D9C3]/90 shadow-[0_18px_42px_-16px_rgba(139,17,34,0.28)]">
+            <div className="rounded-xl overflow-hidden bg-[#FDFBF8] aspect-[16/10] flex items-center justify-center">
+              <img
+                src={resolvedUrl}
+                alt={alt}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="mt-2.5 px-2 pb-0.5 flex items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1.5 min-w-0">
+                <Award className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />
+                <span className="text-[11px] font-bold text-[#241D1E] truncate">{caption}</span>
+              </div>
+              <span className="px-2 py-0.5 rounded-full bg-[#FCE8EC] text-[#C8102E] font-mono text-[10px] font-bold shrink-0">
+                KIDO&apos;s Bakery
+              </span>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          {/* Main High-Res Bakery Photograph */}
+          <img
+            src={resolvedUrl}
+            alt={alt}
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center"
+          />
 
-      {/* Subtle Warm Vignette for Crisp Caption Readability */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241D1E]/45 via-transparent to-transparent"
-      />
+          {/* Subtle Warm Vignette for Crisp Caption Readability */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241D1E]/45 via-transparent to-transparent"
+          />
+
+          {/* Bottom Right Subtle Corporate Caption Chip */}
+          <div className="absolute bottom-4 right-4 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/92 backdrop-blur-xs border border-white/80 shadow-md text-[11px] font-semibold text-[#241D1E]">
+            <Award className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />
+            <span className="truncate max-w-[260px]">{caption}</span>
+          </div>
+        </>
+      )}
 
       {/* Left Curved Corporate White -> Blush -> KIDO Red Swoosh Arc */}
       <svg
         aria-hidden="true"
         viewBox="0 0 190 900"
         preserveAspectRatio="none"
-        className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 h-full w-[145px] xl:w-[175px] z-10"
+        className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 h-full w-[125px] xl:w-[148px] z-10"
       >
         {/* Soft Blush Outer Halo */}
         <path
@@ -158,17 +207,11 @@ const CurvedHeroVisualPanel: React.FC<{
           fill="#FFFFFF"
         />
       </svg>
-
-      {/* Bottom Right Subtle Corporate Caption Chip */}
-      <div className="absolute bottom-4 right-4 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/92 backdrop-blur-xs border border-white/80 shadow-md text-[11px] font-semibold text-[#241D1E]">
-        <Award className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />
-        <span className="truncate max-w-[260px]">{caption}</span>
-      </div>
     </div>
   );
 };
 
-export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customImages }) => {
+export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, customImages }) => {
   const ctx = useCanvasEditor();
   const meta = slide.coverMeta;
   const backdropUrl = resolveBackdropUrl(slide, customImages);
@@ -178,20 +221,19 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customImages }) 
     ctx.onUpdateSlide({ ...slide, coverMeta: { ...meta, ...patch } });
   };
 
+  const hasMembers = Boolean(meta?.members && meta.members.length > 0);
+
   return (
     <div className="relative min-h-full lg:h-full w-full grid grid-cols-1 lg:grid-cols-12 overflow-x-hidden lg:overflow-hidden bg-white text-[#241D1E]">
       {/* Bottom Corporate Wave & Architectural Skyline Watermark */}
       <CorporateWaveBackdrop />
 
       {/* Left Content Canvas (7 Columns) */}
-      <div className="relative z-10 lg:col-span-7 flex flex-col justify-between px-6 sm:px-10 lg:pl-12 lg:pr-6 py-6 sm:py-8 lg:py-8">
-        {/* Top Metadata & Kicker Header */}
-        <div className="flex flex-wrap items-center gap-3.5 stagger-1 shrink-0">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[#FCE8EC] border border-[#C8102E]/15 shrink-0">
-            <Award className="w-6 h-6 text-[#C8102E]" />
-            <span className="font-mono font-extrabold text-xl text-[#C8102E] tracking-tight">
-              KIDO
-            </span>
+      <div className="relative z-10 lg:col-span-7 flex flex-col justify-between px-6 sm:px-9 lg:pl-11 lg:pr-5 py-5 sm:py-6 lg:py-6">
+        {/* Top Metadata & Official KIDO Group Logo Header */}
+        <div className="flex flex-wrap items-center gap-3 stagger-1 shrink-0">
+          <div className="px-2.5 py-1.5 rounded-2xl bg-[#FCE8EC]/65 border border-[#C8102E]/15 shrink-0">
+            <FptLogo customLogoUrl={customLogoUrl} size="sm" onDark={false} />
           </div>
 
           <span className="hidden sm:inline-block h-9 w-[1.5px] bg-[#E9E2E3]" aria-hidden="true" />
@@ -202,11 +244,11 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customImages }) 
               styleKey="kicker"
               value={slide.kicker}
               onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-              className="text-[11px] sm:text-xs font-extrabold tracking-[0.06em] uppercase text-[#241D1E] leading-snug"
+              className="text-[10.5px] sm:text-[11px] font-extrabold tracking-[0.06em] uppercase text-[#241D1E] leading-snug"
             />
             {meta && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FCE8EC] text-[#C8102E] text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FCE8EC] text-[#C8102E] text-[10.5px] font-semibold">
                   <Calendar className="w-3 h-3" />
                   <EditableText
                     as="span"
@@ -220,7 +262,7 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customImages }) 
                   styleKey="cover-ticker"
                   value={meta.ticker}
                   onCommit={(ticker) => updateMeta({ ticker })}
-                  className="font-mono text-[11px] font-semibold text-[#71676A] tabular-nums"
+                  className="font-mono text-[10.5px] font-semibold text-[#71676A] tabular-nums"
                 />
               </div>
             )}
@@ -231,7 +273,7 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customImages }) 
         <DraggableResizableBox
           blockId="cover-hero"
           label="Tiêu đề trang bìa"
-          className="my-auto py-4 lg:py-5 stagger-2"
+          className={`my-auto ${hasMembers ? 'py-2.5 lg:py-3' : 'py-4 lg:py-5'} stagger-2`}
         >
           {meta && (
             <EditableText
@@ -239,7 +281,7 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customImages }) 
               styleKey="cover-university"
               value={meta.university}
               onCommit={(university) => updateMeta({ university })}
-              className="text-xs font-bold uppercase tracking-[0.08em] text-[#C8102E] mb-2"
+              className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#C8102E] mb-1.5"
             />
           )}
 
@@ -248,13 +290,17 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customImages }) 
             styleKey="title"
             value={slide.title}
             onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-            className="font-extrabold text-2xl sm:text-3xl lg:text-[36px] xl:text-[42px] leading-[1.16] tracking-[-0.02em] text-[#241D1E]"
+            className={`font-extrabold leading-[1.15] tracking-[-0.02em] text-[#241D1E] ${
+              hasMembers
+                ? 'text-xl sm:text-2xl lg:text-[31px] xl:text-[34px]'
+                : 'text-2xl sm:text-3xl lg:text-[36px] xl:text-[42px]'
+            }`}
           />
 
           {/* Signature Dual Red + Gold Accent Bar */}
-          <div className="my-4 lg:my-5 flex items-center gap-2.5" aria-hidden="true">
-            <span className="h-[4px] w-20 rounded-full bg-[#C8102E]" />
-            <span className="h-[4px] w-24 rounded-full bg-[#D9A441]" />
+          <div className="my-3 lg:my-3.5 flex items-center gap-2.5" aria-hidden="true">
+            <span className="h-[3.5px] w-16 rounded-full bg-[#C8102E]" />
+            <span className="h-[3.5px] w-20 rounded-full bg-[#D9A441]" />
           </div>
 
           {slide.subtitle && (
@@ -263,59 +309,88 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customImages }) 
               styleKey="subtitle"
               value={slide.subtitle}
               onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-              className="text-sm sm:text-[15.5px] lg:text-[16.5px] text-[#71676A] leading-relaxed max-w-2xl"
+              className="text-xs sm:text-[14px] lg:text-[15px] text-[#71676A] leading-relaxed max-w-2xl"
             />
           )}
         </DraggableResizableBox>
 
-        {/* Bottom: Clean Corporate Metadata Strip */}
+        {/* Bottom: Clean Corporate Metadata Strip + Optional 6-Member Team Roster */}
         {meta && (
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 text-sm stagger-3 shrink-0">
-            <div className="sm:col-span-5 rounded-xl bg-white/95 backdrop-blur-xs border border-[#E9E2E3] px-3.5 py-2.5 shadow-[0_2px_10px_rgba(36,29,30,0.03)]">
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#C8102E] mb-0.5">
-                Học phần / Chuyên đề
-              </p>
-              <EditableText
-                as="p"
-                styleKey="cover-course"
-                value={meta.course}
-                onCommit={(course) => updateMeta({ course })}
-                className="font-bold text-[12.5px] text-[#241D1E] leading-snug"
-              />
-              <EditableText
-                as="p"
-                styleKey="cover-course-code"
-                value={meta.courseCode}
-                onCommit={(courseCode) => updateMeta({ courseCode })}
-                className="font-mono text-[10.5px] text-[#71676A] mt-0.5"
-              />
+          <div className="space-y-2 stagger-3 shrink-0">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-sm">
+              <div className="sm:col-span-5 rounded-xl bg-white/95 backdrop-blur-xs border border-[#E9E2E3] px-3 py-2 shadow-[0_2px_10px_rgba(36,29,30,0.03)]">
+                <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#C8102E] mb-0.5">
+                  Học phần
+                </p>
+                <EditableText
+                  as="p"
+                  styleKey="cover-course"
+                  value={meta.course}
+                  onCommit={(course) => updateMeta({ course })}
+                  className="font-bold text-[12px] text-[#241D1E] leading-snug"
+                />
+                <EditableText
+                  as="p"
+                  styleKey="cover-course-code"
+                  value={meta.courseCode}
+                  onCommit={(courseCode) => updateMeta({ courseCode })}
+                  className="font-mono text-[10px] text-[#71676A] mt-0.5"
+                />
+              </div>
+
+              <div className="sm:col-span-4 rounded-xl bg-white/95 backdrop-blur-xs border border-[#E9E2E3] px-3 py-2 shadow-[0_2px_10px_rgba(36,29,30,0.03)]">
+                <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#D9A441] mb-0.5">
+                  Giảng viên hướng dẫn
+                </p>
+                <EditableText
+                  as="p"
+                  styleKey="cover-instructor"
+                  value={meta.instructor}
+                  onCommit={(instructor) => updateMeta({ instructor })}
+                  className="font-bold text-[12px] text-[#241D1E] leading-snug"
+                />
+              </div>
+
+              <div className="sm:col-span-3 rounded-xl bg-white/95 backdrop-blur-xs border border-[#E9E2E3] px-3 py-2 shadow-[0_2px_10px_rgba(36,29,30,0.03)]">
+                <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#C8102E] mb-0.5">
+                  Thực hiện
+                </p>
+                <EditableText
+                  as="p"
+                  styleKey="cover-group"
+                  value={meta.group}
+                  onCommit={(group) => updateMeta({ group })}
+                  className="font-bold text-[12px] text-[#8F1026] leading-snug"
+                />
+              </div>
             </div>
 
-            <div className="sm:col-span-3 rounded-xl bg-white/95 backdrop-blur-xs border border-[#E9E2E3] px-3.5 py-2.5 shadow-[0_2px_10px_rgba(36,29,30,0.03)]">
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#D9A441] mb-0.5">
-                Giảng viên hướng dẫn
-              </p>
-              <EditableText
-                as="p"
-                styleKey="cover-instructor"
-                value={meta.instructor}
-                onCommit={(instructor) => updateMeta({ instructor })}
-                className="font-bold text-[12.5px] text-[#241D1E] leading-snug"
-              />
-            </div>
-
-            <div className="sm:col-span-4 rounded-xl bg-white/95 backdrop-blur-xs border border-[#E9E2E3] px-3.5 py-2.5 shadow-[0_2px_10px_rgba(36,29,30,0.03)]">
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#C8102E] mb-0.5">
-                Nhóm thực hiện
-              </p>
-              <EditableText
-                as="p"
-                styleKey="cover-group"
-                value={meta.group}
-                onCommit={(group) => updateMeta({ group })}
-                className="font-bold text-[12.5px] text-[#8F1026] leading-snug"
-              />
-            </div>
+            {meta.members && meta.members.length > 0 && (
+              <div className="rounded-xl bg-white/95 backdrop-blur-xs border border-[#E9E2E3] px-3.5 py-2 shadow-[0_2px_10px_rgba(36,29,30,0.03)]">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#C8102E]">
+                    <Users className="w-3 h-3" />
+                    Thành viên Nhóm 6 ({meta.members.length})
+                  </span>
+                  <span className="text-[10px] font-medium text-[#71676A]">
+                    Khoa Quản trị Kinh doanh · ĐH Văn Lang
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1">
+                  {meta.members.map((member, idx) => (
+                    <div
+                      key={`${member}-${idx}`}
+                      className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#241D1E] truncate"
+                    >
+                      <span className="font-mono text-[10px] font-bold text-[#D9A441] tabular-nums">
+                        0{idx + 1}.
+                      </span>
+                      <span className="truncate">{member}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -324,8 +399,8 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customImages }) 
       <div className="relative z-10 lg:col-span-5 h-full">
         <CurvedHeroVisualPanel
           imageUrl={backdropUrl}
-          alt="Dây chuyền sản xuất bánh tươi KIDO's Bakery"
-          caption="KIDO's Bakery · Nhà máy Tân Thới Hiệp"
+          alt="Bộ sản phẩm bánh tươi KIDO's Bakery"
+          caption="Bộ sản phẩm KIDO's Bakery · Nhà máy Tân Thới Hiệp"
         />
       </div>
     </div>
@@ -537,9 +612,15 @@ export const ClosingQaLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUr
         <FptLogo customLogoUrl={customLogoUrl} size="md" onDark />
       </div>
 
-      {/* 3 Action Pillars */}
+      {/* 3 or 4 Action Pillars / Management Lessons */}
       {closing && (
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-3 my-2 stagger-2 shrink-0">
+        <div
+          className={`relative z-10 grid grid-cols-1 gap-3 my-2 stagger-2 shrink-0 ${
+            closing.actionPillars.length === 4
+              ? 'sm:grid-cols-2 lg:grid-cols-4'
+              : 'md:grid-cols-3'
+          }`}
+        >
           {closing.actionPillars.map((pillar, idx) => (
             <DraggableResizableBox
               key={`${pillar.title}-${idx}`}
@@ -548,7 +629,7 @@ export const ClosingQaLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUr
             >
               <div className="h-full rounded-xl bg-white/[0.09] border border-white/20 overflow-hidden flex flex-col">
                 <div className={`h-[3px] w-full ${ACCENT_TOP_BORDER[pillar.accent]}`} />
-                <div className="px-3.5 py-2.5">
+                <div className="px-3.5 py-2.5 flex-1">
                   <EditableText
                     as="h3"
                     styleKey={`closing-title-${idx}`}
@@ -559,7 +640,7 @@ export const ClosingQaLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUr
                       );
                       ctx?.onUpdateSlide({ ...slide, closing: { ...closing, actionPillars } });
                     }}
-                    className={`font-bold text-sm lg:text-[15px] ${ACCENT_TEXT_ON_DARK[pillar.accent]}`}
+                    className={`font-bold text-[13.5px] lg:text-[14.5px] leading-snug ${ACCENT_TEXT_ON_DARK[pillar.accent]}`}
                   />
                   <EditableText
                     as="p"
@@ -571,7 +652,7 @@ export const ClosingQaLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUr
                       );
                       ctx?.onUpdateSlide({ ...slide, closing: { ...closing, actionPillars } });
                     }}
-                    className="mt-0.5 text-[12px] lg:text-[12.5px] text-white/90 leading-snug tabular-nums"
+                    className="mt-1 text-[11.5px] lg:text-[12px] text-white/90 leading-snug tabular-nums"
                   />
                 </div>
               </div>
@@ -580,43 +661,54 @@ export const ClosingQaLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUr
         </div>
       )}
 
-      {/* Bottom: References & Team */}
+      {/* Bottom: Core References & Q&A + Team */}
       {closing && (
         <div className="relative z-10 flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2.5 border-t border-white/20 stagger-3 items-stretch">
-          <div className="lg:col-span-9 min-h-0 flex flex-col">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#F3D28B] mb-1 shrink-0">
-              <BookOpen className="w-3.5 h-3.5 text-[#F3D28B]" />
-              <span>Tài liệu tham khảo ({closing.references.length} nguồn)</span>
-            </div>
-            <ul
-              className={`grid gap-x-4 gap-y-0.5 text-white/90 ${
-                closing.references.length > 8
-                  ? 'grid-cols-1 sm:grid-cols-2 text-[9.5px] lg:text-[10px] leading-[1.24]'
-                  : 'grid-cols-1 text-sm leading-snug'
-              }`}
-            >
-              {closing.references.map((ref, idx) => (
-                <li key={`${idx}-${ref}`} className="break-words">
-                  <span className="text-[#F3D28B] font-mono mr-1">{idx + 1}.</span>
-                  {ref}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3 flex flex-col justify-between bg-white/[0.08] rounded-xl p-2.5 border border-white/20">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#F3D28B] mb-1">
-                <Users className="w-3.5 h-3.5 text-[#F3D28B]" />
-                <span>Nhóm thực hiện ({closing.teamMembers.length})</span>
+          <div className="lg:col-span-8 min-h-0 flex flex-col justify-between gap-2">
+            <div className="min-h-0">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#F3D28B] mb-1.5 shrink-0">
+                <BookOpen className="w-3.5 h-3.5 text-[#F3D28B]" />
+                <span>Nguồn học thuật &amp; hồ sơ cốt lõi ({closing.references.length})</span>
               </div>
-              <ul className="space-y-0.5 text-[10.5px] text-white/95 leading-snug">
-                {closing.teamMembers.map((member, idx) => (
-                  <li key={idx}>• {member}</li>
+              <ul
+                className={`grid gap-x-4 gap-y-1 text-white/90 ${
+                  closing.references.length > 6
+                    ? 'grid-cols-1 sm:grid-cols-2 text-[10.5px] lg:text-[11px] leading-snug'
+                    : 'grid-cols-1 sm:grid-cols-2 text-xs leading-snug'
+                }`}
+              >
+                {closing.references.map((ref, idx) => (
+                  <li key={`${idx}-${ref}`} className="break-words">
+                    <span className="text-[#F3D28B] font-mono mr-1">{idx + 1}.</span>
+                    {ref}
+                  </li>
                 ))}
               </ul>
             </div>
-            <p className="mt-1.5 pt-1.5 border-t border-white/20 text-[10px] text-[#F3D28B] font-mono leading-snug">
+
+            <div className="rounded-xl bg-white/[0.08] border border-[#D9A441]/40 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <span className="text-xs lg:text-[13px] font-semibold text-white">
+                Trân trọng cảm ơn TS. Nguyễn Lan Hương và Tập thể lớp — Mời đặt câu hỏi &amp; thảo luận (Q&amp;A)
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#D9A441] text-[#241D1E] font-mono text-[11px] font-extrabold uppercase tracking-wider shrink-0">
+                Q&amp;A
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 flex flex-col justify-between bg-white/[0.08] rounded-xl p-3 border border-white/20">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#F3D28B] mb-1.5">
+                <Users className="w-3.5 h-3.5 text-[#F3D28B]" />
+                <span>Nhóm 6 thực hiện ({closing.teamMembers.length} thành viên)</span>
+              </div>
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-white/95 leading-snug">
+                {closing.teamMembers.map((member, idx) => (
+                  <li key={idx} className="truncate">• {member}</li>
+                ))}
+              </ul>
+            </div>
+            <p className="mt-2 pt-1.5 border-t border-white/20 text-[10.5px] text-[#F3D28B] font-mono leading-snug">
               {closing.contactNote}
             </p>
           </div>

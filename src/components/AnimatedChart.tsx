@@ -423,6 +423,10 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
     const barH = Math.min(28, rowStep * 0.56);
     const severeNegThreshold = scale.min < 0 ? scale.min * 0.65 : -Infinity;
 
+    const hasNegative = series.values.some((v) => v < 0);
+    const unitSuffix = (series.unit ?? config.yAxisUnit) === '%' ? '%' : '';
+    const positivePalette = ['#C8102E', '#8B1122', '#C6923A', '#D9A441', '#15803D'] as const;
+
     return (
       <div data-export-chart="true" className="relative w-full">
         {editControlsBar}
@@ -475,7 +479,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                   textAnchor="middle"
                   className="fill-slate-500 text-[11px] font-mono tabular-nums"
                 >
-                  {formatViNumber(tick, 0)}
+                  {`${formatViNumber(tick, 0)}${unitSuffix}`}
                 </text>
               </g>
             );
@@ -488,17 +492,19 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
             const valX = padL + ((val - scale.min) / range) * plotW;
             const rectX = Math.min(zeroX, valX);
             const rectW = Math.max(4, Math.abs(valX - zeroX));
-            const fill =
-              val >= 0
+            const fill = hasNegative
+              ? val >= 0
                 ? '#15803D'
                 : val <= severeNegThreshold
                   ? '#C8102E'
-                  : '#D9A441';
+                  : '#D9A441'
+              : positivePalette[idx % positivePalette.length];
             const isActive = hoveredIdx === idx;
-            const formattedVal =
-              val > 0
-                ? `+${formatViNumber(animVal, decimals)}`
-                : formatViNumber(animVal, decimals);
+            const formattedVal = hasNegative
+              ? val > 0
+                ? `+${formatViNumber(animVal, decimals)}${unitSuffix}`
+                : `${formatViNumber(animVal, decimals)}${unitSuffix}`
+              : `${formatViNumber(animVal, decimals)}${unitSuffix}`;
 
             // Prevent negative value text from colliding with left axis label
             const textOnRight = val >= 0 || rectX - padL < 86;
@@ -517,7 +523,7 @@ export const AnimatedChart: React.FC<AnimatedChartProps> = ({
                     items: [
                       {
                         name: series.name,
-                        value: formatTooltipVal(val, decimals, series.unit ?? config.yAxisUnit, true),
+                        value: formatTooltipVal(val, decimals, series.unit ?? config.yAxisUnit, hasNegative),
                         color: fill,
                       },
                     ],

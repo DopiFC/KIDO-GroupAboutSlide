@@ -31,6 +31,7 @@ interface SharePermissionsModalProps {
   isSeedingCloud: boolean;
   isLocalDemoMode: boolean;
   totalSlides: number;
+  seedSlideCount?: number;
   onProvisionPasswordEditor: (params: {
     usernameOrEmail: string;
     password: string;
@@ -53,6 +54,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
   isSeedingCloud,
   isLocalDemoMode,
   totalSlides,
+  seedSlideCount = totalSlides,
   onProvisionPasswordEditor,
   onAddEditor,
   onRemoveEditor,
@@ -506,12 +508,14 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold text-[#241D1E]">
-                  Đồng bộ {totalSlides} slide chuẩn lên Cloud Firestore
+                  Đồng bộ {seedSlideCount} slide tinh gọn chuẩn lên Cloud Firestore
                 </p>
                 <p className="text-[11px] text-[#71676A] mt-0.5 leading-relaxed">
-                  {isCloudSeeded
-                    ? `Bộ slide đã được lưu trên Cloud (tách riêng từng document slide). Chỉ bấm khi muốn khôi phục lại ${totalSlides} slide gốc.`
-                    : `Khởi tạo dữ liệu ban đầu gồm ${totalSlides} slide gốc lên Firestore để cộng tác viên bắt đầu đồng bộ realtime.`}
+                  {isCloudSeeded && totalSlides !== seedSlideCount
+                    ? `Cloud hiện đang chứa ${totalSlides} slide cũ. Bấm để ghi đè sạch bằng bộ ${seedSlideCount} slide mới (giữ nguyên xác thực & danh sách phân quyền cộng tác viên).`
+                    : isCloudSeeded
+                      ? `Bộ ${seedSlideCount} slide đã đồng bộ trên Cloud (tách riêng từng document). Bấm nếu cần khôi phục lại bộ ${seedSlideCount} slide chuẩn mà không mất phân quyền.`
+                      : `Khởi tạo dữ liệu ban đầu gồm ${seedSlideCount} slide chuẩn lên Firestore để cộng tác viên bắt đầu đồng bộ realtime.`}
                 </p>
               </div>
 
@@ -538,8 +542,8 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                     {isSeedingCloud
                       ? 'Đang đồng bộ...'
                       : isCloudSeeded
-                        ? `Đồng bộ lại ${totalSlides} slide gốc`
-                        : `Khởi tạo ${totalSlides} slide lên Cloud`}
+                        ? `Nạp đè ${seedSlideCount} slide chuẩn`
+                        : `Khởi tạo ${seedSlideCount} slide lên Cloud`}
                   </span>
                 </button>
               ) : (
@@ -552,7 +556,7 @@ export const SharePermissionsModal: React.FC<SharePermissionsModalProps> = ({
                     }}
                     className="px-3 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-bold cursor-pointer"
                   >
-                    Xác nhận ghi đè
+                    Xác nhận ghi đè ({seedSlideCount} slide)
                   </button>
                   <button
                     type="button"

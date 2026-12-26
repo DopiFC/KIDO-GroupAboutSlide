@@ -1063,6 +1063,39 @@ export default function App() {
         onSanitizeAllSlides={isAdmin ? handleSanitizeAllSlides : undefined}
       />
 
+      {/* Admin-only Cloud Migration Banner when Cloud still serves an older deck length (e.g., 41/42 slides vs 18-slide seed) */}
+      {isAdmin && collab.isCloudSeeded && !collab.isLocalDemoMode && slides.length !== slidesData.length && (
+        <div className="shrink-0 bg-[#8B1122] text-white px-4 py-1.5 border-b border-[#D9A441]/60 flex flex-wrap items-center justify-between gap-2 text-xs z-30">
+          <span className="font-medium text-white/95">
+            Firebase Cloud đang giữ bản cũ ({slides.length} slide). Nạp bộ{' '}
+            <strong className="text-[#F3D28B]">{slidesData.length} slide tinh gọn</strong> mới để ghi
+            đè sạch bản cũ (giữ nguyên xác thực &amp; phân quyền cộng tác viên).
+          </span>
+          <button
+            type="button"
+            disabled={collab.isSeedingCloud}
+            onClick={async () => {
+              const ok = await collab.seedSlidesToCloud(slidesData, null, {});
+              if (ok) {
+                slidesRef.current = slidesData;
+                logoRef.current = null;
+                imagesRef.current = {};
+                currentIndexRef.current = 0;
+                setSlides(slidesData);
+                setCustomLogoUrl(null);
+                setCustomImages({});
+                setCurrentIndex(0);
+              }
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#D9A441] hover:bg-[#C6923A] disabled:opacity-60 text-[#241D1E] font-bold text-[11px] cursor-pointer shrink-0"
+          >
+            {collab.isSeedingCloud
+              ? 'Đang nạp lên Firebase...'
+              : `Nạp ${slidesData.length} slide chuẩn lên Firebase`}
+          </button>
+        </div>
+      )}
+
       {/* Primary Stage: Optional Left Slide Sorter + Slide Canvas + Optional Right Drawers */}
       <div className="flex-1 min-h-0 relative flex overflow-hidden">
         {/* Left Drag-and-Drop Slide Sorter Sidebar (Editors/Admin in Edit Mode only) */}
@@ -1222,15 +1255,21 @@ export default function App() {
           isSeedingCloud={collab.isSeedingCloud}
           isLocalDemoMode={collab.isLocalDemoMode}
           totalSlides={slides.length}
+          seedSlideCount={slidesData.length}
           onProvisionPasswordEditor={collab.provisionPasswordEditor}
           onAddEditor={collab.addAllowedEditor}
           onRemoveEditor={collab.removeAllowedEditor}
           onSeedOriginalSlides={async () => {
             const ok = await collab.seedSlidesToCloud(slidesData, null, {});
             if (ok) {
+              slidesRef.current = slidesData;
+              logoRef.current = null;
+              imagesRef.current = {};
+              currentIndexRef.current = 0;
               setSlides(slidesData);
               setCustomLogoUrl(null);
               setCustomImages({});
+              setCurrentIndex(0);
             }
             return ok;
           }}

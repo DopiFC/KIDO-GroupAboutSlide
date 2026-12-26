@@ -218,6 +218,7 @@ export interface SlideData {
     group: string;
     date: string;
     ticker: string;
+    members?: string[];
   };
   sectionMeta?: {
     chapterIndex: string;
@@ -225,6 +226,16 @@ export interface SlideData {
     sectionBadge?: string;
   };
   kpis?: KpiMetric[];
+  executiveBrief?: {
+    decisions: string[];
+    methodNote: string;
+    chapters: {
+      index: string;
+      title: string;
+      scope: string;
+      accent: 'blue' | 'orange' | 'green' | 'navy';
+    }[];
+  };
   splitMedia?: {
     imageKey: ImageAssetKey;
     imageCaption: string;
@@ -239,6 +250,12 @@ export interface SlideData {
     steps: TimelineStep[];
     footerNote?: string;
     teamList?: { name: string; mssv: string; role?: string }[];
+    formsSummary?: {
+      title: string;
+      badge: string;
+      text: string;
+      accent: 'blue' | 'orange' | 'green';
+    }[];
   };
   chart?: {
     config: ChartConfig;
@@ -267,14 +284,27 @@ export interface SlideData {
     highlights: { label: string; text: string; accent: 'blue' | 'orange' | 'green' }[];
   };
   diagram?: {
-    layoutMode?: 'wide' | 'split' | 'dual' | 'triple';
+    layoutMode?: 'wide' | 'split' | 'dual' | 'triple' | 'gallery-tabs';
     items: {
       id: string;
       imageUrl: string;
       caption: string;
       sourcePage: string;
       badge?: string;
+      group?: string;
     }[];
+    compactTable?: {
+      title: string;
+      headers: string[];
+      rows: {
+        label: string;
+        detail: string;
+        value: string;
+        pct: number;
+        alert?: boolean;
+      }[];
+      summary?: string;
+    };
     highlights: { label: string; text: string; accent: 'blue' | 'orange' | 'green' }[];
     footerNote?: string;
   };
@@ -293,6 +323,12 @@ export interface SlideData {
       category: string;
       accent: 'blue' | 'orange' | 'green';
       causes: string[];
+    }[];
+    sideNotes?: {
+      label: string;
+      badge?: string;
+      text: string;
+      accent: 'blue' | 'orange' | 'green';
     }[];
     takeaway: string;
   };

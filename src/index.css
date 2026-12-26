@@ -69,6 +69,29 @@
   scrollbar-width: none;
 }
 
+/* Native modal <dialog> scroll-containment & Lightbox backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(36, 29, 30, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+/* Accessible selected tab underline indicator (non-color-only WCAG 1.4.1) */
+[role="tab"].gallery-tab-btn {
+  position: relative;
+}
+[role="tab"].gallery-tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px 0;
+  border-block-end: 2.5px solid #D9A441;
+  border-radius: 2px;
+}
+
 /* ============================================================================
    3D Magazine Page Flip ("Lật trang tạp chí") — Default Editorial Transition
    Strictly disabled inside .edit-mode-flat, .export-static-mode & reduced-motion
