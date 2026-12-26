@@ -6,7 +6,7 @@ export {
   sanitizeSlideText,
 } from './textSanitizer';
 
-export const SLIDES_STORAGE_KEY = 'kido_bakery_qc_slides_v3_18slides';
+export const SLIDES_STORAGE_KEY = 'kido_bakery_qc_slides_v4_22slides';
 
 export const CORE_LAYOUTS: readonly SlideLayout[] = [
   'cover',

@@ -24,8 +24,12 @@ import {
 import rawFirebaseConfig from '../../firebase-applet-config.json';
 
 export const ADMIN_EMAIL = 'nhgb2605@gmail.com';
-export const DECK_ID = 'kido-bakery-qc-nhom6-v3-18slides';
+export const DECK_ID = 'kido-bakery-qc-nhom6-v4-22slides';
 export const LEGACY_DECK_ID = 'kido-bakery-qc-nhom6-v2';
+export const LEGACY_DECK_IDS = [
+  'kido-bakery-qc-nhom6-v3-18slides',
+  'kido-bakery-qc-nhom6-v2',
+] as const;
 export const DEFAULT_DECK_TITLE =
   'Quản trị Chất lượng Chuỗi Cung ứng Ngành hàng Bánh — KIDO GROUP (Nhà máy Tân Thới Hiệp · Nhóm 6)';
 

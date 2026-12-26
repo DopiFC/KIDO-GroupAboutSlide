@@ -2,10 +2,10 @@ import type { SlideData } from '../types/presentation';
 
 export const slidesPart3: SlideData[] = [
   /* ============================================================
-   * SLIDE 13 — CHƯƠNG 3: YẾU TỐ THÀNH CÔNG & 4 NGUY CƠ CỐT LÕI (~1 phút)
+   * SLIDE 16 — CHƯƠNG 3: YẾU TỐ THÀNH CÔNG & 4 NGUY CƠ CỐT LÕI (~1 phút)
    * ============================================================ */
   {
-    id: 13,
+    id: 16,
     chapterNumber: 3,
     chapterTitle: 'Chương 3. Đánh giá rủi ro và lựa chọn ưu tiên',
     layout: 'comparison-grid',
@@ -79,10 +79,39 @@ export const slidesPart3: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 14 — CHƯƠNG 4: GIẢI PHÁP 1 & 2 — TRUY XUẤT & CHỌN NCC (~1 phút)
+   * SLIDE 17 — MỞ CHƯƠNG 4: GIẢI PHÁP & TỔ CHỨC THỰC HIỆN (~10–15 giây)
    * ============================================================ */
   {
-    id: 14,
+    id: 17,
+    chapterNumber: 4,
+    chapterTitle: 'Chương 4. Giải pháp và tổ chức thực hiện',
+    layout: 'section-divider',
+    theme: 'light',
+    kicker: 'CHƯƠNG 4 · ĐỀ XUẤT CẢI TIẾN CÓ KIỂM CHỨNG & LỘ TRÌNH 90 NGÀY',
+    title: 'Giải pháp Quản trị Chất lượng và Tổ chức Thực hiện Thí điểm',
+    subtitle:
+      'Chuyển hóa 4 nguy cơ ưu tiên thành 6 giải pháp liên hoàn gắn sát hồ sơ hiện hữu tại Nhà máy Tân Thới Hiệp — thí điểm gọn trên 1 mã bánh theo PDCA, COQ và lộ trình 90 ngày.',
+    sectionMeta: {
+      chapterIndex: '04',
+      sectionBadge: '6 Giải pháp & Lộ trình 90 ngày',
+      topics: [
+        'Khởi đầu bằng truy xuất lô & Chọn NCC theo chi phí trên 1 bánh đạt',
+        'Thí điểm PDCA giảm biến động khối lượng & Gắn 5S vào chuyển mã',
+        'Chuẩn hóa khiếu nại 2 trạng thái & Đầu tư phòng ngừa theo COQ',
+        'Lộ trình thí điểm 4 giai đoạn (90 ngày) & 2 biểu mẫu kiểm chứng',
+      ],
+    },
+    speakerNotes: [
+      'Chuyển chương (~10–15 giây).',
+      'Bước vào Chương 4, nhóm chuyển toàn bộ phát hiện rủi ro thành 6 giải pháp thực thi đồng bộ kèm lộ trình thí điểm 90 ngày và 2 biểu mẫu đo kiểm trước – sau.',
+    ],
+  },
+
+  /* ============================================================
+   * SLIDE 18 — CHƯƠNG 4: GIẢI PHÁP 1 & 2 — TRUY XUẤT & CHỌN NCC (~1 phút)
+   * ============================================================ */
+  {
+    id: 18,
     chapterNumber: 4,
     chapterTitle: 'Chương 4. Giải pháp và tổ chức thực hiện',
     layout: 'comparison-grid',
@@ -161,10 +190,10 @@ export const slidesPart3: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 15 — CHƯƠNG 4: GIẢI PHÁP 3 & 4 — PDCA & 5S CHUYỂN MÃ (~1 phút)
+   * SLIDE 19 — CHƯƠNG 4: GIẢI PHÁP 3 & 4 — PDCA & 5S CHUYỂN MÃ (~1 phút)
    * ============================================================ */
   {
-    id: 15,
+    id: 19,
     chapterNumber: 4,
     chapterTitle: 'Chương 4. Giải pháp và tổ chức thực hiện',
     layout: 'comparison-grid',
@@ -243,10 +272,10 @@ export const slidesPart3: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 16 — CHƯƠNG 4: GIẢI PHÁP 5 & 6 — KHIẾU NẠI & ĐẦU TƯ COQ (~1 phút)
+   * SLIDE 20 — CHƯƠNG 4: GIẢI PHÁP 5 & 6 — KHIẾU NẠI & ĐẦU TƯ COQ (~1 phút)
    * ============================================================ */
   {
-    id: 16,
+    id: 20,
     chapterNumber: 4,
     chapterTitle: 'Chương 4. Giải pháp và tổ chức thực hiện',
     layout: 'comparison-grid',
@@ -325,10 +354,10 @@ export const slidesPart3: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 17 — CHƯƠNG 4: LỘ TRÌNH THÍ ĐIỂM 90 NGÀY & BIỂU MẪU (~1 phút)
+   * SLIDE 21 — CHƯƠNG 4: LỘ TRÌNH THÍ ĐIỂM 90 NGÀY & BIỂU MẪU (~1 phút)
    * ============================================================ */
   {
-    id: 17,
+    id: 21,
     chapterNumber: 4,
     chapterTitle: 'Chương 4. Giải pháp và tổ chức thực hiện',
     layout: 'process-timeline',
@@ -398,10 +427,10 @@ export const slidesPart3: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 18 — KẾT LUẬN, BÀI HỌC QUẢN TRỊ & CẢM ƠN (~0,5 phút)
+   * SLIDE 22 — KẾT LUẬN, BÀI HỌC QUẢN TRỊ & CẢM ƠN (~0,5 phút)
    * ============================================================ */
   {
-    id: 18,
+    id: 22,
     chapterNumber: 0,
     chapterTitle: 'Mở đầu & Tổng kết',
     layout: 'closing-qa',

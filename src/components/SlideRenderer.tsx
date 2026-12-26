@@ -232,7 +232,11 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
     );
   };
 
-  const renderBodyForSlide = (targetSlide: SlideData, isGhost: boolean) => {
+  const renderBodyForSlide = (
+    targetSlide: SlideData,
+    targetDisplayNumber: number,
+    isGhost: boolean
+  ) => {
     const noopReplace = () => {};
     const noopReset = () => {};
     const replaceFn = isGhost ? noopReplace : onReplaceImage;
@@ -253,7 +257,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
             slide={targetSlide}
             customLogoUrl={customLogoUrl}
             customImages={customImages}
-            slideNumber={displayNumber}
+            slideNumber={targetDisplayNumber}
             totalSlides={totalSlides}
           />
         );
@@ -475,7 +479,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
               targetCover || targetSection ? 'w-full h-full' : 'max-w-[1340px] mx-auto'
             }`}
           >
-            {renderBodyForSlide(targetSlide, isGhost)}
+            {renderBodyForSlide(targetSlide, targetDisplayNumber, isGhost)}
             <FreeformBlocksLayer
               slide={targetSlide}
               isEditMode={isGhost ? false : effectiveEditMode}

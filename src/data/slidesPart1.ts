@@ -133,10 +133,38 @@ export const slidesPart1: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 3 — CHƯƠNG 1: NỀN TẢNG CHẤT LƯỢNG & CHUỖI CUNG ỨNG (~1 phút)
+   * SLIDE 3 — MỞ CHƯƠNG 1: CƠ SỞ LÝ LUẬN (~10–15 giây chuyển chương)
    * ============================================================ */
   {
     id: 3,
+    chapterNumber: 1,
+    chapterTitle: 'Chương 1. Cơ sở lý luận',
+    layout: 'section-divider',
+    theme: 'light',
+    kicker: 'CHƯƠNG 1 · KHUNG LÝ THUYẾT & CHUẨN MỰC QUỐC TẾ',
+    title: 'Cơ sở lý luận về Quản trị Chất lượng Chuỗi Cung ứng Thực phẩm',
+    subtitle:
+      'Xây dựng hệ quy chiếu chuẩn từ chất lượng sản phẩm, liên thông chuỗi cung ứng và dịch vụ hậu mãi đến hệ thống an toàn thực phẩm, kiểm soát quá trình và chi phí chất lượng.',
+    sectionMeta: {
+      chapterIndex: '01',
+      sectionBadge: 'Nền tảng lý thuyết & Công cụ',
+      topics: [
+        '8 phương diện chất lượng Garvin đặt trên nền tảng An toàn thực phẩm',
+        'Quản trị chất lượng chuỗi cung ứng (SCQM) & 5 tiêu chí SERVQUAL',
+        'Chu trình PDCA, ISO 22000:2018, PRP 2025, SPC, COQ, Ishikawa & 5S',
+      ],
+    },
+    speakerNotes: [
+      'Chuyển chương (~10–15 giây).',
+      'Bước vào Chương 1, nhóm tổng hợp nhanh khung lý thuyết và chuẩn mực quốc tế làm thước đo phân tích hệ thống quản trị chất lượng của KIDO ở các phần tiếp theo.',
+    ],
+  },
+
+  /* ============================================================
+   * SLIDE 4 — CHƯƠNG 1: NỀN TẢNG CHẤT LƯỢNG & CHUỖI CUNG ỨNG (~1 phút)
+   * ============================================================ */
+  {
+    id: 4,
     chapterNumber: 1,
     chapterTitle: 'Chương 1. Cơ sở lý luận',
     layout: 'comparison-grid',
@@ -232,10 +260,10 @@ export const slidesPart1: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 4 — CHƯƠNG 1: HỆ THỐNG ATTP, KIỂM SOÁT QUÁ TRÌNH & CÔNG CỤ (~1 phút)
+   * SLIDE 5 — CHƯƠNG 1: HỆ THỐNG ATTP, KIỂM SOÁT QUÁ TRÌNH & CÔNG CỤ (~1 phút)
    * ============================================================ */
   {
-    id: 4,
+    id: 5,
     chapterNumber: 1,
     chapterTitle: 'Chương 1. Cơ sở lý luận',
     layout: 'diagram-showcase',
@@ -281,10 +309,39 @@ export const slidesPart1: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 5 — CHƯƠNG 2: TỔNG QUAN KIDO'S BAKERY & NHÀ MÁY TTH (~1 phút)
+   * SLIDE 6 — MỞ CHƯƠNG 2: THỰC TRẠNG KIDO'S BAKERY (~10–15 giây chuyển chương)
    * ============================================================ */
   {
-    id: 5,
+    id: 6,
+    chapterNumber: 2,
+    chapterTitle: "Chương 2. Quản trị chất lượng tại KIDO's Bakery",
+    layout: 'section-divider',
+    theme: 'light',
+    kicker: "CHƯƠNG 2 · HIỆN TRẠNG HỆ THỐNG TẠI NHÀ MÁY TÂN THỚI HIỆP",
+    title: "Quản trị Chất lượng trong Chuỗi Cung ứng tại KIDO's Bakery",
+    subtitle:
+      'Khảo sát toàn diện quy mô hai nhánh bánh, kiến trúc QCMS hai chiều, luồng vận hành 7 làn, định biên nhân sự QA/QC, thực hành 5S – tài liệu ATTP và 4 chỉ tiêu chất lượng hiện hành.',
+    sectionMeta: {
+      chapterIndex: '02',
+      sectionBadge: 'Nhà máy Tân Thới Hiệp',
+      topics: [
+        "Quy mô KIDO's Bakery, Thọ Phát & Cơ cấu sản phẩm từ bột",
+        'Mô hình QCMS hai chiều & Phân định nhiệm vụ QA – QC',
+        'Sơ đồ vận hành 7 làn, 4 khâu truy xuất & Định biên 14/16',
+        'Thực hành 5S, Tháp tài liệu ATTP – DMS & 4 chỉ tiêu chất lượng',
+      ],
+    },
+    speakerNotes: [
+      'Chuyển chương (~10–15 giây).',
+      "Sang Chương 2, nhóm đi vào bức tranh thực trạng hệ thống quản trị chất lượng tại KIDO's Bakery và Nhà máy Tân Thới Hiệp dựa trên toàn bộ sơ đồ và hồ sơ công bố.",
+    ],
+  },
+
+  /* ============================================================
+   * SLIDE 7 — CHƯƠNG 2: TỔNG QUAN KIDO'S BAKERY & NHÀ MÁY TTH (~1 phút)
+   * ============================================================ */
+  {
+    id: 7,
     chapterNumber: 2,
     chapterTitle: "Chương 2. Quản trị chất lượng tại KIDO's Bakery",
     layout: 'data-chart',
@@ -334,16 +391,16 @@ export const slidesPart1: SlideData[] = [
     },
     speakerNotes: [
       'Thời lượng gợi ý: ~1 phút.',
-      'Sang Chương 2 về thực trạng tại KIDO: doanh nghiệp thành lập năm 1993, trở lại ngành bánh tháng 10/2021 và mua chi phối 51% Thọ Phát năm 2023. Doanh thu thuần 2025 đạt 9.054 tỷ đồng (+8,7%), nhưng dầu ăn vẫn chiếm trên 80%, buộc ngành bánh phải tối ưu ngân sách chất lượng rất chặt.',
+      'Mở đầu Chương 2: KIDO thành lập năm 1993, trở lại ngành bánh tháng 10/2021 và mua chi phối 51% Thọ Phát năm 2023. Doanh thu thuần 2025 đạt 9.054 tỷ đồng (+8,7%), nhưng dầu ăn vẫn chiếm trên 80%, buộc ngành bánh phải tối ưu ngân sách chất lượng rất chặt.',
       "Mạng lưới hai nhánh gồm KIDO's Bakery hướng tới ~450.000 điểm bán, Thọ Phát trên 10.000 điểm bán và 300 cửa hàng miniBAO, tận dụng chuỗi lạnh 0–5°C giúp bánh giò tăng hạn dùng từ 20 lên 30 ngày. Nhà máy Tân Thới Hiệp đạt 19.044 tấn/năm, cơ cấu dẫn đầu là bánh mì 46% và Dorayaki 38%, Trung thu 9%, bông lan 8% (giữ nguyên tổng công bố 101%).",
     ],
   },
 
   /* ============================================================
-   * SLIDE 6 — CHƯƠNG 2: MÔ HÌNH QCMS & TRÁCH NHIỆM QA/QC (~1 phút)
+   * SLIDE 8 — CHƯƠNG 2: MÔ HÌNH QCMS & TRÁCH NHIỆM QA/QC (~1 phút)
    * ============================================================ */
   {
-    id: 6,
+    id: 8,
     chapterNumber: 2,
     chapterTitle: "Chương 2. Quản trị chất lượng tại KIDO's Bakery",
     layout: 'diagram-showcase',

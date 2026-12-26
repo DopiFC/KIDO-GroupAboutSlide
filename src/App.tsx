@@ -326,7 +326,8 @@ export default function App() {
       );
       const isContentEditableTarget = Boolean(
         target &&
-          (target.isContentEditable || target.closest('[contenteditable="true"]'))
+          (target.isContentEditable ||
+            (typeof target.closest === 'function' && target.closest('[contenteditable="true"]')))
       );
 
       // Ctrl/Cmd + Z (Undo) & Ctrl/Cmd + Y / Ctrl/Cmd + Shift + Z (Redo)

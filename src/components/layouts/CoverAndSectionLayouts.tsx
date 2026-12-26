@@ -4,8 +4,6 @@ import {
   BarChart3,
   BookOpen,
   Calendar,
-  Clock,
-  FileText,
   ImagePlus,
   PieChart,
   Sparkles,
@@ -407,146 +405,289 @@ export const CoverLayout: React.FC<LayoutBaseProps> = ({ slide, customLogoUrl, c
   );
 };
 
+const CHAPTER_MILESTONES = [
+  { num: 1, code: '01', short: 'Cơ sở lý luận' },
+  { num: 2, code: '02', short: "KIDO's Bakery" },
+  { num: 3, code: '03', short: 'Rủi ro & Ưu tiên' },
+  { num: 4, code: '04', short: 'Giải pháp 90 ngày' },
+] as const;
+
+const ROADMAP_ACCENTS = [
+  { top: '#8B1122', badgeBg: '#FCE8EC', badgeText: '#8B1122', border: '#E8CDD1' },
+  { top: '#C8102E', badgeBg: '#FEF0F2', badgeText: '#C8102E', border: '#EED2D7' },
+  { top: '#C6923A', badgeBg: '#FBF4E5', badgeText: '#8D6117', border: '#EADBB9' },
+  { top: '#5D101D', badgeBg: '#F4E8EA', badgeText: '#5D101D', border: '#DFC7CB' },
+] as const;
+
 export const SectionDividerLayout: React.FC<LayoutBaseProps> = ({
   slide,
-  customImages,
+  customLogoUrl,
   slideNumber = 1,
   totalSlides = 1,
 }) => {
   const ctx = useCanvasEditor();
   const meta = slide.sectionMeta;
-  const backdropUrl = resolveBackdropUrl(slide, customImages);
+  const activeChapter = Math.max(1, Math.min(4, slide.chapterNumber || 1));
+  const chapterCode = meta?.chapterIndex ?? String(activeChapter).padStart(2, '0');
+  const topics = meta?.topics ?? [];
   const progressPercent = Math.max(
     1,
     Math.min(100, Math.round((slideNumber / Math.max(1, totalSlides)) * 100))
   );
 
-  return (
-    <div className="relative min-h-full lg:h-full w-full grid grid-cols-1 lg:grid-cols-12 overflow-x-hidden lg:overflow-hidden bg-white text-[#241D1E]">
-      {/* Bottom Corporate Wave & Skyline Watermark */}
-      <CorporateWaveBackdrop />
+  const gridColsClass =
+    topics.length <= 3
+      ? 'grid-cols-1 sm:grid-cols-3'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
 
-      {/* Left Content Zone (7 Columns — Matches Reference Mockup Structure) */}
-      <div className="relative z-10 lg:col-span-7 flex flex-col justify-between px-6 sm:px-10 lg:pl-14 lg:pr-6 py-6 sm:py-8 lg:py-9">
-        {/* Top Chapter Number Card + Vertical Divider + Chapter Label */}
+  return (
+    <div className="chapter-opener-stage relative min-h-full lg:h-full w-full flex flex-col justify-between bg-[#FDFBF8] text-[#241D1E] overflow-x-hidden lg:overflow-clip">
+      {/* Signature Hardcover Left Vertical Wine Spine */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-2 sm:w-2.5 z-20"
+        style={{
+          background: 'linear-gradient(180deg, #8B1122 0%, #C8102E 62%, #C6923A 100%)',
+        }}
+      />
+
+      {/* Subtle Warm Architectural Paper Frame */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-2.5 right-2.5 left-4 sm:left-5 rounded-2xl border border-[#E7DCD0]/90 z-0"
+      />
+
+      {/* Top Editorial Masthead Strip: Official KIDO Logo + 4-Chapter Stepper + Slide Counter */}
+      <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 pl-7 sm:pl-10 pr-6 sm:pr-9 pt-4 pb-3 border-b border-[#E7DCD0] shrink-0 stagger-1">
+        <div className="flex items-center gap-3 min-w-0">
+          <FptLogo customLogoUrl={customLogoUrl} size="sm" onDark={false} />
+          <span className="hidden sm:inline-block h-5 w-px bg-[#DFD3C5]" aria-hidden="true" />
+          <nav
+            aria-label="Tiến trình 4 chương báo cáo"
+            className="hidden md:flex items-center gap-1.5"
+          >
+            {CHAPTER_MILESTONES.map((step) => {
+              const isActive = step.num === activeChapter;
+              const isPast = step.num < activeChapter;
+              return (
+                <span
+                  key={step.num}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] transition-all ${
+                    isActive
+                      ? 'bg-[#8B1122] text-[#F9E7BE] font-bold shadow-xs'
+                      : isPast
+                        ? 'bg-[#F5E9D3] text-[#7D5717] font-semibold'
+                        : 'bg-[#F3EDE6] text-[#8A7D79] font-medium'
+                  }`}
+                >
+                  <span className="font-mono text-[10px] tabular-nums">{step.code}</span>
+                  {isActive && <span className="whitespace-nowrap">{step.short}</span>}
+                </span>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="flex items-center gap-2.5 shrink-0">
+          {meta?.sectionBadge && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF4E5] border border-[#E4CE9C] text-[#8B1122] text-[11px] font-bold tracking-[0.02em]">
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#C6923A] shrink-0" aria-hidden="true" />
+              <EditableText
+                as="span"
+                styleKey="sec-badge"
+                value={meta.sectionBadge}
+                onCommit={(sectionBadge) =>
+                  ctx?.onUpdateSlide({ ...slide, sectionMeta: { ...meta, sectionBadge } })
+                }
+              />
+            </span>
+          )}
+          <span className="px-2.5 py-1 rounded-full bg-white border border-[#E7DCD0] font-mono text-[11px] font-bold text-[#8B1122] tabular-nums">
+            {String(slideNumber).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+          </span>
+        </div>
+      </header>
+
+      {/* Center Editorial Spread: Left Deep-Wine Serif Plinth + Right Typography Stage */}
+      <div className="relative z-10 flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 items-stretch gap-5 lg:gap-7 pl-7 sm:pl-10 pr-6 sm:pr-9 py-4 lg:py-5">
+        {/* Left Wine-Crimson Numeral Monolith (Cols 1-4) */}
         <DraggableResizableBox
-          blockId="section-left"
-          label="Tiêu đề chương"
-          className="flex flex-col gap-5 my-auto stagger-1"
+          blockId="section-plinth"
+          label="Khối số chương"
+          className="lg:col-span-4 flex stagger-1"
         >
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FCE8EC] border border-[#C8102E]/12 shadow-xs shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-white/85 flex items-center justify-center text-[#C8102E] shadow-2xs">
-                <FileText className="w-5 h-5" />
-              </div>
-              <span className="font-extrabold text-3xl lg:text-[42px] leading-none text-[#C8102E] tabular-nums select-none">
-                {meta?.chapterIndex ?? String(slide.chapterNumber || 1).padStart(2, '0')}
+          <div
+            className="relative w-full rounded-2xl overflow-clip flex flex-col justify-between p-5 lg:p-6 text-white shadow-[0_18px_38px_-18px_rgba(91,10,22,0.45)]"
+            style={{
+              background:
+                'linear-gradient(155deg, #9A1427 0%, #7C0E1F 52%, #530814 100%)',
+            }}
+          >
+            {/* Inner Gold Editorial Double Hairline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#D9A441]/35"
+            />
+
+            {/* Architectural Concentric Filigree Watermark */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 280 280"
+              className="pointer-events-none absolute -right-12 -bottom-12 w-56 h-56 opacity-[0.14]"
+              fill="none"
+            >
+              <circle cx="140" cy="140" r="126" stroke="#F5D791" strokeWidth="1.2" />
+              <circle cx="140" cy="140" r="96" stroke="#F5D791" strokeWidth="1" strokeDasharray="5 5" />
+              <circle cx="140" cy="140" r="66" stroke="#F5D791" strokeWidth="1.2" />
+              <path d="M140 14 L140 266 M14 140 L266 140" stroke="#F5D791" strokeWidth="0.7" />
+            </svg>
+
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#F5D791]">
+                <span className="h-[1.5px] w-4 bg-[#D9A441]" aria-hidden="true" />
+                PHẦN CHUYÊN ĐỀ
+              </span>
+              <span className="font-mono text-[10.5px] font-semibold text-white/75 tabular-nums">
+                {activeChapter} / 4
               </span>
             </div>
 
-            <span className="hidden sm:inline-block h-12 w-[1.5px] bg-[#E9E2E3]" aria-hidden="true" />
+            {/* Monumental Playfair Display Chapter Numeral */}
+            <div className="relative z-10 my-auto py-2">
+              <p
+                className="chapter-numeral-fluid font-bold tabular-nums select-none bg-clip-text text-transparent"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(160deg, #FFF3CE 0%, #E7BC66 52%, #C6923A 100%)',
+                }}
+              >
+                {chapterCode}
+              </p>
+              <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80">
+                Chương {activeChapter} · KIDO&apos;s Bakery
+              </p>
+            </div>
 
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <EditableText
-                as="p"
-                styleKey="kicker"
-                value={slide.kicker}
-                onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
-                className="text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.04em] text-[#241D1E] leading-snug"
-              />
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FCE8EC] text-[#C8102E] text-[11px] font-semibold">
-                  <Clock className="w-3 h-3" />
-                  <span>
-                    {meta?.sectionBadge || `Chương ${slide.chapterNumber} · KIDO's Bakery`}
-                  </span>
-                </span>
+            {/* Subtle Deck Progress Bar Nested Inside Plinth Footer */}
+            <div className="relative z-10 pt-3 border-t border-white/15">
+              <div className="flex items-center justify-between text-[10px] font-semibold text-[#F5D791]/90 mb-1.5">
+                <span className="uppercase tracking-[0.1em]">Tiến trình báo cáo</span>
+                <span className="font-mono tabular-nums">{progressPercent}%</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-white/15 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#E4BA63] to-[#FFF0C2] transition-all duration-300"
+                  style={{ width: `${progressPercent}%` }}
+                />
               </div>
             </div>
           </div>
-
-          {/* Monumental Bold Modern Title */}
-          <div>
-            <EditableText
-              as="h2"
-              styleKey="title"
-              value={slide.title}
-              onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
-              className="font-extrabold text-2xl sm:text-3xl lg:text-[38px] xl:text-[44px] leading-[1.14] tracking-[-0.02em] text-[#241D1E]"
-            />
-
-            {/* Signature Dual Red + Gold Horizontal Bar */}
-            <div className="mt-4 mb-4 flex items-center gap-2.5" aria-hidden="true">
-              <span className="h-[4px] w-20 rounded-full bg-[#C8102E]" />
-              <span className="h-[4px] w-24 rounded-full bg-[#D9A441]" />
-            </div>
-
-            {slide.subtitle && (
-              <EditableText
-                as="p"
-                styleKey="subtitle"
-                value={slide.subtitle}
-                onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
-                className="text-sm sm:text-[15.5px] lg:text-[16.5px] text-[#71676A] leading-relaxed max-w-xl"
-              />
-            )}
-          </div>
-
-          {/* Chapter Focus Roadmap (Clean Compact Cards) */}
-          {meta && meta.topics.length > 0 && (
-            <DraggableResizableBox
-              blockId="section-roadmap"
-              label="Lộ trình chương"
-              className="stagger-2"
-            >
-              <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-2xl">
-                {meta.topics.map((topic, idx) => (
-                  <li
-                    key={`${topic}-${idx}`}
-                    className="flex items-start gap-2.5 px-3 py-2 rounded-xl bg-[#F8F7F7]/90 border border-[#E9E2E3] text-xs sm:text-[13px] leading-snug text-[#241D1E]"
-                  >
-                    <span className="mt-0.5 w-6 h-6 rounded-lg bg-[#FCE8EC] text-[#C8102E] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums">
-                      0{idx + 1}
-                    </span>
-                    <EditableText
-                      as="span"
-                      styleKey={`sec-topic-${idx}`}
-                      value={topic}
-                      onCommit={(val) => {
-                        const topics = meta.topics.map((t, i) => (i === idx ? val : t));
-                        ctx?.onUpdateSlide({ ...slide, sectionMeta: { ...meta, topics } });
-                      }}
-                      className="font-medium text-[#241D1E]"
-                    />
-                  </li>
-                ))}
-              </ol>
-            </DraggableResizableBox>
-          )}
         </DraggableResizableBox>
 
-        {/* Bottom Deck Progress Bar (Exact Mockup Detail — Real Progress %) */}
-        <div className="pt-4 pb-4 flex items-center gap-3.5 max-w-md stagger-3 shrink-0">
-          <div className="flex-1 h-2 rounded-full bg-[#E9E2E3] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#C8102E] transition-all duration-300"
-              style={{ width: `${progressPercent}%` }}
+        {/* Right Editorial Serif Headline Stage (Cols 5-12) */}
+        <DraggableResizableBox
+          blockId="section-left"
+          label="Tiêu đề chương"
+          className="lg:col-span-8 flex flex-col justify-center min-w-0 py-1 stagger-2"
+        >
+          <div className="flex items-center gap-2.5 mb-2.5">
+            <span className="h-[2px] w-8 rounded-full bg-[#C6923A] shrink-0" aria-hidden="true" />
+            <EditableText
+              as="p"
+              styleKey="kicker"
+              value={slide.kicker}
+              onCommit={(kicker) => ctx?.onUpdateSlide({ ...slide, kicker })}
+              className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.13em] text-[#8B1122]"
             />
           </div>
-          <span className="font-mono text-sm font-extrabold text-[#241D1E] tabular-nums shrink-0">
-            {progressPercent}%
-          </span>
-        </div>
+
+          <EditableText
+            as="h2"
+            styleKey="title"
+            value={slide.title}
+            onCommit={(title) => ctx?.onUpdateSlide({ ...slide, title })}
+            className="chapter-title-fluid font-bold text-[#241D1E]"
+          />
+
+          {/* Signature Ornamental Gold & Crimson Editorial Rule */}
+          <div className="my-3.5 flex items-center gap-2" aria-hidden="true">
+            <span className="h-[3px] w-14 rounded-full bg-[#C8102E]" />
+            <span className="w-2 h-2 rotate-45 bg-[#C6923A]" />
+            <span className="h-[1.5px] w-24 rounded-full bg-[#D9A441]/70" />
+          </div>
+
+          {slide.subtitle && (
+            <EditableText
+              as="p"
+              styleKey="subtitle"
+              value={slide.subtitle}
+              onCommit={(subtitle) => ctx?.onUpdateSlide({ ...slide, subtitle })}
+              className="chapter-subtitle-fluid text-[#5A4F4D]"
+            />
+          )}
+        </DraggableResizableBox>
       </div>
 
-      {/* Right Curved Red Swoosh Photo Showcase (5 Columns) */}
-      <div className="relative z-10 lg:col-span-5 h-full">
-        <CurvedHeroVisualPanel
-          imageUrl={backdropUrl}
-          alt={slide.title}
-          caption={`KIDO's Bakery · ${slide.chapterTitle}`}
-        />
-      </div>
+      {/* Bottom Full-Width Horizontal Chapter Roadmap Ribbon (Subgrid Aligned) */}
+      {meta && topics.length > 0 && (
+        <DraggableResizableBox
+          blockId="section-roadmap"
+          label="Lộ trình chương"
+          className="relative z-10 pl-7 sm:pl-10 pr-6 sm:pr-9 pt-3 pb-4 border-t border-[#E7DCD0] bg-[#F7F1E8]/75 shrink-0 stagger-3"
+        >
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <span className="inline-flex items-center gap-2 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#8B1122]">
+              <span className="w-2 h-2 rounded-xs bg-[#C6923A]" aria-hidden="true" />
+              Lộ trình trọng tâm chương
+            </span>
+            <span className="font-mono text-[10.5px] font-semibold text-[#71676A] tabular-nums">
+              {topics.length} nội dung chính
+            </span>
+          </div>
+
+          <ol className={`chapter-roadmap-grid ${gridColsClass}`}>
+            {topics.map((topic, idx) => {
+              const palette = ROADMAP_ACCENTS[idx % ROADMAP_ACCENTS.length];
+              return (
+                <li
+                  key={`${topic}-${idx}`}
+                  className="chapter-roadmap-card relative rounded-xl bg-white px-3.5 py-2.5 shadow-[0_3px_12px_rgba(36,29,30,0.04)] overflow-clip"
+                  style={{
+                    border: `1px solid ${palette.border}`,
+                    borderTop: `3px solid ${palette.top}`,
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="inline-flex items-center justify-center px-2 py-0.5 rounded-md font-editorial-serif text-xs font-bold tabular-nums"
+                      style={{
+                        backgroundColor: palette.badgeBg,
+                        color: palette.badgeText,
+                      }}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="h-px flex-1 bg-[#EDE4D9]"
+                    />
+                  </div>
+                  <EditableText
+                    as="p"
+                    styleKey={`sec-topic-${idx}`}
+                    value={topic}
+                    onCommit={(val) => {
+                      const nextTopics = topics.map((t, i) => (i === idx ? val : t));
+                      ctx?.onUpdateSlide({ ...slide, sectionMeta: { ...meta, topics: nextTopics } });
+                    }}
+                    className="text-xs lg:text-[12.5px] font-semibold leading-snug text-[#241D1E]"
+                  />
+                </li>
+              );
+            })}
+          </ol>
+        </DraggableResizableBox>
+      )}
     </div>
   );
 };

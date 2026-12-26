@@ -31,7 +31,7 @@ import {
   DEFAULT_DECK_TITLE,
   getProvisionerAuth,
   isFirebaseConfigured,
-  LEGACY_DECK_ID,
+  LEGACY_DECK_IDS,
   testFirestoreConnection,
 } from './config';
 import { logFirestoreError, OperationType } from './errorHandler';
@@ -1184,12 +1184,13 @@ export function useCollaborativeDeck({
           await batch.commit();
         }
 
-        // 4. Dọn sạch bản 41/42 slide cũ tại LEGACY_DECK_ID (nếu tồn tại) — tuyệt đối không chạm allowed_editors hay Auth
-        if (LEGACY_DECK_ID && (LEGACY_DECK_ID as string) !== (DECK_ID as string)) {
+        // 4. Dọn sạch các bản slide cũ (v3-18slides / v2) — tuyệt đối không chạm allowed_editors hay Auth
+        for (const legacyDeckId of LEGACY_DECK_IDS) {
+          if (!legacyDeckId || (legacyDeckId as string) === (DECK_ID as string)) continue;
           try {
             const legacySnap = await getDocs(
               query(
-                collection(firestore, 'presentations', LEGACY_DECK_ID, 'slides'),
+                collection(firestore, 'presentations', legacyDeckId, 'slides'),
                 where('isPublic', '==', true),
                 limit(150)
               )
@@ -1199,7 +1200,7 @@ export function useCollaborativeDeck({
               for (let i = 0; i < legacyIds.length; i += SEED_BATCH_CHUNK_SIZE) {
                 const batch = writeBatch(firestore);
                 for (const oldId of legacyIds.slice(i, i + SEED_BATCH_CHUNK_SIZE)) {
-                  batch.delete(doc(firestore, 'presentations', LEGACY_DECK_ID, 'slides', oldId));
+                  batch.delete(doc(firestore, 'presentations', legacyDeckId, 'slides', oldId));
                 }
                 await batch.commit();
               }

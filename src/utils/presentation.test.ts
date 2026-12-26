@@ -21,13 +21,39 @@ import {
 } from './smartSlideEngine';
 import { slidesData } from '../data/slidesData';
 
-test('slidesData provides the complete 18-slide KIDO Nhóm 6 presentation for 17 minutes matching the PDF with zero FPT or raw-reference leakage', () => {
+test('slidesData provides the complete 22-slide KIDO Nhóm 6 presentation (18 core slides + 4 chapter openers) matching the PDF with zero FPT or raw-reference leakage', () => {
   const report = validateDeckIntegrity(slidesData);
-  assert.equal(report.totalSlides, 18, 'Refined KIDO Nhóm 6 deck must contain exactly 18 slides');
+  assert.equal(
+    report.totalSlides,
+    22,
+    'KIDO Nhóm 6 deck must contain exactly 22 slides (18 core content + 4 chapter openers)'
+  );
   assert.equal(report.darkSlideCount, 1, 'Expected 1 dark slide (closing slide)');
   assert.ok(report.lightRatio >= 0.9, 'Expected >= 90% light slides for KIDO FMCG Tinh Hoa design');
   assert.deepEqual(report.chaptersPresent, [1, 2, 3, 4], 'All 4 chapters from PDF must be present');
   assert.equal(report.isValid, true, `Validation errors: ${report.errors.join('; ')}`);
+
+  // Verify all 4 chapter opening slides (section-divider) exist before Chapters 1, 2, 3, 4
+  const sectionOpeners = slidesData.filter((s) => s.layout === 'section-divider');
+  assert.equal(sectionOpeners.length, 4, 'Deck must retain all 4 chapter opening slides');
+  assert.deepEqual(
+    sectionOpeners.map((s) => ({
+      id: s.id,
+      ch: s.chapterNumber,
+      idx: s.sectionMeta?.chapterIndex,
+      theme: s.theme,
+    })),
+    [
+      { id: 3, ch: 1, idx: '01', theme: 'light' },
+      { id: 6, ch: 2, idx: '02', theme: 'light' },
+      { id: 13, ch: 3, idx: '03', theme: 'light' },
+      { id: 17, ch: 4, idx: '04', theme: 'light' },
+    ],
+    'Each chapter must open with a redesigned light editorial section-divider slide'
+  );
+  for (const opener of sectionOpeners) {
+    assert.ok((opener.sectionMeta?.topics.length ?? 0) >= 3, `Chapter ${opener.chapterNumber} opener must list at least 3 roadmap topics`);
+  }
 
   // Slide 1 — Cover metadata
   assert.equal(slidesData[0].id, 1);
@@ -39,14 +65,14 @@ test('slidesData provides the complete 18-slide KIDO Nhóm 6 presentation for 17
   assert.equal(slidesData[0].coverMeta?.instructor, 'TS. Nguyễn Lan Hương');
   assert.equal(slidesData[0].coverMeta?.members?.length, 6, 'Cover must list all 6 Nhóm 6 members');
 
-  // Slide 5 — Interactive horizontal bar chart (46 / 38 / 9 / 8, total 101%)
-  const chartSlide = slidesData[4];
+  // Slide 7 — Interactive horizontal bar chart (46 / 38 / 9 / 8, total 101%)
+  const chartSlide = slidesData[6];
   assert.equal(chartSlide.layout, 'data-chart');
   assert.equal(chartSlide.chart?.config.kind, 'horizontal-bar');
   assert.deepEqual(chartSlide.chart?.config.series[0]?.values, [46, 38, 9, 8]);
 
-  // Slide 11 — Ishikawa Fishbone diagram (6 branches) + sideNotes
-  const ishikawaSlide = slidesData[10];
+  // Slide 14 — Ishikawa Fishbone diagram (6 branches) + sideNotes
+  const ishikawaSlide = slidesData[13];
   assert.equal(ishikawaSlide.layout, 'ishikawa-fishbone');
   assert.ok(ishikawaSlide.ishikawa, 'Must include dedicated Ishikawa Fishbone slide');
   assert.equal(ishikawaSlide.ishikawa.topBranches.length, 3);
@@ -75,14 +101,14 @@ test('slidesData provides the complete 18-slide KIDO Nhóm 6 presentation for 17
     assert.ok(diagramUrls.includes(requiredImg), `Missing required PDF figure: ${requiredImg}`);
   }
 
-  // Slide 17 — 90-Day Pilot Timeline + 2 operational forms
-  const pilotSlide = slidesData[16];
+  // Slide 21 — 90-Day Pilot Timeline + 2 operational forms
+  const pilotSlide = slidesData[20];
   assert.equal(pilotSlide.layout, 'process-timeline');
   assert.equal(pilotSlide.timeline?.steps.length, 4);
   assert.equal(pilotSlide.timeline?.formsSummary?.length, 2);
 
-  // Slide 18 — Closing slide with 4 management lessons and 6 Nhóm 6 members
-  const closingSlide = slidesData[17];
+  // Slide 22 — Closing slide with 4 management lessons and 6 Nhóm 6 members
+  const closingSlide = slidesData[21];
   assert.equal(closingSlide.layout, 'closing-qa');
   assert.equal(closingSlide.closing?.actionPillars.length, 4);
   assert.equal(closingSlide.closing?.teamMembers.length, 6);
@@ -1035,7 +1061,7 @@ test('Viewer real-time sync accepts all Admin/Editor edits immediately, merges f
   assert.equal(resolvePreservedSlideIndex(viewerSlides, [], 2), 0);
 });
 
-test('FMCG Tinh Hoa text sanitizer strips 100% of raw PDF/table/figure references across all 18 slides while preserving verified KIDO figures', async () => {
+test('FMCG Tinh Hoa text sanitizer strips 100% of raw PDF/table/figure references across all 22 slides while preserving verified KIDO figures', async () => {
   const { INITIAL_DECK_SANITIZE_STATS } = await import('../data/slidesData');
   const {
     RAW_SOURCE_REFERENCE_REGEX,
@@ -1065,12 +1091,12 @@ test('FMCG Tinh Hoa text sanitizer strips 100% of raw PDF/table/figure reference
     'Giữ nguyên 19.044 nhân sự và tỷ lệ đạt 14/16 tiêu chí (101% kế hoạch)'
   );
 
-  // 2. Clean 18-slide seed deck starts with 0 raw reference tokens
-  assert.equal(slidesData.length, 18);
+  // 2. Clean 22-slide seed deck starts with 0 raw reference tokens
+  assert.equal(slidesData.length, 22);
   assert.equal(
     INITIAL_DECK_SANITIZE_STATS.totalRemoved,
     0,
-    `18-slide seed must be authored 100% clean, got ${INITIAL_DECK_SANITIZE_STATS.totalRemoved} removed`
+    `22-slide seed must be authored 100% clean, got ${INITIAL_DECK_SANITIZE_STATS.totalRemoved} removed`
   );
 
   // 3. Re-sanitizing the exported slidesData must be idempotent with 0 remaining leaks

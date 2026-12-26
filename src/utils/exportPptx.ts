@@ -661,121 +661,412 @@ function renderSectionDividerSlide(
   pptxSlide: PptxGenJS.Slide,
   slide: SlideData,
   totalSlides: number,
-  customLogoUrl?: string | null
+  customLogoUrl?: string | null,
+  slideNumber?: number
 ): void {
-  pptxSlide.background = { color: KIDO_DARK };
-  addInnerHeaderAndTitle(pptxSlide, slide, totalSlides, customLogoUrl);
-
   const meta = slide.sectionMeta;
-  pptxSlide.addText(meta?.chapterIndex ?? `0${slide.chapterNumber}`, {
-    x: 0.65,
-    y: 1.3,
-    w: 3.2,
-    h: 1.3,
+  const activeChapter = Math.max(1, Math.min(4, slide.chapterNumber || 1));
+  const chapterCode = meta?.chapterIndex ?? String(activeChapter).padStart(2, '0');
+  const displayNum = slideNumber ?? slide.id;
+  const progressPercent = Math.max(
+    1,
+    Math.min(100, Math.round((displayNum / Math.max(1, totalSlides)) * 100))
+  );
+
+  // Warm Porcelain Ivory Background
+  pptxSlide.background = { color: KIDO_IVORY };
+
+  // Signature Hardcover Left Vertical Wine Spine
+  pptxSlide.addShape('rect', {
+    x: 0,
+    y: 0,
+    w: 0.22,
+    h: 7.5,
+    fill: { color: FPT_NAVY },
+    line: { width: 0 },
+  });
+  pptxSlide.addShape('rect', {
+    x: 0,
+    y: 4.8,
+    w: 0.22,
+    h: 2.7,
+    fill: { color: FPT_ORANGE },
+    line: { width: 0 },
+  });
+
+  // Outer Editorial Hairline Frame
+  pptxSlide.addShape('roundRect', {
+    x: 0.42,
+    y: 0.25,
+    w: 12.66,
+    h: 7.0,
+    rectRadius: 0.14,
+    fill: { color: KIDO_IVORY },
+    line: { color: 'E7DCD0', width: 1 },
+  });
+
+  // Top Masthead Strip (KIDO Brand + 4-Chapter Stepper + Scope Badge + Slide Counter)
+  if (customLogoUrl) {
+    try {
+      pptxSlide.addImage({
+        data: customLogoUrl,
+        x: 0.68,
+        y: 0.42,
+        w: 0.92,
+        h: 0.4,
+      });
+    } catch {
+      pptxSlide.addText("KIDO's Bakery", {
+        x: 0.68,
+        y: 0.44,
+        w: 1.5,
+        h: 0.34,
+        fontFace: FONT_FACE,
+        fontSize: 12,
+        bold: true,
+        color: FPT_NAVY,
+      });
+    }
+  } else {
+    pptxSlide.addText("KIDO GROUP · KIDO's Bakery", {
+      x: 0.68,
+      y: 0.44,
+      w: 2.5,
+      h: 0.34,
+      fontFace: FONT_FACE,
+      fontSize: 11,
+      bold: true,
+      color: FPT_NAVY,
+    });
+  }
+
+  // 4-Chapter Stepper Pills
+  const stepStartX = customLogoUrl ? 1.85 : 3.35;
+  const chapterLabels = ['01', '02', '03', '04'];
+  chapterLabels.forEach((code, idx) => {
+    const chNum = idx + 1;
+    const isActive = chNum === activeChapter;
+    const isPast = chNum < activeChapter;
+    const px = stepStartX + idx * 0.68;
+    pptxSlide.addShape('roundRect', {
+      x: px,
+      y: 0.47,
+      w: 0.56,
+      h: 0.28,
+      rectRadius: 0.14,
+      fill: { color: isActive ? FPT_NAVY : isPast ? 'F5E9D3' : 'F3EDE6' },
+      line: { width: 0 },
+    });
+    pptxSlide.addText(code, {
+      x: px,
+      y: 0.47,
+      w: 0.56,
+      h: 0.28,
+      align: 'center',
+      valign: 'middle',
+      fontFace: FONT_FACE,
+      fontSize: 9,
+      bold: isActive || isPast,
+      color: isActive ? 'F9E7BE' : isPast ? '7D5717' : '8A7D79',
+      margin: 0,
+    });
+  });
+
+  if (meta?.sectionBadge) {
+    pptxSlide.addShape('roundRect', {
+      x: 8.65,
+      y: 0.44,
+      w: 3.15,
+      h: 0.34,
+      rectRadius: 0.16,
+      fill: { color: 'FBF4E5' },
+      line: { color: 'E4CE9C', width: 0.8 },
+    });
+    pptxSlide.addText(meta.sectionBadge, {
+      x: 8.75,
+      y: 0.46,
+      w: 2.95,
+      h: 0.3,
+      align: 'center',
+      valign: 'middle',
+      fontFace: FONT_FACE,
+      fontSize: 9.5,
+      bold: true,
+      color: FPT_NAVY,
+      margin: 0,
+    });
+  }
+
+  pptxSlide.addShape('roundRect', {
+    x: 11.92,
+    y: 0.44,
+    w: 0.92,
+    h: 0.34,
+    rectRadius: 0.16,
+    fill: { color: WHITE },
+    line: { color: 'E7DCD0', width: 0.8 },
+  });
+  pptxSlide.addText(
+    `${String(displayNum).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`,
+    {
+      x: 11.92,
+      y: 0.45,
+      w: 0.92,
+      h: 0.32,
+      align: 'center',
+      valign: 'middle',
+      fontFace: FONT_FACE,
+      fontSize: 9.5,
+      bold: true,
+      color: FPT_NAVY,
+      margin: 0,
+    }
+  );
+
+  // Masthead Hairline Rule
+  pptxSlide.addShape('rect', {
+    x: 0.42,
+    y: 0.95,
+    w: 12.66,
+    h: 0.015,
+    fill: { color: 'E7DCD0' },
+    line: { width: 0 },
+  });
+
+  // Left Deep-Wine Numeral Monolith (x: 0.68..4.48, y: 1.22..4.68)
+  pptxSlide.addShape('roundRect', {
+    x: 0.68,
+    y: 1.22,
+    w: 3.85,
+    h: 3.45,
+    rectRadius: 0.16,
+    fill: { color: FPT_NAVY },
+    line: { color: FPT_ORANGE, width: 1 },
+  });
+  pptxSlide.addText(`PHẦN CHUYÊN ĐỀ  ·  ${activeChapter} / 4`, {
+    x: 0.95,
+    y: 1.44,
+    w: 3.3,
+    h: 0.28,
     fontFace: FONT_FACE,
-    fontSize: 72,
+    fontSize: 9.5,
     bold: true,
-    color: FPT_ORANGE,
+    color: 'F5D791',
+    margin: 0,
+  });
+  pptxSlide.addText(chapterCode, {
+    x: 0.95,
+    y: 1.85,
+    w: 3.3,
+    h: 1.55,
+    fontFace: 'Georgia',
+    fontSize: 82,
+    bold: true,
+    color: 'F3D28B',
+    margin: 0,
+  });
+  pptxSlide.addText(`CHƯƠNG ${activeChapter} · KIDO'S BAKERY`, {
+    x: 0.95,
+    y: 3.48,
+    w: 3.3,
+    h: 0.28,
+    fontFace: FONT_FACE,
+    fontSize: 10,
+    bold: true,
+    color: WHITE,
+    margin: 0,
+  });
+  pptxSlide.addText(`Tiến trình báo cáo: ${progressPercent}%`, {
+    x: 0.95,
+    y: 3.96,
+    w: 3.3,
+    h: 0.24,
+    fontFace: FONT_FACE,
+    fontSize: 8.5,
+    color: 'F5D791',
+    margin: 0,
+  });
+  pptxSlide.addShape('roundRect', {
+    x: 0.95,
+    y: 4.26,
+    w: 3.3,
+    h: 0.12,
+    rectRadius: 0.06,
+    fill: { color: '5B0A16' },
+    line: { width: 0 },
+  });
+  pptxSlide.addShape('roundRect', {
+    x: 0.95,
+    y: 4.26,
+    w: Math.max(0.25, (3.3 * progressPercent) / 100),
+    h: 0.12,
+    rectRadius: 0.06,
+    fill: { color: 'F3D28B' },
+    line: { width: 0 },
+  });
+
+  // Right Editorial Typography Stage (x: 4.92..12.82)
+  pptxSlide.addShape('rect', {
+    x: 4.92,
+    y: 1.56,
+    w: 0.52,
+    h: 0.04,
+    fill: { color: FPT_ORANGE },
+    line: { width: 0 },
+  });
+  pptxSlide.addText(slide.kicker.toUpperCase(), {
+    x: 5.56,
+    y: 1.44,
+    w: 7.25,
+    h: 0.28,
+    fontFace: FONT_FACE,
+    fontSize: 10,
+    bold: true,
+    color: FPT_NAVY,
     margin: 0,
   });
 
-  pptxSlide.addText(slide.kicker.toUpperCase(), {
-    x: 0.65,
-    y: 2.65,
-    w: 6.5,
-    h: 0.3,
-    fontFace: FONT_FACE,
-    fontSize: 11,
+  pptxSlide.addText(slide.title, {
+    x: 4.92,
+    y: 1.84,
+    w: 7.88,
+    h: 1.45,
+    fontFace: 'Georgia',
+    fontSize: 28,
     bold: true,
-    color: 'F3C669',
+    color: SLATE_900,
+    valign: 'top',
+    margin: 0,
   });
 
-  pptxSlide.addText(slide.title, {
-    x: 0.65,
-    y: 3.05,
-    w: 6.4,
-    h: 1.75,
-    fontFace: FONT_FACE,
-    fontSize: 30,
-    bold: true,
-    color: WHITE,
-    valign: 'top',
+  // Ornamental Rule
+  pptxSlide.addShape('rect', {
+    x: 4.92,
+    y: 3.38,
+    w: 1.1,
+    h: 0.05,
+    fill: { color: FPT_BLUE },
+    line: { width: 0 },
+  });
+  pptxSlide.addShape('rect', {
+    x: 6.14,
+    y: 3.39,
+    w: 1.8,
+    h: 0.03,
+    fill: { color: FPT_ORANGE },
+    line: { width: 0 },
   });
 
   if (slide.subtitle) {
     pptxSlide.addText(slide.subtitle, {
-      x: 0.65,
-      y: 4.95,
-      w: 6.3,
-      h: 1.15,
+      x: 4.92,
+      y: 3.58,
+      w: 7.8,
+      h: 1.05,
       fontFace: FONT_FACE,
-      fontSize: 13,
-      color: 'E7D9CB',
+      fontSize: 12.5,
+      color: SLATE_600,
       valign: 'top',
+      margin: 0,
     });
   }
 
-  // Right Roadmap Panel
-  pptxSlide.addShape('roundRect', {
-    x: 7.45,
-    y: 1.25,
-    w: 5.3,
-    h: 5.5,
-    rectRadius: 0.14,
-    fill: { color: '3D2418' },
-    line: { color: '5C3A21', width: 1 },
+  // Bottom Full-Width Horizontal Chapter Roadmap Ribbon (y: 4.92..7.08)
+  pptxSlide.addShape('rect', {
+    x: 0.42,
+    y: 4.92,
+    w: 12.66,
+    h: 2.33,
+    fill: { color: 'F7F1E8' },
+    line: { color: 'E7DCD0', width: 0.8 },
   });
-
-  pptxSlide.addText(
-    (meta?.sectionBadge ?? 'NỘI DUNG TRỌNG TÂM').toUpperCase(),
-    {
-      x: 7.8,
-      y: 1.55,
-      w: 4.6,
-      h: 0.32,
-      fontFace: FONT_FACE,
-      fontSize: 10,
-      bold: true,
-      color: 'F3C669',
-    }
-  );
 
   const topics = meta?.topics ?? [];
-  topics.forEach((topic, idx) => {
-    const ty = 2.05 + idx * 0.92;
-    pptxSlide.addShape('roundRect', {
-      x: 7.8,
-      y: ty,
-      w: 0.42,
-      h: 0.42,
-      rectRadius: 0.08,
-      fill: { color: idx === 0 ? FPT_BLUE : idx === 1 ? FPT_ORANGE : FPT_GREEN },
-      line: { width: 0 },
-    });
-    pptxSlide.addText(`0${idx + 1}`, {
-      x: 7.8,
-      y: ty,
-      w: 0.42,
-      h: 0.42,
-      align: 'center',
-      valign: 'middle',
-      fontFace: FONT_FACE,
-      fontSize: 11,
-      bold: true,
-      color: WHITE,
-      margin: 0,
-    });
-    pptxSlide.addText(topic, {
-      x: 8.38,
-      y: ty - 0.03,
-      w: 4.1,
-      h: 0.78,
-      fontFace: FONT_FACE,
-      fontSize: 12,
-      color: WHITE,
-      valign: 'top',
-    });
+  pptxSlide.addText('LỘ TRÌNH TRỌNG TÂM CHƯƠNG', {
+    x: 0.68,
+    y: 5.08,
+    w: 6.0,
+    h: 0.25,
+    fontFace: FONT_FACE,
+    fontSize: 9.5,
+    bold: true,
+    color: FPT_NAVY,
+    margin: 0,
   });
+  pptxSlide.addText(`${topics.length} nội dung chính`, {
+    x: 10.6,
+    y: 5.08,
+    w: 2.2,
+    h: 0.25,
+    align: 'right',
+    fontFace: FONT_FACE,
+    fontSize: 9.5,
+    color: SLATE_500,
+    margin: 0,
+  });
+
+  if (topics.length > 0) {
+    const gap = 0.22;
+    const totalW = 12.16;
+    const cardW = (totalW - gap * (topics.length - 1)) / topics.length;
+    const cardTopAccents = [FPT_NAVY, FPT_BLUE, FPT_ORANGE, '5D101D'];
+
+    topics.forEach((topic, idx) => {
+      const cx = 0.68 + idx * (cardW + gap);
+      const accent = cardTopAccents[idx % cardTopAccents.length];
+      pptxSlide.addShape('roundRect', {
+        x: cx,
+        y: 5.42,
+        w: cardW,
+        h: 1.62,
+        rectRadius: 0.1,
+        fill: { color: WHITE },
+        line: { color: 'E6D9CC', width: 0.8 },
+      });
+      pptxSlide.addShape('rect', {
+        x: cx,
+        y: 5.42,
+        w: cardW,
+        h: 0.07,
+        fill: { color: accent },
+        line: { width: 0 },
+      });
+      pptxSlide.addShape('roundRect', {
+        x: cx + 0.16,
+        y: 5.6,
+        w: 0.44,
+        h: 0.3,
+        rectRadius: 0.06,
+        fill: { color: idx === 2 ? 'FBF4E5' : 'FCE8EC' },
+        line: { width: 0 },
+      });
+      pptxSlide.addText(`0${idx + 1}`, {
+        x: cx + 0.16,
+        y: 5.6,
+        w: 0.44,
+        h: 0.3,
+        align: 'center',
+        valign: 'middle',
+        fontFace: 'Georgia',
+        fontSize: 10,
+        bold: true,
+        color: accent,
+        margin: 0,
+      });
+      pptxSlide.addText(topic, {
+        x: cx + 0.16,
+        y: 5.98,
+        w: cardW - 0.32,
+        h: 0.96,
+        fontFace: FONT_FACE,
+        fontSize: 11,
+        bold: true,
+        color: SLATE_900,
+        valign: 'top',
+        margin: 0,
+      });
+    });
+  }
 }
 
 function renderBigKpiSlide(
@@ -2534,7 +2825,7 @@ export function buildPptxDeck(
           : resolvedUrlImages[coverSrc] ?? resolvedUrlImages[DEFAULT_KIDO_COVER_URL] ?? null;
       renderCoverSlide(pptxSlide, slide, effectiveLogoUrl, coverProductUrl);
     } else if (slide.layout === 'section-divider') {
-      renderSectionDividerSlide(pptxSlide, slide, totalSlides, effectiveLogoUrl);
+      renderSectionDividerSlide(pptxSlide, slide, totalSlides, effectiveLogoUrl, index + 1);
     } else if (slide.layout === 'closing-qa') {
       renderClosingSlide(pptxSlide, slide, totalSlides, effectiveLogoUrl);
     } else if (slide.layout === 'blank') {

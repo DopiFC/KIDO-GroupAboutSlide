@@ -2,10 +2,10 @@ import type { SlideData } from '../types/presentation';
 
 export const slidesPart2: SlideData[] = [
   /* ============================================================
-   * SLIDE 7 — CHƯƠNG 2: SƠ ĐỒ VẬN HÀNH 7 LÀN & 4 KHÂU TRUY XUẤT (~1 phút)
+   * SLIDE 9 — CHƯƠNG 2: SƠ ĐỒ VẬN HÀNH 7 LÀN & 4 KHÂU TRUY XUẤT (~1 phút)
    * ============================================================ */
   {
-    id: 7,
+    id: 9,
     chapterNumber: 2,
     chapterTitle: "Chương 2. Quản trị chất lượng tại KIDO's Bakery",
     layout: 'diagram-showcase',
@@ -56,10 +56,10 @@ export const slidesPart2: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 8 — CHƯƠNG 2: CƠ CẤU NHÂN SỰ QA/QC & KHOẢNG TRỐNG (~1 phút)
+   * SLIDE 10 — CHƯƠNG 2: CƠ CẤU NHÂN SỰ QA/QC & KHOẢNG TRỐNG (~1 phút)
    * ============================================================ */
   {
-    id: 8,
+    id: 10,
     chapterNumber: 2,
     chapterTitle: "Chương 2. Quản trị chất lượng tại KIDO's Bakery",
     layout: 'diagram-showcase',
@@ -132,10 +132,10 @@ export const slidesPart2: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 9 — CHƯƠNG 2: THỰC HÀNH 5S & HỆ THỐNG TÀI LIỆU ATTP (~1 phút)
+   * SLIDE 11 — CHƯƠNG 2: THỰC HÀNH 5S & HỆ THỐNG TÀI LIỆU ATTP (~1 phút)
    * ============================================================ */
   {
-    id: 9,
+    id: 11,
     chapterNumber: 2,
     chapterTitle: "Chương 2. Quản trị chất lượng tại KIDO's Bakery",
     layout: 'diagram-showcase',
@@ -222,10 +222,10 @@ export const slidesPart2: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 10 — CHƯƠNG 2: 4 CHỈ TIÊU CHẤT LƯỢNG & BẤT CẬP (~1 phút)
+   * SLIDE 12 — CHƯƠNG 2: 4 CHỈ TIÊU CHẤT LƯỢNG & BẤT CẬP (~1 phút)
    * ============================================================ */
   {
-    id: 10,
+    id: 12,
     chapterNumber: 2,
     chapterTitle: "Chương 2. Quản trị chất lượng tại KIDO's Bakery",
     layout: 'diagram-showcase',
@@ -278,10 +278,38 @@ export const slidesPart2: SlideData[] = [
   },
 
   /* ============================================================
-   * SLIDE 11 — CHƯƠNG 3: RỦI RO ĐẦU VÀO & ISHIKAWA KHỐI LƯỢNG (~1 phút)
+   * SLIDE 13 — MỞ CHƯƠNG 3: ĐÁNH GIÁ RỦI RO & ƯU TIÊN (~10–15 giây)
    * ============================================================ */
   {
-    id: 11,
+    id: 13,
+    chapterNumber: 3,
+    chapterTitle: 'Chương 3. Đánh giá rủi ro và lựa chọn ưu tiên',
+    layout: 'section-divider',
+    theme: 'light',
+    kicker: 'CHƯƠNG 3 · PHÂN TÍCH RỦI RO VẬN HÀNH & KHOẢNG TRỐNG NGUỒN LỰC',
+    title: 'Đánh giá Rủi ro Chất lượng và Lựa chọn Thứ tự Ưu tiên',
+    subtitle:
+      'Mổ xẻ các tình huống sai lệch điển hình từ đầu vào, sai lệch khối lượng, chuyển mã 5S đến phản hồi thị trường để nhận diện đúng chi phí phát hiện muộn và 4 nguy cơ cần ưu tiên.',
+    sectionMeta: {
+      chapterIndex: '03',
+      sectionBadge: 'Rủi ro vận hành & Ưu tiên',
+      topics: [
+        'Rủi ro thay đổi NVL & Biểu đồ Xương cá sai lệch khối lượng bánh',
+        'Kỷ luật 5S chuyển mã, phân tách hồ sơ khiếu nại & 4 nhóm COQ',
+        '3 yếu tố thành công nền tảng & 4 nguy cơ cần ưu tiên xử lý',
+      ],
+    },
+    speakerNotes: [
+      'Chuyển chương (~10–15 giây).',
+      'Bước sang Chương 3, nhóm phân tích các điểm phát sinh rủi ro dọc chuỗi từ nguyên liệu, khối lượng bánh, chuyển mã 5S đến chi phí phát hiện muộn theo COQ và chốt thứ tự ưu tiên.',
+    ],
+  },
+
+  /* ============================================================
+   * SLIDE 14 — CHƯƠNG 3: RỦI RO ĐẦU VÀO & ISHIKAWA KHỐI LƯỢNG (~1 phút)
+   * ============================================================ */
+  {
+    id: 14,
     chapterNumber: 3,
     chapterTitle: 'Chương 3. Đánh giá rủi ro và lựa chọn ưu tiên',
     layout: 'ishikawa-fishbone',
@@ -349,16 +377,16 @@ export const slidesPart2: SlideData[] = [
     },
     speakerNotes: [
       'Thời lượng gợi ý: ~1 phút.',
-      'Sang Chương 3, ở rủi ro đầu vào khi đổi nguyên liệu hay NCC, cần phân biệt 3 nguyên nhân: NCC giao sai chuẩn, tiêu chuẩn mua chưa đủ chặt, hay lỗi thiết bị, đồng thời tách sạch tồn kho vật tư cũ.',
+      'Ở rủi ro đầu vào khi đổi nguyên liệu hay NCC, cần phân biệt 3 nguyên nhân: NCC giao sai chuẩn, tiêu chuẩn mua chưa đủ chặt, hay lỗi thiết bị, đồng thời tách sạch tồn kho vật tư cũ.',
       'Với sai lệch khối lượng bánh, biểu đồ Ishikawa hệ thống đủ 6 nhóm 5M1E — có thể bấm xem sơ đồ gốc. Logic điều tra dựa trên công thức Hao hụt tương đối bằng hiệu khối lượng đầu trừ cuối chia khối lượng đầu nhân 100%. Phải kiểm chứng độ chính xác cân trước rồi đối chiếu cùng mẻ trước – sau nướng, tránh chỉnh sai máy hoặc tăng bột bù gây lãng phí ngầm dù FPD giảm.',
     ],
   },
 
   /* ============================================================
-   * SLIDE 12 — CHƯƠNG 3: RỦI RO CHUYỂN MÃ, KHIẾU NẠI & COQ (~1 phút)
+   * SLIDE 15 — CHƯƠNG 3: RỦI RO CHUYỂN MÃ, KHIẾU NẠI & COQ (~1 phút)
    * ============================================================ */
   {
-    id: 12,
+    id: 15,
     chapterNumber: 3,
     chapterTitle: 'Chương 3. Đánh giá rủi ro và lựa chọn ưu tiên',
     layout: 'diagram-showcase',

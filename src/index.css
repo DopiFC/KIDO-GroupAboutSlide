@@ -92,6 +92,52 @@ dialog::backdrop {
   border-radius: 2px;
 }
 
+/* Editorial Magazine Chapter Opener ("FMCG Tinh Hoa" — Playfair Display + Subgrid) */
+.font-editorial-serif {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+.chapter-opener-stage {
+  container-type: inline-size;
+  container-name: chapter-stage;
+}
+
+.chapter-numeral-fluid {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(3.75rem, 1.5rem + 7.5cqi, 7.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.chapter-title-fluid {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.5rem, 0.9rem + 2.1cqi, 2.55rem);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.chapter-subtitle-fluid {
+  font-size: clamp(0.875rem, 0.72rem + 0.45cqi, 1.05rem);
+  line-height: 1.55;
+  max-inline-size: 60ch;
+  text-wrap: pretty;
+}
+
+.chapter-roadmap-grid {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+}
+
+.chapter-roadmap-card {
+  grid-row: span 2;
+  display: grid;
+  /* Same-cascade fallback before subgrid */
+  grid-template-rows: auto 1fr;
+  grid-template-rows: subgrid;
+  row-gap: 0.35rem;
+}
+
 /* ============================================================================
    3D Magazine Page Flip ("Lật trang tạp chí") — Default Editorial Transition
    Strictly disabled inside .edit-mode-flat, .export-static-mode & reduced-motion
